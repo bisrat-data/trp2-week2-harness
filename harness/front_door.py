@@ -32,7 +32,8 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name
 # ---------- settings (from environment variables, never hard-coded secrets) ----------
 PORT = int(os.environ.get("PORT", "8000"))
 # Shown ONCE by Sim Hours when you register ("whsec_..."). Empty = "setup mode" (see SimHoursGuard).
-SECRET = os.environ.get("SIMHOURS_REGISTRATION_SECRET", "")
+# The contract guide calls it SIMHOURS_SIGNING_SECRET; the old name still works.
+SECRET = os.environ.get("SIMHOURS_SIGNING_SECRET") or os.environ.get("SIMHOURS_REGISTRATION_SECRET", "")
 PUBLIC_HOST = os.environ.get("PUBLIC_HOST", "jolliness-fencing-wife.ngrok-free.dev")
 REPO_URL = os.environ.get("HARNESS_REPO_URL", "https://github.com/bisrat-data/trp2-week2-harness")
 MAX_AGE_SECONDS = 300  # a call more than 5 minutes off our clock is refused (replay protection)
@@ -99,6 +100,12 @@ async def submit_order(
 async def work_on_order(order_id: str) -> None:
     """Background work on an order. PLACEHOLDER: the real pipeline (discovery, mold, build, gate,
     deploy) is the next big step. For now the order just waits in 'queued' and says so honestly."""
+    order = store.get_order_payload(order_id) or {}
+    mcp_url = (order.get("world") or {}).get("mcp_url", "")
+    if not mcp_url.startswith("https://"):
+        # Contract guide: during "Check contract" the world address is synthetic. Do not call it.
+        store.update_order(order_id, note="synthetic world (contract check): no background work")
+        return
     store.update_order(order_id, note="pipeline not built yet")
 
 
@@ -107,8 +114,14 @@ def order_status(order_id: str) -> dict:
     """Where an order is now. Must answer within 5 s."""
     order = store.get_order(order_id)
     if not order:
-        return {"state": "failed", "stage": "", "note": "unknown order_id", "release": None}
-    return {"state": order["state"], "stage": order["stage"], "note": order["note"], "release": order["release"]}
+        return {"state": "failed", "stage": "", "note": "unknown order_id"}
+    # Contract guide: release is a STRING version such as "1.0.0", not an object.
+    release = order["release"]
+    version = release.get("version") if isinstance(release, dict) else release
+    answer = {"state": order["state"], "stage": order["stage"] or "", "note": order["note"] or ""}
+    if version:
+        answer["release"] = str(version)
+    return answer
 
 
 DELIVERY_DEADLINE_SECONDS = 50  # contract allows 60 s; we keep 10 s spare
