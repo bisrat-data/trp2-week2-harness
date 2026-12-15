@@ -1,0 +1,5 @@
+mcp[cli]==2.3.0
+uvicorn
+# tests only
+pytest
+standardwebhooks==1.4.2

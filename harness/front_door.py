@@ -15,6 +15,7 @@ import os
 import time
 
 import asyncio
+import base64
 
 import uvicorn
 from mcp.server.mcpserver import MCPServer
@@ -27,11 +28,11 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name
 
 # ---------- settings (from environment variables, never hard-coded secrets) ----------
 PORT = int(os.environ.get("PORT", "8000"))
-# Shown ONCE by Sim Hours when you register. Empty = "setup mode" (see check_signature).
+# Shown ONCE by Sim Hours when you register ("whsec_..."). Empty = "setup mode" (see SimHoursGuard).
 SECRET = os.environ.get("SIMHOURS_REGISTRATION_SECRET", "")
 PUBLIC_HOST = os.environ.get("PUBLIC_HOST", "jolliness-fencing-wife.ngrok-free.dev")
 REPO_URL = os.environ.get("HARNESS_REPO_URL", "https://github.com/bisrat-data/trp2-week2-harness")
-MAX_AGE_SECONDS = 300  # a signed call older than 5 minutes is refused (replay protection)
+MAX_AGE_SECONDS = 300  # a call more than 5 minutes off our clock is refused (replay protection)
 
 HARNESS_NAME = "bisrat-delivery-harness"
 HARNESS_VERSION = "0.1.0"
@@ -135,25 +136,69 @@ async def route_to_live_version(product_id, request_id, kind, virtual_now, paylo
 
 
 # ---------- signature check (the gate guard) ----------
-def signature_ok(header: str, raw_body: bytes, secret: str, now: float) -> bool:
-    """Check X-SimHours-Signature: t=<unix seconds>,v1=<hex HMAC-SHA256 of "<t>.<raw body>">."""
+# Sim Hours signs every call with Standard Webhooks (confirmed by the Lead Tutor on Slack, 14 Dec):
+#   headers  webhook-id, webhook-timestamp (unix seconds), webhook-signature "v1,<base64 HMAC-SHA256>"
+#   signed   "<webhook-id>.<webhook-timestamp>.<raw body>"
+#   key      base64-decode of the part of the registration secret after "whsec_"
+# There is NO bearer token on calls to us: the signature IS the authentication.
+_seen_ids: dict[str, float] = {}  # webhook-id -> when we first saw it (kept 5 minutes)
+
+
+def secret_key(secret: str) -> bytes:
+    """Turn "whsec_<base64>" into the raw key bytes."""
+    if secret.startswith("whsec_"):
+        secret = secret[len("whsec_"):]
+    return base64.b64decode(secret + "==")  # "==" tolerates missing padding
+
+
+def signature_ok(headers: dict, raw_body: bytes, key: bytes, now: float) -> tuple[bool, str]:
+    """Return (ok, reason). Checks freshness, then the signature. Does NOT check repeats."""
+    msg_id = headers.get("webhook-id", "")
+    ts = headers.get("webhook-timestamp", "")
+    sigs = headers.get("webhook-signature", "")
+    if not (msg_id and ts and sigs):
+        return False, "missing webhook headers"
     try:
-        parts = dict(p.split("=", 1) for p in header.split(","))
-        t = int(parts["t"])
-        sent = parts["v1"]
-    except (ValueError, KeyError):
-        return False
+        t = int(ts)
+    except ValueError:
+        return False, "bad timestamp"
     if abs(now - t) > MAX_AGE_SECONDS:
-        return False  # too old (or clock far off): could be a replayed call
-    expected = hmac.new(secret.encode(), f"{t}.".encode() + raw_body, hashlib.sha256).hexdigest()
-    return hmac.compare_digest(expected, sent)  # constant-time compare
+        return False, "timestamp more than 300 s off"
+    signed = f"{msg_id}.{t}.".encode() + raw_body
+    expected = base64.b64encode(hmac.new(key, signed, hashlib.sha256).digest()).decode()
+    # The header may hold several signatures separated by spaces (during a key change).
+    for candidate in sigs.split(" "):
+        version, _, value = candidate.partition(",")
+        if version == "v1" and hmac.compare_digest(value, expected):
+            return True, "ok"
+    return False, "signature does not match"
+
+
+def first_time_seen(msg_id: str, now: float) -> bool:
+    """Reject a repeated webhook-id (a replayed call). Forget ids older than 5 minutes,
+    because after that the timestamp check refuses them anyway."""
+    for old_id, seen_at in list(_seen_ids.items()):
+        if now - seen_at > MAX_AGE_SECONDS:
+            del _seen_ids[old_id]
+    if msg_id in _seen_ids:
+        return False
+    _seen_ids[msg_id] = now
+    return True
+
+
+async def _refuse(send, reason: str):
+    log.warning("REFUSED call: %s", reason)
+    await send({"type": "http.response.start", "status": 401,
+                "headers": [(b"content-type", b"application/json")]})
+    await send({"type": "http.response.body", "body": json.dumps({"error": "unauthorized"}).encode()})
 
 
 class SimHoursGuard:
-    """ASGI middleware: reads the raw body, checks bearer + signature, then passes the call on."""
+    """ASGI middleware: reads the raw body, checks the Standard Webhooks signature, then passes it on."""
 
     def __init__(self, app):
         self.app = app
+        self.key = secret_key(SECRET) if SECRET else b""
 
     async def __call__(self, scope, receive, send):
         if scope["type"] != "http" or scope["method"] != "POST":
@@ -168,15 +213,13 @@ class SimHoursGuard:
         raw_body = b"".join(chunks)
 
         headers = {k.decode().lower(): v.decode() for k, v in scope["headers"]}
-        if SECRET:
-            bearer_ok = hmac.compare_digest(headers.get("authorization", ""), f"Bearer {SECRET}")
-            sig_ok = signature_ok(headers.get("x-simhours-signature", ""), raw_body, SECRET, time.time())
-            if not (bearer_ok and sig_ok):
-                log.warning("REFUSED call: bearer_ok=%s signature_ok=%s", bearer_ok, sig_ok)
-                body = json.dumps({"error": "unauthorized"}).encode()
-                await send({"type": "http.response.start", "status": 401,
-                            "headers": [(b"content-type", b"application/json")]})
-                return await send({"type": "http.response.body", "body": body})
+        if self.key:
+            now = time.time()
+            ok, reason = signature_ok(headers, raw_body, self.key, now)
+            if not ok:
+                return await _refuse(send, reason)
+            if not first_time_seen(headers["webhook-id"], now):
+                return await _refuse(send, "repeated webhook-id")
         else:
             # Setup mode: before registration we do not know the secret yet.
             log.warning("SETUP MODE: no secret set, call NOT verified")
