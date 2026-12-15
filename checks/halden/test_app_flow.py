@@ -131,3 +131,15 @@ def test_change_order_text_is_read():
             "to $150. Everything else stays the same.")
     assert parse_change(text)["edits"] == {"holiday_window_days": 45, "holiday_from": "11-15", "holiday_to": "12-31",
                                            "late_credit_bonus_pct": 10, "approval_limit_cents": 15000}
+
+
+def test_retry_after_switch_stays_on_first_version(tmp_path, monkeypatch):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    from harness import live
+    monkeypatch.setattr(live, "DEPLOY_ROOT", str(tmp_path))
+    os.makedirs(live.product_dir("p"), exist_ok=True)
+    live.switch("p", "1.0.0")
+    assert live.pinned_version("p", "req-1") == "1.0.0"   # first attempt starts on 1.0.0
+    live.switch("p", "1.1.0")                              # change goes live meanwhile
+    assert live.pinned_version("p", "req-1") == "1.0.0"   # the retry stays on 1.0.0
+    assert live.pinned_version("p", "req-2") == "1.1.0"   # new requests go to 1.1.0

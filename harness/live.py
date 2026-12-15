@@ -93,8 +93,25 @@ def world_for(product_id: str) -> dict | None:
     return (payload or {}).get("world")
 
 
+def pinned_version(product_id: str, request_id: str) -> str | None:
+    """The version a request was first given to, if any. A retry of the same request_id (for
+    example after a timeout) goes back to that version, even if the sign turned in between."""
+    folder = os.path.join(product_dir(product_id), "data", "pins")
+    path = os.path.join(folder, "".join(c if c.isalnum() or c in "-_" else "_" for c in request_id))
+    try:
+        with open(path) as f:
+            return f.read().strip() or None
+    except OSError:
+        version = live_version(product_id)
+        if version:
+            os.makedirs(folder, exist_ok=True)
+            with open(path, "w") as f:
+                f.write(version)
+        return version
+
+
 async def serve(product_id: str, request_id: str, kind: str, virtual_now: str, payload: dict) -> dict:
-    version = live_version(product_id)          # read the sign once
+    version = pinned_version(product_id, request_id)   # read the sign once per request_id
     if not version:
         return {"request_id": request_id, "status": "rejected", "served_by_version": "none",
                 "summary": "no live version of this product yet"}
