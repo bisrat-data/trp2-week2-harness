@@ -197,6 +197,20 @@ def first_time_seen(msg_id: str, now: float) -> bool:
     return True
 
 
+def _describe_call(raw_body: bytes) -> str:
+    """Short summary of an MCP call for the log: method, tool, and ids. No tokens."""
+    try:
+        msg = json.loads(raw_body)
+    except ValueError:
+        return "body=not-json"
+    if not isinstance(msg, dict):
+        return "body=batch"
+    params = msg.get("params") or {}
+    args = params.get("arguments") or {}
+    ids = {k: args[k] for k in ("order_id", "request_id", "product_id", "kind") if k in args}
+    return f"method={msg.get('method')} tool={params.get('name', '-')} {ids}"
+
+
 async def _refuse(send, reason: str):
     log.warning("REFUSED call: %s", reason)
     await send({"type": "http.response.start", "status": 401,
@@ -224,6 +238,9 @@ class SimHoursGuard:
         raw_body = b"".join(chunks)
 
         headers = {k.decode().lower(): v.decode() for k, v in scope["headers"]}
+        # Log WHO and WHAT (never the signature or the secret), so we can study retries.
+        log.info("CALL webhook-id=%s webhook-timestamp=%s %s", headers.get("webhook-id", "-"),
+                 headers.get("webhook-timestamp", "-"), _describe_call(raw_body))
         if self.key:
             now = time.time()
             ok, reason = signature_ok(headers, raw_body, self.key, now)
