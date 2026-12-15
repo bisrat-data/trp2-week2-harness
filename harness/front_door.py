@@ -129,15 +129,9 @@ def save_redacted_order(order_id: str, order: dict) -> None:
 
 
 async def work_on_order(order_id: str) -> None:
-    """Background work on an order. PLACEHOLDER: the real pipeline (discovery, mold, build, gate,
-    deploy) is the next big step. For now the order just waits in 'queued' and says so honestly."""
-    order = store.get_order_payload(order_id) or {}
-    mcp_url = (order.get("world") or {}).get("mcp_url", "")
-    if not mcp_url.startswith("https://"):
-        # Contract guide: during "Check contract" the world address is synthetic. Do not call it.
-        store.update_order(order_id, note="synthetic world (contract check): no background work")
-        return
-    store.update_order(order_id, note="pipeline not built yet")
+    """Background work on an order: see harness/pipeline.py."""
+    from harness.pipeline import work_on_order as run_pipeline  # imported late to avoid a cycle
+    await run_pipeline(order_id)
 
 
 @server.tool()
