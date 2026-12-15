@@ -1,0 +1,133 @@
+"""Front door of the delivery harness (Factory contract v1).
+ 
+Like the site office gate: every visitor (Sim Hours) comes through here.
+This first version answers only `describe`. The other three tools
+(submit_order, order_status, deliver) come in the next steps.
+ 
+Run:  python -m harness.front_door      (listens on $PORT, default 8000)
+"""
+ 
+import hashlib
+import hmac
+import json
+import logging
+import os
+import time
+ 
+import uvicorn
+from mcp.server.mcpserver import MCPServer
+from mcp.server.transport_security import TransportSecuritySettings
+ 
+log = logging.getLogger("front_door")
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+ 
+# ---------- settings (from environment variables, never hard-coded secrets) ----------
+PORT = int(os.environ.get("PORT", "8000"))
+# Shown ONCE by Sim Hours when you register. Empty = "setup mode" (see check_signature).
+SECRET = os.environ.get("SIMHOURS_REGISTRATION_SECRET", "")
+PUBLIC_HOST = os.environ.get("PUBLIC_HOST", "jolliness-fencing-wife.ngrok-free.dev")
+REPO_URL = os.environ.get("HARNESS_REPO_URL", "https://github.com/bisrat-data/trp2-week2-harness")
+MAX_AGE_SECONDS = 300  # a signed call older than 5 minutes is refused (replay protection)
+ 
+HARNESS_NAME = "bisrat-delivery-harness"
+HARNESS_VERSION = "0.1.0"
+ 
+# ---------- the MCP server and its tools ----------
+server = MCPServer(name=HARNESS_NAME, version=HARNESS_VERSION)
+ 
+ 
+@server.tool()
+def describe() -> dict:
+    """Say who this harness is (Factory contract v1). Must answer within 5 s."""
+    return {
+        "contract_version": "1",
+        "name": HARNESS_NAME,
+        "version": HARNESS_VERSION,
+        "repo_url": REPO_URL,
+        # Filled in for real once the stage loop exists. Empty = honest "none yet".
+        "harnesses": [],
+        "models": [],
+    }
+ 
+ 
+# ---------- signature check (the gate guard) ----------
+def signature_ok(header: str, raw_body: bytes, secret: str, now: float) -> bool:
+    """Check X-SimHours-Signature: t=<unix seconds>,v1=<hex HMAC-SHA256 of "<t>.<raw body>">."""
+    try:
+        parts = dict(p.split("=", 1) for p in header.split(","))
+        t = int(parts["t"])
+        sent = parts["v1"]
+    except (ValueError, KeyError):
+        return False
+    if abs(now - t) > MAX_AGE_SECONDS:
+        return False  # too old (or clock far off): could be a replayed call
+    expected = hmac.new(secret.encode(), f"{t}.".encode() + raw_body, hashlib.sha256).hexdigest()
+    return hmac.compare_digest(expected, sent)  # constant-time compare
+ 
+ 
+class SimHoursGuard:
+    """ASGI middleware: reads the raw body, checks bearer + signature, then passes the call on."""
+ 
+    def __init__(self, app):
+        self.app = app
+ 
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http" or scope["method"] != "POST":
+            return await self.app(scope, receive, send)
+ 
+        # Read the whole raw body (the signature is over the exact bytes).
+        chunks, more = [], True
+        while more:
+            message = await receive()
+            chunks.append(message.get("body", b""))
+            more = message.get("more_body", False)
+        raw_body = b"".join(chunks)
+ 
+        headers = {k.decode().lower(): v.decode() for k, v in scope["headers"]}
+        if SECRET:
+            bearer_ok = hmac.compare_digest(headers.get("authorization", ""), f"Bearer {SECRET}")
+            sig_ok = signature_ok(headers.get("x-simhours-signature", ""), raw_body, SECRET, time.time())
+            if not (bearer_ok and sig_ok):
+                log.warning("REFUSED call: bearer_ok=%s signature_ok=%s", bearer_ok, sig_ok)
+                body = json.dumps({"error": "unauthorized"}).encode()
+                await send({"type": "http.response.start", "status": 401,
+                            "headers": [(b"content-type", b"application/json")]})
+                return await send({"type": "http.response.body", "body": body})
+        else:
+            # Setup mode: before registration we do not know the secret yet.
+            log.warning("SETUP MODE: no secret set, call NOT verified")
+ 
+        # Hand the same body on to the MCP server.
+        sent = False
+ 
+        async def replay():
+            nonlocal sent
+            if not sent:
+                sent = True
+                return {"type": "http.request", "body": raw_body, "more_body": False}
+            return await receive()
+ 
+        return await self.app(scope, replay, send)
+ 
+ 
+def build_app():
+    security = TransportSecuritySettings(
+        enable_dns_rebinding_protection=True,
+        allowed_hosts=[PUBLIC_HOST, "127.0.0.1:*", "localhost:*"],
+        allowed_origins=[f"https://{PUBLIC_HOST}", "http://127.0.0.1:*", "http://localhost:*"],
+    )
+    mcp_app = server.streamable_http_app(
+        streamable_http_path="/mcp",
+        stateless_http=True,   # each call stands alone: simpler, survives restarts
+        json_response=True,    # plain JSON answers, no streaming
+        transport_security=security,
+        host="0.0.0.0",
+    )
+    return SimHoursGuard(mcp_app)
+ 
+ 
+app = build_app()
+ 
+if __name__ == "__main__":
+    uvicorn.run(app, host="0.0.0.0", port=PORT)
+ 
