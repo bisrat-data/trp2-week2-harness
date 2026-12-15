@@ -152,7 +152,12 @@ async def route_to_live_version(product_id, request_id, kind, virtual_now, paylo
 #   signed   "<webhook-id>.<webhook-timestamp>.<raw body>"
 #   key      base64-decode of the part of the registration secret after "whsec_"
 # There is NO bearer token on calls to us: the signature IS the authentication.
-_seen_ids: dict[str, float] = {}  # webhook-id -> when we first saw it (kept 5 minutes)
+# A repeated webhook-id is a RETRY: we never act twice and we return the first answer.
+# webhook-id -> the first answer we sent for it. Sim Hours re-sends the SAME webhook-id (new timestamp,
+# new signature) when it retries deliver or submit_order. Rule (Lead Tutor, 15 Dec + contract guide):
+# never act twice; return the first result. Kept 1 hour.
+REPEAT_MEMORY_SECONDS = 3600
+_answers: dict[str, dict] = {}   # id -> {"at": time, "done": asyncio.Event, "status", "headers", "body"}
 
 
 def secret_key(secret: str) -> bytes:
@@ -185,16 +190,10 @@ def signature_ok(headers: dict, raw_body: bytes, key: bytes, now: float) -> tupl
     return False, "signature does not match"
 
 
-def first_time_seen(msg_id: str, now: float) -> bool:
-    """Reject a repeated webhook-id (a replayed call). Forget ids older than 5 minutes,
-    because after that the timestamp check refuses them anyway."""
-    for old_id, seen_at in list(_seen_ids.items()):
-        if now - seen_at > MAX_AGE_SECONDS:
-            del _seen_ids[old_id]
-    if msg_id in _seen_ids:
-        return False
-    _seen_ids[msg_id] = now
-    return True
+def _forget_old_answers(now: float) -> None:
+    for old_id, entry in list(_answers.items()):
+        if now - entry["at"] > REPEAT_MEMORY_SECONDS:
+            del _answers[old_id]
 
 
 def _describe_call(raw_body: bytes) -> str:
@@ -241,16 +240,27 @@ class SimHoursGuard:
         # Log WHO and WHAT (never the signature or the secret), so we can study retries.
         log.info("CALL webhook-id=%s webhook-timestamp=%s %s", headers.get("webhook-id", "-"),
                  headers.get("webhook-timestamp", "-"), _describe_call(raw_body))
+        msg_id = headers.get("webhook-id", "")
         if self.key:
             now = time.time()
             ok, reason = signature_ok(headers, raw_body, self.key, now)
             if not ok:
                 return await _refuse(send, reason)
-            if not first_time_seen(headers["webhook-id"], now):
-                return await _refuse(send, "repeated webhook-id")
+            _forget_old_answers(now)
+            earlier = _answers.get(msg_id)
+            if earlier:
+                # A retry: do NOT act again. Wait if the first call is still working, then replay its answer.
+                log.info("REPEAT webhook-id=%s: returning the first answer", msg_id)
+                await earlier["done"].wait()
+                await send({"type": "http.response.start", "status": earlier["status"],
+                            "headers": earlier["headers"]})
+                return await send({"type": "http.response.body", "body": earlier["body"]})
+            entry = {"at": now, "done": asyncio.Event(), "status": 500, "headers": [], "body": b""}
+            _answers[msg_id] = entry
         else:
             # Setup mode: before registration we do not know the secret yet.
             log.warning("SETUP MODE: no secret set, call NOT verified")
+            entry = None
 
         # Hand the same body on to the MCP server.
         sent = False
@@ -262,7 +272,27 @@ class SimHoursGuard:
                 return {"type": "http.request", "body": raw_body, "more_body": False}
             return await receive()
 
-        return await self.app(scope, replay, send)
+        if entry is None:
+            return await self.app(scope, replay, send)
+
+        # Record the answer as it goes out, so a retry can get exactly the same bytes.
+        async def record_and_send(message):
+            if message["type"] == "http.response.start":
+                entry["status"] = message["status"]
+                entry["headers"] = list(message.get("headers", []))
+            elif message["type"] == "http.response.body":
+                entry["body"] += message.get("body", b"")
+            await send(message)
+
+        try:
+            await self.app(scope, replay, record_and_send)
+        except Exception:
+            _answers.pop(msg_id, None)  # failed: let a retry try again
+            raise
+        finally:
+            entry["done"].set()
+        if entry["status"] >= 500:
+            _answers.pop(msg_id, None)  # server error: let a retry try again
 
 
 def build_app():
