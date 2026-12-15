@@ -21,6 +21,9 @@ import uvicorn
 from mcp.server.mcpserver import MCPServer
 from mcp.server.transport_security import TransportSecuritySettings
 
+from starlette.requests import Request
+from starlette.responses import JSONResponse
+
 from harness import store
 
 log = logging.getLogger("front_door")
@@ -53,6 +56,14 @@ def describe() -> dict:
         "harnesses": [],
         "models": [],
     }
+
+
+@server.custom_route("/health", methods=["GET"])
+@server.custom_route("/", methods=["GET"])
+async def health(request: Request) -> JSONResponse:
+    """Plain 'is the office open?' answer for health checks. Shows no secrets."""
+    return JSONResponse({"status": "ok", "name": HARNESS_NAME, "version": HARNESS_VERSION,
+                         "signature_check": "on" if SECRET else "SETUP MODE"})
 
 
 @server.tool()
