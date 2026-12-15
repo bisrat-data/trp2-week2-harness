@@ -1,0 +1,134 @@
+"""Relay transport: the harness phones OUT to Sim Hours and collects its post.
+
+Construction picture: instead of Sim Hours knocking on our gate (HTTPS + ngrok), our clerk
+walks to the Sim Hours post office, picks up each letter (endpoint_inbox_next), signs for it
+(endpoint_inbox_ack), does the work, and posts the answer back (endpoint_reply).
+No public address, no tunnel. The contract guide recommends it for laptops.
+
+Over the relay nothing is signed: the relay key itself proves we talk to Sim Hours.
+
+Run:  SIMHOURS_RELAY_KEY must be set (hidden entry), then  python -m harness.relay
+"""
+
+import asyncio
+import json
+import logging
+import os
+
+import httpx2 as httpx
+from mcp import ClientSession
+from mcp.client.streamable_http import streamable_http_client
+
+from harness import front_door
+from harness.front_door import redact
+
+log = logging.getLogger("relay")
+
+RELAY_URL = os.environ.get("SIMHOURS_RELAY_URL", "https://simhours.10academy.org/api/mcp/relay")
+RELAY_KEY = os.environ.get("SIMHOURS_RELAY_KEY", "")
+WAIT_SECONDS = 20  # long poll: the post office holds our request up to 20 s waiting for a letter
+
+# The same four tools the HTTPS front door serves. One brain, two doors.
+TOOLS = {
+    "describe": front_door.describe,
+    "submit_order": front_door.submit_order,
+    "order_status": front_door.order_status,
+    "deliver": front_door.deliver,
+}
+
+_replies: dict[str, dict] = {}  # message_id -> reply we sent (a re-offered letter gets the same answer)
+
+
+def as_dict(result) -> dict:
+    """Turn an MCP tool result into a plain dict."""
+    if getattr(result, "structured_content", None):
+        return result.structured_content
+    for part in result.content or []:
+        text = getattr(part, "text", None)
+        if text:
+            try:
+                return json.loads(text)
+            except ValueError:
+                return {"text": text}
+    return {}
+
+
+def find_call(item: dict) -> tuple[str, dict]:
+    """Find the tool name and arguments in a 'call' item. The guide does not show the item's exact
+    field names, so we accept the common spellings and log the item's keys the first time."""
+    body = item.get("call") or item.get("request") or item.get("payload") or item
+    name = body.get("tool") or body.get("name") or body.get("method") or ""
+    if name.startswith("tools/"):  # a raw JSON-RPC message
+        params = body.get("params") or {}
+        name, args = params.get("name", ""), params.get("arguments") or {}
+        return name, args
+    args = body.get("arguments") or body.get("args") or body.get("input") or body.get("params") or {}
+    return name, args
+
+
+async def run_tool(name: str, args: dict) -> dict:
+    fn = TOOLS.get(name)
+    if fn is None:
+        raise KeyError(f"unknown tool {name!r}")
+    result = fn(**args)
+    if asyncio.iscoroutine(result):
+        result = await result
+    return result
+
+
+async def handle(session: ClientSession, item: dict) -> None:
+    message_id = item.get("message_id") or item.get("id")
+    kind = item.get("kind", "")
+    log.info("LETTER message_id=%s kind=%s keys=%s", message_id, kind, sorted(item.keys()))
+    if message_id in _replies:
+        reply = _replies[message_id]
+    else:
+        try:
+            if kind == "health":
+                reply = {"output": front_door.describe()}
+            elif kind == "probe":
+                reply = {"output": {"ok": True}}
+            elif kind == "webhook":
+                # Approval/refund events for the app. PLACEHOLDER until the app exists: log, accept.
+                log.info("WEBHOOK (redacted): %s", json.dumps(redact(item))[:1500])
+                reply = {"output": {"received": True}}
+            else:  # "call"
+                name, args = find_call(item)
+                log.info("CALL tool=%s ids=%s", name,
+                         {k: args.get(k) for k in ("order_id", "request_id", "product_id", "kind") if k in args})
+                reply = {"output": await run_tool(name, args)}
+        except Exception as exc:  # report, never crash the post-office loop
+            log.exception("letter %s failed", message_id)
+            reply = {"error": {"code": type(exc).__name__, "message": str(exc)[:500]}}
+        _replies[message_id] = reply
+    answer = await session.call_tool("endpoint_reply", {"message_id": message_id, **reply})
+    log.info("REPLIED message_id=%s -> %s", message_id, as_dict(answer).get("status"))
+
+
+async def main() -> None:
+    if not RELAY_KEY:
+        raise SystemExit("SIMHOURS_RELAY_KEY is not set (use read -rsp, then export).")
+    headers = {"Authorization": f"Bearer {RELAY_KEY}"}
+    while True:  # reconnect forever if the network drops
+        try:
+            async with httpx.AsyncClient(headers=headers, timeout=httpx.Timeout(60.0)) as http:
+                async with streamable_http_client(RELAY_URL, http_client=http) as (read, write, *_):
+                    async with ClientSession(read, write) as session:
+                        await session.initialize()  # ONE session, reused for every letter
+                        log.info("connected to relay %s", RELAY_URL)
+                        while True:
+                            got = as_dict(await session.call_tool("endpoint_inbox_next", {"wait_s": WAIT_SECONDS}))
+                            item = got.get("item")
+                            if not item:
+                                continue
+                            message_id = item.get("message_id") or item.get("id")
+                            await session.call_tool("endpoint_inbox_ack", {"message_id": message_id})
+                            # Work in the background so a slow delivery does not hold up the next letter.
+                            asyncio.create_task(handle(session, item))
+        except Exception:
+            log.exception("relay connection lost; reconnecting in 5 s")
+            await asyncio.sleep(5)
+
+
+if __name__ == "__main__":
+    asyncio.run(main())

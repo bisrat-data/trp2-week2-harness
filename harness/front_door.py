@@ -269,6 +269,10 @@ class SimHoursGuard:
         self.key = secret_key(SECRET) if SECRET else b""
 
     async def __call__(self, scope, receive, send):
+        if scope["type"] == "http" and scope["method"] == "GET" and scope["path"].rstrip("/") == "/mcp":
+            # We never push messages on a GET stream (stateless server), so say "not allowed" (MCP spec: 405).
+            await send({"type": "http.response.start", "status": 405, "headers": [(b"allow", b"POST")]})
+            return await send({"type": "http.response.body", "body": b""})
         if scope["type"] != "http" or scope["method"] != "POST":
             return await self.app(scope, receive, send)
 
