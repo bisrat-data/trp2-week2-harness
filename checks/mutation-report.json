@@ -1,0 +1,78 @@
+{
+  "mutants": 12,
+  "caught": 12,
+  "details": [
+    {
+      "bug": "day 30 treated as outside R1",
+      "file": "rules.py",
+      "caught": true,
+      "first_failure": "FAILED checks/halden/test_examples.py::test_boundaries - AssertionError: asse..."
+    },
+    {
+      "bug": "$250 exactly asks approval",
+      "file": "rules.py",
+      "caught": true,
+      "first_failure": "FAILED checks/halden/test_examples.py::test_boundaries - assert ([25000] == [..."
+    },
+    {
+      "bug": "label fee forgotten",
+      "file": "rules.py",
+      "caught": true,
+      "first_failure": "FAILED checks/halden/test_app_flow.py::test_e2_approval_flow_pays_once - asse..."
+    },
+    {
+      "bug": "injury not handed to a person",
+      "file": "rules.py",
+      "caught": true,
+      "first_failure": "FAILED checks/halden/test_examples.py::test_e8_injury_goes_to_person - Assert..."
+    },
+    {
+      "bug": "repeat returner not handed off",
+      "file": "rules.py",
+      "caught": true,
+      "first_failure": "FAILED checks/halden/test_examples.py::test_e10_many_returns_goes_to_person"
+    },
+    {
+      "bug": "R6 cap removed",
+      "file": "rules.py",
+      "caught": true,
+      "first_failure": "FAILED checks/halden/test_examples.py::test_cap_never_more_than_remaining - a..."
+    },
+    {
+      "bug": "final sale ignored",
+      "file": "rules.py",
+      "caught": true,
+      "first_failure": "FAILED checks/halden/test_examples.py::test_e5_final_sale_declined - Assertio..."
+    },
+    {
+      "bug": "gift gets cash",
+      "file": "rules.py",
+      "caught": true,
+      "first_failure": "FAILED checks/halden/test_examples.py::test_e7_gift_store_credit - AssertionE..."
+    },
+    {
+      "bug": "kit part at list price",
+      "file": "rules.py",
+      "caught": true,
+      "first_failure": "FAILED checks/halden/test_examples.py::test_e9_kit_part_refund - assert [5200..."
+    },
+    {
+      "bug": "duplicate approval pays twice",
+      "file": "app.py",
+      "caught": true,
+      "first_failure": "FAILED checks/halden/test_app_flow.py::test_e2_approval_flow_pays_once - Asse..."
+    },
+    {
+      "bug": "rejected approval still pays",
+      "file": "app.py",
+      "caught": true,
+      "first_failure": "FAILED checks/halden/test_app_flow.py::test_e2_rejected_goes_to_person - Asse..."
+    },
+    {
+      "bug": "refund key not stable",
+      "file": "app.py",
+      "caught": true,
+      "first_failure": "FAILED checks/halden/test_app_flow.py::test_e1_ticket_handled_twice_refunds_once"
+    }
+  ]
+}

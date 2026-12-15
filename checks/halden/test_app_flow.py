@@ -1,0 +1,118 @@
+"""Examiner checks for the refund desk's service calls, against a fake Halden world.
+
+Checks the brief's step-by-step E2 (approval, then refund once even when approval.decided
+arrives twice), E4 out of stock -> refund, the help desk returning 503, and that money never
+moves twice for the same ticket.
+"""
+
+import asyncio
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "product_template"))
+
+from refund_desk import app as app_module          # noqa: E402
+from refund_desk.app import RefundDesk               # noqa: E402
+from refund_desk.mold import Policy                  # noqa: E402
+
+app_module.RETRY_DELAYS = (0, 0, 0)
+
+ORDERS = {
+    "o2": {"order_id": "o2", "customer": "c2", "delivered_at": "2026-11-28", "gift": False,
+           "lines": [{"line_id": "L1", "name": "two-person tent", "paid": 42000, "refunded": 0}]},
+    "o1": {"order_id": "o1", "customer": "c1", "delivered_at": "2026-12-01",
+           "lines": [{"line_id": "L1", "name": "rain jacket", "paid": 18000, "refunded": 0}]},
+    "o4": {"order_id": "o4", "customer": "c4", "delivered_at": "2026-12-10",
+           "shipping": {"line_id": "S1", "amount": 695},
+           "lines": [{"line_id": "L1", "name": "headlamp", "paid": 4500, "refunded": 0}]},
+}
+TICKETS = {"t1": "Tags still on, too big. I want my money back.", "t2": "The tent is unused, I'd like to return it.", "t4": "My headlamp arrived cracked."}
+
+
+class FakeWorld:
+    def __init__(self, out_of_stock=False, helpdesk_503=0):
+        self.writes, self.keys, self.out_of_stock, self.fail = [], {}, out_of_stock, helpdesk_503
+
+    async def __call__(self, tool, args):
+        if tool.startswith("helpdesk") and self.fail > 0:
+            self.fail -= 1
+            return {"error": {"status": 503, "message": "service unavailable"}}
+        if tool == "helpdesk_get_ticket":
+            return {"ticket_id": args["ticket_id"], "text": TICKETS[args["ticket_id"]]}
+        if tool == "payments_get_order":
+            return ORDERS[args["order_id"]]
+        if tool == "helpdesk_customer_returns":
+            return {"count": 1}
+        if tool == "payments_replacement" and self.out_of_stock:
+            return {"error": {"code": "out_of_stock"}}
+        key = args.get("idempotency_key")
+        if key in self.keys:                       # the world is idempotent on keys
+            return self.keys[key]
+        answer = {"ok": True, "approval_id": "A1"} if tool == "teamchat_request_approval" else {"ok": True}
+        self.keys[key] = answer
+        self.writes.append((tool, args))
+        return answer
+
+    def money(self):
+        return [(t, a["line_id"], a["amount"]) for t, a in self.writes if t in ("payments_refund_line", "payments_credit_line")]
+
+
+def run(coro):
+    return asyncio.run(coro)
+
+
+def test_e2_approval_flow_pays_once(tmp_path):
+    world = FakeWorld()
+    desk = RefundDesk(world, policy=Policy(), data_dir=str(tmp_path))
+    now = "2026-12-14T15:00:00Z"
+    first = run(desk.handle("ticket.created", {"ticket_id": "t2", "order_id": "o2"}, now, "r1"))
+    assert first["status"] == "deferred" and world.money() == []
+    assert any(t == "teamchat_request_approval" and a["amount"] == 41200 for t, a in world.writes)
+    event = {"event_id": "e1", "approval_id": "A1", "decision": "approved", "amount": 41200, "by": "tomas"}
+    run(desk.handle("approval.decided", event, now, "r2"))
+    again = run(desk.handle("approval.decided", event, now, "r3"))      # duplicate event
+    assert world.money() == [("payments_refund_line", "L1", 41200)]
+    assert "already" in again["summary"]
+    statuses = [a["status"] for t, a in world.writes if t == "helpdesk_set_ticket_status"]
+    assert statuses == ["solved"]
+
+
+def test_e2_rejected_goes_to_person(tmp_path):
+    world = FakeWorld()
+    desk = RefundDesk(world, policy=Policy(), data_dir=str(tmp_path))
+    run(desk.handle("ticket.created", {"ticket_id": "t2", "order_id": "o2"}, "2026-12-14T15:00:00Z", "r1"))
+    run(desk.handle("approval.decided", {"approval_id": "A1", "decision": "rejected"}, "", "r2"))
+    assert world.money() == []
+    assert [a["status"] for t, a in world.writes if t == "helpdesk_set_ticket_status"] == ["with_person"]
+
+
+def test_e4_out_of_stock_refunds_item_and_shipping(tmp_path):
+    world = FakeWorld(out_of_stock=True)
+    desk = RefundDesk(world, policy=Policy(), data_dir=str(tmp_path))
+    r = run(desk.handle("ticket.created", {"ticket_id": "t4", "order_id": "o4"}, "2026-12-11T15:00:00Z", "r1"))
+    assert r["status"] == "handled"
+    assert sum(a for _, _, a in world.money()) == 5195
+    assert any(t == "payments_label" and a["free"] for t, a in world.writes)
+
+
+def test_helpdesk_503_is_retried(tmp_path):
+    world = FakeWorld(helpdesk_503=2)
+    desk = RefundDesk(world, policy=Policy(), data_dir=str(tmp_path))
+    r = run(desk.handle("ticket.created", {"ticket_id": "t4", "order_id": "o4"}, "2026-12-11T15:00:00Z", "r1"))
+    assert r["status"] == "handled"
+
+
+def test_same_ticket_twice_moves_money_once(tmp_path):
+    world = FakeWorld(out_of_stock=True)
+    desk = RefundDesk(world, policy=Policy(), data_dir=str(tmp_path))
+    for rid in ("r1", "r2"):
+        run(desk.handle("ticket.created", {"ticket_id": "t4", "order_id": "o4"}, "2026-12-11T15:00:00Z", rid))
+    assert len(world.money()) == 2      # item + shipping, once each
+
+
+def test_e1_ticket_handled_twice_refunds_once(tmp_path):
+    world = FakeWorld()
+    desk = RefundDesk(world, policy=Policy(), data_dir=str(tmp_path))
+    for rid in ("r1", "r2"):
+        run(desk.handle("ticket.created", {"ticket_id": "t1", "order_id": "o1"}, "2026-12-14T15:00:00Z", rid))
+    assert world.money() == [("payments_refund_line", "L1", 17200)]
