@@ -105,6 +105,27 @@ async def handle(session: ClientSession, item: dict) -> None:
     log.info("REPLIED message_id=%s -> %s", message_id, as_dict(answer).get("status"))
 
 
+async def diagnose() -> None:
+    """Knock on the relay door by hand and print exactly what it answers (never the key).
+    Run:  python -m harness.relay --check"""
+    if not RELAY_KEY:
+        raise SystemExit("SIMHOURS_RELAY_KEY is not set (use read -rsp, then export).")
+    print(f"key loaded: {len(RELAY_KEY)} characters, starts with {RELAY_KEY[:11]!r}")
+    for version in ("2025-06-18", "2025-03-26", "2025-11-25"):
+        body = {"jsonrpc": "2.0", "id": 1, "method": "initialize",
+                "params": {"protocolVersion": version, "capabilities": {},
+                           "clientInfo": {"name": "bisrat-harness-relay", "version": "0.1.0"}}}
+        async with httpx.AsyncClient(timeout=30) as http:
+            r = await http.post(RELAY_URL, json=body, headers={
+                "Authorization": f"Bearer {RELAY_KEY}",
+                "Accept": "application/json, text/event-stream",
+                "Content-Type": "application/json",
+                "MCP-Protocol-Version": version})
+        print(f"\nprotocol {version}: HTTP {r.status_code}  content-type={r.headers.get('content-type')}")
+        print("session id header:", r.headers.get("mcp-session-id"))
+        print("body:", r.text[:800].replace(RELAY_KEY, "<key>"))
+
+
 async def main() -> None:
     if not RELAY_KEY:
         raise SystemExit("SIMHOURS_RELAY_KEY is not set (use read -rsp, then export).")
@@ -126,9 +147,12 @@ async def main() -> None:
                             # Work in the background so a slow delivery does not hold up the next letter.
                             asyncio.create_task(handle(session, item))
         except Exception:
-            log.exception("relay connection lost; reconnecting in 5 s")
+            log.exception("relay connection lost; reconnecting in 5 s (to see the raw answer: python -m harness.relay --check)")
             await asyncio.sleep(5)
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    import sys
+
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+    asyncio.run(diagnose() if "--check" in sys.argv else main())
