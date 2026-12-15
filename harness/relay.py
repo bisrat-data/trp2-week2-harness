@@ -79,6 +79,8 @@ async def run_tool(name: str, args: dict) -> dict:
 async def handle(session: ClientSession, item: dict) -> None:
     message_id = item.get("message_id") or item.get("id")
     kind = item.get("kind", "")
+    # Sign for the letter first (unsigned letters are offered again after 30 s).
+    await session.call_tool("endpoint_inbox_ack", {"message_id": message_id})
     log.info("LETTER message_id=%s kind=%s keys=%s", message_id, kind, sorted(item.keys()))
     if message_id in _replies:
         reply = _replies[message_id]
@@ -103,6 +105,30 @@ async def handle(session: ClientSession, item: dict) -> None:
         _replies[message_id] = reply
     answer = await session.call_tool("endpoint_reply", {"message_id": message_id, **reply})
     log.info("REPLIED message_id=%s -> %s", message_id, as_dict(answer).get("status"))
+
+
+POLLERS = 4  # guide: max 4 concurrent polls
+
+
+async def poll_forever(session: ClientSession, clerk: int) -> None:
+    while True:
+        got = as_dict(await session.call_tool("endpoint_inbox_next", {"wait_s": WAIT_SECONDS}))
+        item = got.get("item")
+        if item:
+            # Work in the background so this clerk goes straight back to the post office.
+            task = asyncio.create_task(handle_safely(session, item))
+            _tasks.add(task)
+            task.add_done_callback(_tasks.discard)
+
+
+_tasks: set = set()  # keep running tasks referenced so Python does not drop them
+
+
+async def handle_safely(session: ClientSession, item: dict) -> None:
+    try:
+        await handle(session, item)
+    except Exception:
+        log.exception("could not finish letter %s", item.get("message_id"))
 
 
 async def diagnose() -> None:
@@ -137,15 +163,10 @@ async def main() -> None:
                     async with ClientSession(read, write) as session:
                         await session.initialize()  # ONE session, reused for every letter
                         log.info("connected to relay %s", RELAY_URL)
-                        while True:
-                            got = as_dict(await session.call_tool("endpoint_inbox_next", {"wait_s": WAIT_SECONDS}))
-                            item = got.get("item")
-                            if not item:
-                                continue
-                            message_id = item.get("message_id") or item.get("id")
-                            await session.call_tool("endpoint_inbox_ack", {"message_id": message_id})
-                            # Work in the background so a slow delivery does not hold up the next letter.
-                            asyncio.create_task(handle(session, item))
+                        # Several clerks collect post at once (the guide allows up to 4 polls), so a
+                        # burst of letters is not served one slow round trip at a time. Contract check
+                        # lesson: describe must answer within 5 s even when it is 5th in the queue.
+                        await asyncio.gather(*(poll_forever(session, n) for n in range(POLLERS)))
         except Exception:
             log.exception("relay connection lost; reconnecting in 5 s (to see the raw answer: python -m harness.relay --check)")
             await asyncio.sleep(5)

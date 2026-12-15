@@ -102,8 +102,9 @@ async def submit_order(
         asyncio.get_running_loop().create_task(work_on_order(order_id))
     else:
         log.info("ORDER %s repeated: same order, nothing new started", order_id)
-    return {"accepted": True, "product_id": saved["product_id"],
-            "message": "order accepted" if is_new else "order already received"}
+    # Same order_id -> exactly the same answer (contract check "idempotent": a different message
+    # text on the repeat counted as a different answer). The log above still tells them apart.
+    return {"accepted": True, "product_id": saved["product_id"], "message": f"order {order_id} accepted"}
 
 
 def redact(value):
