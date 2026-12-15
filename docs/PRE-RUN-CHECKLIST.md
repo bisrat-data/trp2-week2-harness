@@ -29,6 +29,15 @@ Run: ______  Date/time (EAT): ______
 - [ ] Screenshot the endpoint page and the relay window at the start and the end (run `clear` first if any key could show)
 - [ ] Write down the run id and start time above
 
+## Ending the run (Slack, 15 Dec: Loza's run stayed "in progress" until she ended it)
+- [ ] When the shift is over (no new deliveries; Sim Hours shows the shift finished), press **End run**
+      in Sim Hours. A run is only closed and graded after it is ended.
+- [ ] Sim Hours > My runs: the run shows a time under "Ended" (not "in progress"). Screenshot it.
+- [ ] Which run is graded: NOT YET KNOWN. Tutors are "looking into" where to mark it (Eyoab's
+      question, #all-tenx-support, 15 Dec). Check that thread before run 2; until then assume
+      "the last closed run counts", so do not start a run 2 unless it should replace run 1.
+- [ ] Keep the relay running ~10 minutes after the end: late approvals or retries may still arrive.
+
 ## After the run
 - [ ] Copy runs/ledger, runs/gates, runs/deploy/*/data and the relay log to evidence/ (keys check first)
 - [ ] Fill "What happened" in the predictions file from those files only
