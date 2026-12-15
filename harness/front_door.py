@@ -1,26 +1,30 @@
 """Front door of the delivery harness (Factory contract v1).
- 
+
 Like the site office gate: every visitor (Sim Hours) comes through here.
 This first version answers only `describe`. The other three tools
 (submit_order, order_status, deliver) come in the next steps.
- 
+
 Run:  python -m harness.front_door      (listens on $PORT, default 8000)
 """
- 
+
 import hashlib
 import hmac
 import json
 import logging
 import os
 import time
- 
+
+import asyncio
+
 import uvicorn
 from mcp.server.mcpserver import MCPServer
 from mcp.server.transport_security import TransportSecuritySettings
- 
+
+from harness import store
+
 log = logging.getLogger("front_door")
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
- 
+
 # ---------- settings (from environment variables, never hard-coded secrets) ----------
 PORT = int(os.environ.get("PORT", "8000"))
 # Shown ONCE by Sim Hours when you register. Empty = "setup mode" (see check_signature).
@@ -28,14 +32,14 @@ SECRET = os.environ.get("SIMHOURS_REGISTRATION_SECRET", "")
 PUBLIC_HOST = os.environ.get("PUBLIC_HOST", "jolliness-fencing-wife.ngrok-free.dev")
 REPO_URL = os.environ.get("HARNESS_REPO_URL", "https://github.com/bisrat-data/trp2-week2-harness")
 MAX_AGE_SECONDS = 300  # a signed call older than 5 minutes is refused (replay protection)
- 
+
 HARNESS_NAME = "bisrat-delivery-harness"
 HARNESS_VERSION = "0.1.0"
- 
+
 # ---------- the MCP server and its tools ----------
 server = MCPServer(name=HARNESS_NAME, version=HARNESS_VERSION)
- 
- 
+
+
 @server.tool()
 def describe() -> dict:
     """Say who this harness is (Factory contract v1). Must answer within 5 s."""
@@ -48,8 +52,88 @@ def describe() -> dict:
         "harnesses": [],
         "models": [],
     }
- 
- 
+
+
+@server.tool()
+async def submit_order(
+    order_id: str,
+    run_id: str,
+    kind: str,
+    client_name: str,
+    request_text: str,
+    world: dict,
+    virtual_now: str,
+    product_id: str | None = None,
+    model_gateway: dict | None = None,
+) -> dict:
+    """Take an order (new_product or change). Answers within 10 s; the work runs in the background."""
+    order = {
+        "order_id": order_id, "run_id": run_id, "kind": kind, "product_id": product_id,
+        "client_name": client_name, "request_text": request_text, "world": world,
+        "virtual_now": virtual_now, "model_gateway": model_gateway,
+    }
+    # A new product gets its id from us; a change names the product it changes.
+    pid = product_id if kind == "change" and product_id else f"prod-{order_id}"
+    saved, is_new = store.add_order_once(order, pid)
+    if is_new:
+        log.info("ORDER %s (%s) for %s accepted as %s", order_id, kind, client_name, pid)
+        asyncio.get_running_loop().create_task(work_on_order(order_id))
+    else:
+        log.info("ORDER %s repeated: same order, nothing new started", order_id)
+    return {"accepted": True, "product_id": saved["product_id"],
+            "message": "order accepted" if is_new else "order already received"}
+
+
+async def work_on_order(order_id: str) -> None:
+    """Background work on an order. PLACEHOLDER: the real pipeline (discovery, mold, build, gate,
+    deploy) is the next big step. For now the order just waits in 'queued' and says so honestly."""
+    store.update_order(order_id, note="pipeline not built yet")
+
+
+@server.tool()
+def order_status(order_id: str) -> dict:
+    """Where an order is now. Must answer within 5 s."""
+    order = store.get_order(order_id)
+    if not order:
+        return {"state": "failed", "stage": "", "note": "unknown order_id", "release": None}
+    return {"state": order["state"], "stage": order["stage"], "note": order["note"], "release": order["release"]}
+
+
+DELIVERY_DEADLINE_SECONDS = 50  # contract allows 60 s; we keep 10 s spare
+_delivery_locks: dict[tuple[str, str], asyncio.Lock] = {}
+
+
+@server.tool()
+async def deliver(product_id: str, request_id: str, kind: str, virtual_now: str, payload: dict) -> dict:
+    """Pass one live request to the product's live version. The same request_id twice returns
+    the FIRST answer and changes nothing (exactly-once)."""
+    received_at = time.time()
+    key = (product_id, request_id)
+    lock = _delivery_locks.setdefault(key, asyncio.Lock())
+    async with lock:  # if the same request arrives twice at once, the second waits for the first
+        earlier = store.get_delivery(product_id, request_id)
+        if earlier:
+            log.info("DELIVERY %s repeated: returning first answer", request_id)
+            return earlier
+        try:
+            result = await asyncio.wait_for(
+                route_to_live_version(product_id, request_id, kind, virtual_now, payload),
+                timeout=DELIVERY_DEADLINE_SECONDS)
+        except asyncio.TimeoutError:
+            # Not saved: Sim Hours retries once with the same request_id, and we try again.
+            log.error("DELIVERY %s timed out", request_id)
+            raise
+        store.save_delivery(product_id, request_id, kind, virtual_now, result, received_at)
+        return result
+
+
+async def route_to_live_version(product_id, request_id, kind, virtual_now, payload) -> dict:
+    """PLACEHOLDER: the traffic channel. Later this forwards to the live app version
+    (blue-green). With no app yet it honestly rejects and says why."""
+    return {"request_id": request_id, "status": "rejected", "served_by_version": "none",
+            "summary": "no live version of this product yet"}
+
+
 # ---------- signature check (the gate guard) ----------
 def signature_ok(header: str, raw_body: bytes, secret: str, now: float) -> bool:
     """Check X-SimHours-Signature: t=<unix seconds>,v1=<hex HMAC-SHA256 of "<t>.<raw body>">."""
@@ -63,18 +147,18 @@ def signature_ok(header: str, raw_body: bytes, secret: str, now: float) -> bool:
         return False  # too old (or clock far off): could be a replayed call
     expected = hmac.new(secret.encode(), f"{t}.".encode() + raw_body, hashlib.sha256).hexdigest()
     return hmac.compare_digest(expected, sent)  # constant-time compare
- 
- 
+
+
 class SimHoursGuard:
     """ASGI middleware: reads the raw body, checks bearer + signature, then passes the call on."""
- 
+
     def __init__(self, app):
         self.app = app
- 
+
     async def __call__(self, scope, receive, send):
         if scope["type"] != "http" or scope["method"] != "POST":
             return await self.app(scope, receive, send)
- 
+
         # Read the whole raw body (the signature is over the exact bytes).
         chunks, more = [], True
         while more:
@@ -82,7 +166,7 @@ class SimHoursGuard:
             chunks.append(message.get("body", b""))
             more = message.get("more_body", False)
         raw_body = b"".join(chunks)
- 
+
         headers = {k.decode().lower(): v.decode() for k, v in scope["headers"]}
         if SECRET:
             bearer_ok = hmac.compare_digest(headers.get("authorization", ""), f"Bearer {SECRET}")
@@ -96,20 +180,20 @@ class SimHoursGuard:
         else:
             # Setup mode: before registration we do not know the secret yet.
             log.warning("SETUP MODE: no secret set, call NOT verified")
- 
+
         # Hand the same body on to the MCP server.
         sent = False
- 
+
         async def replay():
             nonlocal sent
             if not sent:
                 sent = True
                 return {"type": "http.request", "body": raw_body, "more_body": False}
             return await receive()
- 
+
         return await self.app(scope, replay, send)
- 
- 
+
+
 def build_app():
     security = TransportSecuritySettings(
         enable_dns_rebinding_protection=True,
@@ -124,10 +208,9 @@ def build_app():
         host="0.0.0.0",
     )
     return SimHoursGuard(mcp_app)
- 
- 
+
+
 app = build_app()
- 
+
 if __name__ == "__main__":
     uvicorn.run(app, host="0.0.0.0", port=PORT)
- 

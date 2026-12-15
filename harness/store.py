@@ -1,0 +1,118 @@
+"""The harness's filing cabinet: one SQLite file on disk.
+
+Why a file and not memory? If the harness restarts in the middle of a shift, it must still
+remember every order and every delivery it already answered (exactly-once).
+SQLite is built into Python, so nothing extra to install.
+"""
+
+import json
+import os
+import sqlite3
+import threading
+import time
+
+DB_PATH = os.environ.get("HARNESS_DB", os.path.join(os.environ.get("SIMHOURS_WORKDIR", "runs"), "harness.db"))
+
+_lock = threading.Lock()  # one writer at a time: like one clerk at the filing cabinet
+
+
+def _connect() -> sqlite3.Connection:
+    os.makedirs(os.path.dirname(DB_PATH) or ".", exist_ok=True)
+    conn = sqlite3.connect(DB_PATH, check_same_thread=False)
+    conn.execute("PRAGMA journal_mode=WAL")
+    conn.executescript(
+        """
+        CREATE TABLE IF NOT EXISTS orders (
+            order_id   TEXT PRIMARY KEY,
+            run_id     TEXT,
+            kind       TEXT,
+            product_id TEXT,
+            payload    TEXT,      -- the whole submit_order input, as JSON (tokens included: never commit the DB)
+            state      TEXT,      -- queued, discovering, building, testing, deploying, live, failed
+            stage      TEXT,
+            note       TEXT,
+            release    TEXT,      -- JSON release record once built
+            created_at REAL,
+            updated_at REAL
+        );
+        CREATE TABLE IF NOT EXISTS deliveries (
+            product_id   TEXT,
+            request_id   TEXT,
+            kind         TEXT,
+            virtual_now  TEXT,
+            result       TEXT,    -- the exact answer we gave, as JSON
+            served_by    TEXT,    -- version that served it
+            status       TEXT,
+            received_at  REAL,
+            answered_at  REAL,
+            PRIMARY KEY (product_id, request_id)
+        );
+        """
+    )
+    return conn
+
+
+_conn = _connect()
+
+
+# ---------- orders ----------
+def get_order(order_id: str) -> dict | None:
+    row = _conn.execute(
+        "SELECT order_id, run_id, kind, product_id, state, stage, note, release FROM orders WHERE order_id=?",
+        (order_id,),
+    ).fetchone()
+    if not row:
+        return None
+    keys = ["order_id", "run_id", "kind", "product_id", "state", "stage", "note", "release"]
+    order = dict(zip(keys, row))
+    order["release"] = json.loads(order["release"]) if order["release"] else None
+    return order
+
+
+def add_order_once(order: dict, product_id: str) -> tuple[dict, bool]:
+    """Save a new order. Returns (order, is_new). The same order_id twice is ONE order."""
+    with _lock:
+        existing = get_order(order["order_id"])
+        if existing:
+            return existing, False
+        now = time.time()
+        _conn.execute(
+            "INSERT INTO orders VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            (order["order_id"], order.get("run_id"), order.get("kind"), product_id, json.dumps(order),
+             "queued", "", "accepted", None, now, now),
+        )
+        _conn.commit()
+        return get_order(order["order_id"]), True
+
+
+def update_order(order_id: str, **fields) -> None:
+    if "release" in fields and fields["release"] is not None:
+        fields["release"] = json.dumps(fields["release"])
+    sets = ", ".join(f"{k}=?" for k in fields) + ", updated_at=?"
+    with _lock:
+        _conn.execute(f"UPDATE orders SET {sets} WHERE order_id=?", (*fields.values(), time.time(), order_id))
+        _conn.commit()
+
+
+def get_order_payload(order_id: str) -> dict | None:
+    row = _conn.execute("SELECT payload FROM orders WHERE order_id=?", (order_id,)).fetchone()
+    return json.loads(row[0]) if row else None
+
+
+# ---------- deliveries ----------
+def get_delivery(product_id: str, request_id: str) -> dict | None:
+    row = _conn.execute(
+        "SELECT result FROM deliveries WHERE product_id=? AND request_id=?", (product_id, request_id)
+    ).fetchone()
+    return json.loads(row[0]) if row else None
+
+
+def save_delivery(product_id: str, request_id: str, kind: str, virtual_now: str,
+                  result: dict, received_at: float) -> None:
+    with _lock:
+        _conn.execute(
+            "INSERT OR IGNORE INTO deliveries VALUES (?,?,?,?,?,?,?,?,?)",
+            (product_id, request_id, kind, virtual_now, json.dumps(result),
+             result.get("served_by_version"), result.get("status"), received_at, time.time()),
+        )
+        _conn.commit()
