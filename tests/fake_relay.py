@@ -1,4 +1,5 @@
-"""A pretend Sim Hours relay post office, for testing harness/relay.py on this machine.
+"""A pretend Sim Hours relay post office (worst case: a poll that finds nothing waits the FULL wait_s,
+even if a letter arrives meanwhile; a lone health letter arrives 3 s after start), for testing harness/relay.py on this machine.
 Each call takes LATENCY seconds (like a slow network). It drops a burst of letters at once and
 prints how long each one took from 'sent' to 'replied'. Run: python tests/fake_relay.py"""
 import asyncio
@@ -12,7 +13,6 @@ sent_at = {}
 burst = [{"message_id": f"m{i}", "kind": "call", "tool": "deliver",
           "arguments": {"product_id": "p", "request_id": f"r{i}", "kind": "ticket.created", "payload": {}}}
          for i in range(8)]
-burst.insert(5, {"message_id": "health", "kind": "health"})
 burst += [
     {"message_id": "o1", "kind": "call", "tool": "submit_order", "arguments": {"order_id": "A", "world": {}}},
     {"message_id": "o2", "kind": "call", "tool": "submit_order", "arguments": {"order_id": "A", "world": {}}},
@@ -21,20 +21,35 @@ letters = []
 server = MCPServer(name="fake-relay")
 
 
+START = time.time()
+health_sent = False
+
+
+def arrivals():
+    global health_sent
+    now = time.time()
+    if not health_sent and now - START > 3:  # a lone health letter first
+        health_sent = True
+        sent_at["health"] = now
+        letters.append({"message_id": "health", "kind": "health", "sent_wall_ms": now * 1000})
+    if health_sent and burst and now - START > 8:  # then the burst
+        for b in burst:
+            sent_at[b["message_id"]] = now
+            b["sent_wall_ms"] = now * 1000
+        letters.extend(burst)
+        burst.clear()
+
+
 @server.tool()
 async def endpoint_inbox_next(wait_s: int = 20) -> dict:
     await asyncio.sleep(LATENCY / 2)
-    if not letters and burst:  # first poll: everything arrives at once
-        now = time.time()
-        for b in burst:
-            sent_at[b["message_id"]] = now
-        letters.extend(burst)
-        burst.clear()
+    arrivals()
     if letters:
         item = letters.pop(0)
         await asyncio.sleep(LATENCY / 2)
         return {"item": item}
-    await asyncio.sleep(min(wait_s, 2))
+    await asyncio.sleep(wait_s)  # worst case: does not wake early
+    await asyncio.sleep(LATENCY / 2)
     return {"item": None}
 
 

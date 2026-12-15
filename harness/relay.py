@@ -14,6 +14,8 @@ import asyncio
 import json
 import logging
 import os
+import time
+from datetime import datetime
 
 import httpx2 as httpx
 from mcp import ClientSession
@@ -26,7 +28,11 @@ log = logging.getLogger("relay")
 
 RELAY_URL = os.environ.get("SIMHOURS_RELAY_URL", "https://simhours.10academy.org/api/mcp/relay")
 RELAY_KEY = os.environ.get("SIMHOURS_RELAY_KEY", "")
-WAIT_SECONDS = 20  # long poll: the post office holds our request up to 20 s waiting for a letter
+# Short polls. Contract check lesson (15 Dec): with wait_s=20 a lone health letter could sit
+# unseen for many seconds (describe must answer within 5 s). With 4 clerks polling with wait_s=1,
+# a new letter is picked up within about a second. Rate: ~4 polls/s = ~240/min (limit 600/min).
+WAIT_SECONDS = 1
+IDLE_PAUSE = 0.25  # small breather between empty polls
 
 # The same four tools the HTTPS front door serves. One brain, two doors.
 TOOLS = {
@@ -76,9 +82,25 @@ async def run_tool(name: str, args: dict) -> dict:
     return result
 
 
+def age_ms(item: dict) -> str:
+    """How long ago Sim Hours sent this letter, and its deadline. Real letters (seen 15 Dec) carry
+    keys: args, deadline, deadline_ms, delivery, kind, message_id, run_id, sent_at, tool."""
+    sent = item.get("sent_wall_ms", item.get("sent_at"))
+    try:
+        if isinstance(sent, (int, float)):
+            sent_ms = sent if sent > 1e12 else sent * 1000
+        else:
+            sent_ms = datetime.fromisoformat(str(sent).replace("Z", "+00:00")).timestamp() * 1000
+        age = f"{int(time.time() * 1000 - sent_ms)} ms"
+    except (TypeError, ValueError):
+        age = "?"
+    return f"{age} (deadline_ms={item.get('deadline_ms', '?')})"
+
+
 async def handle(session: ClientSession, item: dict) -> None:
     message_id = item.get("message_id") or item.get("id")
     kind = item.get("kind", "")
+    log.info("PICKED message_id=%s kind=%s age=%s", message_id, kind, age_ms(item))
     # Sign for the letter first (unsigned letters are offered again after 30 s).
     await session.call_tool("endpoint_inbox_ack", {"message_id": message_id})
     log.info("LETTER message_id=%s kind=%s keys=%s", message_id, kind, sorted(item.keys()))
@@ -104,16 +126,20 @@ async def handle(session: ClientSession, item: dict) -> None:
             reply = {"error": {"code": type(exc).__name__, "message": str(exc)[:500]}}
         _replies[message_id] = reply
     answer = await session.call_tool("endpoint_reply", {"message_id": message_id, **reply})
-    log.info("REPLIED message_id=%s -> %s", message_id, as_dict(answer).get("status"))
+    log.info("REPLIED message_id=%s -> %s age=%s", message_id, as_dict(answer).get("status"), age_ms(item))
 
 
 POLLERS = 4  # guide: max 4 concurrent polls
 
 
 async def poll_forever(session: ClientSession, clerk: int) -> None:
+    await asyncio.sleep(clerk * 0.3)  # stagger the clerks so their polls do not all line up
     while True:
         got = as_dict(await session.call_tool("endpoint_inbox_next", {"wait_s": WAIT_SECONDS}))
         item = got.get("item")
+        if not item:
+            await asyncio.sleep(IDLE_PAUSE)
+            continue
         if item:
             # Work in the background so this clerk goes straight back to the post office.
             task = asyncio.create_task(handle_safely(session, item))
@@ -176,4 +202,5 @@ if __name__ == "__main__":
     import sys
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+    logging.getLogger("httpx2").setLevel(logging.WARNING)  # hide one line per poll; keep our letter lines
     asyncio.run(diagnose() if "--check" in sys.argv else main())
