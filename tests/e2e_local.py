@@ -28,6 +28,8 @@ async def main():
     store.add_order_once({"order_id": "ord-1", "run_id": "test", "kind": "new_product",
                           "client_name": "Halden Trail", "world": WORLD}, pid)
     await pipeline.work_on_order("ord-1")
+    meta = json.load(open(os.path.join(live.product_dir(pid), "product.json")))
+    print("PRODUCT REPO:", meta.get("repo_url"), "| made by bot:", meta.get("repo_ok"), "| problem:", meta.get("repo_problem") or "none")
     print("ORDER 1:", store.get_order("ord-1")["state"], store.get_order("ord-1")["note"][:200])
     now = "2026-12-14T15:00:00Z"
     print("E1 v1:", await live.serve(pid, "r1", "ticket.created", now, {"ticket_id": "t1", "order_id": "o1"}))

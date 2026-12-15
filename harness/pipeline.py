@@ -177,7 +177,8 @@ async def build_new_product(order_id: str, order: dict, product_id: str, world: 
         store.update_order(order_id, state="deploying", stage="deploy")
         await asyncio.to_thread(factory.deploy_and_switch, product_id, "1.0.0", work)
         save_meta(product_id, {"repo_name": name, "work": work, "repo_ok": repo is not None, "version": "1.0.0",
-                               "run_id": run_id, "releases": rows, "repo_url": repo_url})
+                               "run_id": run_id, "releases": rows, "repo_url": repo_url,
+                               "repo_problem": repo_problem})
         notes = (f"Refund desk R1-R12; gate {verdict['passed']} checks passed; issue #{issue}"
                  + (f"; PRODUCT REPO PROBLEM: {repo_problem}" if repo_problem else ""))
         release = {"product_id": product_id, "version": "1.0.0", "repo_url": repo_url, "commit_sha": sha,
