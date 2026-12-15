@@ -1,5 +1,6 @@
 mcp[cli]==2.3.0
 uvicorn
+pyjwt[crypto]
 # tests only
 pytest
 standardwebhooks==1.4.2
