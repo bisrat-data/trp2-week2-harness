@@ -51,7 +51,7 @@ POLICY_WORDS = {  # mold key -> how the value is said in a conversation answer
 
 
 def conversation_lines(product_id: str, order_id: str) -> list[dict]:
-    path = os.path.join(HARNESS_ROOT, "conversations", product_id, f"{order_id}.jsonl")
+    path = os.path.join(os.environ.get("CONVERSATIONS_DIR", os.path.join(HARNESS_ROOT, "conversations")), product_id, f"{order_id}.jsonl")
     try:
         with open(path) as f:
             return [json.loads(line) for line in f if line.strip()]

@@ -113,9 +113,11 @@ async def handle(session: ClientSession, item: dict) -> None:
             elif kind == "probe":
                 reply = {"output": {"ok": True}}
             elif kind == "webhook":
-                # Approval/refund events for the app. PLACEHOLDER until the app exists: log, accept.
+                # World events. The brief sends approval.decided as a deliver call; in case it also
+                # arrives here as a webhook letter, pass it to the live app (paying twice is
+                # impossible: the app marks each approval done, and money calls carry fixed keys).
                 log.info("WEBHOOK (redacted): %s", json.dumps(redact(item))[:1500])
-                reply = {"output": {"received": True}}
+                reply = {"output": await webhook_to_app(item, message_id)}
             else:  # "call"
                 name, args = find_call(item)
                 log.info("CALL tool=%s ids=%s", name,
@@ -125,8 +127,45 @@ async def handle(session: ClientSession, item: dict) -> None:
             log.exception("letter %s failed", message_id)
             reply = {"error": {"code": type(exc).__name__, "message": str(exc)[:500]}}
         _replies[message_id] = reply
-    answer = await session.call_tool("endpoint_reply", {"message_id": message_id, **reply})
+    answer = await send_reply(session, message_id, reply)
     log.info("REPLIED message_id=%s -> %s age=%s", message_id, as_dict(answer).get("status"), age_ms(item))
+
+
+# The connection can drop while a long letter (a delivery) is being worked on. The finished answer
+# must then go out on the NEW connection, not be lost with the old one. _current holds the latest.
+_current: dict = {"session": None}
+REPLY_TRY_SECONDS = 60
+
+
+async def send_reply(session: ClientSession, message_id: str, reply: dict):
+    deadline = asyncio.get_running_loop().time() + REPLY_TRY_SECONDS
+    last = None
+    while asyncio.get_running_loop().time() < deadline:
+        use = _current["session"] or session
+        try:
+            return await use.call_tool("endpoint_reply", {"message_id": message_id, **reply})
+        except Exception as exc:
+            last = exc
+            log.warning("reply %s failed (%s); retrying on the newest connection", message_id, type(exc).__name__)
+            await asyncio.sleep(1)
+    raise RuntimeError(f"could not reply to {message_id}: {last}")
+
+
+async def webhook_to_app(item: dict, message_id: str) -> dict:
+    from harness import live
+    event = item.get("delivery") or item.get("body") or item.get("args") or item
+    if isinstance(event, str):
+        try:
+            event = json.loads(event)
+        except ValueError:
+            event = {}
+    event_type = str(event.get("type") or event.get("kind") or event.get("event") or "")
+    product_id = live.newest_product()
+    if "approval.decided" not in event_type or not product_id:
+        return {"received": True, "note": f"logged only ({event_type or 'unknown type'})"}
+    data = event.get("data") or event.get("payload") or event
+    request_id = f"webhook-{event.get('event_id') or event.get('id') or message_id}"
+    return await live.serve(product_id, request_id, "approval.decided", str(event.get("virtual_now", "")), data)
 
 
 POLLERS = 4  # guide: max 4 concurrent polls
@@ -188,14 +227,16 @@ async def main() -> None:
                 async with streamable_http_client(RELAY_URL, http_client=http) as (read, write, *_):
                     async with ClientSession(read, write) as session:
                         await session.initialize()  # ONE session, reused for every letter
+                        _current["session"] = session
                         log.info("connected to relay %s", RELAY_URL)
                         # Several clerks collect post at once (the guide allows up to 4 polls), so a
                         # burst of letters is not served one slow round trip at a time. Contract check
                         # lesson: describe must answer within 5 s even when it is 5th in the queue.
                         await asyncio.gather(*(poll_forever(session, n) for n in range(POLLERS)))
         except Exception:
-            log.exception("relay connection lost; reconnecting in 5 s (to see the raw answer: python -m harness.relay --check)")
-            await asyncio.sleep(5)
+            _current["session"] = None
+            log.exception("relay connection lost; reconnecting in 1 s (to see the raw answer: python -m harness.relay --check)")
+            await asyncio.sleep(1)
 
 
 if __name__ == "__main__":

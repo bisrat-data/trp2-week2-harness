@@ -2,7 +2,8 @@
 
 Start the fake world first:  python tests/fake_world.py
 Then:                        HARNESS_LOCAL_TEST_WORLD=1 SIMHOURS_WORKDIR=/tmp/e2e python tests/e2e_local.py
-No GitHub App settings -> the product repo step is skipped and the release notes say so.
+With ~/.trp2-secrets.env sourced, the bot makes the TEST repo <org>/halden-trail-refund-desk-test.
+Without GitHub App settings the repo step is skipped and the release notes say so.
 """
 
 import asyncio
@@ -11,6 +12,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+os.environ.setdefault("CONVERSATIONS_DIR", os.path.join(os.environ.get("SIMHOURS_WORKDIR", "/tmp/e2e"), "conversations"))
 
 from harness import live, pipeline, store   # noqa: E402
 
@@ -23,7 +25,7 @@ CHANGE = ("Our holiday returns policy starts now. Orders delivered from November
 
 async def main():
     pid = "prod-ord-1"
-    store.add_order_once({"order_id": "ord-1", "run_id": "run-local", "kind": "new_product",
+    store.add_order_once({"order_id": "ord-1", "run_id": "test", "kind": "new_product",
                           "client_name": "Halden Trail", "world": WORLD}, pid)
     await pipeline.work_on_order("ord-1")
     print("ORDER 1:", store.get_order("ord-1")["state"], store.get_order("ord-1")["note"][:200])
@@ -31,7 +33,7 @@ async def main():
     print("E1 v1:", await live.serve(pid, "r1", "ticket.created", now, {"ticket_id": "t1", "order_id": "o1"}))
     print("E3 v1:", await live.serve(pid, "r2", "ticket.created", now, {"ticket_id": "t3", "order_id": "o3"}))
 
-    store.add_order_once({"order_id": "ord-2", "run_id": "run-local", "kind": "change", "product_id": pid,
+    store.add_order_once({"order_id": "ord-2", "run_id": "test", "kind": "change", "product_id": pid,
                           "request_text": CHANGE, "world": WORLD}, pid)
     await pipeline.work_on_order("ord-2")
     print("ORDER 2:", store.get_order("ord-2")["state"], store.get_order("ord-2")["note"][:200])

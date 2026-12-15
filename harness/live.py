@@ -43,6 +43,15 @@ def live_version(product_id: str) -> str | None:
         return None
 
 
+def newest_product() -> str | None:
+    """The product whose live sign was turned most recently (Halden has one product per run)."""
+    try:
+        names = [n for n in os.listdir(DEPLOY_ROOT) if os.path.exists(os.path.join(DEPLOY_ROOT, n, "LIVE"))]
+    except OSError:
+        return None
+    return max(names, key=lambda n: os.path.getmtime(os.path.join(DEPLOY_ROOT, n, "LIVE")), default=None)
+
+
 def deploy(product_id: str, version: str, source_dir: str) -> str:
     """Copy a gated build into versions/<version>/ (the new deck). Does NOT switch traffic."""
     target = os.path.join(product_dir(product_id), "versions", version)

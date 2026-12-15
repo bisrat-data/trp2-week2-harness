@@ -44,7 +44,7 @@ def find_people(view: dict) -> list[dict]:
 
 def log_conversation(product_id: str, order_id: str, entry: dict) -> None:
     """conversations/<product_id>/<order_id>.jsonl: the Q&A that a mold must follow from."""
-    folder = os.path.join(HARNESS_ROOT, "conversations", product_id)
+    folder = os.path.join(os.environ.get("CONVERSATIONS_DIR", os.path.join(HARNESS_ROOT, "conversations")), product_id)
     os.makedirs(folder, exist_ok=True)
     with open(os.path.join(folder, f"{order_id}.jsonl"), "a") as f:
         f.write(json.dumps(entry) + "\n")
