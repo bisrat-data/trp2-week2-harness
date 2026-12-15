@@ -116,3 +116,14 @@ def save_delivery(product_id: str, request_id: str, kind: str, virtual_now: str,
              result.get("served_by_version"), result.get("status"), received_at, time.time()),
         )
         _conn.commit()
+
+
+def order_for_product(product_id: str) -> str | None:
+    """The newest order for this product whose world holds an app token (a change order may
+    bring fresher tokens than the first order)."""
+    rows = _conn.execute("SELECT order_id, payload FROM orders WHERE product_id=? ORDER BY created_at DESC",
+                         (product_id,)).fetchall()
+    for order_id, payload in rows:
+        if ((json.loads(payload or "{}").get("world") or {}).get("app_token")):
+            return order_id
+    return rows[0][0] if rows else None

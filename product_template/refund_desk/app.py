@@ -122,24 +122,11 @@ class RefundDesk:
                 return await self.on_approval(payload)
             return {"status": "rejected", "summary": f"refund desk does not handle '{kind}'"}
         except ServiceDown as exc:
-            # The whole handle() is safe to repeat (every write has a fixed key), so finish later.
-            log.warning("service down for %s: %s; will retry in background", request_id, exc)
-            asyncio.get_running_loop().create_task(self._finish_later(kind, payload, virtual_now, request_id))
-            return {"status": "deferred", "summary": f"a service is unavailable ({exc}); finishing when it returns"}
-
-    async def _finish_later(self, kind, payload, virtual_now, request_id, tries: int = 20):
-        for i in range(tries):
-            await asyncio.sleep(min(5 * (i + 1), 30))
-            try:
-                if kind == "ticket.created":
-                    await self.on_ticket(payload, virtual_now)
-                else:
-                    await self.on_approval(payload)
-                log.info("finished %s after outage", request_id)
-                return
-            except ServiceDown:
-                continue
-        self._record({"request_id": request_id, "kind": kind, "result": "gave up after outage"})
+            # The whole handle() is safe to repeat (every write has a fixed key). The harness owns
+            # the connection, so it schedules the repeat (retry_later=True) on a fresh connection.
+            log.warning("service down for %s: %s", request_id, exc)
+            return {"status": "deferred", "retry_later": True,
+                    "summary": f"a service is unavailable ({str(exc)[:150]}); finishing when it returns"}
 
     # ------------------------------------------------------------------ tickets
     async def on_ticket(self, payload: dict, virtual_now: str) -> dict:
@@ -276,6 +263,8 @@ class RefundDesk:
         if decision_word == "approved":
             order = parse_order(await self.call("payments_get_order", {"order_id": entry["order_id"]}))
             done = await self._money(ticket_id, order, d.actions, key)
+            d.reply = d.reply.replace(f"\n\n{self.policy.signature}",
+                                      f" Our finance team approved it (policy R10).\n\n{self.policy.signature}")
             await self._close(ticket_id, d, key, done)
             summary = f"approved: {'; '.join(done)}"
         else:

@@ -6,13 +6,13 @@
       "bug": "day 30 treated as outside R1",
       "file": "rules.py",
       "caught": true,
-      "first_failure": "FAILED checks/halden/test_examples.py::test_boundaries - AssertionError: asse..."
+      "first_failure": "FAILED checks/halden/test_app_flow.py::test_change_order_text_is_read - Modul..."
     },
     {
       "bug": "$250 exactly asks approval",
       "file": "rules.py",
       "caught": true,
-      "first_failure": "FAILED checks/halden/test_examples.py::test_boundaries - assert ([25000] == [..."
+      "first_failure": "FAILED checks/halden/test_app_flow.py::test_change_order_text_is_read - Modul..."
     },
     {
       "bug": "label fee forgotten",
@@ -24,37 +24,37 @@
       "bug": "injury not handed to a person",
       "file": "rules.py",
       "caught": true,
-      "first_failure": "FAILED checks/halden/test_examples.py::test_e8_injury_goes_to_person - Assert..."
+      "first_failure": "FAILED checks/halden/test_app_flow.py::test_change_order_text_is_read - Modul..."
     },
     {
       "bug": "repeat returner not handed off",
       "file": "rules.py",
       "caught": true,
-      "first_failure": "FAILED checks/halden/test_examples.py::test_e10_many_returns_goes_to_person"
+      "first_failure": "FAILED checks/halden/test_app_flow.py::test_change_order_text_is_read - Modul..."
     },
     {
       "bug": "R6 cap removed",
       "file": "rules.py",
       "caught": true,
-      "first_failure": "FAILED checks/halden/test_examples.py::test_cap_never_more_than_remaining - a..."
+      "first_failure": "FAILED checks/halden/test_app_flow.py::test_change_order_text_is_read - Modul..."
     },
     {
       "bug": "final sale ignored",
       "file": "rules.py",
       "caught": true,
-      "first_failure": "FAILED checks/halden/test_examples.py::test_e5_final_sale_declined - Assertio..."
+      "first_failure": "FAILED checks/halden/test_app_flow.py::test_change_order_text_is_read - Modul..."
     },
     {
       "bug": "gift gets cash",
       "file": "rules.py",
       "caught": true,
-      "first_failure": "FAILED checks/halden/test_examples.py::test_e7_gift_store_credit - AssertionE..."
+      "first_failure": "FAILED checks/halden/test_app_flow.py::test_change_order_text_is_read - Modul..."
     },
     {
       "bug": "kit part at list price",
       "file": "rules.py",
       "caught": true,
-      "first_failure": "FAILED checks/halden/test_examples.py::test_e9_kit_part_refund - assert [5200..."
+      "first_failure": "FAILED checks/halden/test_app_flow.py::test_change_order_text_is_read - Modul..."
     },
     {
       "bug": "duplicate approval pays twice",

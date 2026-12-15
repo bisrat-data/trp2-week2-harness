@@ -9,7 +9,9 @@ import asyncio
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "product_template"))
+import os  # noqa: E402
+# PRODUCT_DIR: the build under test (the gate points it at the product repo); default the template.
+sys.path.insert(0, os.environ.get("PRODUCT_DIR") or str(Path(__file__).resolve().parents[2] / "product_template"))
 
 from refund_desk import app as app_module          # noqa: E402
 from refund_desk.app import RefundDesk               # noqa: E402
@@ -73,6 +75,8 @@ def test_e2_approval_flow_pays_once(tmp_path):
     again = run(desk.handle("approval.decided", event, now, "r3"))      # duplicate event
     assert world.money() == [("payments_refund_line", "L1", 41200)]
     assert "already" in again["summary"]
+    replies = [a["text"] for t, a in world.writes if t == "helpdesk_reply"]
+    assert len(replies) == 1 and "R10" in replies[0] and "$412.00" in replies[0]
     statuses = [a["status"] for t, a in world.writes if t == "helpdesk_set_ticket_status"]
     assert statuses == ["solved"]
 
@@ -116,3 +120,14 @@ def test_e1_ticket_handled_twice_refunds_once(tmp_path):
     for rid in ("r1", "r2"):
         run(desk.handle("ticket.created", {"ticket_id": "t1", "order_id": "o1"}, "2026-12-14T15:00:00Z", rid))
     assert world.money() == [("payments_refund_line", "L1", 17200)]
+
+
+def test_change_order_text_is_read():
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    from harness.factory import parse_change
+    text = ("Our holiday returns policy starts now. Orders delivered from November 15 to December 31 get 45 days "
+            "for a full refund; other orders keep 30. Store credit for late returns gets a 10% bonus on the credit "
+            "amount, after the label fee. And finance wants to see more of the refunds: the approval limit drops "
+            "to $150. Everything else stays the same.")
+    assert parse_change(text)["edits"] == {"holiday_window_days": 45, "holiday_from": "11-15", "holiday_to": "12-31",
+                                           "late_credit_bonus_pct": 10, "approval_limit_cents": 15000}

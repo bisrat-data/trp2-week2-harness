@@ -1,0 +1,137 @@
+"""The traffic channel: which version of a product is live, and handing a delivery to it.
+
+Construction picture: a bridge with two decks (blue and green). Traffic uses the deck the sign
+points to. To change versions we finish and inspect the new deck first, then turn the sign in one
+move. A car already on the old deck finishes its crossing on the old deck.
+
+On disk (runs/deploy/<product_id>/):
+  versions/<version>/refund_desk/...   one folder per released version (never edited after deploy)
+  LIVE                                 the sign: the live version's name, replaced atomically
+  data/                                shared by all versions: decisions log, pending approvals
+Each delivery reads the sign ONCE at the start, so one request is served by exactly one version,
+even if the sign turns while it is running. Its answer names that version (served_by_version).
+"""
+
+import asyncio
+import importlib.util
+import json
+import logging
+import os
+import shutil
+import sys
+import time
+
+from harness import store
+from harness.world import open_world
+
+log = logging.getLogger("live")
+DEPLOY_ROOT = os.path.join(os.environ.get("SIMHOURS_WORKDIR", "runs"), "deploy")
+_loaded: dict[tuple[str, str], object] = {}   # (product, version) -> imported refund_desk package
+_tool_names: dict[str, list[str]] = {}         # product -> live tool names (asked once)
+RETRY_WAITS = (5, 10, 20, 30, 30, 60, 60, 120, 120, 300)   # about 12 minutes in total
+
+
+def product_dir(product_id: str) -> str:
+    return os.path.join(DEPLOY_ROOT, "".join(c if c.isalnum() or c in "-_" else "_" for c in product_id))
+
+
+def live_version(product_id: str) -> str | None:
+    try:
+        with open(os.path.join(product_dir(product_id), "LIVE")) as f:
+            return f.read().strip() or None
+    except OSError:
+        return None
+
+
+def deploy(product_id: str, version: str, source_dir: str) -> str:
+    """Copy a gated build into versions/<version>/ (the new deck). Does NOT switch traffic."""
+    target = os.path.join(product_dir(product_id), "versions", version)
+    if os.path.exists(target):
+        shutil.rmtree(target)
+    shutil.copytree(source_dir, target, ignore=shutil.ignore_patterns(".git", "__pycache__", "data"))
+    os.makedirs(os.path.join(product_dir(product_id), "data"), exist_ok=True)
+    return target
+
+
+def switch(product_id: str, version: str) -> str | None:
+    """Turn the sign: one atomic file replace. Returns the version that was live before."""
+    before = live_version(product_id)
+    folder = product_dir(product_id)
+    tmp = os.path.join(folder, "LIVE.tmp")
+    with open(tmp, "w") as f:
+        f.write(version)
+    os.replace(tmp, os.path.join(folder, "LIVE"))
+    with open(os.path.join(folder, "switches.jsonl"), "a") as f:
+        f.write(json.dumps({"at": time.time(), "from": before, "to": version}) + "\n")
+    log.info("LIVE %s: %s -> %s", product_id, before, version)
+    return before
+
+
+def load_version(product_id: str, version: str):
+    """Import refund_desk from versions/<version>/ under its own module name, so two versions
+    can be in memory at the same time (blue and green) without mixing."""
+    key = (product_id, version)
+    if key in _loaded:
+        return _loaded[key]
+    root = os.path.join(product_dir(product_id), "versions", version, "refund_desk")
+    name = f"refund_desk_{abs(hash(key))}"
+    spec = importlib.util.spec_from_file_location(name, os.path.join(root, "__init__.py"),
+                                                  submodule_search_locations=[root])
+    package = importlib.util.module_from_spec(spec)
+    sys.modules[name] = package
+    spec.loader.exec_module(package)
+    app_module = importlib.import_module(f"{name}.app")
+    mold_module = importlib.import_module(f"{name}.mold")
+    _loaded[key] = (app_module, mold_module, os.path.join(root, "mold.json"))
+    return _loaded[key]
+
+
+def world_for(product_id: str) -> dict | None:
+    """The app token and address come from the new_product order of this product."""
+    order_id = store.order_for_product(product_id)
+    payload = store.get_order_payload(order_id) if order_id else None
+    return (payload or {}).get("world")
+
+
+async def serve(product_id: str, request_id: str, kind: str, virtual_now: str, payload: dict) -> dict:
+    version = live_version(product_id)          # read the sign once
+    if not version:
+        return {"request_id": request_id, "status": "rejected", "served_by_version": "none",
+                "summary": "no live version of this product yet"}
+    world = world_for(product_id)
+    if not world:
+        return {"request_id": request_id, "status": "rejected", "served_by_version": version,
+                "summary": "no world credentials for this product"}
+    answer = await run_on_version(product_id, version, world, request_id, kind, virtual_now, payload)
+    if answer.get("retry_later"):
+        asyncio.get_running_loop().create_task(
+            retry_later(product_id, version, world, request_id, kind, virtual_now, payload))
+    return {"request_id": request_id, "status": answer["status"], "served_by_version": version,
+            "summary": answer.get("summary", "")[:500]}
+
+
+async def run_on_version(product_id, version, world, request_id, kind, virtual_now, payload) -> dict:
+    app_module, mold_module, mold_path = load_version(product_id, version)
+    data_dir = os.path.join(product_dir(product_id), "data")
+    order_id = store.order_for_product(product_id)
+    async with open_world(world, order_id, "app") as w:
+        if product_id not in _tool_names:
+            _tool_names[product_id] = [t.name for t in (await w.session.list_tools()).tools]
+        desk = app_module.RefundDesk(w.call, _tool_names[product_id],
+                                     policy=mold_module.load_policy(mold_path), data_dir=data_dir)
+        return await desk.handle(kind, payload, virtual_now, request_id)
+
+
+async def retry_later(product_id, version, world, request_id, kind, virtual_now, payload) -> None:
+    """A delivery deferred by an outage is finished here, on the SAME version that accepted it."""
+    for wait in RETRY_WAITS:
+        await asyncio.sleep(wait)
+        try:
+            answer = await run_on_version(product_id, version, world, request_id, kind, virtual_now, payload)
+        except Exception as exc:
+            log.warning("retry of %s failed: %s", request_id, exc)
+            continue
+        if not answer.get("retry_later"):
+            log.info("RETRY %s finished on %s: %s", request_id, version, answer.get("summary"))
+            return
+    log.error("RETRY %s gave up after %d tries", request_id, len(RETRY_WAITS))

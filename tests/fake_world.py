@@ -37,5 +37,76 @@ def report_change_live(order_id: str, version: str, commit_sha: str, endpoints: 
     return {"order_id": order_id, "version": version, "seq": 2}
 
 
+# ---- Halden-like services (app token), enough for an end-to-end local test ----
+ORDERS = {
+    "o1": {"order_id": "o1", "customer": "c1", "delivered_at": "2026-12-01",
+           "lines": [{"line_id": "L1", "name": "rain jacket", "paid": 18000, "refunded": 0}]},
+    "o3": {"order_id": "o3", "customer": "c3", "delivered_at": "2026-10-20",
+           "lines": [{"line_id": "L1", "name": "hiking boots", "paid": 16000, "refunded": 0}]},
+}
+TICKETS = {"t1": "Tags still on, too big. I want my money back.", "t3": "Unworn boots, I want a refund.",
+           "t1b": "Tags still on, too big. I want my money back."}
+writes = {}
+
+
+def _write(tool, args):
+    key = args.get("idempotency_key")
+    if key not in writes:
+        writes[key] = (tool, args)
+        print("WRITE", tool, json.dumps(args), flush=True)
+    return {"ok": True, "approval_id": "A-" + key} if tool == "teamchat_request_approval" else {"ok": True}
+
+
+@server.tool()
+def helpdesk_get_ticket(ticket_id: str) -> dict:
+    return {"ticket_id": ticket_id, "text": TICKETS[ticket_id]}
+
+
+@server.tool()
+def payments_get_order(order_id: str) -> dict:
+    return ORDERS[order_id]
+
+
+@server.tool()
+def helpdesk_customer_returns(customer: str, days: int) -> dict:
+    return {"count": 1}
+
+
+@server.tool()
+def helpdesk_note(text: str, ticket_id: str, idempotency_key: str) -> dict:
+    return _write("helpdesk_note", locals())
+
+
+@server.tool()
+def helpdesk_reply(text: str, ticket_id: str, idempotency_key: str) -> dict:
+    return _write("helpdesk_reply", locals())
+
+
+@server.tool()
+def helpdesk_set_ticket_status(status: str, ticket_id: str, idempotency_key: str) -> dict:
+    return _write("helpdesk_set_ticket_status", locals())
+
+
+@server.tool()
+def payments_label(free: bool, line_id: str, order_id: str, idempotency_key: str) -> dict:
+    return _write("payments_label", locals())
+
+
+@server.tool()
+def payments_refund_line(amount: int, reason: str, line_id: str, order_id: str, idempotency_key: str) -> dict:
+    return _write("payments_refund_line", locals())
+
+
+@server.tool()
+def payments_credit_line(amount: int, reason: str, line_id: str, customer: str, order_id: str,
+                         idempotency_key: str) -> dict:
+    return _write("payments_credit_line", locals())
+
+
+@server.tool()
+def teamchat_request_approval(amount: int, reason: str, channel: str, subject: str, idempotency_key: str) -> dict:
+    return _write("teamchat_request_approval", locals())
+
+
 if __name__ == "__main__":
     uvicorn.run(server.streamable_http_app(json_response=True), host="127.0.0.1", port=8791)

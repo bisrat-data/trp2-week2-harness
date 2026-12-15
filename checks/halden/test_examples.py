@@ -8,7 +8,9 @@ Source: "TRP2 Week 2: The Verified Delivery Harness (brief)", table "Ten example
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "product_template"))
+import os  # noqa: E402
+# PRODUCT_DIR: the build under test (the gate points it at the product repo); default the template.
+sys.path.insert(0, os.environ.get("PRODUCT_DIR") or str(Path(__file__).resolve().parents[2] / "product_template"))
 
 from refund_desk.facts import read_facts          # noqa: E402
 from refund_desk.mold import Policy               # noqa: E402

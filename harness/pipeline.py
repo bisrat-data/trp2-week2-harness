@@ -1,21 +1,22 @@
 """The order pipeline: what the harness does in the background after submit_order.
 
-Version 0 (Tue 15 Dec), honest scope:
-  new_product: connect to the world -> save tool lists -> read the brief (view) ->
-               interview each person with their suggested questions (logged to conversations/) ->
-               report a release with mark_build_complete.
-  change:      report the change live with report_change_live.
-NOT yet: writing the mold, building a product repo, checks, gate, deploying an app. Until then
-the release record says so in its notes, and deliveries are answered by the placeholder.
+new_product: discovery (view + ask_person, logged) -> mold (each value cites its source) ->
+             product repo by the bot (issue + commit naming the run) -> gate (hidden checks) ->
+             deploy + switch traffic -> mark_build_complete with the product repo's commit.
+change:      read the change order -> issue -> new mold version -> gate -> deploy beside the
+             live version -> switch (blue-green) -> report_change_live.
+If the gate fails, nothing goes live and order_status says why.
 """
 
+import asyncio
 import json
 import logging
 import os
 import subprocess
 import time
 
-from harness import store
+from harness import factory, live, store
+from harness.github_app import GitHubApp
 from harness.world import open_world, run_folder
 
 log = logging.getLogger("pipeline")
@@ -86,7 +87,36 @@ async def work_on_order(order_id: str) -> None:
         store.update_order(order_id, state="failed", note=f"{type(exc).__name__}: {str(exc)[:300]}")
 
 
+def product_meta_path(product_id: str) -> str:
+    return os.path.join(live.product_dir(product_id), "product.json")
+
+
+def save_meta(product_id: str, meta: dict) -> None:
+    os.makedirs(live.product_dir(product_id), exist_ok=True)
+    with open(product_meta_path(product_id), "w") as f:
+        json.dump(meta, f, indent=2)
+
+
+def load_meta(product_id: str) -> dict:
+    with open(product_meta_path(product_id)) as f:
+        return json.load(f)
+
+
+def open_repo(name: str, run_id: str, description: str):
+    """The product repo via the GitHub App. Returns None (and says why) if GitHub is unreachable,
+    so a GitHub problem cannot stop the shift: the release notes then say the repo push failed."""
+    try:
+        repo = factory.ProductRepo(GitHubApp(), name, run_id)
+        repo.create(description)
+        return repo, ""
+    except BaseException as exc:  # SystemExit when the App settings are missing
+        log.error("product repo unavailable: %s", exc)
+        return None, f"{type(exc).__name__}: {str(exc)[:200]}"
+
+
 async def build_new_product(order_id: str, order: dict, product_id: str, world: dict) -> None:
+    run_id = order.get("run_id") or ""
+    t0 = time.time()
     store.update_order(order_id, state="discovering", stage="discovery", note="reading the brief")
     async with open_world(world, order_id, "factory") as w:
         await w.save_tool_list()
@@ -95,31 +125,124 @@ async def build_new_product(order_id: str, order: dict, product_id: str, world: 
             json.dump(view, f, indent=2)
         people = find_people(view)
         asked = await discover(w, product_id, order_id, people)
-        store.update_order(order_id, note=f"asked {asked} questions of {len(people)} people")
+        factory.ledger(run_id, "discovery", order_id=order_id, questions=asked, people=len(people),
+                       seconds=round(time.time() - t0, 1), evidence=f"conversations/{product_id}/{order_id}.jsonl")
 
-        store.update_order(order_id, state="deploying", stage="release")
-        release = {
-            "product_id": product_id,
-            "version": "1.0.0",
-            "repo_url": os.environ.get("HARNESS_REPO_URL", "https://github.com/bisrat-data/trp2-week2-harness"),
-            "commit_sha": harness_commit(),
-            "notes": "v0 harness: discovery logged; no product built yet; deliveries answered by placeholder",
-        }
+        # ---- mold + product repo (built by the bot, during this run) ----
+        store.update_order(order_id, state="building", stage="mold", note=f"asked {asked} questions")
+        name = factory.repo_name(order.get("client_name", ""), run_id)
+        repo, repo_problem = await asyncio.to_thread(
+            open_repo, name, run_id, f"Refund desk for {order.get('client_name', 'client')} (run {run_id})")
+        work = repo.dir if repo else os.path.join(factory.WORKDIR, "product-repos", name)
+        os.makedirs(work, exist_ok=True)
+        factory.copy_template(work)
+        mold = factory.write_mold(product_id, order_id, os.path.join(work, "refund_desk", "mold.json"))
+        issue = 0
+        if repo:
+            issue = await asyncio.to_thread(repo.issue, "Build refund desk 1.0.0 from the mold", (
+                f"Run `{run_id}`, order `{order_id}`.\n\nMold values: "
+                + ", ".join(f"{k}={v['value']}" for k, v in mold["policy"].items())
+                + f"\n\nNot confirmed in conversation (policy page only): {mold['not_confirmed_in_conversation']}"))
+        factory.ledger(run_id, "mold", order_id=order_id, issue=issue, unconfirmed=mold["not_confirmed_in_conversation"])
+
+        # ---- gate (hidden checks) ----
+        store.update_order(order_id, state="testing", stage="gate")
+        verdict = await asyncio.to_thread(factory.gate, work, "1.0.0", run_id)
+        factory.ledger(run_id, "gate", order_id=order_id, version="1.0.0", verdict=verdict["verdict"],
+                       passed=verdict["passed"], failed=verdict["failed"], evidence=verdict["file"])
+        if verdict["verdict"] != "pass":
+            store.update_order(order_id, state="failed", stage="gate",
+                               note=f"gate failed: {verdict['failing'][:3]}")
+            return
+
+        rows = [{"version": "1.0.0", "date": time.strftime("%Y-%m-%d %H:%M", time.gmtime()), "run_id": run_id or "none",
+                 "order_id": order_id, "gate": f"pass {verdict['passed']}/{verdict['passed']}",
+                 "note": f"built by harness during run (issue #{issue})"}]
+        with open(os.path.join(work, "RELEASES.md"), "w") as f:
+            f.write(factory.releases_text(rows))
+        with open(os.path.join(work, "README.md"), "w") as f:
+            f.write(f"# {name}\n\nRefund desk built by the delivery harness (bot) for run `{run_id}`.\n"
+                    "Rules: refund_desk/rules.py. Design basis: refund_desk/mold.json. Releases: RELEASES.md.\n")
+        sha, repo_url = harness_commit(), os.environ.get("HARNESS_REPO_URL", "https://github.com/bisrat-data/trp2-week2-harness")
+        if repo:
+            try:
+                sha = await asyncio.to_thread(repo.commit_and_push,
+                                              f"Refund desk 1.0.0 (closes #{issue}; run {run_id}; order {order_id})")
+                repo_url = repo.url
+            except Exception as exc:
+                repo_problem = f"push failed: {str(exc)[:200]}"
+        factory.ledger(run_id, "commit", order_id=order_id, repo=repo_url, commit=sha, problem=repo_problem)
+
+        # ---- deploy + switch, then report ----
+        store.update_order(order_id, state="deploying", stage="deploy")
+        await asyncio.to_thread(factory.deploy_and_switch, product_id, "1.0.0", work)
+        save_meta(product_id, {"repo_name": name, "work": work, "repo_ok": repo is not None, "version": "1.0.0",
+                               "run_id": run_id, "releases": rows, "repo_url": repo_url})
+        notes = (f"Refund desk R1-R12; gate {verdict['passed']} checks passed; issue #{issue}"
+                 + (f"; PRODUCT REPO PROBLEM: {repo_problem}" if repo_problem else ""))
+        release = {"product_id": product_id, "version": "1.0.0", "repo_url": repo_url, "commit_sha": sha,
+                   "notes": notes}
         answer = await w.call("mark_build_complete", {"order_id": order_id, "release": release})
+        factory.ledger(run_id, "release", order_id=order_id, version="1.0.0", answer=answer,
+                       seconds_total=round(time.time() - t0, 1))
     store.update_order(order_id, state="live", stage="live", note=f"release 1.0.0 reported: {answer}"[:500],
                        release=release)
-    try:  # the app token's tool list (live services) is useful for building; it may be closed in phase 1
-        async with open_world(world, order_id, "app") as app:
-            await app.save_tool_list()
-    except Exception as exc:
-        log.warning("could not list app-token tools yet: %s", exc)
+
+
+def next_version(version: str) -> str:
+    major, minor, *_ = (version.split(".") + ["0", "0"])[:3]
+    return f"{major}.{int(minor) + 1}.0"
 
 
 async def apply_change(order_id: str, order: dict, product_id: str, world: dict) -> None:
-    store.update_order(order_id, state="building", stage="change", note=order.get("request_text", "")[:300])
-    version = "1.1.0"
+    run_id = order.get("run_id") or ""
+    text = order.get("request_text", "")
+    store.update_order(order_id, state="building", stage="change", note=text[:300])
+    meta = load_meta(product_id)
+    version = next_version(meta["version"])
+    change = factory.parse_change(text)
+    factory.ledger(run_id, "change-read", order_id=order_id, edits=change["edits"], unread=change["unread"])
+    if not change["edits"]:
+        store.update_order(order_id, state="failed", note=f"could not read the change: {change['unread']}")
+        return
+    work = meta["work"]
+    repo, repo_problem = (await asyncio.to_thread(open_repo, meta["repo_name"], run_id, "")) if meta.get("repo_ok") \
+        else (None, "no product repo")
+    issue = 0
+    if repo:
+        issue = await asyncio.to_thread(repo.issue, f"Change order {order_id}: policy {version}",
+                                        f"Client text:\n\n> {text}\n\nMold edits: {change['edits']}\n\nUnread: {change['unread']}")
+    factory.change_mold(os.path.join(work, "refund_desk", "mold.json"), version, change["edits"], order_id, text)
+
+    store.update_order(order_id, state="testing", stage="gate")
+    verdict = await asyncio.to_thread(factory.gate, work, version, run_id)
+    factory.ledger(run_id, "gate", order_id=order_id, version=version, verdict=verdict["verdict"],
+                   passed=verdict["passed"], failed=verdict["failed"], evidence=verdict["file"])
+    if verdict["verdict"] != "pass":
+        store.update_order(order_id, state="failed", stage="gate", note=f"gate failed: {verdict['failing'][:3]}")
+        return  # the old version stays live: the sign never turned
+
+    rows = meta["releases"] + [{"version": version, "date": time.strftime("%Y-%m-%d %H:%M", time.gmtime()),
+                                "run_id": run_id or "none", "order_id": order_id,
+                                "gate": f"pass {verdict['passed']}/{verdict['passed']}",
+                                "note": f"change order (issue #{issue}): {', '.join(change['edits'])}"}]
+    with open(os.path.join(work, "RELEASES.md"), "w") as f:
+        f.write(factory.releases_text(rows))
+    sha = harness_commit()
+    if repo:
+        try:
+            sha = await asyncio.to_thread(repo.commit_and_push,
+                                          f"Refund desk {version}: change order (closes #{issue}; run {run_id}; order {order_id})")
+        except Exception as exc:
+            repo_problem = f"push failed: {str(exc)[:200]}"
+    store.update_order(order_id, state="deploying", stage="switch")
+    before = await asyncio.to_thread(factory.deploy_and_switch, product_id, version, work)
+    meta.update(version=version, releases=rows)
+    save_meta(product_id, meta)
+    factory.ledger(run_id, "switch", order_id=order_id, before=before, after=version, commit=sha, problem=repo_problem)
     async with open_world(world, order_id, "factory") as w:
-        answer = await w.call("report_change_live", {
-            "order_id": order_id, "version": version, "commit_sha": harness_commit()})
-    store.update_order(order_id, state="live", stage="live", note=f"change {version} reported: {answer}"[:500],
-                       release={"product_id": product_id, "version": version})
+        answer = await w.call("report_change_live", {"order_id": order_id, "version": version, "commit_sha": sha})
+    factory.ledger(run_id, "change-live", order_id=order_id, version=version, answer=answer)
+    store.update_order(order_id, state="live", stage="live", note=f"change {version} live: {answer}"[:500],
+                       release={"product_id": product_id, "version": version, "repo_url": meta.get("repo_url"),
+                                "commit_sha": sha})

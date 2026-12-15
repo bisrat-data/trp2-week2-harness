@@ -179,10 +179,9 @@ async def deliver(request_id: str, product_id: str = "", kind: str = "", virtual
 
 
 async def route_to_live_version(product_id, request_id, kind, virtual_now, payload) -> dict:
-    """PLACEHOLDER: the traffic channel. Later this forwards to the live app version
-    (blue-green). With no app yet it honestly rejects and says why."""
-    return {"request_id": request_id, "status": "rejected", "served_by_version": "none",
-            "summary": "no live version of this product yet"}
+    """The traffic channel: hand the delivery to the product's live version (see harness/live.py)."""
+    from harness import live  # imported late to avoid a cycle
+    return await live.serve(product_id, request_id, kind, virtual_now, payload)
 
 
 # ---------- signature check (the gate guard) ----------
