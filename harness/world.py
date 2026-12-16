@@ -30,6 +30,11 @@ def run_folder(order_id: str) -> str:
     return path
 
 
+def is_error(result) -> bool:
+    """Sim Hours answers carry "error": null when all is well, so the key alone means nothing."""
+    return isinstance(result, dict) and (result.get("error") not in (None, "", {}) or result.get("ok") is False)
+
+
 def result_to_dict(result) -> dict:
     """MCP tool result -> plain dict (structured content first, else JSON text, else raw text)."""
     data = getattr(result, "structured_content", None)
@@ -68,7 +73,8 @@ class World:
                   "tool": tool, "args": args or {}, "result": result}
         with open(os.path.join(self.folder, "world-calls.jsonl"), "a") as f:
             f.write(json.dumps(record) + "\n")
-        log.info("world %s %s -> %s", self.role, tool, "ERROR" if "error" in result else "ok")
+        log.info("world %s %s -> %s", self.role, tool,
+                 f"ERROR {json.dumps(result)[:300]}" if is_error(result) else "ok")
         return result
 
 

@@ -185,3 +185,20 @@ def test_unknown_tool_goes_to_person_without_money(tmp_path):
     r = run(desk.handle("ticket.created", {"ticket_id": "t1", "order_id": "o1"}, "2026-12-14T15:00:00Z", "r1"))
     assert "person" in r["summary"] and world.money() == []
     assert [a["status"] for t, a in world.writes if t == "helpdesk_set_ticket_status"] == ["with_person"]
+
+
+def test_change_post_every_refund_in_channel(tmp_path):
+    world = FakeWorld()
+    desk = RefundDesk(world, policy=Policy(refund_notify_channel="approvals"), data_dir=str(tmp_path))
+    run(desk.handle("ticket.created", {"ticket_id": "t1", "order_id": "o1"}, "2026-12-14T15:00:00Z", "r1"))
+    posts = [a for t, a in world.writes if t == "teamchat_post"]
+    assert len(posts) == 1 and posts[0]["channel"] == "approvals" and "$172.00" in posts[0]["text"]
+
+
+def test_world_without_notes_still_closes_ticket(tmp_path):
+    world = FakeWorld()
+    names = {n: [] for n in ("helpdesk_get_ticket", "payments_get_order", "payments_refund_line", "payments_label",
+                             "helpdesk_reply", "helpdesk_set_ticket_status")}   # no helpdesk_note, no returns
+    desk = RefundDesk(world, names, policy=Policy(), data_dir=str(tmp_path))
+    r = run(desk.handle("ticket.created", {"ticket_id": "t1", "order_id": "o1"}, "2026-12-14T15:00:00Z", "r1"))
+    assert r["status"] == "handled" and world.money() == [("payments_refund_line", "L1", 17200)]

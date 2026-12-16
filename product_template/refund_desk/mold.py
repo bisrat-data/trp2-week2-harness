@@ -26,6 +26,7 @@ class Policy:
     holiday_from: str | None = None       # ... for deliveries from this date (MM-DD) ...
     holiday_to: str | None = None         # ... to this date (MM-DD), inclusive
     approval_channel: str = "refund-approvals"
+    refund_notify_channel: str | None = None  # change order: also post every refund in this channel
     signature: str = "Halden Trail Support"
     timezone: str = "America/New_York"
     extra: dict = field(default_factory=dict)

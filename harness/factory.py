@@ -107,6 +107,9 @@ def parse_change(text: str) -> dict:
     a = re.search(r"approval limit (?:drops|goes|changes|falls|rises)? ?to \$(\d+)", t)
     if a:
         edits["approval_limit_cents"] = int(a.group(1)) * 100
+    n = re.search(r"post (?:every|each|all) refunds? (?:in|to) #?([a-z0-9_-]+)", t)
+    if n:
+        edits["refund_notify_channel"] = n.group(1)
     if not edits:
         unread.append("no known policy change found")
     return {"edits": edits, "unread": unread}

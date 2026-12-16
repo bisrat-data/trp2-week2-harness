@@ -33,12 +33,14 @@ def test_every_number_has_a_source():
 
 
 def test_examples_for_this_version():
+    """E1 and E3 as the brief states them, for whatever policy this mold holds: v1 values give $172
+    refunded without approval and a $152 offer; the holiday change gives approval and $167.20."""
     e1 = decide(POLICY, _order("2026-12-01", 18000, "rain jacket"), read_facts("Tags on, too big."), NOW)
     e3 = decide(POLICY, _order("2026-10-20", 16000, "hiking boots"), read_facts("Unworn boots."), NOW)
     if POLICY.version == "1.0.0":
         assert POLICY.approval_limit_cents == 25000 and POLICY.refund_window_days == 30
-        assert not e1.needs_approval and [a.amount for a in e1.actions if a.kind == "refund"] == [17200]
-        assert "$152.00" in e3.reply
-    else:
-        assert e1.needs_approval and e1.approval_amount == 17200
-        assert "$167.20" in e3.reply
+    assert e1.needs_approval == (POLICY.approval_limit_cents < 17200)
+    assert [a.amount for a in e1.actions if a.kind == "refund"] == ([] if e1.needs_approval else [17200])
+    assert e1.approval_amount == (17200 if e1.needs_approval else 0)
+    expected_e3 = "$167.20" if POLICY.late_credit_bonus_pct == 10 else "$152.00"
+    assert expected_e3 in e3.reply

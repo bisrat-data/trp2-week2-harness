@@ -28,7 +28,9 @@ from .rules import Action, Decision, decide, money, sign
 
 log = logging.getLogger("refund_desk")
 
-RETRY_DELAYS = (0.5, 1, 2, 4, 8)          # about 15 s in total, well inside the 120 s deadline
+RETRY_DELAYS = (0.5, 1, 2, 4, 8)
+# Tools a world may simply not have (the contract-check world has no internal notes). Skipped, not fatal.
+OPTIONAL_TOOLS = {"helpdesk_note": {}, "helpdesk_customer_returns": {"count": 0}}          # about 15 s in total, well inside the 120 s deadline
 SERVICE_TOOLS = ("helpdesk_get_ticket", "helpdesk_reply", "helpdesk_note", "helpdesk_set_ticket_status",
                  "helpdesk_customer_returns", "payments_get_order", "payments_find_orders",
                  "payments_refund_line", "payments_credit_line", "payments_label", "payments_exchange",
@@ -94,6 +96,9 @@ class RefundDesk:
     async def call(self, tool: str, args: dict, retry: bool = True) -> dict:
         """One service call. Retries temporary failures (503, timeout); raises Refused / ServiceDown."""
         name = self.names.get(tool, tool)
+        if self.schemas and name not in self.schemas and tool in OPTIONAL_TOOLS:
+            log.info("%s: this world has no such tool; skipped", tool)
+            return OPTIONAL_TOOLS[tool]
         allowed = self.schemas.get(name)
         if allowed:  # send only the arguments this world's tool declares (its JSON Schema)
             dropped = sorted(set(args) - set(allowed))
@@ -153,13 +158,14 @@ class RefundDesk:
             log.warning("refused while handling %s: %s", request_id, exc)
             ticket_id = str(payload.get("ticket_id") or "")
             if kind == "ticket.created" and ticket_id:
-                try:
-                    await self.call("helpdesk_note", {"ticket_id": ticket_id, "idempotency_key": f"{ticket_id}:note:refused",
-                                                      "text": f"Automatic handling stopped: {str(exc)[:300]}. No money moved."})
-                    await self.call("helpdesk_set_ticket_status", {"ticket_id": ticket_id, "status": "with_person",
-                                                                   "idempotency_key": f"{ticket_id}:status:with_person"})
-                except (Refused, ServiceDown) as again:
-                    log.warning("could not hand %s to a person: %s", ticket_id, again)
+                for tool, args in (("helpdesk_note", {"ticket_id": ticket_id, "idempotency_key": f"{ticket_id}:note:refused",
+                                                      "text": f"Automatic handling stopped: {str(exc)[:300]}. No money moved."}),
+                                   ("helpdesk_set_ticket_status", {"ticket_id": ticket_id, "status": "with_person",
+                                                                   "idempotency_key": f"{ticket_id}:status:with_person"})):
+                    try:
+                        await self.call(tool, args)
+                    except (Refused, ServiceDown) as again:
+                        log.warning("could not %s for %s: %s", tool, ticket_id, again)
             return {"status": "handled", "summary": f"passed to a person, no money moved ({str(exc)[:200]})"}
         except ServiceDown as exc:
             # The whole handle() is safe to repeat (every write has a fixed key). The harness owns
@@ -254,6 +260,11 @@ class RefundDesk:
                                                          "amount": a.amount, "reason": a.note,
                                                          "idempotency_key": key("refund", a.line_id)})
                 done.append(f"refund {money(a.amount)} on {a.line_id}")
+                if self.policy.refund_notify_channel:
+                    await self.call("teamchat_post", {"channel": self.policy.refund_notify_channel,
+                                                      "text": f"Refund {money(a.amount)} on order {order.order_id} "
+                                                              f"line {a.line_id} (ticket {ticket_id})",
+                                                      "idempotency_key": key("post", a.line_id)})
             elif a.kind == "credit":
                 await self.call("payments_credit_line", {"order_id": order.order_id, "line_id": a.line_id,
                                                          "customer": order.customer, "amount": a.amount,

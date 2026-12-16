@@ -17,7 +17,7 @@ import time
 
 from harness import factory, live, store
 from harness.github_app import GitHubApp
-from harness.world import open_world, run_folder
+from harness.world import is_error, open_world, run_folder
 
 log = logging.getLogger("pipeline")
 
@@ -127,13 +127,13 @@ async def build_new_product(order_id: str, order: dict, product_id: str, world: 
         await w.save_tool_list()
         view = await w.call("view")
         for wait in (2, 5, 10):  # the view can fail early in a run; try again before giving up
-            if "error" not in view:
+            if not is_error(view):
                 break
             log.warning("view failed (%s); retrying in %d s", json.dumps(view)[:300], wait)
             await asyncio.sleep(wait)
             view = await w.call("view")
-        factory.ledger(run_id, "view", order_id=order_id, ok="error" not in view,
-                       error=view.get("error") if "error" in view else None)
+        factory.ledger(run_id, "view", order_id=order_id, ok=not is_error(view),
+                       error=view.get("error") if is_error(view) else None)
         with open(os.path.join(run_folder(order_id), "view.json"), "w") as f:
             json.dump(view, f, indent=2)
         people = find_people(view)
