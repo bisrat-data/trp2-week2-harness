@@ -92,3 +92,25 @@ def test_redelivered_ticket_is_answered_once(tmp_path):
     again = run(desk.handle("ticket.created", {"ticket_id": "TK-102", "order_id": "HO-102"}, "2026-12-15T15:00:00Z", "r2"))
     assert len(world.writes) == writes
     assert again["status"] == first["status"] and "already answered" in again["summary"]
+
+
+def test_webhook_and_sweep_at_the_same_moment_reply_once(tmp_path):
+    """Halden run 4: approval webhook retry + sweep ran together; TK-124 got two replies."""
+    class NoKeyReplies(World):          # Halden's helpdesk_reply takes no idempotency key
+        async def __call__(self, tool, args):
+            if tool == "helpdesk_reply":
+                await asyncio.sleep(0.01)
+                self.writes.append((tool, args))
+                return wrap({"ok": True})
+            return await super().__call__(tool, args)
+    world = NoKeyReplies("approved")
+    desk = RefundDesk(world, policy=Policy(), data_dir=str(tmp_path))
+    run(desk.handle("ticket.created", {"ticket_id": "TK-102", "order_id": "HO-102"}, "2026-12-14T15:00:00Z", "r1"))
+
+    async def both():
+        other = RefundDesk(world, policy=Policy(), data_dir=str(tmp_path))
+        await asyncio.gather(desk.handle("approval.decided", {"approval_id": "ap_1", "decision": "approved"}, "", "w1"),
+                             other.handle("approvals.sweep", {}, "", "s1"))
+    run(both())
+    replies = [a for t, a in world.writes if t == "helpdesk_reply" and "R10" in a["text"]]
+    assert world.refunds() == [41200] and len(replies) == 1

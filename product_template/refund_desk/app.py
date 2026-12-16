@@ -396,6 +396,16 @@ class RefundDesk:
             return {"status": "handled", "summary": f"approval {approval_id}: no matching request, nothing changed"}
         if entry.get("done"):
             return {"status": "handled", "summary": f"approval {approval_id} already carried out; nothing changed"}
+        # Halden run 4: the approval.decided webhook (sent again after 15 s) and our own sweep ran at
+        # the same moment; both passed the "done" check, and the customer got the reply twice (money was
+        # safe: same idempotency keys). Only the first one to create this claim file carries it out.
+        claim = os.path.join(self.data_dir, f"approval-{approval_id or 'subject'}.claim")
+        try:
+            os.close(os.open(claim, os.O_CREAT | os.O_EXCL | os.O_WRONLY))
+        except FileExistsError:
+            if time.time() - os.path.getmtime(claim) < 120:
+                return {"status": "handled", "summary": f"approval {approval_id} is being carried out already"}
+            os.utime(claim)  # an old claim from a crashed attempt: take it over
 
         ticket_id = entry["ticket_id"]
         key = lambda *parts: ":".join([ticket_id, *map(str, parts)])  # noqa: E731
