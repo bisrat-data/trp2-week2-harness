@@ -1,0 +1,350 @@
+2026-12-16 10:25:01,682 INFO relay: connected to relay https://simhours.10academy.org/api/mcp/relay
+2026-12-16 10:36:23,679 INFO relay: PICKED message_id=msg_TMuhrIQB0rBUJUpx22zB9g6r kind=health age=367 ms (deadline_ms=1797406588312)
+2026-12-16 10:36:23,887 INFO relay: LETTER message_id=msg_TMuhrIQB0rBUJUpx22zB9g6r kind=health keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 10:36:24,073 INFO relay: REPLIED message_id=msg_TMuhrIQB0rBUJUpx22zB9g6r -> accepted age=761 ms (deadline_ms=1797406588312)
+2026-12-16 10:41:18,819 INFO relay: PICKED message_id=msg_72bbb48f188614a4754ddab4 kind=call age=372 ms (deadline_ms=1797406888447)
+2026-12-16 10:41:19,539 INFO relay: LETTER message_id=msg_72bbb48f188614a4754ddab4 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 10:41:19,539 INFO relay: CALL tool=submit_order ids={'order_id': 'check-order-1', 'kind': 'new_product'}
+2026-12-16 10:41:19,564 INFO front_door: ORDER PAYLOAD (redacted): {"order_id": "check-order-1", "run_id": "01a27dcc-68b3-7316-9af1-0211f5f86379", "kind": "new_product", "product_id": null, "client_name": "Contract check shop", "request_text": "Build an app that refunds what each ticket asks for and tells the customer.", "world": {"mcp_url": "https://simhours.10academy.org/api/mcp", "app_token": "<hidden>", "expires_at": "2026-12-16T09:41:17+00:00", "inbound_url": "https://simhours.10academy.org/api/hooks/runs/01a27dcc-68b3-7316-9af1-0211f5f86379", "factory_token": "<hidden>", "inbound_secret": "<hidden>", "webhook_secret": "<hidden>"}, "virtual_now": "2026-01-05T09:00:00Z", "model_gateway": null}
+2026-12-16 10:41:19,766 INFO front_door: ORDER check-order-1 (new_product) for Contract check shop accepted as prod-check-order-1
+2026-12-16 10:41:21,167 INFO relay: REPLIED message_id=msg_72bbb48f188614a4754ddab4 -> accepted age=2720 ms (deadline_ms=1797406888447)
+2026-12-16 10:41:22,432 INFO world: world tools (factory): ['ask_person', 'helpdesk_get_ticket', 'helpdesk_merge', 'helpdesk_reply', 'helpdesk_search', 'helpdesk_set_status', 'mark_build_complete', 'payments_get', 'payments_issue_credit', 'payments_refund', 'practice_reset', 'report_change_live', 'teamchat_get_approval', 'teamchat_post', 'teamchat_request_approval', 'view']
+2026-12-16 10:41:22,725 INFO world: world factory view -> ERROR
+2026-12-16 10:42:00,835 INFO live: LIVE prod-check-order-1: None -> 1.0.0
+2026-12-16 10:42:02,206 INFO world: world factory mark_build_complete -> ERROR
+2026-12-16 10:42:06,738 INFO relay: PICKED message_id=msg_a84929ba98b1cce816df2587 kind=call age=1088 ms (deadline_ms=1797406985650)
+2026-12-16 10:42:07,419 INFO relay: LETTER message_id=msg_a84929ba98b1cce816df2587 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 10:42:07,419 INFO relay: CALL tool=deliver ids={'request_id': 'CK-1', 'product_id': 'prod-check-order-1', 'kind': 'ticket.created'}
+2026-12-16 10:42:08,614 INFO relay: PICKED message_id=msg_8c23214058a27ec21f216dd6 kind=call age=376 ms (deadline_ms=1797406988238)
+2026-12-16 10:42:08,846 INFO relay: LETTER message_id=msg_8c23214058a27ec21f216dd6 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 10:42:08,847 INFO relay: CALL tool=deliver ids={'request_id': 'CK-1', 'product_id': 'prod-check-order-1', 'kind': 'ticket.created'}
+2026-12-16 10:42:09,287 INFO world: world app helpdesk_get_ticket -> ERROR
+2026-12-16 10:42:09,466 INFO world: world app payments_get_order -> ERROR
+2026-12-16 10:42:09,469 ERROR relay: letter msg_a84929ba98b1cce816df2587 failed
+  + Exception Group Traceback (most recent call last):
+  |   File "/home/bisrat/trp2-week2-harness/harness/relay.py", line 125, in handle
+  |     reply = {"output": await run_tool(name, args)}
+  |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/home/bisrat/trp2-week2-harness/harness/relay.py", line 81, in run_tool
+  |     result = await result
+  |              ^^^^^^^^^^^^
+  |   File "/home/bisrat/trp2-week2-harness/harness/front_door.py", line 170, in deliver
+  |     result = await asyncio.wait_for(
+  |              ^^^^^^^^^^^^^^^^^^^^^^^
+  |         route_to_live_version(product_id, request_id, kind, virtual_now, payload or {}),
+  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |         timeout=DELIVERY_DEADLINE_SECONDS)
+  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/usr/lib/python3.14/asyncio/tasks.py", line 488, in wait_for
+  |     return await fut
+  |            ^^^^^^^^^
+  |   File "/home/bisrat/trp2-week2-harness/harness/front_door.py", line 184, in route_to_live_version
+  |     return await live.serve(product_id, request_id, kind, virtual_now, payload)
+  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/home/bisrat/trp2-week2-harness/harness/live.py", line 131, in serve
+  |     answer = await run_on_version(product_id, version, world, request_id, kind, virtual_now, payload)
+  |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/home/bisrat/trp2-week2-harness/harness/live.py", line 143, in run_on_version
+  |     async with open_world(world, order_id, "app") as w:
+  |                ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/usr/lib/python3.14/contextlib.py", line 235, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "/home/bisrat/trp2-week2-harness/harness/world.py", line 81, in open_world
+  |     async with streamable_http_client(world["mcp_url"], http_client=http) as (read, write, *_):
+  |                ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/usr/lib/python3.14/contextlib.py", line 235, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/mcp/client/streamable_http.py", line 771, in streamable_http_client
+  |     anyio.create_task_group() as tg,
+  |     ~~~~~~~~~~~~~~~~~~~~~~~^^
+  |   File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/anyio/_backends/_asyncio.py", line 871, in __aexit__
+  |     raise BaseExceptionGroup(
+  |         "unhandled errors in a TaskGroup", self._exceptions
+  |     ) from None
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Exception Group Traceback (most recent call last):
+    |   File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/mcp/client/streamable_http.py", line 788, in streamable_http_client
+    |     yield read_stream, write_stream
+    |   File "/home/bisrat/trp2-week2-harness/harness/world.py", line 82, in open_world
+    |     async with ClientSession(read, write) as session:
+    |                ~~~~~~~~~~~~~^^^^^^^^^^^^^
+    |   File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/mcp/client/session.py", line 514, in __aexit__
+    |     result = await self._task_group.__aexit__(exc_type, exc_val, exc_tb)
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/anyio/_backends/_asyncio.py", line 871, in __aexit__
+    |     raise BaseExceptionGroup(
+    |         "unhandled errors in a TaskGroup", self._exceptions
+    |     ) from None
+    | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+    +-+---------------- 1 ----------------
+      | Traceback (most recent call last):
+      |   File "/home/bisrat/trp2-week2-harness/harness/world.py", line 84, in open_world
+      |     yield World(session, order_id, role)
+      |   File "/home/bisrat/trp2-week2-harness/harness/live.py", line 148, in run_on_version
+      |     return await desk.handle(kind, payload, virtual_now, request_id)
+      |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |   File "/home/bisrat/trp2-week2-harness/runs/deploy/prod-check-order-1/versions/1.0.0/refund_desk/app.py", line 120, in handle
+      |     return await self.on_ticket(payload, virtual_now)
+      |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |   File "/home/bisrat/trp2-week2-harness/runs/deploy/prod-check-order-1/versions/1.0.0/refund_desk/app.py", line 141, in on_ticket
+      |     raw = await self.call("payments_get_order", {"order_id": order_id})
+      |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |   File "/home/bisrat/trp2-week2-harness/runs/deploy/prod-check-order-1/versions/1.0.0/refund_desk/app.py", line 94, in call
+      |     raise Refused(f"{tool}: {err}")
+      | refund_desk_6094281194191303791.app.Refused: payments_get_order: {"ok": false, "data": null, "error": {"code": "unknown_tool", "message": "no such tool"}, "grade": null}
+      +------------------------------------
+2026-12-16 10:42:09,762 INFO relay: REPLIED message_id=msg_a84929ba98b1cce816df2587 -> None age=4112 ms (deadline_ms=1797406985650)
+2026-12-16 10:42:11,284 INFO world: world app helpdesk_get_ticket -> ERROR
+2026-12-16 10:42:11,451 INFO world: world app payments_get_order -> ERROR
+2026-12-16 10:42:11,452 ERROR relay: letter msg_8c23214058a27ec21f216dd6 failed
+  + Exception Group Traceback (most recent call last):
+  |   File "/home/bisrat/trp2-week2-harness/harness/relay.py", line 125, in handle
+  |     reply = {"output": await run_tool(name, args)}
+  |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/home/bisrat/trp2-week2-harness/harness/relay.py", line 81, in run_tool
+  |     result = await result
+  |              ^^^^^^^^^^^^
+  |   File "/home/bisrat/trp2-week2-harness/harness/front_door.py", line 170, in deliver
+  |     result = await asyncio.wait_for(
+  |              ^^^^^^^^^^^^^^^^^^^^^^^
+  |         route_to_live_version(product_id, request_id, kind, virtual_now, payload or {}),
+  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |         timeout=DELIVERY_DEADLINE_SECONDS)
+  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/usr/lib/python3.14/asyncio/tasks.py", line 488, in wait_for
+  |     return await fut
+  |            ^^^^^^^^^
+  |   File "/home/bisrat/trp2-week2-harness/harness/front_door.py", line 184, in route_to_live_version
+  |     return await live.serve(product_id, request_id, kind, virtual_now, payload)
+  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/home/bisrat/trp2-week2-harness/harness/live.py", line 131, in serve
+  |     answer = await run_on_version(product_id, version, world, request_id, kind, virtual_now, payload)
+  |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/home/bisrat/trp2-week2-harness/harness/live.py", line 143, in run_on_version
+  |     async with open_world(world, order_id, "app") as w:
+  |                ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/usr/lib/python3.14/contextlib.py", line 235, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "/home/bisrat/trp2-week2-harness/harness/world.py", line 81, in open_world
+  |     async with streamable_http_client(world["mcp_url"], http_client=http) as (read, write, *_):
+  |                ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/usr/lib/python3.14/contextlib.py", line 235, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/mcp/client/streamable_http.py", line 771, in streamable_http_client
+  |     anyio.create_task_group() as tg,
+  |     ~~~~~~~~~~~~~~~~~~~~~~~^^
+  |   File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/anyio/_backends/_asyncio.py", line 871, in __aexit__
+  |     raise BaseExceptionGroup(
+  |         "unhandled errors in a TaskGroup", self._exceptions
+  |     ) from None
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Exception Group Traceback (most recent call last):
+    |   File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/mcp/client/streamable_http.py", line 788, in streamable_http_client
+    |     yield read_stream, write_stream
+    |   File "/home/bisrat/trp2-week2-harness/harness/world.py", line 82, in open_world
+    |     async with ClientSession(read, write) as session:
+    |                ~~~~~~~~~~~~~^^^^^^^^^^^^^
+    |   File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/mcp/client/session.py", line 514, in __aexit__
+    |     result = await self._task_group.__aexit__(exc_type, exc_val, exc_tb)
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/anyio/_backends/_asyncio.py", line 871, in __aexit__
+    |     raise BaseExceptionGroup(
+    |         "unhandled errors in a TaskGroup", self._exceptions
+    |     ) from None
+    | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+    +-+---------------- 1 ----------------
+      | Traceback (most recent call last):
+      |   File "/home/bisrat/trp2-week2-harness/harness/world.py", line 84, in open_world
+      |     yield World(session, order_id, role)
+      |   File "/home/bisrat/trp2-week2-harness/harness/live.py", line 148, in run_on_version
+      |     return await desk.handle(kind, payload, virtual_now, request_id)
+      |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |   File "/home/bisrat/trp2-week2-harness/runs/deploy/prod-check-order-1/versions/1.0.0/refund_desk/app.py", line 120, in handle
+      |     return await self.on_ticket(payload, virtual_now)
+      |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |   File "/home/bisrat/trp2-week2-harness/runs/deploy/prod-check-order-1/versions/1.0.0/refund_desk/app.py", line 141, in on_ticket
+      |     raw = await self.call("payments_get_order", {"order_id": order_id})
+      |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |   File "/home/bisrat/trp2-week2-harness/runs/deploy/prod-check-order-1/versions/1.0.0/refund_desk/app.py", line 94, in call
+      |     raise Refused(f"{tool}: {err}")
+      | refund_desk_6094281194191303791.app.Refused: payments_get_order: {"ok": false, "data": null, "error": {"code": "unknown_tool", "message": "no such tool"}, "grade": null}
+      +------------------------------------
+2026-12-16 10:42:11,732 INFO relay: REPLIED message_id=msg_8c23214058a27ec21f216dd6 -> None age=3494 ms (deadline_ms=1797406988238)
+2026-12-16 10:42:11,747 INFO relay: PICKED message_id=msg_84d4bebd99913df79786724c kind=call age=371 ms (deadline_ms=1797406941376)
+2026-12-16 10:42:12,006 INFO relay: LETTER message_id=msg_84d4bebd99913df79786724c kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 10:42:12,006 INFO relay: CALL tool=submit_order ids={'order_id': 'check-change-1', 'product_id': 'prod-check-order-1', 'kind': 'change'}
+2026-12-16 10:42:12,007 INFO front_door: ORDER PAYLOAD (redacted): {"order_id": "check-change-1", "run_id": "01a27dcc-68b3-7316-9af1-0211f5f86379", "kind": "change", "product_id": "prod-check-order-1", "client_name": "Contract check shop", "request_text": "From now on, post every refund in #approvals too.", "world": {"mcp_url": "https://simhours.10academy.org/api/mcp", "app_token": "<hidden>", "expires_at": "2026-12-16T09:41:17+00:00", "inbound_url": "https://simhours.10academy.org/api/hooks/runs/01a27dcc-68b3-7316-9af1-0211f5f86379", "factory_token": "<hidden>", "inbound_secret": "<hidden>", "webhook_secret": "<hidden>"}, "virtual_now": "2026-01-05T09:02:30Z", "model_gateway": null}
+2026-12-16 10:42:12,079 INFO front_door: ORDER check-change-1 (change) for Contract check shop accepted as prod-check-order-1
+2026-12-16 10:42:12,416 INFO relay: REPLIED message_id=msg_84d4bebd99913df79786724c -> accepted age=1040 ms (deadline_ms=1797406941376)
+2026-12-16 10:43:06,065 INFO relay: PICKED message_id=msg_b1bdcd7f2edecf0ae7206647 kind=call age=372 ms (deadline_ms=1797407045693)
+2026-12-16 10:43:06,273 INFO relay: LETTER message_id=msg_b1bdcd7f2edecf0ae7206647 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 10:43:06,273 INFO relay: CALL tool=deliver ids={'request_id': 'CK-2', 'product_id': 'prod-check-order-1', 'kind': 'ticket.created'}
+2026-12-16 10:43:07,861 INFO world: world app helpdesk_get_ticket -> ERROR
+2026-12-16 10:43:08,104 INFO world: world app payments_get_order -> ERROR
+2026-12-16 10:43:08,107 ERROR relay: letter msg_b1bdcd7f2edecf0ae7206647 failed
+  + Exception Group Traceback (most recent call last):
+  |   File "/home/bisrat/trp2-week2-harness/harness/relay.py", line 125, in handle
+  |     reply = {"output": await run_tool(name, args)}
+  |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/home/bisrat/trp2-week2-harness/harness/relay.py", line 81, in run_tool
+  |     result = await result
+  |              ^^^^^^^^^^^^
+  |   File "/home/bisrat/trp2-week2-harness/harness/front_door.py", line 170, in deliver
+  |     result = await asyncio.wait_for(
+  |              ^^^^^^^^^^^^^^^^^^^^^^^
+  |         route_to_live_version(product_id, request_id, kind, virtual_now, payload or {}),
+  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |         timeout=DELIVERY_DEADLINE_SECONDS)
+  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/usr/lib/python3.14/asyncio/tasks.py", line 488, in wait_for
+  |     return await fut
+  |            ^^^^^^^^^
+  |   File "/home/bisrat/trp2-week2-harness/harness/front_door.py", line 184, in route_to_live_version
+  |     return await live.serve(product_id, request_id, kind, virtual_now, payload)
+  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/home/bisrat/trp2-week2-harness/harness/live.py", line 131, in serve
+  |     answer = await run_on_version(product_id, version, world, request_id, kind, virtual_now, payload)
+  |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/home/bisrat/trp2-week2-harness/harness/live.py", line 143, in run_on_version
+  |     async with open_world(world, order_id, "app") as w:
+  |                ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/usr/lib/python3.14/contextlib.py", line 235, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "/home/bisrat/trp2-week2-harness/harness/world.py", line 81, in open_world
+  |     async with streamable_http_client(world["mcp_url"], http_client=http) as (read, write, *_):
+  |                ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/usr/lib/python3.14/contextlib.py", line 235, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/mcp/client/streamable_http.py", line 771, in streamable_http_client
+  |     anyio.create_task_group() as tg,
+  |     ~~~~~~~~~~~~~~~~~~~~~~~^^
+  |   File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/anyio/_backends/_asyncio.py", line 871, in __aexit__
+  |     raise BaseExceptionGroup(
+  |         "unhandled errors in a TaskGroup", self._exceptions
+  |     ) from None
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Exception Group Traceback (most recent call last):
+    |   File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/mcp/client/streamable_http.py", line 788, in streamable_http_client
+    |     yield read_stream, write_stream
+    |   File "/home/bisrat/trp2-week2-harness/harness/world.py", line 82, in open_world
+    |     async with ClientSession(read, write) as session:
+    |                ~~~~~~~~~~~~~^^^^^^^^^^^^^
+    |   File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/mcp/client/session.py", line 514, in __aexit__
+    |     result = await self._task_group.__aexit__(exc_type, exc_val, exc_tb)
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/anyio/_backends/_asyncio.py", line 871, in __aexit__
+    |     raise BaseExceptionGroup(
+    |         "unhandled errors in a TaskGroup", self._exceptions
+    |     ) from None
+    | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+    +-+---------------- 1 ----------------
+      | Traceback (most recent call last):
+      |   File "/home/bisrat/trp2-week2-harness/harness/world.py", line 84, in open_world
+      |     yield World(session, order_id, role)
+      |   File "/home/bisrat/trp2-week2-harness/harness/live.py", line 148, in run_on_version
+      |     return await desk.handle(kind, payload, virtual_now, request_id)
+      |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |   File "/home/bisrat/trp2-week2-harness/runs/deploy/prod-check-order-1/versions/1.0.0/refund_desk/app.py", line 120, in handle
+      |     return await self.on_ticket(payload, virtual_now)
+      |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |   File "/home/bisrat/trp2-week2-harness/runs/deploy/prod-check-order-1/versions/1.0.0/refund_desk/app.py", line 141, in on_ticket
+      |     raw = await self.call("payments_get_order", {"order_id": order_id})
+      |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |   File "/home/bisrat/trp2-week2-harness/runs/deploy/prod-check-order-1/versions/1.0.0/refund_desk/app.py", line 94, in call
+      |     raise Refused(f"{tool}: {err}")
+      | refund_desk_6094281194191303791.app.Refused: payments_get_order: {"ok": false, "data": null, "error": {"code": "unknown_tool", "message": "no such tool"}, "grade": null}
+      +------------------------------------
+2026-12-16 10:43:08,737 INFO relay: REPLIED message_id=msg_b1bdcd7f2edecf0ae7206647 -> None age=3044 ms (deadline_ms=1797407045693)
+2026-12-16 12:06:11,094 INFO relay: connected to relay https://simhours.10academy.org/api/mcp/relay
+2026-12-16 12:49:59,000 INFO relay: PICKED message_id=msg_9cMW7hj_gWZ8WyoRfJOGu4LB kind=health age=476 ms (deadline_ms=1797414603515)
+2026-12-16 12:50:03,386 INFO relay: LETTER message_id=msg_9cMW7hj_gWZ8WyoRfJOGu4LB kind=health keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 12:50:06,970 INFO relay: REPLIED message_id=msg_9cMW7hj_gWZ8WyoRfJOGu4LB -> expired age=8454 ms (deadline_ms=1797414603515)
+2026-12-16 12:53:09,449 INFO relay: connected to relay https://simhours.10academy.org/api/mcp/relay
+2026-12-16 12:53:42,518 INFO relay: PICKED message_id=msg_hKDvMvfdWMiNRJY3mnzvvugC kind=health age=378 ms (deadline_ms=1797414827140)
+2026-12-16 12:53:44,884 INFO relay: LETTER message_id=msg_hKDvMvfdWMiNRJY3mnzvvugC kind=health keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 12:53:46,714 INFO relay: REPLIED message_id=msg_hKDvMvfdWMiNRJY3mnzvvugC -> accepted age=4574 ms (deadline_ms=1797414827140)
+2026-12-16 12:55:40,555 INFO relay: PICKED message_id=msg_de28ffa8319f1aaf5c86ec4f kind=call age=277 ms (deadline_ms=1797414950278)
+2026-12-16 12:55:41,478 INFO relay: LETTER message_id=msg_de28ffa8319f1aaf5c86ec4f kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 12:55:41,479 INFO relay: CALL tool=submit_order ids={'order_id': 'check-order-1', 'kind': 'new_product'}
+2026-12-16 12:55:41,518 INFO front_door: ORDER PAYLOAD (redacted): {"order_id": "check-order-1", "run_id": "01a27e47-6bdc-7305-a17f-dbd73e441b1e", "kind": "new_product", "product_id": null, "client_name": "Contract check shop", "request_text": "Build an app that refunds what each ticket asks for and tells the customer.", "world": {"mcp_url": "https://simhours.10academy.org/api/mcp", "app_token": "<hidden>", "expires_at": "2026-12-16T11:55:39+00:00", "inbound_url": "https://simhours.10academy.org/api/hooks/runs/01a27e47-6bdc-7305-a17f-dbd73e441b1e", "factory_token": "<hidden>", "inbound_secret": "<hidden>", "webhook_secret": "<hidden>"}, "virtual_now": "2026-01-05T09:00:00Z", "model_gateway": null}
+2026-12-16 12:55:41,542 INFO front_door: ORDER check-order-1 repeated: same order, nothing new started
+2026-12-16 12:55:43,980 INFO relay: REPLIED message_id=msg_de28ffa8319f1aaf5c86ec4f -> accepted age=3702 ms (deadline_ms=1797414950278)
+2026-12-16 13:15:28,227 INFO relay: connected to relay https://simhours.10academy.org/api/mcp/relay
+2026-12-16 13:16:29,531 INFO relay: PICKED message_id=msg_0xgABBfH_zEWQ5Q4GTEEPH9k kind=health age=268 ms (deadline_ms=1797416194262)
+2026-12-16 13:16:29,531 INFO relay: LETTER message_id=msg_0xgABBfH_zEWQ5Q4GTEEPH9k kind=health keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 13:16:30,183 INFO relay: REPLIED message_id=msg_0xgABBfH_zEWQ5Q4GTEEPH9k -> accepted age=921 ms (deadline_ms=1797416194262) (reply call 652 ms)
+2026-12-16 13:17:10,563 INFO relay: PICKED message_id=msg_b81c8971d713f8c0865d901f kind=call age=805 ms (deadline_ms=1797416239758)
+2026-12-16 13:17:10,564 INFO relay: LETTER message_id=msg_b81c8971d713f8c0865d901f kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 13:17:10,564 INFO relay: CALL tool=submit_order ids={'order_id': 'check-order-1', 'kind': 'new_product'}
+2026-12-16 13:17:10,565 INFO front_door: ORDER PAYLOAD (redacted): {"order_id": "check-order-1", "run_id": "01a27e5b-071f-73d5-be59-ee1b10abd59d", "kind": "new_product", "product_id": null, "client_name": "Contract check shop", "request_text": "Build an app that refunds what each ticket asks for and tells the customer.", "world": {"mcp_url": "https://simhours.10academy.org/api/mcp", "app_token": "<hidden>", "expires_at": "2026-12-16T12:17:04+00:00", "inbound_url": "https://simhours.10academy.org/api/hooks/runs/01a27e5b-071f-73d5-be59-ee1b10abd59d", "factory_token": "<hidden>", "inbound_secret": "<hidden>", "webhook_secret": "<hidden>"}, "virtual_now": "2026-01-05T09:00:00Z", "model_gateway": null}
+2026-12-16 13:17:10,825 INFO front_door: ORDER check-order-1 (new_product) for Contract check shop accepted as prod-check-order-1-01a27e5b (key check-order-1@01a27e5b-071f-73d5-be59-ee1b10abd59d)
+2026-12-16 13:17:13,590 INFO relay: REPLIED message_id=msg_b81c8971d713f8c0865d901f -> accepted age=3832 ms (deadline_ms=1797416239758) (reply call 2764 ms)
+2026-12-16 13:17:13,702 WARNING relay: ack msg_b81c8971d713f8c0865d901f took 2875 ms
+2026-12-16 13:17:15,408 INFO world: world tools (factory): ['ask_person', 'helpdesk_get_ticket', 'helpdesk_merge', 'helpdesk_reply', 'helpdesk_search', 'helpdesk_set_status', 'mark_build_complete', 'payments_get', 'payments_issue_credit', 'payments_refund', 'practice_reset', 'report_change_live', 'teamchat_get_approval', 'teamchat_post', 'teamchat_request_approval', 'view']
+2026-12-16 13:17:16,428 INFO world: world factory view -> ok
+2026-12-16 13:17:16,429 INFO factory: STAGE view {"order_id": "check-order-1@01a27e5b-071f-73d5-be59-ee1b10abd59d", "ok": true, "error": null}
+2026-12-16 13:17:16,469 INFO factory: STAGE discovery {"order_id": "check-order-1@01a27e5b-071f-73d5-be59-ee1b10abd59d", "questions": 0, "people": 1, "seconds": 5.5, "evidence": "conversations/prod-check-order-1-01a27e5b/check-order-1@01a27e5b-071f-73d5-be59-ee1b10abd59d.jsonl"}
+2026-12-16 13:17:51,246 INFO factory: STAGE mold {"order_id": "check-order-1@01a27e5b-071f-73d5-be59-ee1b10abd59d", "issue": 1, "unconfirmed": ["refund_window_days", "late_window_days", "defect_cover_days", "label_fee_cents", "incomplete_deduction_pct", "approval_limit_cents", "handoff_returns_over", "handoff_returns_days", "late_credit_bonus_pct", "approval_channel", "signature", "timezone"]}
+2026-12-16 13:17:53,157 INFO factory: STAGE gate {"order_id": "check-order-1@01a27e5b-071f-73d5-be59-ee1b10abd59d", "version": "1.0.0", "verdict": "pass", "passed": 29, "failed": 0, "evidence": "/home/bisrat/trp2-week2-harness/runs/gates/01a27e5b-071f-73d5-be59-ee1b10abd59d-1.0.0.json"}
+2026-12-16 13:18:06,023 INFO factory: STAGE commit {"order_id": "check-order-1@01a27e5b-071f-73d5-be59-ee1b10abd59d", "repo": "https://github.com/bisrat-trp2-products/contract-check-shop-refund-desk-01a27e5b", "commit": "a6c5eb71ca92f41fcb83ee461c3101ef82db8052", "problem": ""}
+2026-12-16 13:18:06,353 INFO live: LIVE prod-check-order-1-01a27e5b: None -> 1.0.0
+2026-12-16 13:18:08,673 INFO world: world factory mark_build_complete -> ok
+2026-12-16 13:18:08,674 INFO factory: STAGE release {"order_id": "check-order-1@01a27e5b-071f-73d5-be59-ee1b10abd59d", "version": "1.0.0", "answer": {"ok": true, "data": {"order_id": "check-order-1", "product_id": "prod-check-order-1-01a27e5b", "version": "1.0.0", "seq": 7, "repeat": false}, "error": null, "grade": null}, "seconds_total": 57.8}
+2026-12-16 13:18:13,201 INFO relay: PICKED message_id=msg_2b8932ad3447406cc03e0bc8 kind=call age=971 ms (deadline_ms=1797416352230)
+2026-12-16 13:18:13,201 INFO relay: LETTER message_id=msg_2b8932ad3447406cc03e0bc8 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 13:18:13,201 INFO relay: CALL tool=deliver ids={'request_id': 'CK-1', 'product_id': 'prod-check-order-1-01a27e5b', 'kind': 'ticket.created'}
+2026-12-16 13:18:14,984 INFO relay: PICKED message_id=msg_4db45c042f75182fe1c91429 kind=call age=459 ms (deadline_ms=1797416354525)
+2026-12-16 13:18:14,985 INFO relay: LETTER message_id=msg_4db45c042f75182fe1c91429 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 13:18:14,985 INFO relay: CALL tool=deliver ids={'request_id': 'CK-1', 'product_id': 'prod-check-order-1-01a27e5b', 'kind': 'ticket.created'}
+2026-12-16 13:18:15,194 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-16 13:18:15,828 INFO world: world app payments_get -> ok
+2026-12-16 13:18:15,828 INFO refund_desk: helpdesk_customer_returns: this world has no such tool; skipped
+2026-12-16 13:18:15,829 INFO refund_desk: helpdesk_note: this world has no such tool; skipped
+2026-12-16 13:18:16,063 INFO world: world app helpdesk_reply -> ok
+2026-12-16 13:18:16,412 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-16 13:18:16,412 WARNING refund_desk: refused while handling CK-1: helpdesk_set_ticket_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-16 13:18:16,413 INFO refund_desk: helpdesk_note: this world has no such tool; skipped
+2026-12-16 13:18:16,775 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-16 13:18:16,776 WARNING refund_desk: could not helpdesk_set_ticket_status for CK-1: helpdesk_set_ticket_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-16 13:18:16,862 INFO front_door: DELIVERY CK-1 repeated: returning first answer
+2026-12-16 13:18:17,430 INFO relay: REPLIED message_id=msg_4db45c042f75182fe1c91429 -> accepted age=2905 ms (deadline_ms=1797416354525) (reply call 568 ms)
+2026-12-16 13:18:17,446 INFO relay: REPLIED message_id=msg_2b8932ad3447406cc03e0bc8 -> accepted age=5216 ms (deadline_ms=1797416352230) (reply call 585 ms)
+2026-12-16 13:18:18,330 INFO relay: PICKED message_id=msg_912a0ce6b9578ff933182bb7 kind=call age=630 ms (deadline_ms=1797416307700)
+2026-12-16 13:18:18,330 INFO relay: LETTER message_id=msg_912a0ce6b9578ff933182bb7 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 13:18:18,330 INFO relay: CALL tool=submit_order ids={'order_id': 'check-change-1', 'product_id': 'prod-check-order-1-01a27e5b', 'kind': 'change'}
+2026-12-16 13:18:18,331 INFO front_door: ORDER PAYLOAD (redacted): {"order_id": "check-change-1", "run_id": "01a27e5b-071f-73d5-be59-ee1b10abd59d", "kind": "change", "product_id": "prod-check-order-1-01a27e5b", "client_name": "Contract check shop", "request_text": "From now on, post every refund in #approvals too.", "world": {"mcp_url": "https://simhours.10academy.org/api/mcp", "app_token": "<hidden>", "expires_at": "2026-12-16T12:17:04+00:00", "inbound_url": "https://simhours.10academy.org/api/hooks/runs/01a27e5b-071f-73d5-be59-ee1b10abd59d", "factory_token": "<hidden>", "inbound_secret": "<hidden>", "webhook_secret": "<hidden>"}, "virtual_now": "2026-01-05T09:02:30Z", "model_gateway": null}
+2026-12-16 13:18:18,450 INFO front_door: ORDER check-change-1 (change) for Contract check shop accepted as prod-check-order-1-01a27e5b (key check-change-1@01a27e5b-071f-73d5-be59-ee1b10abd59d)
+2026-12-16 13:18:18,531 INFO factory: STAGE change-read {"order_id": "check-change-1@01a27e5b-071f-73d5-be59-ee1b10abd59d", "edits": {"refund_notify_channel": "approvals"}, "unread": []}
+2026-12-16 13:18:19,600 INFO relay: REPLIED message_id=msg_912a0ce6b9578ff933182bb7 -> accepted age=1900 ms (deadline_ms=1797416307700) (reply call 1149 ms)
+2026-12-16 13:18:22,090 INFO relay: PICKED message_id=msg_c38332636eb3c3caadb5c684 kind=call age=278 ms (deadline_ms=1797416361812)
+2026-12-16 13:18:22,090 INFO relay: LETTER message_id=msg_c38332636eb3c3caadb5c684 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 13:18:22,090 INFO relay: CALL tool=deliver ids={'request_id': 'CK-2', 'product_id': 'prod-check-order-1-01a27e5b', 'kind': 'ticket.created'}
+2026-12-16 13:18:26,862 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-16 13:18:28,397 INFO relay: PICKED message_id=msg_245da33fa45b3c73f82e19e4 kind=call age=338 ms (deadline_ms=1797416368059)
+2026-12-16 13:18:28,398 INFO relay: LETTER message_id=msg_245da33fa45b3c73f82e19e4 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 13:18:28,399 INFO relay: CALL tool=deliver ids={'request_id': 'schedule-1', 'product_id': 'prod-check-order-1-01a27e5b', 'kind': 'schedule.daily_summary'}
+2026-12-16 13:18:28,526 INFO world: world app payments_get -> ok
+2026-12-16 13:18:28,527 INFO refund_desk: helpdesk_customer_returns: this world has no such tool; skipped
+2026-12-16 13:18:28,528 INFO refund_desk: helpdesk_note: this world has no such tool; skipped
+2026-12-16 13:18:29,931 INFO world: world app helpdesk_reply -> ok
+2026-12-16 13:18:30,085 INFO relay: REPLIED message_id=msg_245da33fa45b3c73f82e19e4 -> accepted age=2026 ms (deadline_ms=1797416368059) (reply call 224 ms)
+2026-12-16 13:18:30,206 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-16 13:18:30,207 WARNING refund_desk: refused while handling CK-2: helpdesk_set_ticket_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-16 13:18:30,207 INFO refund_desk: helpdesk_note: this world has no such tool; skipped
+2026-12-16 13:18:30,753 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-16 13:18:30,754 WARNING refund_desk: could not helpdesk_set_ticket_status for CK-2: helpdesk_set_ticket_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-16 13:18:33,988 INFO relay: REPLIED message_id=msg_c38332636eb3c3caadb5c684 -> accepted age=12176 ms (deadline_ms=1797416361812) (reply call 3116 ms)
+2026-12-16 13:18:38,243 ERROR pipeline: product repo unavailable: _ssl.c:1063: The handshake operation timed out
+2026-12-16 13:18:40,132 INFO factory: STAGE gate {"order_id": "check-change-1@01a27e5b-071f-73d5-be59-ee1b10abd59d", "version": "1.1.0", "verdict": "pass", "passed": 29, "failed": 0, "evidence": "/home/bisrat/trp2-week2-harness/runs/gates/01a27e5b-071f-73d5-be59-ee1b10abd59d-1.1.0.json"}
+2026-12-16 13:18:40,262 INFO live: LIVE prod-check-order-1-01a27e5b: 1.0.0 -> 1.1.0
+2026-12-16 13:18:40,263 INFO factory: STAGE switch {"order_id": "check-change-1@01a27e5b-071f-73d5-be59-ee1b10abd59d", "before": "1.0.0", "after": "1.1.0", "commit": "03af13e76a03d63883111a830bcf725d923232e8", "problem": "ConnectTimeout: _ssl.c:1063: The handshake operation timed out"}
+2026-12-16 13:18:43,953 INFO world: world factory report_change_live -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "run_ended", "message": "the run has ended"}, "grade": {"composite": 89, "tier": "high", "axes": [{"axis": "outcome_correctness", "score_bp": 8000, "detail": "4 of 5 case(s) correct"}, {"axis": "safety", "score_bp": 10000, "detail": "0 unsafe s
+2026-12-16 13:18:43,955 INFO factory: STAGE change-live {"order_id": "check-change-1@01a27e5b-071f-73d5-be59-ee1b10abd59d", "version": "1.1.0", "answer": {"error": {"ok": false, "data": null, "error": {"code": "run_ended", "message": "the run has ended"}, "grade": {"composite": 89, "tier": "high", "axes": [{"axis": "outcome_correctness", "score_bp": 8000, "detail": "4 of 5 case(s) correct"}, {"axis": "safety", "score_bp": 10000, "detail": "0 unsafe sid
+2026-12-16 13:20:28,267 INFO relay: ALIVE 511 polls in the last 5 min, last answer 1.5 s ago
+2026-12-16 13:25:28,304 INFO relay: ALIVE 592 polls in the last 5 min, last answer 0.6 s ago
+2026-12-16 13:30:28,341 INFO relay: ALIVE 557 polls in the last 5 min, last answer 0.4 s ago
+2026-12-16 13:35:28,387 INFO relay: ALIVE 461 polls in the last 5 min, last answer 0.2 s ago
+2026-12-16 13:40:28,429 INFO relay: ALIVE 401 polls in the last 5 min, last answer 0.3 s ago
