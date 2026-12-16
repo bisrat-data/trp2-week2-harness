@@ -30,7 +30,23 @@ log = logging.getLogger("refund_desk")
 
 RETRY_DELAYS = (0.5, 1, 2, 4, 8)
 # Tools a world may simply not have (the contract-check world has no internal notes). Skipped, not fatal.
-OPTIONAL_TOOLS = {"helpdesk_note": {}, "helpdesk_customer_returns": {"count": 0}}          # about 15 s in total, well inside the 120 s deadline
+OPTIONAL_TOOLS = {"helpdesk_note": {}, "helpdesk_customer_returns": {"count": 0}}
+# Our ticket statuses, and what each may be called in a world whose status list differs
+# (16 Dec: the contract-check help desk refused "with_person" as invalid_args).
+STATUS_WORDS = {"solved": ["solved", "resolved", "closed", "done"],
+                "waiting_on_customer": ["waiting_on_customer", "pending", "waiting", "on_hold"],
+                "with_person": ["with_person", "escalated", "needs_human", "open", "pending"]}
+
+
+def fit_enum(value, schema: dict):
+    """If the world's schema lists allowed values, use ours when allowed, else the closest synonym."""
+    allowed = schema.get("enum") if isinstance(schema, dict) else None
+    if not allowed or value in allowed:
+        return value
+    for word in STATUS_WORDS.get(value, []):
+        if word in allowed:
+            return word
+    return value          # about 15 s in total, well inside the 120 s deadline
 SERVICE_TOOLS = ("helpdesk_get_ticket", "helpdesk_reply", "helpdesk_note", "helpdesk_set_ticket_status",
                  "helpdesk_customer_returns", "payments_get_order", "payments_find_orders",
                  "payments_refund_line", "payments_credit_line", "payments_label", "payments_exchange",
@@ -105,6 +121,8 @@ class RefundDesk:
             if dropped:
                 log.info("%s: not sending %s (not in its schema)", name, dropped)
             args = {k: v for k, v in args.items() if k in allowed}
+            if isinstance(allowed, dict) and "status" in args:
+                args["status"] = fit_enum(args["status"], allowed.get("status") or {})
         last = ""
         for attempt, delay in enumerate((0, *RETRY_DELAYS) if retry else (0,)):
             if delay:

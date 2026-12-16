@@ -80,7 +80,23 @@ class GitHubApp:
                 "X-GitHub-Api-Version": "2022-11-28"}
 
     def api(self, method: str, path: str, body: dict | None = None) -> dict:
-        r = httpx.request(method, f"{API}{path}", headers=self._headers(), json=body, timeout=30)
+        """One REST call. A network hiccup (16 Dec: 'SSL handshake timed out') or a GitHub 5xx is
+        tried 3 times, 15 s each; a 4xx is a real answer and is not retried."""
+        last = None
+        for attempt in range(3):
+            try:
+                r = httpx.request(method, f"{API}{path}", headers=self._headers(), json=body, timeout=15)
+            except Exception as exc:
+                last = exc
+                time.sleep(1 + attempt * 2)
+                continue
+            if r.status_code >= 500:
+                last = RuntimeError(f"GitHub {r.status_code}")
+                time.sleep(1 + attempt * 2)
+                continue
+            break
+        else:
+            raise RuntimeError(f"GitHub {method} {path} failed 3 times: {last}")
         if r.status_code >= 400:
             raise RuntimeError(f"GitHub {method} {path} -> {r.status_code}: {r.text[:300]}")
         return r.json() if r.content else {}

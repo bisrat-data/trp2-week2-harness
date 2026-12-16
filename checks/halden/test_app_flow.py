@@ -202,3 +202,16 @@ def test_world_without_notes_still_closes_ticket(tmp_path):
     desk = RefundDesk(world, names, policy=Policy(), data_dir=str(tmp_path))
     r = run(desk.handle("ticket.created", {"ticket_id": "t1", "order_id": "o1"}, "2026-12-14T15:00:00Z", "r1"))
     assert r["status"] == "handled" and world.money() == [("payments_refund_line", "L1", 17200)]
+
+
+def test_status_fits_the_worlds_allowed_values(tmp_path):
+    world = FakeWorld()
+    schema = {"helpdesk_get_ticket": {"ticket_id": {}}, "payments_get_order": {"order_id": {}},
+              "helpdesk_reply": {"text": {}, "ticket_id": {}, "idempotency_key": {}},
+              "payments_refund_line": {"amount": {}, "reason": {}, "line_id": {}, "order_id": {}, "idempotency_key": {}},
+              "payments_label": {"free": {}, "line_id": {}, "order_id": {}, "idempotency_key": {}},
+              "helpdesk_set_ticket_status": {"ticket_id": {}, "idempotency_key": {},
+                                             "status": {"type": "string", "enum": ["open", "pending", "closed"]}}}
+    desk = RefundDesk(world, schema, policy=Policy(), data_dir=str(tmp_path))
+    run(desk.handle("ticket.created", {"ticket_id": "t1", "order_id": "o1"}, "2026-12-14T15:00:00Z", "r1"))
+    assert [a["status"] for t, a in world.writes if t == "helpdesk_set_ticket_status"] == ["closed"]
