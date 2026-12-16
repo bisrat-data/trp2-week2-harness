@@ -121,6 +121,14 @@ async def build_new_product(order_id: str, order: dict, product_id: str, world: 
     async with open_world(world, order_id, "factory") as w:
         await w.save_tool_list()
         view = await w.call("view")
+        for wait in (2, 5, 10):  # the view can fail early in a run; try again before giving up
+            if "error" not in view:
+                break
+            log.warning("view failed (%s); retrying in %d s", json.dumps(view)[:300], wait)
+            await asyncio.sleep(wait)
+            view = await w.call("view")
+        factory.ledger(run_id, "view", order_id=order_id, ok="error" not in view,
+                       error=view.get("error") if "error" in view else None)
         with open(os.path.join(run_folder(order_id), "view.json"), "w") as f:
             json.dump(view, f, indent=2)
         people = find_people(view)

@@ -33,6 +33,7 @@ def ledger(run_id: str, stage: str, **fields) -> None:
     folder = os.path.join(WORKDIR, "ledger")
     os.makedirs(folder, exist_ok=True)
     entry = {"at": time.time(), "run_id": run_id, "stage": stage, **fields}
+    log.info("STAGE %s %s", stage, json.dumps(fields, default=str)[:400])
     with open(os.path.join(folder, f"{run_id or 'no-run'}.jsonl"), "a") as f:
         f.write(json.dumps(entry, default=str) + "\n")
 

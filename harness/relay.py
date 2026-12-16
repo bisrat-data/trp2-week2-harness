@@ -151,21 +151,36 @@ async def send_reply(session: ClientSession, message_id: str, reply: dict):
     raise RuntimeError(f"could not reply to {message_id}: {last}")
 
 
+def find_envelope(item: dict) -> dict:
+    """The world's webhook envelope {"type", "timestamp", "data"} may sit at the top of the letter or
+    inside one of its fields (args, delivery, body), possibly as JSON text. Take the first that has a type."""
+    candidates = [item]
+    for key in ("args", "delivery", "body", "payload", "webhook"):
+        value = item.get(key)
+        if isinstance(value, str):
+            try:
+                value = json.loads(value)
+            except ValueError:
+                continue
+        if isinstance(value, dict):
+            candidates += [value, value.get("body") if isinstance(value.get("body"), dict) else {}]
+    for c in candidates:
+        if isinstance(c, dict) and isinstance(c.get("type"), str) and "." in c["type"]:
+            return c
+    return {}
+
+
 async def webhook_to_app(item: dict, message_id: str) -> dict:
     from harness import live
-    event = item.get("delivery") or item.get("body") or item.get("args") or item
-    if isinstance(event, str):
-        try:
-            event = json.loads(event)
-        except ValueError:
-            event = {}
-    event_type = str(event.get("type") or event.get("kind") or event.get("event") or "")
+    event = find_envelope(item)
+    event_type = str(event.get("type", ""))
     product_id = live.newest_product()
-    if "approval.decided" not in event_type or not product_id:
+    if event_type != "approval.decided" or not product_id:
         return {"received": True, "note": f"logged only ({event_type or 'unknown type'})"}
-    data = event.get("data") or event.get("payload") or event
-    request_id = f"webhook-{event.get('event_id') or event.get('id') or message_id}"
-    return await live.serve(product_id, request_id, "approval.decided", str(event.get("virtual_now", "")), data)
+    data = event.get("data") or {}
+    event_id = data.get("event_id") or event.get("id") or item.get("webhook_id") or message_id
+    return await live.serve(product_id, f"webhook-{event_id}", "approval.decided",
+                            str(event.get("timestamp", "")), data)
 
 
 POLLERS = 4  # guide: max 4 concurrent polls
