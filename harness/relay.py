@@ -101,8 +101,9 @@ async def handle(session: ClientSession, item: dict) -> None:
     message_id = item.get("message_id") or item.get("id")
     kind = item.get("kind", "")
     log.info("PICKED message_id=%s kind=%s age=%s", message_id, kind, age_ms(item))
-    # Sign for the letter first (unsigned letters are offered again after 30 s).
-    await session.call_tool("endpoint_inbox_ack", {"message_id": message_id})
+    # Sign for the letter (unsigned letters are offered again after 30 s) WHILE we work on it, not
+    # before: on 16 Dec 12:50 one ack took 4.4 s and the health answer missed its 5 s deadline.
+    ack = asyncio.create_task(_ack(session, message_id))
     log.info("LETTER message_id=%s kind=%s keys=%s", message_id, kind, sorted(item.keys()))
     if message_id in _replies:
         reply = _replies[message_id]
@@ -127,8 +128,22 @@ async def handle(session: ClientSession, item: dict) -> None:
             log.exception("letter %s failed", message_id)
             reply = {"error": {"code": type(exc).__name__, "message": str(exc)[:500]}}
         _replies[message_id] = reply
+    started = time.monotonic()
     answer = await send_reply(session, message_id, reply)
-    log.info("REPLIED message_id=%s -> %s age=%s", message_id, as_dict(answer).get("status"), age_ms(item))
+    log.info("REPLIED message_id=%s -> %s age=%s (reply call %.0f ms)", message_id, as_dict(answer).get("status"),
+             age_ms(item), (time.monotonic() - started) * 1000)
+    await ack
+
+
+async def _ack(session: ClientSession, message_id: str) -> None:
+    started = time.monotonic()
+    try:
+        await asyncio.wait_for(session.call_tool("endpoint_inbox_ack", {"message_id": message_id}), timeout=CALL_TIMEOUT)
+    except Exception as exc:  # a late ack only means the letter may be offered again; our reply cache handles that
+        log.warning("ack %s failed: %s", message_id, type(exc).__name__)
+        return
+    ms = (time.monotonic() - started) * 1000
+    (log.warning if ms > 1500 else log.debug)("ack %s took %.0f ms", message_id, ms)
 
 
 # The connection can drop while a long letter (a delivery) is being worked on. The finished answer
@@ -143,7 +158,8 @@ async def send_reply(session: ClientSession, message_id: str, reply: dict):
     while asyncio.get_running_loop().time() < deadline:
         use = _current["session"] or session
         try:
-            return await use.call_tool("endpoint_reply", {"message_id": message_id, **reply})
+            return await asyncio.wait_for(use.call_tool("endpoint_reply", {"message_id": message_id, **reply}),
+                                          timeout=CALL_TIMEOUT)
         except Exception as exc:
             last = exc
             log.warning("reply %s failed (%s); retrying on the newest connection", message_id, type(exc).__name__)
@@ -186,10 +202,21 @@ async def webhook_to_app(item: dict, message_id: str) -> dict:
 POLLERS = 4  # guide: max 4 concurrent polls
 
 
+CALL_TIMEOUT = 20      # one poll asks Sim Hours to wait 1 s; 20 s without an answer means the line is dead
+STALE_SECONDS = 45     # no successful poll by ANY clerk for this long -> drop the connection and dial again
+_health = {"last_ok": time.monotonic(), "polls": 0}
+
+
 async def poll_forever(session: ClientSession, clerk: int) -> None:
+    """One clerk: ask for the next letter, hand it to a background worker, ask again at once.
+    A poll that hangs (a silently dead connection, for example after the laptop idled) raises after
+    CALL_TIMEOUT, which makes main() reconnect instead of waiting forever."""
     await asyncio.sleep(clerk * 0.3)  # stagger the clerks so their polls do not all line up
     while True:
-        got = as_dict(await session.call_tool("endpoint_inbox_next", {"wait_s": WAIT_SECONDS}))
+        got = as_dict(await asyncio.wait_for(
+            session.call_tool("endpoint_inbox_next", {"wait_s": WAIT_SECONDS}), timeout=CALL_TIMEOUT))
+        _health["last_ok"] = time.monotonic()
+        _health["polls"] += 1
         item = got.get("item")
         if not item:
             await asyncio.sleep(IDLE_PAUSE)
@@ -202,6 +229,20 @@ async def poll_forever(session: ClientSession, clerk: int) -> None:
 
 
 _tasks: set = set()  # keep running tasks referenced so Python does not drop them
+
+
+async def watchdog() -> None:
+    """Every 15 s: if no clerk has had an answer for STALE_SECONDS, raise so main() reconnects.
+    Every 5 minutes: one 'alive' line, so the log shows the relay was listening the whole time."""
+    last_report = time.monotonic()
+    while True:
+        await asyncio.sleep(15)
+        quiet = time.monotonic() - _health["last_ok"]
+        if quiet > STALE_SECONDS:
+            raise TimeoutError(f"no answer from the relay for {quiet:.0f} s")
+        if time.monotonic() - last_report >= 300:
+            log.info("ALIVE %d polls in the last 5 min, last answer %.1f s ago", _health["polls"], quiet)
+            _health["polls"], last_report = 0, time.monotonic()
 
 
 async def handle_safely(session: ClientSession, item: dict) -> None:
@@ -243,11 +284,12 @@ async def main() -> None:
                     async with ClientSession(read, write) as session:
                         await session.initialize()  # ONE session, reused for every letter
                         _current["session"] = session
+                        _health["last_ok"] = time.monotonic()
                         log.info("connected to relay %s", RELAY_URL)
                         # Several clerks collect post at once (the guide allows up to 4 polls), so a
                         # burst of letters is not served one slow round trip at a time. Contract check
                         # lesson: describe must answer within 5 s even when it is 5th in the queue.
-                        await asyncio.gather(*(poll_forever(session, n) for n in range(POLLERS)))
+                        await asyncio.gather(watchdog(), *(poll_forever(session, n) for n in range(POLLERS)))
         except Exception:
             _current["session"] = None
             log.exception("relay connection lost; reconnecting in 1 s (to see the raw answer: python -m harness.relay --check)")
