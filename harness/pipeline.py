@@ -35,7 +35,12 @@ def harness_commit() -> str:
 
 def find_people(view: dict) -> list[dict]:
     """The brief's people list. Field names from the contract guide: id, display_name, role,
-    suggested_questions. We also accept a few likely spellings."""
+    suggested_questions. We also accept a few likely spellings. Sim Hours wraps answers as
+    {"ok", "data": {"response": ...}} (seen 16 Dec), so look inside those too."""
+    for inner in ("data", "response"):
+        if isinstance(view, dict) and isinstance(view.get(inner), dict) and not any(
+                isinstance(view.get(k), list) for k in ("people", "personas", "persons")):
+            view = view[inner]
     for key in ("people", "personas", "persons"):
         if isinstance(view.get(key), list):
             return view[key]

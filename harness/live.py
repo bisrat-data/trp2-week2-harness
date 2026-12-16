@@ -27,7 +27,7 @@ from harness.world import open_world
 log = logging.getLogger("live")
 DEPLOY_ROOT = os.path.join(os.environ.get("SIMHOURS_WORKDIR", "runs"), "deploy")
 _loaded: dict[tuple[str, str], object] = {}   # (product, version) -> imported refund_desk package
-_tool_names: dict[str, list[str]] = {}         # product -> live tool names (asked once)
+_tool_names: dict[str, dict] = {}              # product -> {tool name: [argument names]} (asked once)
 RETRY_WAITS = (5, 10, 20, 30, 30, 60, 60, 120, 120, 300)   # about 12 minutes in total
 
 
@@ -142,7 +142,8 @@ async def run_on_version(product_id, version, world, request_id, kind, virtual_n
     order_id = store.order_for_product(product_id)
     async with open_world(world, order_id, "app") as w:
         if product_id not in _tool_names:
-            _tool_names[product_id] = [t.name for t in (await w.session.list_tools()).tools]
+            _tool_names[product_id] = {t.name: sorted(((t.input_schema or {}).get("properties") or {}).keys())
+                                       for t in (await w.session.list_tools()).tools}
         desk = app_module.RefundDesk(w.call, _tool_names[product_id],
                                      policy=mold_module.load_policy(mold_path), data_dir=data_dir)
         return await desk.handle(kind, payload, virtual_now, request_id)

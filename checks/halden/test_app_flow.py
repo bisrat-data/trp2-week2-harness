@@ -143,3 +143,45 @@ def test_retry_after_switch_stays_on_first_version(tmp_path, monkeypatch):
     live.switch("p", "1.1.0")                              # change goes live meanwhile
     assert live.pinned_version("p", "req-1") == "1.0.0"   # the retry stays on 1.0.0
     assert live.pinned_version("p", "req-2") == "1.1.0"   # new requests go to 1.1.0
+
+
+class WrappedWorld(FakeWorld):
+    """Answers wrapped the way the real Sim Hours does: {"ok", "data": {"status", "response"}, ...}."""
+
+    async def __call__(self, tool, args):
+        answer = await super().__call__(tool, args)
+        if "error" in answer:
+            return answer
+        return {"ok": True, "data": {"status": "ok", "replayed": False, "response": answer}, "error": None, "grade": None}
+
+
+def test_wrapped_answers_and_real_tool_names(tmp_path):
+    world = WrappedWorld()
+    names = {"helpdesk_get_ticket": ["ticket_id"], "payments_get_order": ["order_id"],
+             "helpdesk_customer_returns": ["customer", "days"], "payments_refund": ["amount", "reason", "line_id",
+             "order_id", "idempotency_key"], "payments_label": ["free", "line_id", "order_id", "idempotency_key"],
+             "helpdesk_note": ["text", "ticket_id", "idempotency_key"], "helpdesk_reply": ["text", "ticket_id",
+             "idempotency_key"], "helpdesk_set_status": ["status", "ticket_id", "idempotency_key"]}
+
+    async def renamed(tool, args):  # the world only knows its own names
+        assert tool in names, tool
+        back = {"payments_refund": "payments_refund_line", "helpdesk_set_status": "helpdesk_set_ticket_status"}
+        return await world(back.get(tool, tool), args)
+
+    desk = RefundDesk(renamed, names, policy=Policy(), data_dir=str(tmp_path))
+    r = run(desk.handle("ticket.created", {"ticket_id": "t1", "order_id": "o1"}, "2026-12-14T15:00:00Z", "r1"))
+    assert r["status"] == "handled" and world.money() == [("payments_refund_line", "L1", 17200)]
+
+
+def test_unknown_tool_goes_to_person_without_money(tmp_path):
+    world = FakeWorld()
+
+    async def no_orders(tool, args):
+        if tool == "payments_get_order":
+            return {"error": {"ok": False, "error": {"code": "unknown_tool", "message": "no such tool"}}}
+        return await world(tool, args)
+
+    desk = RefundDesk(no_orders, policy=Policy(), data_dir=str(tmp_path))
+    r = run(desk.handle("ticket.created", {"ticket_id": "t1", "order_id": "o1"}, "2026-12-14T15:00:00Z", "r1"))
+    assert "person" in r["summary"] and world.money() == []
+    assert [a["status"] for t, a in world.writes if t == "helpdesk_set_ticket_status"] == ["with_person"]

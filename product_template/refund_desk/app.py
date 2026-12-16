@@ -33,9 +33,24 @@ SERVICE_TOOLS = ("helpdesk_get_ticket", "helpdesk_reply", "helpdesk_note", "help
                  "helpdesk_customer_returns", "payments_get_order", "payments_find_orders",
                  "payments_refund_line", "payments_credit_line", "payments_label", "payments_exchange",
                  "payments_replacement", "teamchat_request_approval", "teamchat_post")
-# The brief's short names, in case the live tool list uses them instead.
+# Other names the same service has in other worlds. The real name is always taken from the world's
+# own tool list (tools/list); these are only the candidates we look for, in order.
 ALIASES = {"helpdesk_set_ticket_status": ["helpdesk_set_status"],
-           "payments_refund_line": ["payments_refund"], "payments_credit_line": ["payments_credit"]}
+           "payments_refund_line": ["payments_refund"],
+           "payments_credit_line": ["payments_credit", "payments_issue_credit"],
+           "payments_get_order": ["payments_get", "orders_get"],
+           "payments_find_orders": ["payments_search", "orders_search"],
+           "helpdesk_note": ["helpdesk_add_note", "helpdesk_internal_note"]}
+
+
+def unwrap(result):
+    """Sim Hours wraps every answer: {"ok", "data": {"status", "replayed", "response": {...}}, "error", "grade"}
+    (seen in the contract-check run, 16 Dec). Return the innermost useful part."""
+    if isinstance(result, dict) and "ok" in result and "data" in result:
+        result = result["data"]
+    if isinstance(result, dict) and isinstance(result.get("response"), (dict, list)):
+        result = result["response"]
+    return result
 
 
 class ServiceDown(Exception):
@@ -53,13 +68,16 @@ def _error_text(result: dict) -> str:
 
 
 class RefundDesk:
-    def __init__(self, call, tool_names: list[str] | None = None, policy: Policy | None = None,
-                 data_dir: str = "data"):
+    def __init__(self, call, tool_names=None, policy: Policy | None = None, data_dir: str = "data"):
+        """tool_names: the world's tool list, either names or {name: [argument names]} from tools/list."""
         self._call = call
         self.policy = policy or load_policy()
         self.data_dir = data_dir
         os.makedirs(data_dir, exist_ok=True)
-        self.names = self._resolve_names(tool_names or [])
+        tool_names = tool_names or []
+        self.schemas = tool_names if isinstance(tool_names, dict) else {}
+        self.names = self._resolve_names(list(tool_names))
+        self.missing = [ours for ours, real in self.names.items() if self.schemas and real not in self.schemas]
         self.pending_path = os.path.join(data_dir, "pending-approvals.json")
 
     # ------------------------------------------------------------------ plumbing
@@ -76,6 +94,12 @@ class RefundDesk:
     async def call(self, tool: str, args: dict, retry: bool = True) -> dict:
         """One service call. Retries temporary failures (503, timeout); raises Refused / ServiceDown."""
         name = self.names.get(tool, tool)
+        allowed = self.schemas.get(name)
+        if allowed:  # send only the arguments this world's tool declares (its JSON Schema)
+            dropped = sorted(set(args) - set(allowed))
+            if dropped:
+                log.info("%s: not sending %s (not in its schema)", name, dropped)
+            args = {k: v for k, v in args.items() if k in allowed}
         last = ""
         for attempt, delay in enumerate((0, *RETRY_DELAYS) if retry else (0,)):
             if delay:
@@ -86,8 +110,10 @@ class RefundDesk:
                 last = f"{type(exc).__name__}: {exc}"
                 continue
             err = _error_text(result)
+            if not err and isinstance(result, dict) and result.get("ok") is False:
+                err = json.dumps(result.get("error") or result)[:300].lower()
             if not err:
-                return result
+                return unwrap(result)
             last = err
             if any(word in err for word in ("503", "unavailable", "timeout", "temporar", "try again")):
                 continue
@@ -121,6 +147,20 @@ class RefundDesk:
             if kind == "approval.decided":
                 return await self.on_approval(payload)
             return {"status": "rejected", "summary": f"refund desk does not handle '{kind}'"}
+        except Refused as exc:
+            # A service said no in a way the rules did not foresee (unknown tool, bad argument ...).
+            # Safe default: no money moves, the ticket goes to a person with the reason in a note.
+            log.warning("refused while handling %s: %s", request_id, exc)
+            ticket_id = str(payload.get("ticket_id") or "")
+            if kind == "ticket.created" and ticket_id:
+                try:
+                    await self.call("helpdesk_note", {"ticket_id": ticket_id, "idempotency_key": f"{ticket_id}:note:refused",
+                                                      "text": f"Automatic handling stopped: {str(exc)[:300]}. No money moved."})
+                    await self.call("helpdesk_set_ticket_status", {"ticket_id": ticket_id, "status": "with_person",
+                                                                   "idempotency_key": f"{ticket_id}:status:with_person"})
+                except (Refused, ServiceDown) as again:
+                    log.warning("could not hand %s to a person: %s", ticket_id, again)
+            return {"status": "handled", "summary": f"passed to a person, no money moved ({str(exc)[:200]})"}
         except ServiceDown as exc:
             # The whole handle() is safe to repeat (every write has a fixed key). The harness owns
             # the connection, so it schedules the repeat (retry_later=True) on a fresh connection.
