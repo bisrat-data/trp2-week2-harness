@@ -174,7 +174,10 @@ def find_envelope(item, depth: int = 0) -> dict:
     """The world's webhook envelope {"type", "timestamp", "data"} may sit at the top of the letter or
     anywhere inside it, possibly as JSON text. Search the whole letter (breadth first) for the first
     dict whose "type" (or "event"/"event_type") looks like "approval.decided"."""
-    queue = [item]
+    # Real letter (run 3, 16 Dec): {"kind": "webhook", "type": "refund.settled", ...,
+    #   "body": {"data": {...}, "type": "refund.settled", "timestamp": ...}}
+    # The letter itself has a "type" but no "data", so prefer a match that carries "data".
+    queue, first = [item], {}
     while queue and depth < 400:
         depth += 1
         c = queue.pop(0)
@@ -187,11 +190,13 @@ def find_envelope(item, depth: int = 0) -> dict:
             for key in ("type", "event", "event_type"):
                 value = c.get(key)
                 if isinstance(value, str) and "." in value:
-                    return {**c, "type": value}
+                    if isinstance(c.get("data"), dict):
+                        return {**c, "type": value}
+                    first = first or {**c, "type": value}
             queue += list(c.values())
         elif isinstance(c, list):
             queue += c
-    return {}
+    return first
 
 
 async def webhook_to_app(item: dict, message_id: str) -> dict:
