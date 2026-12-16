@@ -52,6 +52,15 @@ def newest_product() -> str | None:
     return max(names, key=lambda n: os.path.getmtime(os.path.join(DEPLOY_ROOT, n, "LIVE")), default=None)
 
 
+def has_waiting_approvals(product_id: str) -> bool:
+    """True when the product's desk asked for an approval that is not carried out yet."""
+    try:
+        with open(os.path.join(product_dir(product_id), "data", "pending-approvals.json")) as f:
+            return any(not v.get("done") for v in json.load(f).values())
+    except (OSError, ValueError, AttributeError):
+        return False
+
+
 def deploy(product_id: str, version: str, source_dir: str) -> str:
     """Copy a gated build into versions/<version>/ (the new deck). Does NOT switch traffic."""
     target = os.path.join(product_dir(product_id), "versions", version)

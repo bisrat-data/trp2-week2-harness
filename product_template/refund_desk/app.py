@@ -50,7 +50,8 @@ def fit_enum(value, schema: dict):
 SERVICE_TOOLS = ("helpdesk_get_ticket", "helpdesk_reply", "helpdesk_note", "helpdesk_set_ticket_status",
                  "helpdesk_customer_returns", "payments_get_order", "payments_find_orders",
                  "payments_refund_line", "payments_credit_line", "payments_label", "payments_exchange",
-                 "payments_replacement", "teamchat_request_approval", "teamchat_post")
+                 "payments_replacement", "teamchat_request_approval", "teamchat_post",
+                 "teamchat_get_approval")
 # Other names the same service has in other worlds. The real name is always taken from the world's
 # own tool list (tools/list); these are only the candidates we look for, in order.
 ALIASES = {"helpdesk_set_ticket_status": ["helpdesk_set_status"],
@@ -178,6 +179,8 @@ class RefundDesk:
                 return await self.on_ticket(payload, virtual_now)
             if kind == "approval.decided":
                 return await self.on_approval(payload)
+            if kind == "approvals.sweep":
+                return await self.sweep_approvals()
             return {"status": "rejected", "summary": f"refund desk does not handle '{kind}'"}
         except Refused as exc:
             # A service said no in a way the rules did not foresee (unknown tool, bad argument ...).
@@ -330,6 +333,31 @@ class RefundDesk:
         return done
 
     # ------------------------------------------------------------------ approvals
+    async def sweep_approvals(self) -> dict:
+        """Ask team chat about every approval still waiting, and carry out the decided ones.
+
+        Halden run 2 (16 Dec): 5 approvals were requested, none was ever paid or closed, and our
+        relay never logged an approval.decided letter. So we no longer rely on the webhook alone:
+        the harness runs this sweep every 30 s. on_approval() marks each approval done, and every
+        money call has a fixed idempotency key, so a webhook AND a sweep for the same approval
+        still pay once."""
+        pending = {k: v for k, v in self._load_pending().items() if not v.get("done")}
+        results = []
+        for approval_id in pending:
+            try:
+                answer = await self.call("teamchat_get_approval", {"approval_id": approval_id})
+            except (Refused, ServiceDown) as exc:
+                results.append(f"{approval_id}: could not read ({str(exc)[:80]})")
+                continue
+            word = _decision_word(answer)
+            if word in ("approved", "rejected"):
+                out = await self.on_approval({"approval_id": approval_id, "decision": word,
+                                              "by": _pick(answer, "by", "decided_by") or "finance"})
+                results.append(f"{approval_id}: {out['summary']}")
+            else:
+                results.append(f"{approval_id}: still {word or 'waiting'}")
+        return {"status": "handled", "summary": "; ".join(results) or "no approvals waiting"}
+
     async def on_approval(self, payload: dict) -> dict:
         data = payload.get("data", payload)
         approval_id = str(data.get("approval_id") or "")
@@ -367,6 +395,22 @@ class RefundDesk:
 
 
 # ---------------------------------------------------------------------- small readers
+def _decision_word(answer) -> str:
+    """'approved' / 'rejected' / 'pending' from a teamchat_get_approval answer, whatever its shape."""
+    if not isinstance(answer, dict):
+        return ""
+    inner = answer.get("approval") if isinstance(answer.get("approval"), dict) else answer
+    for key in ("decision", "status", "state", "outcome"):
+        value = str(inner.get(key) or "").lower()
+        if value.startswith("approv"):
+            return "approved"
+        if value.startswith(("reject", "declin", "denied", "deny")):
+            return "rejected"
+        if value:
+            return value
+    return ""
+
+
 def _pick(d, *names):
     if not isinstance(d, dict):
         return None

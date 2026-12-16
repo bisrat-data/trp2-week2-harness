@@ -119,6 +119,9 @@ async def handle(session: ClientSession, item: dict) -> None:
                 # impossible: the app marks each approval done, and money calls carry fixed keys).
                 log.info("WEBHOOK (redacted): %s", json.dumps(redact(item))[:1500])
                 reply = {"output": await webhook_to_app(item, message_id)}
+            elif kind == "call" and find_call(item)[0] not in TOOLS and find_envelope(item):
+                log.info("WEBHOOK-AS-CALL (redacted): %s", json.dumps(redact(item))[:1500])
+                reply = {"output": await webhook_to_app(item, message_id)}
             else:  # "call"
                 name, args = find_call(item)
                 log.info("CALL tool=%s ids=%s", name,
@@ -167,22 +170,27 @@ async def send_reply(session: ClientSession, message_id: str, reply: dict):
     raise RuntimeError(f"could not reply to {message_id}: {last}")
 
 
-def find_envelope(item: dict) -> dict:
+def find_envelope(item, depth: int = 0) -> dict:
     """The world's webhook envelope {"type", "timestamp", "data"} may sit at the top of the letter or
-    inside one of its fields (args, delivery, body), possibly as JSON text. Take the first that has a type."""
-    candidates = [item]
-    for key in ("args", "delivery", "body", "payload", "webhook"):
-        value = item.get(key)
-        if isinstance(value, str):
+    anywhere inside it, possibly as JSON text. Search the whole letter (breadth first) for the first
+    dict whose "type" (or "event"/"event_type") looks like "approval.decided"."""
+    queue = [item]
+    while queue and depth < 400:
+        depth += 1
+        c = queue.pop(0)
+        if isinstance(c, str) and c[:1] in "{[":
             try:
-                value = json.loads(value)
+                c = json.loads(c)
             except ValueError:
                 continue
-        if isinstance(value, dict):
-            candidates += [value, value.get("body") if isinstance(value.get("body"), dict) else {}]
-    for c in candidates:
-        if isinstance(c, dict) and isinstance(c.get("type"), str) and "." in c["type"]:
-            return c
+        if isinstance(c, dict):
+            for key in ("type", "event", "event_type"):
+                value = c.get(key)
+                if isinstance(value, str) and "." in value:
+                    return {**c, "type": value}
+            queue += list(c.values())
+        elif isinstance(c, list):
+            queue += c
     return {}
 
 
@@ -191,15 +199,35 @@ async def webhook_to_app(item: dict, message_id: str) -> dict:
     event = find_envelope(item)
     event_type = str(event.get("type", ""))
     product_id = live.newest_product()
+    data = event.get("data") if isinstance(event.get("data"), dict) else event
+    if event_type != "approval.decided" and "approval_id" in data and "decision" in data:
+        event_type = "approval.decided"   # shape we did not expect, but clearly a decision
+    log.info("WEBHOOK type=%s product=%s data=%s", event_type or "?", product_id, json.dumps(redact(data))[:400])
     if event_type != "approval.decided" or not product_id:
         return {"received": True, "note": f"logged only ({event_type or 'unknown type'})"}
-    data = event.get("data") or {}
     event_id = data.get("event_id") or event.get("id") or item.get("webhook_id") or message_id
     return await live.serve(product_id, f"webhook-{event_id}", "approval.decided",
                             str(event.get("timestamp", "")), data)
 
 
 POLLERS = 4  # guide: max 4 concurrent polls
+SWEEP_SECONDS = 30
+
+
+async def approvals_sweeper() -> None:
+    """Every 30 s: if the live product is waiting on an approval, ask team chat for its decision.
+    Halden run 2: 5 approvals were requested and none was paid, because no approval.decided letter
+    ever reached the desk. This does not depend on the webhook arriving."""
+    from harness import live
+    while True:
+        await asyncio.sleep(SWEEP_SECONDS)
+        try:
+            product_id = live.newest_product()
+            if product_id and live.has_waiting_approvals(product_id):
+                answer = await live.serve(product_id, f"sweep-{int(time.time())}", "approvals.sweep", "", {})
+                log.info("SWEEP %s: %s", product_id, answer.get("summary", "")[:300])
+        except Exception:
+            log.exception("approvals sweep failed (will try again)")
 
 
 CALL_TIMEOUT = 20      # one poll asks Sim Hours to wait 1 s; 20 s without an answer means the line is dead
@@ -273,6 +301,11 @@ async def diagnose() -> None:
         print("body:", r.text[:800].replace(RELAY_KEY, "<key>"))
 
 
+async def run_all() -> None:
+    """The post-office loop and the approvals sweeper run side by side; the sweeper survives reconnects."""
+    await asyncio.gather(main(), approvals_sweeper())
+
+
 async def main() -> None:
     if not RELAY_KEY:
         raise SystemExit("SIMHOURS_RELAY_KEY is not set (use read -rsp, then export).")
@@ -301,4 +334,9 @@ if __name__ == "__main__":
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     logging.getLogger("httpx2").setLevel(logging.WARNING)  # hide one line per poll; keep our letter lines
-    asyncio.run(diagnose() if "--check" in sys.argv else main())
+    # Also keep the log in a file, so every run has its own evidence (run 2 had none).
+    os.makedirs("runs", exist_ok=True)
+    _file = logging.FileHandler(time.strftime("runs/relay-%Y-%m-%d-%H%M.log"))
+    _file.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s"))
+    logging.getLogger().addHandler(_file)
+    asyncio.run(diagnose() if "--check" in sys.argv else run_all())
