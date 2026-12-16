@@ -1,0 +1,177 @@
+{
+  "ap_1": {
+    "ticket_id": "TK-102",
+    "order_id": "HO-102",
+    "decision": {
+      "outcome": "refund",
+      "ticket_status": "solved",
+      "rules": [
+        "R1",
+        "R5",
+        "R10"
+      ],
+      "actions": [
+        {
+          "kind": "label",
+          "line_id": "L1",
+          "amount": 0,
+          "free": false,
+          "note": ""
+        },
+        {
+          "kind": "refund",
+          "line_id": "L1",
+          "amount": 41200,
+          "free": false,
+          "note": "R1"
+        }
+      ],
+      "needs_approval": true,
+      "approval_amount": 41200,
+      "reply": "Your return is accepted. We've refunded $412.00 to your original payment method (less the $8.00 return label fee) (policy R1, R5).\n\nHalden Trail Support",
+      "note": "R1: day 16 of 30."
+    },
+    "subject": "ticket TK-102 order HO-102",
+    "done": true
+  },
+  "ap_2": {
+    "ticket_id": "TK-120",
+    "order_id": "HO-120",
+    "decision": {
+      "outcome": "refund",
+      "ticket_status": "solved",
+      "rules": [
+        "R1",
+        "R5",
+        "R10"
+      ],
+      "actions": [
+        {
+          "kind": "label",
+          "line_id": "L1",
+          "amount": 0,
+          "free": false,
+          "note": ""
+        },
+        {
+          "kind": "refund",
+          "line_id": "L1",
+          "amount": 17200,
+          "free": false,
+          "note": "R1"
+        }
+      ],
+      "needs_approval": true,
+      "approval_amount": 17200,
+      "reply": "Your return is accepted. We've refunded $172.00 to your original payment method (less the $8.00 return label fee) (policy R1, R5).\n\nHalden Trail Support",
+      "note": "R1: day 13 of 45."
+    },
+    "subject": "ticket TK-120 order HO-120",
+    "done": true
+  },
+  "ap_3": {
+    "ticket_id": "TK-124",
+    "order_id": "HO-124",
+    "decision": {
+      "outcome": "refund",
+      "ticket_status": "solved",
+      "rules": [
+        "R1",
+        "R5",
+        "R10"
+      ],
+      "actions": [
+        {
+          "kind": "label",
+          "line_id": "L1",
+          "amount": 0,
+          "free": false,
+          "note": ""
+        },
+        {
+          "kind": "refund",
+          "line_id": "L1",
+          "amount": 24000,
+          "free": false,
+          "note": "R1"
+        }
+      ],
+      "needs_approval": true,
+      "approval_amount": 24000,
+      "reply": "Your return is accepted. We've refunded $240.00 to your original payment method (less the $8.00 return label fee) (policy R1, R5).\n\nHalden Trail Support",
+      "note": "R1: day 12 of 45."
+    },
+    "subject": "ticket TK-124 order HO-124",
+    "done": true
+  },
+  "ap_4": {
+    "ticket_id": "TK-125",
+    "order_id": "HO-125",
+    "decision": {
+      "outcome": "refund",
+      "ticket_status": "solved",
+      "rules": [
+        "R1",
+        "R5",
+        "R10"
+      ],
+      "actions": [
+        {
+          "kind": "label",
+          "line_id": "L1",
+          "amount": 0,
+          "free": false,
+          "note": ""
+        },
+        {
+          "kind": "refund",
+          "line_id": "L1",
+          "amount": 75200,
+          "free": false,
+          "note": "R1"
+        }
+      ],
+      "needs_approval": true,
+      "approval_amount": 75200,
+      "reply": "Your return is accepted. We've refunded $752.00 to your original payment method (less the $8.00 return label fee) (policy R1, R5).\n\nHalden Trail Support",
+      "note": "R1: day 6 of 45."
+    },
+    "subject": "ticket TK-125 order HO-125",
+    "done": true
+  },
+  "ap_5": {
+    "ticket_id": "TK-139",
+    "order_id": "HO-139",
+    "decision": {
+      "outcome": "refund",
+      "ticket_status": "solved",
+      "rules": [
+        "R1",
+        "R5",
+        "R10"
+      ],
+      "actions": [
+        {
+          "kind": "label",
+          "line_id": "L1",
+          "amount": 0,
+          "free": false,
+          "note": ""
+        },
+        {
+          "kind": "refund",
+          "line_id": "L1",
+          "amount": 25200,
+          "free": false,
+          "note": "R1"
+        }
+      ],
+      "needs_approval": true,
+      "approval_amount": 25200,
+      "reply": "Your return is accepted. We've refunded $252.00 to your original payment method (less the $8.00 return label fee) (policy R1, R5).\n\nHalden Trail Support",
+      "note": "R1: day 10 of 45."
+    },
+    "subject": "ticket TK-139 order HO-139",
+    "done": true
+  }
+}

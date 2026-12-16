@@ -1,0 +1,33 @@
+{
+  "repo_name": "halden-trail-refund-desk-01a27ec4",
+  "work": "/home/bisrat/trp2-week2-harness/runs/product-repos/halden-trail-refund-desk-01a27ec4",
+  "repo_ok": true,
+  "version": "1.1.0",
+  "who": [
+    "bisrat-delivery-harness-bot[bot]",
+    "369572167+bisrat-delivery-harness-bot[bot]@users.noreply.github.com"
+  ],
+  "run_id": "01a27ec4-555a-706e-9a27-fcf6dbd64c15",
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-16 12:14",
+      "run_id": "01a27ec4-555a-706e-9a27-fcf6dbd64c15",
+      "order_id": "halden-order-1@01a27ec4-555a-706e-9a27-fcf6dbd64c15",
+      "gate": "pass 30/30",
+      "note": "built by harness during run (issue #1)",
+      "commit": "b6817fddab69db2daa83ca7c3affe884f0dc6bb7"
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-12-16 12:18",
+      "run_id": "01a27ec4-555a-706e-9a27-fcf6dbd64c15",
+      "order_id": "halden-change-1",
+      "commit": "5ccc69526db8f1c2ef91a7a457c65ea8a5386eac",
+      "gate": "pass 30/30",
+      "note": "change order (issue #2): holiday_window_days, holiday_from, holiday_to, late_credit_bonus_pct, approval_limit_cents"
+    }
+  ],
+  "repo_url": "https://github.com/bisrat-trp2-products/halden-trail-refund-desk-01a27ec4",
+  "repo_problem": ""
+}

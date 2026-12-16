@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "verdict": "pass",
+  "passed": 25,
+  "failed": 0,
+  "seconds": 4.89,
+  "failing": [],
+  "summary_line": "25 passed in 2.11s",
+  "at": 1797406910.5787303
+}

@@ -1,0 +1,29 @@
+{
+  "repo_name": "contract-check-shop-refund-desk-01a27e7c",
+  "work": "/home/bisrat/trp2-week2-harness/runs/product-repos/contract-check-shop-refund-desk-01a27e7c",
+  "repo_ok": false,
+  "version": "1.1.0",
+  "who": null,
+  "run_id": "01a27e7c-8b00-7342-9aa2-dde286896b31",
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-16 10:54",
+      "run_id": "01a27e7c-8b00-7342-9aa2-dde286896b31",
+      "order_id": "check-order-1@01a27e7c-8b00-7342-9aa2-dde286896b31",
+      "gate": "pass 30/30",
+      "note": "built by harness during run (issue #0)"
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-12-16 10:54",
+      "run_id": "01a27e7c-8b00-7342-9aa2-dde286896b31",
+      "order_id": "check-change-1",
+      "commit": "9a8907a3ec1462718f16300674e482e2dc4ee801",
+      "gate": "pass 30/30",
+      "note": "change order (issue #pending): refund_notify_channel"
+    }
+  ],
+  "repo_url": "https://github.com/bisrat-data/trp2-week2-harness",
+  "repo_problem": "ConnectTimeout: _ssl.c:1063: The handshake operation timed out"
+}
