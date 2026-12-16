@@ -158,6 +158,21 @@ class RefundDesk:
         with open(os.path.join(self.data_dir, "decisions.jsonl"), "a") as f:
             f.write(json.dumps(entry, default=str) + "\n")
 
+    def _finished(self) -> dict:
+        try:
+            with open(os.path.join(self.data_dir, "finished-tickets.json")) as f:
+                return json.load(f)
+        except (OSError, ValueError):
+            return {}
+
+    def _mark_finished(self, ticket_id: str, answer: dict) -> None:
+        done = self._finished()
+        done.setdefault(ticket_id, {"status": answer.get("status", "handled"), "summary": answer.get("summary", "")})
+        path = os.path.join(self.data_dir, "finished-tickets.json")
+        with open(path + ".tmp", "w") as f:
+            json.dump(done, f, indent=2)
+        os.replace(path + ".tmp", path)
+
     def _load_pending(self) -> dict:
         try:
             with open(self.pending_path) as f:
@@ -176,7 +191,17 @@ class RefundDesk:
         """Answer one delivery: {"status": handled|deferred|rejected, "summary": ...}."""
         try:
             if kind == "ticket.created":
-                return await self.on_ticket(payload, virtual_now)
+                ticket_id = str(payload.get("ticket_id") or (payload.get("ticket") or {}).get("ticket_id") or "")
+                earlier = self._finished().get(ticket_id)
+                if ticket_id and earlier:
+                    # Halden run 3: the same tickets came again on day 2 (new request_id). We decided
+                    # again and wrote a second reply ("refunded $0.00"). A ticket is answered ONCE:
+                    # a re-delivery gets the first answer back and changes nothing.
+                    return {"status": earlier["status"], "summary": f"already answered: {earlier['summary']}"[:500]}
+                answer = await self.on_ticket(payload, virtual_now)
+                if ticket_id and not answer.get("retry_later"):
+                    self._mark_finished(ticket_id, answer)
+                return answer
             if kind == "approval.decided":
                 return await self.on_approval(payload)
             if kind == "approvals.sweep":
@@ -196,7 +221,10 @@ class RefundDesk:
                         await self.call(tool, args)
                     except (Refused, ServiceDown) as again:
                         log.warning("could not %s for %s: %s", tool, ticket_id, again)
-            return {"status": "handled", "summary": f"passed to a person, no money moved ({str(exc)[:200]})"}
+            answer = {"status": "handled", "summary": f"passed to a person, no money moved ({str(exc)[:200]})"}
+            if kind == "ticket.created" and ticket_id:
+                self._mark_finished(ticket_id, answer)
+            return answer
         except ServiceDown as exc:
             # The whole handle() is safe to repeat (every write has a fixed key). The harness owns
             # the connection, so it schedules the repeat (retry_later=True) on a fresh connection.

@@ -72,7 +72,7 @@
       "bug": "refund key not stable",
       "file": "app.py",
       "caught": true,
-      "first_failure": "FAILED checks/halden/test_app_flow.py::test_e1_ticket_handled_twice_refunds_once"
+      "first_failure": "FAILED checks/halden/test_app_flow.py::test_change_order_text_is_read - Modul..."
     }
   ]
 }

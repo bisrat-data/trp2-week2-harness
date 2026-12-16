@@ -81,3 +81,14 @@ def test_decision_word_shapes():
     assert _decision_word({"status": "approved"}) == "approved"
     assert _decision_word({"approval": {"decision": "Rejected"}}) == "rejected"
     assert _decision_word({"status": "pending"}) == "pending"
+
+
+def test_redelivered_ticket_is_answered_once(tmp_path):
+    """Halden run 3: TK-101 came again on day 2; the desk must not reply or move money a second time."""
+    world = World("approved")
+    desk = RefundDesk(world, policy=Policy(), data_dir=str(tmp_path))
+    first = run(desk.handle("ticket.created", {"ticket_id": "TK-102", "order_id": "HO-102"}, "2026-12-14T15:00:00Z", "r1"))
+    writes = len(world.writes)
+    again = run(desk.handle("ticket.created", {"ticket_id": "TK-102", "order_id": "HO-102"}, "2026-12-15T15:00:00Z", "r2"))
+    assert len(world.writes) == writes
+    assert again["status"] == first["status"] and "already answered" in again["summary"]
