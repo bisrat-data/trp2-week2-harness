@@ -40,7 +40,7 @@ def test_examples_for_this_version():
     if POLICY.version == "1.0.0":
         assert POLICY.approval_limit_cents == 25000 and POLICY.refund_window_days == 30
     assert e1.needs_approval == (POLICY.approval_limit_cents < 17200)
-    assert [a.amount for a in e1.actions if a.kind == "refund"] == ([] if e1.needs_approval else [17200])
+    assert [a.amount for a in e1.actions if a.kind == "refund"] == [17200]   # paid now, or after approval
     assert e1.approval_amount == (17200 if e1.needs_approval else 0)
     expected_e3 = "$167.20" if POLICY.late_credit_bonus_pct == 10 else "$152.00"
     assert expected_e3 in e3.reply
