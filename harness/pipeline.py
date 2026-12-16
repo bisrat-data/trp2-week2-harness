@@ -135,16 +135,26 @@ def load_meta(product_id: str) -> dict:
         return json.load(f)
 
 
-def open_repo(name: str, run_id: str, description: str):
-    """The product repo via the GitHub App. Returns None (and says why) if GitHub is unreachable,
-    so a GitHub problem cannot stop the shift: the release notes then say the repo push failed."""
-    try:
-        repo = factory.ProductRepo(GitHubApp(), name, run_id)
-        repo.create(description)
-        return repo, ""
-    except BaseException as exc:  # SystemExit when the App settings are missing
-        log.error("product repo unavailable: %s", exc)
-        return None, f"{type(exc).__name__}: {str(exc)[:200]}"
+def open_repo(name: str, run_id: str, description: str, patience_s: int = 300):
+    """The product repo via the GitHub App. A product repo made by the bot is REQUIRED for grading,
+    so during the build (which may take hours) we keep trying for up to patience_s seconds.
+    Returns None (and says why) only after that, or at once if the App settings are missing."""
+    deadline, last = time.time() + patience_s, ""
+    while True:
+        try:
+            repo = factory.ProductRepo(GitHubApp(), name, run_id)
+            repo.create(description)
+            return repo, ""
+        except SystemExit as exc:  # App settings missing: retrying will not help
+            log.error("product repo unavailable: %s", exc)
+            return None, f"SystemExit: {str(exc)[:200]}"
+        except Exception as exc:
+            last = f"{type(exc).__name__}: {str(exc)[:200]}"
+            if time.time() > deadline:
+                log.error("product repo unavailable after %d s: %s", patience_s, last)
+                return None, last
+            log.warning("product repo not ready (%s); trying again in 15 s", last)
+            time.sleep(15)
 
 
 async def build_new_product(order_id: str, order: dict, product_id: str, world: dict) -> None:
@@ -204,17 +214,19 @@ async def build_new_product(order_id: str, order: dict, product_id: str, world: 
                  "note": f"built by harness during run (issue #{issue})"}]
         sha, repo_url = harness_commit(), os.environ.get("HARNESS_REPO_URL", "https://github.com/bisrat-data/trp2-week2-harness")
         if repo:
+            # Commit locally first (no network), so the release can name a real product commit even
+            # if GitHub is slow; then push, and keep pushing in the background if it fails now.
+            sha = await asyncio.to_thread(repo.commit, f"Refund desk 1.0.0 (issue #{issue}; run {run_id}; order {order_id})")
+            repo_url = repo.url
+            rows[0]["commit"] = sha
+            with open(os.path.join(work, "RELEASES.md"), "w") as f:
+                f.write(factory.releases_text(rows))
+            await asyncio.to_thread(repo.commit, f"RELEASES.md: 1.0.0 is {sha[:7]} (closes #{issue}; run {run_id})")
             try:
-                sha = await asyncio.to_thread(repo.commit_and_push,
-                                              f"Refund desk 1.0.0 (issue #{issue}; run {run_id}; order {order_id})")
-                rows[0]["commit"] = sha
-                with open(os.path.join(work, "RELEASES.md"), "w") as f:
-                    f.write(factory.releases_text(rows))
-                await asyncio.to_thread(repo.commit_and_push,
-                                        f"RELEASES.md: 1.0.0 is {sha[:7]} (closes #{issue}; run {run_id})")
-                repo_url = repo.url
+                await asyncio.to_thread(repo.push)
             except Exception as exc:
-                repo_problem = f"push failed: {str(exc)[:200]}"
+                repo_problem = f"push delayed: {str(exc)[:200]}"
+                asyncio.get_running_loop().create_task(push_later(repo, run_id, order_id))
         factory.ledger(run_id, "commit", order_id=order_id, repo=repo_url, commit=sha, problem=repo_problem)
 
         # ---- deploy + switch, then report ----
@@ -233,6 +245,19 @@ async def build_new_product(order_id: str, order: dict, product_id: str, world: 
                        seconds_total=round(time.time() - t0, 1))
     store.update_order(order_id, state="live", stage="live", note=f"release 1.0.0 reported: {answer}"[:500],
                        release=release)
+
+
+async def push_later(repo, run_id: str, order_id: str, tries: int = 30) -> None:
+    """Keep pushing the product repo every minute (up to 30 min) until GitHub takes it."""
+    for _ in range(tries):
+        await asyncio.sleep(60)
+        try:
+            await asyncio.to_thread(repo.push, 1)
+            factory.ledger(run_id, "push-later", order_id=order_id, ok=True)
+            return
+        except Exception as exc:
+            log.warning("push later failed: %s", exc)
+    factory.ledger(run_id, "push-later", order_id=order_id, ok=False)
 
 
 def next_version(version: str) -> str:

@@ -38,6 +38,19 @@ ORG = os.environ.get("GITHUB_APP_ORG", "bisrat-trp2-products")
 PRIVATE_REPOS = os.environ.get("PRODUCT_REPOS_PRIVATE", "false").lower() == "true"
 
 
+def _retry(fn, what: str, tries: int = 4):
+    """GitHub from this laptop sometimes times out on the TLS handshake (16 Dec). Try again."""
+    last = None
+    for attempt in range(tries):
+        try:
+            return fn()
+        except Exception as exc:
+            last = exc
+            log.warning("%s failed (%s); try %d of %d", what, type(exc).__name__, attempt + 1, tries)
+            time.sleep(2 + attempt * 3)
+    raise RuntimeError(f"{what} failed {tries} times: {last}")
+
+
 def make_jwt(app_id: str, private_key_pem: str, now: float | None = None) -> str:
     """Step 1: a JWT signed with the App key. GitHub allows at most 10 minutes; we back-date 60 s
     in case the laptop clock is a little ahead."""
@@ -65,12 +78,18 @@ class GitHubApp:
         if self._token and time.time() < self._token_expires - 300:
             return self._token
         if not self.installation_id:
-            r = httpx.get(f"{API}/orgs/{self.org}/installation", headers=self._app_headers())
+            def find():
+                r = httpx.get(f"{API}/orgs/{self.org}/installation", headers=self._app_headers(), timeout=15)
+                r.raise_for_status()
+                return str(r.json()["id"])
+            self.installation_id = _retry(find, "find installation")
+
+        def fetch():
+            r = httpx.post(f"{API}/app/installations/{self.installation_id}/access_tokens",
+                           headers=self._app_headers(), timeout=15)
             r.raise_for_status()
-            self.installation_id = str(r.json()["id"])
-        r = httpx.post(f"{API}/app/installations/{self.installation_id}/access_tokens", headers=self._app_headers())
-        r.raise_for_status()
-        data = r.json()
+            return r.json()
+        data = _retry(fetch, "installation token")
         self._token = data["token"]
         self._token_expires = time.time() + 3600  # GitHub gives 1 hour
         return self._token
@@ -103,14 +122,16 @@ class GitHubApp:
 
     # ---------- what the harness does ----------
     def app_info(self) -> dict:
-        r = httpx.get(f"{API}/app", headers=self._app_headers())
-        r.raise_for_status()
-        return r.json()
+        def get():
+            r = httpx.get(f"{API}/app", headers=self._app_headers(), timeout=15)
+            r.raise_for_status()
+            return r.json()
+        return _retry(get, "app info")
 
     def bot_identity(self) -> tuple[str, str]:
         """Name and email that make commits show as the App's bot user."""
         slug = self.app_info()["slug"]
-        user = httpx.get(f"{API}/users/{slug}[bot]").json()
+        user = _retry(lambda: httpx.get(f"{API}/users/{slug}[bot]", timeout=15).json(), "bot user")
         return f"{slug}[bot]", f"{user['id']}+{slug}[bot]@users.noreply.github.com"
 
     def list_repos(self) -> list[str]:
