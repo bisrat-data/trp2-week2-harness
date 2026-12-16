@@ -1,0 +1,28 @@
+{
+  "repo_name": "contract-check-shop-refund-desk-01a27e5b",
+  "work": "/home/bisrat/trp2-week2-harness/runs/product-repos/contract-check-shop-refund-desk-01a27e5b",
+  "repo_ok": true,
+  "version": "1.1.0",
+  "run_id": "01a27e5b-071f-73d5-be59-ee1b10abd59d",
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-16 10:17",
+      "run_id": "01a27e5b-071f-73d5-be59-ee1b10abd59d",
+      "order_id": "check-order-1@01a27e5b-071f-73d5-be59-ee1b10abd59d",
+      "gate": "pass 29/29",
+      "note": "built by harness during run (issue #1)",
+      "commit": "a6c5eb71ca92f41fcb83ee461c3101ef82db8052"
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-12-16 10:18",
+      "run_id": "01a27e5b-071f-73d5-be59-ee1b10abd59d",
+      "order_id": "check-change-1@01a27e5b-071f-73d5-be59-ee1b10abd59d",
+      "gate": "pass 29/29",
+      "note": "change order (issue #0): refund_notify_channel"
+    }
+  ],
+  "repo_url": "https://github.com/bisrat-trp2-products/contract-check-shop-refund-desk-01a27e5b",
+  "repo_problem": ""
+}
