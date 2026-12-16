@@ -33,9 +33,12 @@ Run: ______  Date/time (EAT): ______
 - [ ] When the shift is over (no new deliveries; Sim Hours shows the shift finished), press **End run**
       in Sim Hours. A run is only closed and graded after it is ended.
 - [ ] Sim Hours > My runs: the run shows a time under "Ended" (not "in progress"). Screenshot it.
-- [ ] Which run is graded: NOT YET KNOWN. Tutors are "looking into" where to mark it (Eyoab's
-      question, #all-tenx-support, 15 Dec). Check that thread before run 2; until then assume
-      "the last closed run counts", so do not start a run 2 unless it should replace run 1.
+- [ ] Choose the graded run (tutor Maedot, Slack 16 Dec): Sim Hours > Play > Assigned to you >
+      Halden Trail > "Submit as final" on the run you want graded. If no run is marked, the LAST
+      CLOSED run counts. So: mark the best run; and never start a later run you would not want graded
+      unless you will mark an earlier one. Some students cannot see the button yet (tutors investigating):
+      if it is missing, screenshot that and ask in #all-tenx-support.
+- [ ] Endpoint runs do not appear on tenx (0 of 3 there is normal).
 - [ ] Keep the relay running ~10 minutes after the end: late approvals or retries may still arrive.
 
 ## After the run
