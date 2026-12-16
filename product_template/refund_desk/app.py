@@ -268,6 +268,9 @@ class RefundDesk:
         """Carry out money actions in order. Interlock: re-check each amount against the order."""
         lines = {ln.line_id: ln for ln in order.lines}
         done = []
+        # Money first, labels last: a label the world refuses must never stop a refund that is due
+        # (Halden run 1, 16 Dec: payments_label -> invalid_args sent every refund ticket to a person).
+        actions = [a for a in actions if a.kind != "label"] + [a for a in actions if a.kind == "label"]
         for a in actions:
             if a.kind in ("refund", "credit"):
                 limit = lines[a.line_id].remaining if a.line_id in lines else order.shipping_fee
@@ -289,9 +292,13 @@ class RefundDesk:
                                                          "reason": a.note, "idempotency_key": key("credit", a.line_id)})
                 done.append(f"credit {money(a.amount)} on {a.line_id}")
             elif a.kind == "label":
-                await self.call("payments_label", {"order_id": order.order_id, "line_id": a.line_id, "free": a.free,
-                                                   "idempotency_key": key("label", a.line_id)})
-                done.append(f"{'free' if a.free else 'charged'} label for {a.line_id}")
+                try:
+                    await self.call("payments_label", {"order_id": order.order_id, "line_id": a.line_id, "free": a.free,
+                                                       "idempotency_key": key("label", a.line_id)})
+                    done.append(f"{'free' if a.free else 'charged'} label for {a.line_id}")
+                except Refused as exc:
+                    log.warning("label refused for %s: %s", a.line_id, exc)
+                    done.append(f"label NOT created for {a.line_id} ({str(exc)[:120]})")
             elif a.kind == "replacement":
                 try:
                     await self.call("payments_replacement", {"order_id": order.order_id, "line_id": a.line_id,
