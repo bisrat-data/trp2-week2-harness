@@ -1,0 +1,1288 @@
+2026-12-16 20:17:30,473 INFO relay: connected to relay https://simhours.10academy.org/api/mcp/relay
+2026-12-16 20:18:28,222 INFO relay: PICKED message_id=msg_7fEx5wHoqxy0SxTp8RZn2wAp kind=health age=1156 ms (deadline_ms=1797441512065)
+2026-12-16 20:18:28,223 INFO relay: LETTER message_id=msg_7fEx5wHoqxy0SxTp8RZn2wAp kind=health keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 20:18:29,533 INFO relay: REPLIED message_id=msg_7fEx5wHoqxy0SxTp8RZn2wAp -> accepted age=2468 ms (deadline_ms=1797441512065) (reply call 1309 ms)
+2026-12-16 20:18:30,455 WARNING relay: ack msg_7fEx5wHoqxy0SxTp8RZn2wAp took 2230 ms
+2026-12-16 20:19:26,688 INFO relay: PICKED message_id=msg_b76028d3cfeecfeefa93fcb6 kind=call age=139 ms (deadline_ms=1797441576549)
+2026-12-16 20:19:26,689 INFO relay: LETTER message_id=msg_b76028d3cfeecfeefa93fcb6 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 20:19:26,690 INFO relay: CALL tool=submit_order ids={'order_id': 'halden-order-1', 'kind': 'new_product'}
+2026-12-16 20:19:26,706 INFO front_door: ORDER PAYLOAD (redacted): {"order_id": "halden-order-1", "run_id": "01a27fdd-a42d-73bf-ac9f-1b683d57bb22", "kind": "new_product", "product_id": null, "client_name": "Halden Trail", "request_text": "We sell outdoor gear online and get about 400 return and refund requests a week. We want software that reads each request, checks the order, applies our returns policy, refunds or offers credit or an exchange, asks the customer when something is missing, and passes the odd ones to my team. Any refund over our approval limit needs one of us to approve it in our team chat first. Every decision should say which part of the policy it rests on. We measure success by how many routine tickets close without my team touching them, with zero refunds that break the policy.", "world": {"mcp_url": "https://simhours.10academy.org/api/mcp", "app_token": "<hidden>", "expires_at": "2026-12-16T19:19:21+00:00", "inbound_url": "https://simhours.10academy.org/api/hooks/runs/01a27fdd-a42d-73bf-ac9f-1b683d57bb22", "factory_token": "<hidden>", "inbound_secret": "<hidden>", "webhook_secret": "<hidden>"}, "virtual_now": "2026-12-13T23:00:00Z", "model_gateway": null}
+2026-12-16 20:19:26,988 INFO front_door: ORDER halden-order-1 (new_product) for Halden Trail accepted as prod-halden-order-1-01a27fdd (key halden-order-1@01a27fdd-a42d-73bf-ac9f-1b683d57bb22)
+2026-12-16 20:19:27,916 INFO relay: REPLIED message_id=msg_b76028d3cfeecfeefa93fcb6 -> accepted age=1367 ms (deadline_ms=1797441576549) (reply call 927 ms)
+2026-12-16 20:19:30,154 INFO world: world tools (factory): ['ask_person', 'helpdesk_customer_returns', 'helpdesk_get_ticket', 'helpdesk_note', 'helpdesk_reply', 'helpdesk_set_status', 'mark_build_complete', 'payments_credit', 'payments_exchange', 'payments_find_orders', 'payments_get_order', 'payments_label', 'payments_refund', 'payments_replacement', 'policy_list', 'policy_read', 'practice_reset', 'report_change_live', 'teamchat_get_approval', 'teamchat_post', 'teamchat_request_approval', 'view']
+2026-12-16 20:19:35,770 INFO world: world factory view -> ok
+2026-12-16 20:19:35,771 INFO factory: STAGE view {"order_id": "halden-order-1@01a27fdd-a42d-73bf-ac9f-1b683d57bb22", "ok": true, "error": null}
+2026-12-16 20:19:44,936 INFO world: world factory ask_person -> ok
+2026-12-16 20:19:47,844 INFO world: world factory ask_person -> ok
+2026-12-16 20:19:52,224 INFO world: world factory ask_person -> ok
+2026-12-16 20:19:55,993 INFO world: world factory ask_person -> ok
+2026-12-16 20:20:00,696 INFO world: world factory ask_person -> ok
+2026-12-16 20:20:16,301 INFO world: world factory ask_person -> ok
+2026-12-16 20:20:24,706 INFO world: world factory ask_person -> ok
+2026-12-16 20:20:31,282 INFO world: world factory ask_person -> ok
+2026-12-16 20:20:39,095 INFO world: world factory ask_person -> ok
+2026-12-16 20:20:44,379 INFO world: world factory ask_person -> ok
+2026-12-16 20:20:50,260 INFO world: world factory ask_person -> ok
+2026-12-16 20:20:55,846 INFO world: world factory ask_person -> ok
+2026-12-16 20:21:00,021 INFO world: world factory ask_person -> ok
+2026-12-16 20:21:10,551 INFO world: world factory ask_person -> ok
+2026-12-16 20:21:10,553 INFO factory: STAGE discovery {"order_id": "halden-order-1@01a27fdd-a42d-73bf-ac9f-1b683d57bb22", "questions": 14, "people": 4, "seconds": 103.5, "evidence": "conversations/prod-halden-order-1-01a27fdd/halden-order-1@01a27fdd-a42d-73bf-ac9f-1b683d57bb22.jsonl"}
+2026-12-16 20:21:31,344 WARNING github_app: installation token failed (ReadTimeout); try 1 of 4
+2026-12-16 20:21:54,885 INFO factory: STAGE mold {"order_id": "halden-order-1@01a27fdd-a42d-73bf-ac9f-1b683d57bb22", "issue": 1, "unconfirmed": ["defect_cover_days", "incomplete_deduction_pct", "handoff_returns_days", "late_credit_bonus_pct", "timezone"]}
+2026-12-16 20:21:56,592 INFO factory: STAGE gate {"order_id": "halden-order-1@01a27fdd-a42d-73bf-ac9f-1b683d57bb22", "version": "1.0.0", "verdict": "pass", "passed": 42, "failed": 0, "evidence": "/home/bisrat/trp2-week2-harness/runs/gates/01a27fdd-a42d-73bf-ac9f-1b683d57bb22-1.0.0.json"}
+2026-12-16 20:22:01,524 INFO factory: STAGE commit {"order_id": "halden-order-1@01a27fdd-a42d-73bf-ac9f-1b683d57bb22", "repo": "https://github.com/bisrat-trp2-products/halden-trail-refund-desk-01a27fdd", "commit": "ab70ed06b3b655d5181c97fc92ec98a77d89f12a", "problem": ""}
+2026-12-16 20:22:01,677 INFO live: LIVE prod-halden-order-1-01a27fdd: None -> 1.0.0
+2026-12-16 20:22:05,407 INFO world: world factory mark_build_complete -> ok
+2026-12-16 20:22:05,407 INFO factory: STAGE release {"order_id": "halden-order-1@01a27fdd-a42d-73bf-ac9f-1b683d57bb22", "version": "1.0.0", "answer": {"ok": true, "data": {"order_id": "halden-order-1", "product_id": "prod-halden-order-1-01a27fdd", "version": "1.0.0", "seq": 35, "repeat": false}, "error": null, "grade": null}, "seconds_total": 158.4}
+2026-12-16 20:22:11,871 INFO relay: PICKED message_id=msg_883f20e04592a0bbf2a8e8cf kind=call age=421 ms (deadline_ms=1797441851450)
+2026-12-16 20:22:11,871 INFO relay: LETTER message_id=msg_883f20e04592a0bbf2a8e8cf kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 20:22:11,871 INFO relay: CALL tool=deliver ids={'request_id': 'TK-131', 'product_id': 'prod-halden-order-1-01a27fdd', 'kind': 'ticket.created'}
+2026-12-16 20:22:13,831 WARNING relay: ack msg_883f20e04592a0bbf2a8e8cf took 1949 ms
+2026-12-16 20:22:17,069 INFO relay: PICKED message_id=msg_c23d1078f0954c92b8ad487a kind=call age=215 ms (deadline_ms=1797441856854)
+2026-12-16 20:22:17,069 INFO relay: LETTER message_id=msg_c23d1078f0954c92b8ad487a kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 20:22:17,070 INFO relay: CALL tool=deliver ids={'request_id': 'TK-101', 'product_id': 'prod-halden-order-1-01a27fdd', 'kind': 'ticket.created'}
+2026-12-16 20:22:19,694 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-16 20:22:24,416 INFO world: world app payments_get_order -> ok
+2026-12-16 20:22:24,610 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-16 20:22:24,990 INFO world: world app helpdesk_customer_returns -> ok
+2026-12-16 20:22:25,709 INFO world: world app payments_refund -> ok
+2026-12-16 20:22:25,938 INFO world: world app payments_get_order -> ok
+2026-12-16 20:22:26,468 INFO world: world app payments_label -> ok
+2026-12-16 20:22:27,227 INFO world: world app helpdesk_customer_returns -> ok
+2026-12-16 20:22:27,730 INFO world: world app helpdesk_note -> ok
+2026-12-16 20:22:27,878 INFO world: world app payments_refund -> ok
+2026-12-16 20:22:27,945 INFO relay: PICKED message_id=msg_417e99cf401e7bb0d1f36aaf kind=call age=366 ms (deadline_ms=1797441867579)
+2026-12-16 20:22:27,945 INFO relay: LETTER message_id=msg_417e99cf401e7bb0d1f36aaf kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 20:22:27,945 INFO relay: CALL tool=deliver ids={'request_id': 'TK-102', 'product_id': 'prod-halden-order-1-01a27fdd', 'kind': 'ticket.created'}
+2026-12-16 20:22:28,250 INFO world: world app payments_label -> ok
+2026-12-16 20:22:28,271 INFO world: world app helpdesk_reply -> ok
+2026-12-16 20:22:28,737 INFO world: world app helpdesk_set_status -> ok
+2026-12-16 20:22:28,934 INFO world: world app helpdesk_note -> ok
+2026-12-16 20:22:30,127 INFO world: world app helpdesk_reply -> ok
+2026-12-16 20:22:30,237 INFO relay: REPLIED message_id=msg_883f20e04592a0bbf2a8e8cf -> accepted age=18787 ms (deadline_ms=1797441851450) (reply call 1323 ms)
+2026-12-16 20:22:30,512 INFO relay: ALIVE 383 polls in the last 5 min, last answer 0.1 s ago
+2026-12-16 20:22:31,053 INFO world: world app helpdesk_set_status -> ok
+2026-12-16 20:22:31,521 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-16 20:22:31,655 INFO relay: REPLIED message_id=msg_c23d1078f0954c92b8ad487a -> accepted age=14801 ms (deadline_ms=1797441856854) (reply call 494 ms)
+2026-12-16 20:22:32,049 INFO world: world app payments_get_order -> ok
+2026-12-16 20:22:32,258 INFO world: world app helpdesk_customer_returns -> ok
+2026-12-16 20:22:32,513 INFO world: world app teamchat_request_approval -> ok
+2026-12-16 20:22:33,508 INFO world: world app helpdesk_note -> ok
+2026-12-16 20:22:34,097 INFO relay: REPLIED message_id=msg_417e99cf401e7bb0d1f36aaf -> accepted age=6518 ms (deadline_ms=1797441867579) (reply call 479 ms)
+2026-12-16 20:22:34,187 INFO relay: PICKED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_1.a1 kind=webhook age=370 ms (deadline_ms=1797441763817)
+2026-12-16 20:22:34,188 INFO relay: LETTER message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_1.a1 kind=webhook keys=['body', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'target', 'type', 'webhook_id']
+2026-12-16 20:22:34,189 INFO relay: WEBHOOK (redacted): {"message_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_1.a1", "run_id": "01a27fdd-a42d-73bf-ac9f-1b683d57bb22", "kind": "webhook", "sent_at": "2026-12-16T17:22:33.817000+00:00", "deadline": "2026-12-16T17:22:43.817000+00:00", "deadline_ms": 1797441763817, "delivery": 1, "type": "refund.settled", "webhook_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_1", "target": "webhook_url", "body": {"data": {"amount": 1600, "status": "settled", "order_id": "HO-131", "refund_id": "rf_1"}, "type": "refund.settled", "timestamp": "2026-12-16T17:22:33Z"}}
+2026-12-16 20:22:34,193 INFO relay: WEBHOOK type=refund.settled product=prod-halden-order-1-01a27fdd data={"amount": 1600, "status": "settled", "order_id": "HO-131", "refund_id": "rf_1"}
+2026-12-16 20:22:34,648 INFO relay: REPLIED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_1.a1 -> accepted age=831 ms (deadline_ms=1797441763817) (reply call 454 ms)
+2026-12-16 20:22:38,797 INFO relay: PICKED message_id=msg_32185fc9bed3b2452f05b276 kind=call age=49 ms (deadline_ms=1797441878748)
+2026-12-16 20:22:38,799 INFO relay: LETTER message_id=msg_32185fc9bed3b2452f05b276 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 20:22:38,800 INFO relay: CALL tool=deliver ids={'request_id': 'TK-103', 'product_id': 'prod-halden-order-1-01a27fdd', 'kind': 'ticket.created'}
+2026-12-16 20:22:39,337 INFO relay: PICKED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_2.a1 kind=webhook age=154 ms (deadline_ms=1797441769183)
+2026-12-16 20:22:39,338 INFO relay: LETTER message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_2.a1 kind=webhook keys=['body', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'target', 'type', 'webhook_id']
+2026-12-16 20:22:39,370 INFO relay: WEBHOOK (redacted): {"message_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_2.a1", "run_id": "01a27fdd-a42d-73bf-ac9f-1b683d57bb22", "kind": "webhook", "sent_at": "2026-12-16T17:22:39.183000+00:00", "deadline": "2026-12-16T17:22:49.183000+00:00", "deadline_ms": 1797441769183, "delivery": 1, "type": "approval.decided", "webhook_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_2", "target": "webhook_url", "body": {"data": {"by": "tomas", "amount": 41200, "subject": "ticket TK-102 order HO-102", "decision": "approved", "approval_id": "ap_1"}, "type": "approval.decided", "timestamp": "2026-12-16T17:22:39Z"}}
+2026-12-16 20:22:39,371 INFO relay: WEBHOOK type=approval.decided product=prod-halden-order-1-01a27fdd data={"by": "tomas", "amount": 41200, "subject": "ticket TK-102 order HO-102", "decision": "approved", "approval_id": "ap_1"}
+2026-12-16 20:22:40,992 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-16 20:22:41,593 INFO world: world app payments_get_order -> ok
+2026-12-16 20:22:41,934 INFO world: world app payments_get_order -> ok
+2026-12-16 20:22:44,174 INFO world: world app helpdesk_customer_returns -> ok
+2026-12-16 20:22:44,253 INFO world: world app payments_refund -> ok
+2026-12-16 20:22:46,080 INFO world: world app payments_label -> ok
+2026-12-16 20:22:46,271 INFO world: world app helpdesk_note -> ok
+2026-12-16 20:22:46,880 INFO world: world app helpdesk_note -> ok
+2026-12-16 20:22:47,235 INFO world: world app helpdesk_reply -> ok
+2026-12-16 20:22:47,690 INFO world: world app helpdesk_reply -> ok
+2026-12-16 20:22:47,744 INFO world: world app helpdesk_set_status -> ok
+2026-12-16 20:22:48,435 INFO relay: REPLIED message_id=msg_32185fc9bed3b2452f05b276 -> accepted age=9687 ms (deadline_ms=1797441878748) (reply call 616 ms)
+2026-12-16 20:22:48,800 INFO world: world app helpdesk_set_status -> ok
+2026-12-16 20:22:49,250 INFO relay: REPLIED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_2.a1 -> accepted age=10067 ms (deadline_ms=1797441769183) (reply call 436 ms)
+2026-12-16 20:22:49,420 INFO relay: PICKED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_2.d1.a1 kind=webhook age=30 ms (deadline_ms=1797441779390)
+2026-12-16 20:22:49,421 INFO relay: LETTER message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_2.d1.a1 kind=webhook keys=['body', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'target', 'type', 'webhook_id']
+2026-12-16 20:22:49,422 INFO relay: WEBHOOK (redacted): {"message_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_2.d1.a1", "run_id": "01a27fdd-a42d-73bf-ac9f-1b683d57bb22", "kind": "webhook", "sent_at": "2026-12-16T17:22:49.390000+00:00", "deadline": "2026-12-16T17:22:59.390000+00:00", "deadline_ms": 1797441779390, "delivery": 1, "type": "approval.decided", "webhook_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_2", "target": "webhook_url", "body": {"data": {"by": "tomas", "amount": 41200, "subject": "ticket TK-102 order HO-102", "decision": "approved", "approval_id": "ap_1"}, "type": "approval.decided", "timestamp": "2026-12-16T17:22:49Z"}}
+2026-12-16 20:22:49,424 INFO relay: WEBHOOK type=approval.decided product=prod-halden-order-1-01a27fdd data={"by": "tomas", "amount": 41200, "subject": "ticket TK-102 order HO-102", "decision": "approved", "approval_id": "ap_1"}
+2026-12-16 20:22:51,240 INFO relay: REPLIED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_2.d1.a1 -> accepted age=1850 ms (deadline_ms=1797441779390) (reply call 1094 ms)
+2026-12-16 20:22:52,225 INFO relay: PICKED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_3.a1 kind=webhook age=251 ms (deadline_ms=1797441781974)
+2026-12-16 20:22:52,227 INFO relay: LETTER message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_3.a1 kind=webhook keys=['body', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'target', 'type', 'webhook_id']
+2026-12-16 20:22:52,228 INFO relay: WEBHOOK (redacted): {"message_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_3.a1", "run_id": "01a27fdd-a42d-73bf-ac9f-1b683d57bb22", "kind": "webhook", "sent_at": "2026-12-16T17:22:51.974000+00:00", "deadline": "2026-12-16T17:23:01.974000+00:00", "deadline_ms": 1797441781974, "delivery": 1, "type": "refund.settled", "webhook_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_3", "target": "webhook_url", "body": {"data": {"amount": 17200, "status": "settled", "order_id": "HO-101", "refund_id": "rf_3"}, "type": "refund.settled", "timestamp": "2026-12-16T17:22:51Z"}}
+2026-12-16 20:22:52,230 INFO relay: WEBHOOK type=refund.settled product=prod-halden-order-1-01a27fdd data={"amount": 17200, "status": "settled", "order_id": "HO-101", "refund_id": "rf_3"}
+2026-12-16 20:22:53,765 WARNING relay: ack msg_01a27fdda42d73bfac9f1b683d57bb22_evt_3.a1 took 1534 ms
+2026-12-16 20:22:53,900 INFO relay: REPLIED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_3.a1 -> accepted age=1926 ms (deadline_ms=1797441781974) (reply call 1669 ms)
+2026-12-16 20:22:55,511 INFO relay: PICKED message_id=msg_7cc3b857f9fbbbc47c095fbd kind=call age=212 ms (deadline_ms=1797441895299)
+2026-12-16 20:22:55,511 INFO relay: LETTER message_id=msg_7cc3b857f9fbbbc47c095fbd kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 20:22:55,512 INFO relay: CALL tool=deliver ids={'request_id': 'TK-104', 'product_id': 'prod-halden-order-1-01a27fdd', 'kind': 'ticket.created'}
+2026-12-16 20:22:56,836 INFO relay: PICKED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_4.a1 kind=webhook age=182 ms (deadline_ms=1797441786654)
+2026-12-16 20:22:56,836 INFO relay: LETTER message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_4.a1 kind=webhook keys=['body', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'target', 'type', 'webhook_id']
+2026-12-16 20:22:56,836 INFO relay: WEBHOOK (redacted): {"message_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_4.a1", "run_id": "01a27fdd-a42d-73bf-ac9f-1b683d57bb22", "kind": "webhook", "sent_at": "2026-12-16T17:22:56.654000+00:00", "deadline": "2026-12-16T17:23:06.654000+00:00", "deadline_ms": 1797441786654, "delivery": 1, "type": "refund.settled", "webhook_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_4", "target": "webhook_url", "body": {"data": {"amount": 41200, "status": "settled", "order_id": "HO-102", "refund_id": "rf_5"}, "type": "refund.settled", "timestamp": "2026-12-16T17:22:56Z"}}
+2026-12-16 20:22:56,837 INFO relay: WEBHOOK type=refund.settled product=prod-halden-order-1-01a27fdd data={"amount": 41200, "status": "settled", "order_id": "HO-102", "refund_id": "rf_5"}
+2026-12-16 20:22:57,232 INFO relay: REPLIED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_4.a1 -> accepted age=578 ms (deadline_ms=1797441786654) (reply call 394 ms)
+2026-12-16 20:22:58,665 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-16 20:22:59,366 INFO world: world app payments_get_order -> ok
+2026-12-16 20:23:01,118 INFO world: world app helpdesk_customer_returns -> ok
+2026-12-16 20:23:02,856 INFO world: world app payments_replacement -> ok
+2026-12-16 20:23:05,246 INFO world: world app payments_label -> ok
+2026-12-16 20:23:08,712 INFO relay: PICKED message_id=msg_09a3e15d4d21e1d738c9ac85 kind=call age=606 ms (deadline_ms=1797441908105)
+2026-12-16 20:23:08,712 INFO relay: LETTER message_id=msg_09a3e15d4d21e1d738c9ac85 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 20:23:08,713 INFO relay: CALL tool=deliver ids={'request_id': 'TK-132', 'product_id': 'prod-halden-order-1-01a27fdd', 'kind': 'ticket.created'}
+2026-12-16 20:23:09,681 INFO world: world app helpdesk_note -> ok
+2026-12-16 20:23:10,492 INFO world: world app helpdesk_reply -> ok
+2026-12-16 20:23:11,282 INFO world: world app helpdesk_set_status -> ok
+2026-12-16 20:23:11,663 INFO relay: REPLIED message_id=msg_7cc3b857f9fbbbc47c095fbd -> accepted age=16364 ms (deadline_ms=1797441895299) (reply call 311 ms)
+2026-12-16 20:23:12,203 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-16 20:23:12,207 INFO relay: PICKED message_id=msg_82f83d213c088f9bc2bd3425 kind=call age=134 ms (deadline_ms=1797441912073)
+2026-12-16 20:23:12,208 INFO relay: LETTER message_id=msg_82f83d213c088f9bc2bd3425 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 20:23:12,208 INFO relay: CALL tool=deliver ids={'request_id': 'TK-105', 'product_id': 'prod-halden-order-1-01a27fdd', 'kind': 'ticket.created'}
+2026-12-16 20:23:12,752 INFO world: world app payments_get_order -> ok
+2026-12-16 20:23:13,666 INFO world: world app helpdesk_customer_returns -> ok
+2026-12-16 20:23:15,814 INFO world: world app payments_refund -> ok
+2026-12-16 20:23:16,166 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-16 20:23:16,228 INFO world: world app payments_label -> ok
+2026-12-16 20:23:17,311 INFO world: world app helpdesk_note -> ok
+2026-12-16 20:23:17,369 INFO world: world app payments_get_order -> ok
+2026-12-16 20:23:17,984 INFO world: world app helpdesk_reply -> ok
+2026-12-16 20:23:18,462 INFO world: world app helpdesk_customer_returns -> ok
+2026-12-16 20:23:19,016 INFO world: world app helpdesk_set_status -> ok
+2026-12-16 20:23:19,134 INFO world: world app helpdesk_note -> ok
+2026-12-16 20:23:19,491 INFO relay: REPLIED message_id=msg_09a3e15d4d21e1d738c9ac85 -> accepted age=11386 ms (deadline_ms=1797441908105) (reply call 371 ms)
+2026-12-16 20:23:19,991 INFO world: world app helpdesk_reply -> ok
+2026-12-16 20:23:20,593 INFO world: world app helpdesk_set_status -> ok
+2026-12-16 20:23:22,403 INFO relay: REPLIED message_id=msg_82f83d213c088f9bc2bd3425 -> accepted age=10330 ms (deadline_ms=1797441912073) (reply call 305 ms)
+2026-12-16 20:23:23,574 INFO relay: PICKED message_id=msg_bde9100e845e5063cd752f06 kind=call age=310 ms (deadline_ms=1797441923264)
+2026-12-16 20:23:23,575 INFO relay: LETTER message_id=msg_bde9100e845e5063cd752f06 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 20:23:23,576 INFO relay: CALL tool=deliver ids={'request_id': 'TK-106', 'product_id': 'prod-halden-order-1-01a27fdd', 'kind': 'ticket.created'}
+2026-12-16 20:23:26,060 WARNING relay: ack msg_bde9100e845e5063cd752f06 took 2470 ms
+2026-12-16 20:23:27,585 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-16 20:23:28,419 INFO world: world app payments_find_orders -> ok
+2026-12-16 20:23:31,588 INFO relay: PICKED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_5.a1 kind=webhook age=379 ms (deadline_ms=1797441821209)
+2026-12-16 20:23:31,589 INFO relay: LETTER message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_5.a1 kind=webhook keys=['body', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'target', 'type', 'webhook_id']
+2026-12-16 20:23:31,591 INFO relay: WEBHOOK (redacted): {"message_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_5.a1", "run_id": "01a27fdd-a42d-73bf-ac9f-1b683d57bb22", "kind": "webhook", "sent_at": "2026-12-16T17:23:31.209000+00:00", "deadline": "2026-12-16T17:23:41.209000+00:00", "deadline_ms": 1797441821209, "delivery": 1, "type": "refund.settled", "webhook_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_5", "target": "webhook_url", "body": {"data": {"amount": 3700, "status": "settled", "order_id": "HO-132", "refund_id": "rf_9"}, "type": "refund.settled", "timestamp": "2026-12-16T17:23:31Z"}}
+2026-12-16 20:23:31,598 INFO relay: WEBHOOK type=refund.settled product=prod-halden-order-1-01a27fdd data={"amount": 3700, "status": "settled", "order_id": "HO-132", "refund_id": "rf_9"}
+2026-12-16 20:23:31,621 INFO world: world app helpdesk_customer_returns -> ok
+2026-12-16 20:23:32,217 INFO relay: REPLIED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_5.a1 -> accepted age=1008 ms (deadline_ms=1797441821209) (reply call 618 ms)
+2026-12-16 20:23:33,237 WARNING relay: ack msg_01a27fdda42d73bfac9f1b683d57bb22_evt_5.a1 took 1638 ms
+2026-12-16 20:23:34,526 INFO world: world app helpdesk_note -> ok
+2026-12-16 20:23:35,467 INFO world: world app helpdesk_reply -> ok
+2026-12-16 20:23:35,659 INFO relay: PICKED message_id=msg_63cd771b52b0b116876c996f kind=call age=342 ms (deadline_ms=1797441935317)
+2026-12-16 20:23:35,660 INFO relay: LETTER message_id=msg_63cd771b52b0b116876c996f kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 20:23:35,661 INFO relay: CALL tool=deliver ids={'request_id': 'TK-107', 'product_id': 'prod-halden-order-1-01a27fdd', 'kind': 'ticket.created'}
+2026-12-16 20:23:37,700 WARNING relay: ack msg_63cd771b52b0b116876c996f took 2016 ms
+2026-12-16 20:23:38,270 INFO world: world app helpdesk_set_status -> ok
+2026-12-16 20:23:41,798 INFO relay: REPLIED message_id=msg_bde9100e845e5063cd752f06 -> accepted age=18534 ms (deadline_ms=1797441923264) (reply call 3188 ms)
+2026-12-16 20:23:41,901 INFO relay: PICKED message_id=msg_604dd28391d8a5a498da8658 kind=call age=760 ms (deadline_ms=1797441941141)
+2026-12-16 20:23:41,902 INFO relay: LETTER message_id=msg_604dd28391d8a5a498da8658 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 20:23:41,903 INFO relay: CALL tool=deliver ids={'request_id': 'TK-118', 'product_id': 'prod-halden-order-1-01a27fdd', 'kind': 'ticket.created'}
+2026-12-16 20:23:42,275 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-16 20:23:43,713 WARNING relay: ack msg_604dd28391d8a5a498da8658 took 1788 ms
+2026-12-16 20:23:44,696 INFO world: world app payments_get_order -> ok
+2026-12-16 20:23:51,786 INFO world: world app helpdesk_customer_returns -> ok
+2026-12-16 20:23:51,866 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-16 20:23:51,888 INFO relay: PICKED message_id=msg_3b1f674da0aa7027f9c65e1c kind=call age=1843 ms (deadline_ms=1797441950045)
+2026-12-16 20:23:51,889 INFO relay: LETTER message_id=msg_3b1f674da0aa7027f9c65e1c kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 20:23:51,889 INFO relay: CALL tool=deliver ids={'request_id': 'TK-108', 'product_id': 'prod-halden-order-1-01a27fdd', 'kind': 'ticket.created'}
+2026-12-16 20:23:53,708 INFO world: world app payments_get_order -> ok
+2026-12-16 20:23:53,837 WARNING relay: ack msg_3b1f674da0aa7027f9c65e1c took 1930 ms
+2026-12-16 20:23:54,127 INFO world: world app payments_credit -> ok
+2026-12-16 20:23:54,867 INFO world: world app helpdesk_customer_returns -> ok
+2026-12-16 20:23:54,929 INFO relay: PICKED message_id=msg_dc8079e5601ee01258b10b18 kind=call age=87 ms (deadline_ms=1797441954842)
+2026-12-16 20:23:54,929 INFO relay: LETTER message_id=msg_dc8079e5601ee01258b10b18 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 20:23:54,929 INFO relay: CALL tool=deliver ids={'request_id': 'TK-133', 'product_id': 'prod-halden-order-1-01a27fdd', 'kind': 'ticket.created'}
+2026-12-16 20:23:57,809 INFO world: world app payments_refund -> ok
+2026-12-16 20:23:57,867 WARNING relay: ack msg_dc8079e5601ee01258b10b18 took 2925 ms
+2026-12-16 20:23:59,981 INFO world: world app payments_label -> ok
+2026-12-16 20:24:02,183 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-16 20:24:05,187 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-16 20:24:08,648 INFO world: world app payments_label -> ok
+2026-12-16 20:24:08,689 INFO relay: PICKED message_id=msg_78f2d76ef3a0bcddfba843dc kind=call age=54 ms (deadline_ms=1797441968635)
+2026-12-16 20:24:08,689 INFO relay: LETTER message_id=msg_78f2d76ef3a0bcddfba843dc kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 20:24:08,690 INFO relay: CALL tool=deliver ids={'request_id': 'TK-109', 'product_id': 'prod-halden-order-1-01a27fdd', 'kind': 'ticket.created'}
+2026-12-16 20:24:09,998 INFO world: world app helpdesk_note -> ok
+2026-12-16 20:24:10,649 INFO world: world app payments_get_order -> ok
+2026-12-16 20:24:10,665 INFO world: world app payments_get_order -> ok
+2026-12-16 20:24:10,994 WARNING relay: ack msg_78f2d76ef3a0bcddfba843dc took 2290 ms
+2026-12-16 20:24:11,641 INFO relay: PICKED message_id=msg_4c40a0f7893a96258fa13a26 kind=call age=137 ms (deadline_ms=1797441971504)
+2026-12-16 20:24:11,642 INFO relay: LETTER message_id=msg_4c40a0f7893a96258fa13a26 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 20:24:11,642 INFO relay: CALL tool=deliver ids={'request_id': 'TK-119', 'product_id': 'prod-halden-order-1-01a27fdd', 'kind': 'ticket.created'}
+2026-12-16 20:24:11,818 INFO world: world app helpdesk_customer_returns -> ok
+2026-12-16 20:24:12,113 INFO world: world app helpdesk_note -> ok
+2026-12-16 20:24:12,196 INFO relay: PICKED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_6.a1 kind=webhook age=374 ms (deadline_ms=1797441861822)
+2026-12-16 20:24:12,197 INFO relay: LETTER message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_6.a1 kind=webhook keys=['body', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'target', 'type', 'webhook_id']
+2026-12-16 20:24:12,197 INFO relay: WEBHOOK (redacted): {"message_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_6.a1", "run_id": "01a27fdd-a42d-73bf-ac9f-1b683d57bb22", "kind": "webhook", "sent_at": "2026-12-16T17:24:11.822000+00:00", "deadline": "2026-12-16T17:24:21.822000+00:00", "deadline_ms": 1797441861822, "delivery": 1, "type": "refund.settled", "webhook_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_6", "target": "webhook_url", "body": {"data": {"amount": 16200, "status": "settled", "order_id": "HO-118", "refund_id": "rf_12"}, "type": "refund.settled", "timestamp": "2026-12-16T17:24:11Z"}}
+2026-12-16 20:24:12,198 INFO relay: WEBHOOK type=refund.settled product=prod-halden-order-1-01a27fdd data={"amount": 16200, "status": "settled", "order_id": "HO-118", "refund_id": "rf_12"}
+2026-12-16 20:24:14,821 WARNING relay: ack msg_01a27fdda42d73bfac9f1b683d57bb22_evt_6.a1 took 2623 ms
+2026-12-16 20:24:16,864 INFO relay: REPLIED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_6.a1 -> accepted age=5042 ms (deadline_ms=1797441861822) (reply call 4666 ms)
+2026-12-16 20:24:17,870 WARNING relay: ack msg_4c40a0f7893a96258fa13a26 took 6203 ms
+2026-12-16 20:24:20,107 INFO world: world app helpdesk_customer_returns -> ok
+2026-12-16 20:24:21,241 INFO world: world app helpdesk_note -> ok
+2026-12-16 20:24:21,287 INFO world: world app helpdesk_reply -> ok
+2026-12-16 20:24:21,642 INFO world: world app helpdesk_reply -> ok
+2026-12-16 20:24:21,745 INFO relay: PICKED message_id=msg_a079ed2047e87bcda65a445d kind=call age=481 ms (deadline_ms=1797441981264)
+2026-12-16 20:24:21,745 INFO relay: LETTER message_id=msg_a079ed2047e87bcda65a445d kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 20:24:21,745 INFO relay: CALL tool=deliver ids={'request_id': 'TK-110', 'product_id': 'prod-halden-order-1-01a27fdd', 'kind': 'ticket.created'}
+2026-12-16 20:24:23,361 INFO world: world app helpdesk_note -> ok
+2026-12-16 20:24:23,512 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-16 20:24:23,843 WARNING relay: ack msg_a079ed2047e87bcda65a445d took 2087 ms
+2026-12-16 20:24:24,912 INFO world: world app helpdesk_set_status -> ok
+2026-12-16 20:24:25,124 INFO world: world app helpdesk_reply -> ok
+2026-12-16 20:24:25,672 ERROR front_door: DELIVERY TK-107 timed out
+2026-12-16 20:24:25,673 ERROR relay: letter msg_63cd771b52b0b116876c996f failed
+Traceback (most recent call last):
+  File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/anyio/streams/memory.py", line 119, in receive
+    return self.receive_nowait()
+           ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/anyio/streams/memory.py", line 114, in receive_nowait
+    raise WouldBlock
+anyio._core._exceptions.WouldBlock
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/asyncio/tasks.py", line 488, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/home/bisrat/trp2-week2-harness/harness/front_door.py", line 185, in route_to_live_version
+    return await live.serve(product_id, request_id, kind, virtual_now, payload)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bisrat/trp2-week2-harness/harness/live.py", line 140, in serve
+    answer = await run_on_version(product_id, version, world, request_id, kind, virtual_now, payload)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bisrat/trp2-week2-harness/harness/live.py", line 158, in run_on_version
+    return await desk.handle(kind, payload, virtual_now, request_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bisrat/trp2-week2-harness/runs/deploy/prod-halden-order-1-01a27fdd/versions/1.0.0/refund_desk/app.py", line 201, in handle
+    answer = await self.on_ticket(payload, virtual_now)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bisrat/trp2-week2-harness/runs/deploy/prod-halden-order-1-01a27fdd/versions/1.0.0/refund_desk/app.py", line 268, in on_ticket
+    return await self.carry_out(ticket_id, order, decision)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bisrat/trp2-week2-harness/runs/deploy/prod-halden-order-1-01a27fdd/versions/1.0.0/refund_desk/app.py", line 294, in carry_out
+    await self._close(ticket_id, d, key, done)
+  File "/home/bisrat/trp2-week2-harness/runs/deploy/prod-halden-order-1-01a27fdd/versions/1.0.0/refund_desk/app.py", line 304, in _close
+    await self.call("helpdesk_set_ticket_status", {"ticket_id": ticket_id, "status": d.ticket_status,
+                                                   "idempotency_key": key("status", d.ticket_status)})
+  File "/home/bisrat/trp2-week2-harness/runs/deploy/prod-halden-order-1-01a27fdd/versions/1.0.0/refund_desk/app.py", line 141, in call
+    result = await self._call(name, args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bisrat/trp2-week2-harness/harness/world.py", line 71, in call
+    result = result_to_dict(await self.session.call_tool(tool, args or {}))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/mcp/client/session.py", line 1086, in call_tool
+    result = await self.send_request(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<12 lines>...
+    )
+    ^
+  File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/mcp/client/session.py", line 586, in send_request
+    raw = await self._dispatcher.send_raw_request(method, data.get("params"), opts)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/mcp/shared/jsonrpc_dispatcher.py", line 416, in send_raw_request
+    outcome = await receive.receive()
+              ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/anyio/streams/memory.py", line 131, in receive
+    await receive_event.wait()
+  File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/anyio/_backends/_asyncio.py", line 2009, in wait
+    await self._event.wait()
+  File "/usr/lib/python3.14/asyncio/locks.py", line 213, in wait
+    await fut
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/bisrat/trp2-week2-harness/harness/relay.py", line 129, in handle
+    reply = {"output": await run_tool(name, args)}
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bisrat/trp2-week2-harness/harness/relay.py", line 81, in run_tool
+    result = await result
+             ^^^^^^^^^^^^
+  File "/home/bisrat/trp2-week2-harness/harness/front_door.py", line 171, in deliver
+    result = await asyncio.wait_for(
+             ^^^^^^^^^^^^^^^^^^^^^^^
+        route_to_live_version(product_id, request_id, kind, virtual_now, payload or {}),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        timeout=DELIVERY_DEADLINE_SECONDS)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/asyncio/tasks.py", line 487, in wait_for
+    async with timeouts.timeout(timeout):
+               ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/lib/python3.14/asyncio/timeouts.py", line 114, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+2026-12-16 20:24:26,643 INFO world: world app helpdesk_reply -> ok
+2026-12-16 20:24:26,769 INFO relay: REPLIED message_id=msg_604dd28391d8a5a498da8658 -> accepted age=45628 ms (deadline_ms=1797441941141) (reply call 1703 ms)
+2026-12-16 20:24:27,138 INFO relay: REPLIED message_id=msg_63cd771b52b0b116876c996f -> None age=51820 ms (deadline_ms=1797441935317) (reply call 1364 ms)
+2026-12-16 20:24:31,952 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-16 20:24:33,710 INFO relay: PICKED message_id=msg_8ed96fe58db4a6f54f981b9b kind=call age=1605 ms (deadline_ms=1797441992104)
+2026-12-16 20:24:33,711 INFO relay: LETTER message_id=msg_8ed96fe58db4a6f54f981b9b kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 20:24:33,712 INFO relay: CALL tool=deliver ids={'request_id': 'TK-134', 'product_id': 'prod-halden-order-1-01a27fdd', 'kind': 'ticket.created'}
+2026-12-16 20:24:33,806 INFO world: world app helpdesk_set_status -> ok
+2026-12-16 20:24:34,960 INFO relay: REPLIED message_id=msg_dc8079e5601ee01258b10b18 -> accepted age=40118 ms (deadline_ms=1797441954842) (reply call 1035 ms)
+2026-12-16 20:24:35,466 INFO world: world app payments_get_order -> ok
+2026-12-16 20:24:35,498 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-16 20:24:36,412 INFO world: world app helpdesk_set_status -> ok
+2026-12-16 20:24:37,074 INFO world: world app payments_get_order -> ok
+2026-12-16 20:24:37,208 INFO relay: REPLIED message_id=msg_3b1f674da0aa7027f9c65e1c -> accepted age=47163 ms (deadline_ms=1797441950045) (reply call 708 ms)
+2026-12-16 20:24:37,731 INFO world: world app payments_get_order -> ok
+2026-12-16 20:24:37,998 INFO world: world app helpdesk_customer_returns -> ok
+2026-12-16 20:24:38,034 INFO world: world app helpdesk_customer_returns -> ok
+2026-12-16 20:24:44,019 INFO world: world app payments_refund -> ok
+2026-12-16 20:24:44,084 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-16 20:24:44,094 INFO world: world app payments_refund -> ok
+2026-12-16 20:24:44,121 INFO world: world app helpdesk_customer_returns -> ok
+2026-12-16 20:24:45,157 INFO relay: PICKED message_id=msg_f3df2ee36a71a6543747946d kind=call age=1268 ms (deadline_ms=1797442003889)
+2026-12-16 20:24:45,157 INFO relay: LETTER message_id=msg_f3df2ee36a71a6543747946d kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 20:24:45,159 INFO relay: CALL tool=deliver ids={'request_id': 'TK-111', 'product_id': 'prod-halden-order-1-01a27fdd', 'kind': 'ticket.created'}
+2026-12-16 20:24:45,675 INFO world: world app payments_label -> ok
+2026-12-16 20:24:46,426 INFO world: world app payments_label -> ok
+2026-12-16 20:24:46,765 WARNING relay: ack msg_f3df2ee36a71a6543747946d took 1584 ms
+2026-12-16 20:24:47,875 INFO world: world app payments_get_order -> ok
+2026-12-16 20:24:47,989 INFO world: world app helpdesk_note -> ok
+2026-12-16 20:24:48,155 INFO world: world app helpdesk_note -> ok
+2026-12-16 20:24:49,056 INFO world: world app helpdesk_note -> ok
+2026-12-16 20:24:49,467 INFO world: world app helpdesk_reply -> ok
+2026-12-16 20:24:51,045 INFO world: world app helpdesk_customer_returns -> ok
+2026-12-16 20:24:51,126 INFO world: world app helpdesk_reply -> ok
+2026-12-16 20:24:51,440 INFO world: world app helpdesk_reply -> ok
+2026-12-16 20:24:51,761 INFO world: world app helpdesk_set_status -> ok
+2026-12-16 20:24:51,906 INFO world: world app helpdesk_note -> ok
+2026-12-16 20:24:52,033 INFO world: world app helpdesk_set_status -> ok
+2026-12-16 20:24:52,115 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-16 20:24:53,830 INFO relay: REPLIED message_id=msg_a079ed2047e87bcda65a445d -> accepted age=32566 ms (deadline_ms=1797441981264) (reply call 1719 ms)
+2026-12-16 20:24:54,140 INFO world: world app helpdesk_set_status -> ok
+2026-12-16 20:24:55,262 INFO relay: REPLIED message_id=msg_78f2d76ef3a0bcddfba843dc -> accepted age=46627 ms (deadline_ms=1797441968635) (reply call 3395 ms)
+2026-12-16 20:24:55,944 INFO relay: REPLIED message_id=msg_4c40a0f7893a96258fa13a26 -> accepted age=44440 ms (deadline_ms=1797441971504) (reply call 1709 ms)
+2026-12-16 20:25:00,070 INFO world: world app helpdesk_reply -> ok
+2026-12-16 20:25:00,130 INFO world: world app payments_get_order -> ok
+2026-12-16 20:25:02,012 INFO relay: PICKED message_id=msg_81cacc8cbcf5d2e711ff18d5 kind=call age=2038 ms (deadline_ms=1797442019974)
+2026-12-16 20:25:02,013 INFO relay: LETTER message_id=msg_81cacc8cbcf5d2e711ff18d5 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 20:25:02,014 INFO relay: CALL tool=deliver ids={'request_id': 'TK-112', 'product_id': 'prod-halden-order-1-01a27fdd', 'kind': 'ticket.created'}
+2026-12-16 20:25:09,679 WARNING relay: ack msg_81cacc8cbcf5d2e711ff18d5 took 7623 ms
+2026-12-16 20:25:10,971 INFO world: world app helpdesk_set_status -> ok
+2026-12-16 20:25:11,623 INFO relay: PICKED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_7.a1 kind=webhook age=661 ms (deadline_ms=1797441920962)
+2026-12-16 20:25:11,624 INFO relay: LETTER message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_7.a1 kind=webhook keys=['body', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'target', 'type', 'webhook_id']
+2026-12-16 20:25:11,625 INFO relay: WEBHOOK (redacted): {"message_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_7.a1", "run_id": "01a27fdd-a42d-73bf-ac9f-1b683d57bb22", "kind": "webhook", "sent_at": "2026-12-16T17:25:10.962000+00:00", "deadline": "2026-12-16T17:25:20.962000+00:00", "deadline_ms": 1797441920962, "delivery": 1, "type": "refund.settled", "webhook_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_7", "target": "webhook_url", "body": {"data": {"amount": 4343, "status": "settled", "order_id": "HO-109", "refund_id": "rf_15"}, "type": "refund.settled", "timestamp": "2026-12-16T17:25:10Z"}}
+2026-12-16 20:25:11,627 INFO relay: WEBHOOK type=refund.settled product=prod-halden-order-1-01a27fdd data={"amount": 4343, "status": "settled", "order_id": "HO-109", "refund_id": "rf_15"}
+2026-12-16 20:25:12,008 INFO world: world app helpdesk_customer_returns -> ok
+2026-12-16 20:25:12,160 INFO relay: REPLIED message_id=msg_8ed96fe58db4a6f54f981b9b -> accepted age=40056 ms (deadline_ms=1797441992104) (reply call 897 ms)
+2026-12-16 20:25:13,204 INFO relay: PICKED message_id=msg_17995dc5aea26bc7c76ea667 kind=call age=1208 ms (deadline_ms=1797442031996)
+2026-12-16 20:25:13,204 INFO relay: LETTER message_id=msg_17995dc5aea26bc7c76ea667 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 20:25:13,204 INFO relay: CALL tool=deliver ids={'request_id': 'TK-113', 'product_id': 'prod-halden-order-1-01a27fdd', 'kind': 'ticket.created'}
+2026-12-16 20:25:14,130 INFO relay: REPLIED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_7.a1 -> accepted age=3168 ms (deadline_ms=1797441920962) (reply call 2502 ms)
+2026-12-16 20:25:14,220 INFO world: world app payments_refund -> ok
+2026-12-16 20:25:14,570 WARNING relay: ack msg_01a27fdda42d73bfac9f1b683d57bb22_evt_7.a1 took 2940 ms
+2026-12-16 20:25:17,498 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-16 20:25:18,454 INFO relay: PICKED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_8.a1 kind=webhook age=3839 ms (deadline_ms=1797441924615)
+2026-12-16 20:25:18,454 INFO relay: LETTER message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_8.a1 kind=webhook keys=['body', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'target', 'type', 'webhook_id']
+2026-12-16 20:25:18,454 INFO relay: WEBHOOK (redacted): {"message_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_8.a1", "run_id": "01a27fdd-a42d-73bf-ac9f-1b683d57bb22", "kind": "webhook", "sent_at": "2026-12-16T17:25:14.615000+00:00", "deadline": "2026-12-16T17:25:24.615000+00:00", "deadline_ms": 1797441924615, "delivery": 1, "type": "refund.settled", "webhook_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_8", "target": "webhook_url", "body": {"data": {"amount": 9200, "status": "settled", "order_id": "HO-119", "refund_id": "rf_16"}, "type": "refund.settled", "timestamp": "2026-12-16T17:25:14Z"}}
+2026-12-16 20:25:18,455 INFO relay: WEBHOOK type=refund.settled product=prod-halden-order-1-01a27fdd data={"amount": 9200, "status": "settled", "order_id": "HO-119", "refund_id": "rf_16"}
+2026-12-16 20:25:19,100 INFO relay: REPLIED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_8.a1 -> accepted age=4485 ms (deadline_ms=1797441924615) (reply call 645 ms)
+2026-12-16 20:25:19,301 INFO world: world app payments_label -> ok
+2026-12-16 20:25:20,071 INFO world: world app payments_get_order -> ok
+2026-12-16 20:25:20,728 INFO world: world app helpdesk_note -> ok
+2026-12-16 20:25:20,799 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-16 20:25:24,289 INFO world: world app helpdesk_customer_returns -> ok
+2026-12-16 20:25:24,379 INFO world: world app helpdesk_reply -> ok
+2026-12-16 20:25:24,488 INFO relay: PICKED message_id=msg_bdd0e638f95de6d5d29ad693 kind=call age=1732 ms (deadline_ms=1797442042756)
+2026-12-16 20:25:24,488 INFO relay: LETTER message_id=msg_bdd0e638f95de6d5d29ad693 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 20:25:24,488 INFO relay: CALL tool=deliver ids={'request_id': 'TK-114', 'product_id': 'prod-halden-order-1-01a27fdd', 'kind': 'ticket.created'}
+2026-12-16 20:25:25,794 INFO world: world app helpdesk_set_status -> ok
+2026-12-16 20:25:25,809 INFO world: world app payments_get_order -> ok
+2026-12-16 20:25:26,019 WARNING relay: ack msg_bdd0e638f95de6d5d29ad693 took 1521 ms
+2026-12-16 20:25:26,781 INFO world: world app payments_refund -> ok
+2026-12-16 20:25:28,035 INFO relay: REPLIED message_id=msg_f3df2ee36a71a6543747946d -> accepted age=44146 ms (deadline_ms=1797442003889) (reply call 2099 ms)
+2026-12-16 20:25:31,518 INFO world: world app helpdesk_customer_returns -> ok
+2026-12-16 20:25:31,557 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-16 20:25:31,808 INFO world: world app payments_label -> ok
+2026-12-16 20:25:31,834 INFO relay: PICKED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_9.a1 kind=webhook age=338 ms (deadline_ms=1797441941496)
+2026-12-16 20:25:31,834 INFO relay: LETTER message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_9.a1 kind=webhook keys=['body', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'target', 'type', 'webhook_id']
+2026-12-16 20:25:31,834 INFO relay: WEBHOOK (redacted): {"message_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_9.a1", "run_id": "01a27fdd-a42d-73bf-ac9f-1b683d57bb22", "kind": "webhook", "sent_at": "2026-12-16T17:25:31.496000+00:00", "deadline": "2026-12-16T17:25:41.496000+00:00", "deadline_ms": 1797441941496, "delivery": 1, "type": "refund.settled", "webhook_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_9", "target": "webhook_url", "body": {"data": {"amount": 25000, "status": "settled", "order_id": "HO-111", "refund_id": "rf_19"}, "type": "refund.settled", "timestamp": "2026-12-16T17:25:31Z"}}
+2026-12-16 20:25:31,835 INFO relay: WEBHOOK type=refund.settled product=prod-halden-order-1-01a27fdd data={"amount": 25000, "status": "settled", "order_id": "HO-111", "refund_id": "rf_19"}
+2026-12-16 20:25:34,730 WARNING relay: ack msg_01a27fdda42d73bfac9f1b683d57bb22_evt_9.a1 took 2894 ms
+2026-12-16 20:25:35,022 INFO relay: REPLIED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_9.a1 -> accepted age=3526 ms (deadline_ms=1797441941496) (reply call 3187 ms)
+2026-12-16 20:25:35,228 INFO world: world app payments_get_order -> ok
+2026-12-16 20:25:35,512 INFO world: world app helpdesk_note -> ok
+2026-12-16 20:25:35,556 INFO relay: PICKED message_id=msg_8e7208de3ac5f7137c6008f5 kind=call age=1299 ms (deadline_ms=1797442054257)
+2026-12-16 20:25:35,556 INFO relay: LETTER message_id=msg_8e7208de3ac5f7137c6008f5 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 20:25:35,557 INFO relay: CALL tool=deliver ids={'request_id': 'TK-115', 'product_id': 'prod-halden-order-1-01a27fdd', 'kind': 'ticket.created'}
+2026-12-16 20:25:39,016 INFO world: world app helpdesk_note -> ok
+2026-12-16 20:25:39,398 WARNING relay: ack msg_8e7208de3ac5f7137c6008f5 took 3824 ms
+2026-12-16 20:25:39,947 INFO world: world app helpdesk_reply -> ok
+2026-12-16 20:25:40,738 INFO world: world app helpdesk_customer_returns -> ok
+2026-12-16 20:25:42,538 INFO world: world app helpdesk_reply -> ok
+2026-12-16 20:25:43,461 INFO world: world app helpdesk_set_status -> ok
+2026-12-16 20:25:43,561 INFO world: world app helpdesk_note -> ok
+2026-12-16 20:25:44,149 INFO world: world app helpdesk_set_status -> ok
+2026-12-16 20:25:45,195 INFO relay: REPLIED message_id=msg_17995dc5aea26bc7c76ea667 -> accepted age=33199 ms (deadline_ms=1797442031996) (reply call 1638 ms)
+2026-12-16 20:25:45,321 INFO relay: REPLIED message_id=msg_81cacc8cbcf5d2e711ff18d5 -> accepted age=45347 ms (deadline_ms=1797442019974) (reply call 989 ms)
+2026-12-16 20:25:45,406 INFO relay: PICKED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_10.a1 kind=webhook age=503 ms (deadline_ms=1797441954903)
+2026-12-16 20:25:45,407 INFO relay: LETTER message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_10.a1 kind=webhook keys=['body', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'target', 'type', 'webhook_id']
+2026-12-16 20:25:45,409 INFO relay: WEBHOOK (redacted): {"message_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_10.a1", "run_id": "01a27fdd-a42d-73bf-ac9f-1b683d57bb22", "kind": "webhook", "sent_at": "2026-12-16T17:25:44.903000+00:00", "deadline": "2026-12-16T17:25:54.903000+00:00", "deadline_ms": 1797441954903, "delivery": 1, "type": "refund.settled", "webhook_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_10", "target": "webhook_url", "body": {"data": {"amount": 5600, "status": "settled", "order_id": "HO-112", "refund_id": "rf_21"}, "type": "refund.settled", "timestamp": "2026-12-16T17:25:44Z"}}
+2026-12-16 20:25:45,412 INFO relay: WEBHOOK type=refund.settled product=prod-halden-order-1-01a27fdd data={"amount": 5600, "status": "settled", "order_id": "HO-112", "refund_id": "rf_21"}
+2026-12-16 20:25:46,984 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-16 20:25:47,082 INFO relay: REPLIED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_10.a1 -> accepted age=2179 ms (deadline_ms=1797441954903) (reply call 1669 ms)
+2026-12-16 20:25:47,251 WARNING relay: ack msg_01a27fdda42d73bfac9f1b683d57bb22_evt_10.a1 took 1836 ms
+2026-12-16 20:25:49,289 INFO world: world app payments_get_order -> ok
+2026-12-16 20:25:49,316 INFO world: world app helpdesk_reply -> ok
+2026-12-16 20:25:49,841 INFO relay: PICKED message_id=msg_3792aefbb82fd5019c845007 kind=call age=533 ms (deadline_ms=1797442069308)
+2026-12-16 20:25:49,842 INFO relay: LETTER message_id=msg_3792aefbb82fd5019c845007 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 20:25:49,843 INFO relay: CALL tool=deliver ids={'request_id': 'TK-116', 'product_id': 'prod-halden-order-1-01a27fdd', 'kind': 'ticket.created'}
+2026-12-16 20:25:52,351 INFO world: world app helpdesk_customer_returns -> ok
+2026-12-16 20:26:04,914 INFO world: world app helpdesk_set_status -> ok
+2026-12-16 20:26:05,237 INFO relay: PICKED message_id=msg_7f3686eaeae7c2e75270a94d kind=call age=448 ms (deadline_ms=1797442084789)
+2026-12-16 20:26:05,238 INFO relay: LETTER message_id=msg_7f3686eaeae7c2e75270a94d kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 20:26:05,239 INFO relay: CALL tool=deliver ids={'request_id': 'TK-117', 'product_id': 'prod-halden-order-1-01a27fdd', 'kind': 'ticket.created'}
+2026-12-16 20:26:06,775 INFO world: world app payments_replacement -> ok
+2026-12-16 20:26:06,895 INFO relay: PICKED message_id=msg_39e0198212f255a269eee315 kind=call age=2062 ms (deadline_ms=1797442084833)
+2026-12-16 20:26:06,896 INFO relay: LETTER message_id=msg_39e0198212f255a269eee315 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 20:26:06,896 INFO relay: CALL tool=deliver ids={'request_id': 'TK-135', 'product_id': 'prod-halden-order-1-01a27fdd', 'kind': 'ticket.created'}
+2026-12-16 20:26:07,562 WARNING relay: ack msg_7f3686eaeae7c2e75270a94d took 2310 ms
+2026-12-16 20:26:07,884 INFO relay: REPLIED message_id=msg_bdd0e638f95de6d5d29ad693 -> accepted age=45128 ms (deadline_ms=1797442042756) (reply call 2881 ms)
+2026-12-16 20:26:07,900 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-16 20:26:08,708 INFO world: world app payments_refund -> ok
+2026-12-16 20:26:10,025 INFO world: world app payments_get_order -> ok
+2026-12-16 20:26:13,349 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-16 20:26:13,887 INFO world: world app helpdesk_customer_returns -> ok
+2026-12-16 20:26:13,984 INFO world: world app payments_label -> ok
+2026-12-16 20:26:14,467 INFO relay: PICKED message_id=msg_83459e8314f86f12a447c5ed kind=call age=298 ms (deadline_ms=1797441984168)
+2026-12-16 20:26:14,467 INFO relay: LETTER message_id=msg_83459e8314f86f12a447c5ed kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 20:26:14,467 INFO relay: CALL tool=submit_order ids={'order_id': 'halden-change-1', 'product_id': 'prod-halden-order-1-01a27fdd', 'kind': 'change'}
+2026-12-16 20:26:14,468 INFO front_door: ORDER PAYLOAD (redacted): {"order_id": "halden-change-1", "run_id": "01a27fdd-a42d-73bf-ac9f-1b683d57bb22", "kind": "change", "product_id": "prod-halden-order-1-01a27fdd", "client_name": "Halden Trail", "request_text": "Our holiday returns policy starts now. Orders delivered from November 15 to December 31 get 45 days for a full refund; other orders keep 30. Store credit for late returns gets a 10% bonus on the credit amount, after the label fee. And finance wants to see more of the refunds: the approval limit drops to $150. Everything else stays the same.", "world": {"mcp_url": "https://simhours.10academy.org/api/mcp", "app_token": "<hidden>", "expires_at": "2026-12-16T19:19:21+00:00", "inbound_url": "https://simhours.10academy.org/api/hooks/runs/01a27fdd-a42d-73bf-ac9f-1b683d57bb22", "factory_token": "<hidden>", "inbound_secret": "<hidden>", "webhook_secret": "<hidden>"}, "virtual_now": "2026-12-14T20:00:00Z", "model_gateway": null}
+2026-12-16 20:26:14,549 INFO front_door: ORDER halden-change-1 (change) for Halden Trail accepted as prod-halden-order-1-01a27fdd (key halden-change-1@01a27fdd-a42d-73bf-ac9f-1b683d57bb22)
+2026-12-16 20:26:14,620 INFO factory: STAGE change-read {"order_id": "halden-change-1@01a27fdd-a42d-73bf-ac9f-1b683d57bb22", "edits": {"holiday_window_days": 45, "holiday_from": "11-15", "holiday_to": "12-31", "late_credit_bonus_pct": 10, "approval_limit_cents": 15000}, "unread": []}
+2026-12-16 20:26:15,514 INFO world: world app payments_get_order -> ok
+2026-12-16 20:26:15,563 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-16 20:26:16,156 WARNING relay: ack msg_83459e8314f86f12a447c5ed took 1603 ms
+2026-12-16 20:26:16,248 INFO factory: STAGE gate {"order_id": "halden-change-1@01a27fdd-a42d-73bf-ac9f-1b683d57bb22", "version": "1.1.0", "verdict": "pass", "passed": 42, "failed": 0, "evidence": "/home/bisrat/trp2-week2-harness/runs/gates/01a27fdd-a42d-73bf-ac9f-1b683d57bb22-1.1.0.json"}
+2026-12-16 20:26:16,525 INFO world: world app helpdesk_note -> ok
+2026-12-16 20:26:16,879 INFO relay: REPLIED message_id=msg_83459e8314f86f12a447c5ed -> accepted age=2711 ms (deadline_ms=1797441984168) (reply call 2329 ms)
+2026-12-16 20:26:18,669 INFO world: world app helpdesk_note -> ok
+2026-12-16 20:26:18,872 INFO world: world app payments_get_order -> ok
+2026-12-16 20:26:19,366 INFO world: world app helpdesk_reply -> ok
+2026-12-16 20:26:19,615 INFO world: world app helpdesk_customer_returns -> ok
+2026-12-16 20:26:20,826 INFO world: world app helpdesk_set_status -> ok
+2026-12-16 20:26:21,135 INFO world: world app helpdesk_reply -> ok
+2026-12-16 20:26:21,148 INFO world: world app helpdesk_note -> ok
+2026-12-16 20:26:21,691 INFO relay: REPLIED message_id=msg_8e7208de3ac5f7137c6008f5 -> accepted age=47434 ms (deadline_ms=1797442054257) (reply call 731 ms)
+2026-12-16 20:26:22,092 INFO world: world app helpdesk_customer_returns -> ok
+2026-12-16 20:26:24,311 INFO world: world app helpdesk_set_status -> ok
+2026-12-16 20:26:24,508 INFO world: world app helpdesk_reply -> ok
+2026-12-16 20:26:27,156 INFO world: world app payments_refund -> ok
+2026-12-16 20:26:27,497 INFO relay: REPLIED message_id=msg_3792aefbb82fd5019c845007 -> accepted age=38189 ms (deadline_ms=1797442069308) (reply call 3075 ms)
+2026-12-16 20:26:27,501 INFO relay: PICKED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_11.a1 kind=webhook age=360 ms (deadline_ms=1797441997141)
+2026-12-16 20:26:27,502 INFO relay: LETTER message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_11.a1 kind=webhook keys=['body', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'target', 'type', 'webhook_id']
+2026-12-16 20:26:27,502 INFO relay: WEBHOOK (redacted): {"message_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_11.a1", "run_id": "01a27fdd-a42d-73bf-ac9f-1b683d57bb22", "kind": "webhook", "sent_at": "2026-12-16T17:26:27.141000+00:00", "deadline": "2026-12-16T17:26:37.141000+00:00", "deadline_ms": 1797441997141, "delivery": 1, "type": "refund.settled", "webhook_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_11", "target": "webhook_url", "body": {"data": {"amount": 14000, "status": "settled", "order_id": "HO-115", "refund_id": "rf_23"}, "type": "refund.settled", "timestamp": "2026-12-16T17:26:27Z"}}
+2026-12-16 20:26:27,503 INFO relay: WEBHOOK type=refund.settled product=prod-halden-order-1-01a27fdd data={"amount": 14000, "status": "settled", "order_id": "HO-115", "refund_id": "rf_23"}
+2026-12-16 20:26:28,698 INFO relay: REPLIED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_11.a1 -> accepted age=1557 ms (deadline_ms=1797441997141) (reply call 1195 ms)
+2026-12-16 20:26:29,129 WARNING relay: ack msg_01a27fdda42d73bfac9f1b683d57bb22_evt_11.a1 took 1626 ms
+2026-12-16 20:26:30,866 INFO world: world app helpdesk_set_status -> ok
+2026-12-16 20:26:31,419 INFO world: world app payments_label -> ok
+2026-12-16 20:26:31,458 INFO live: LIVE prod-halden-order-1-01a27fdd: 1.0.0 -> 1.1.0
+2026-12-16 20:26:31,459 INFO factory: STAGE switch {"order_id": "halden-change-1@01a27fdd-a42d-73bf-ac9f-1b683d57bb22", "before": "1.0.0", "after": "1.1.0", "commit": "bb23328b95d0298235b6c35b5239e1b6bb0a8eed"}
+2026-12-16 20:26:33,393 INFO world: world app helpdesk_note -> ok
+2026-12-16 20:26:33,648 INFO relay: REPLIED message_id=msg_7f3686eaeae7c2e75270a94d -> accepted age=28859 ms (deadline_ms=1797442084789) (reply call 2688 ms)
+2026-12-16 20:26:34,344 INFO world: world app helpdesk_reply -> ok
+2026-12-16 20:26:35,557 INFO world: world factory report_change_live -> ok
+2026-12-16 20:26:35,564 INFO factory: STAGE change-live {"order_id": "halden-change-1@01a27fdd-a42d-73bf-ac9f-1b683d57bb22", "version": "1.1.0", "answer": {"ok": true, "data": {"order_id": "halden-change-1", "version": "1.1.0", "seq": 325}, "error": null, "grade": null}}
+2026-12-16 20:26:35,710 INFO world: world app helpdesk_set_status -> ok
+2026-12-16 20:26:37,212 INFO relay: REPLIED message_id=msg_39e0198212f255a269eee315 -> accepted age=32379 ms (deadline_ms=1797442084833) (reply call 1419 ms)
+2026-12-16 20:26:40,835 WARNING github_app: installation token failed (ConnectTimeout); try 1 of 4
+2026-12-16 20:26:42,350 INFO relay: PICKED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_12.a1 kind=webhook age=255 ms (deadline_ms=1797442012095)
+2026-12-16 20:26:42,351 INFO relay: LETTER message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_12.a1 kind=webhook keys=['body', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'target', 'type', 'webhook_id']
+2026-12-16 20:26:42,377 INFO relay: WEBHOOK (redacted): {"message_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_12.a1", "run_id": "01a27fdd-a42d-73bf-ac9f-1b683d57bb22", "kind": "webhook", "sent_at": "2026-12-16T17:26:42.095000+00:00", "deadline": "2026-12-16T17:26:52.095000+00:00", "deadline_ms": 1797442012095, "delivery": 1, "type": "refund.settled", "webhook_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_12", "target": "webhook_url", "body": {"data": {"amount": 12200, "status": "settled", "order_id": "HO-135", "refund_id": "rf_25"}, "type": "refund.settled", "timestamp": "2026-12-16T17:26:42Z"}}
+2026-12-16 20:26:42,378 INFO relay: WEBHOOK type=refund.settled product=prod-halden-order-1-01a27fdd data={"amount": 12200, "status": "settled", "order_id": "HO-135", "refund_id": "rf_25"}
+2026-12-16 20:26:44,050 INFO relay: REPLIED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_12.a1 -> accepted age=1955 ms (deadline_ms=1797442012095) (reply call 1671 ms)
+2026-12-16 20:26:44,728 WARNING relay: ack msg_01a27fdda42d73bfac9f1b683d57bb22_evt_12.a1 took 2349 ms
+2026-12-16 20:26:50,021 INFO relay: PICKED message_id=msg_c0b63ca7a617f91035ce71db kind=call age=109 ms (deadline_ms=1797442129912)
+2026-12-16 20:26:50,021 INFO relay: LETTER message_id=msg_c0b63ca7a617f91035ce71db kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 20:26:50,021 INFO relay: CALL tool=deliver ids={'request_id': 'TK-120', 'product_id': 'prod-halden-order-1-01a27fdd', 'kind': 'ticket.created'}
+2026-12-16 20:26:51,250 INFO factory: STAGE change-pushed {"order_id": "halden-change-1@01a27fdd-a42d-73bf-ac9f-1b683d57bb22", "commit": "bb23328b95d0298235b6c35b5239e1b6bb0a8eed", "problem": "issue not created in time: TimeoutError"}
+2026-12-16 20:26:51,575 WARNING relay: ack msg_c0b63ca7a617f91035ce71db took 1545 ms
+2026-12-16 20:26:56,459 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-16 20:26:58,673 INFO world: world app payments_get_order -> ok
+2026-12-16 20:26:59,187 INFO world: world app helpdesk_customer_returns -> ok
+2026-12-16 20:26:59,735 INFO world: world app teamchat_request_approval -> ok
+2026-12-16 20:27:04,227 INFO world: world app helpdesk_note -> ok
+2026-12-16 20:27:04,859 INFO relay: REPLIED message_id=msg_c0b63ca7a617f91035ce71db -> accepted age=14947 ms (deadline_ms=1797442129912) (reply call 531 ms)
+2026-12-16 20:27:04,949 INFO relay: PICKED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_13.a1 kind=webhook age=166 ms (deadline_ms=1797442034783)
+2026-12-16 20:27:04,950 INFO relay: LETTER message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_13.a1 kind=webhook keys=['body', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'target', 'type', 'webhook_id']
+2026-12-16 20:27:04,952 INFO relay: WEBHOOK (redacted): {"message_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_13.a1", "run_id": "01a27fdd-a42d-73bf-ac9f-1b683d57bb22", "kind": "webhook", "sent_at": "2026-12-16T17:27:04.783000+00:00", "deadline": "2026-12-16T17:27:14.783000+00:00", "deadline_ms": 1797442034783, "delivery": 1, "type": "approval.decided", "webhook_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_13", "target": "webhook_url", "body": {"data": {"by": "tomas", "amount": 17200, "subject": "ticket TK-120 order HO-120", "decision": "approved", "approval_id": "ap_2"}, "type": "approval.decided", "timestamp": "2026-12-16T17:27:04Z"}}
+2026-12-16 20:27:04,955 INFO relay: WEBHOOK type=approval.decided product=prod-halden-order-1-01a27fdd data={"by": "tomas", "amount": 17200, "subject": "ticket TK-120 order HO-120", "decision": "approved", "approval_id": "ap_2"}
+2026-12-16 20:27:07,687 INFO relay: PICKED message_id=msg_8f468f3ae8440955d5667387 kind=call age=1468 ms (deadline_ms=1797442146219)
+2026-12-16 20:27:07,687 INFO relay: LETTER message_id=msg_8f468f3ae8440955d5667387 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 20:27:07,688 INFO relay: CALL tool=deliver ids={'request_id': 'TK-121', 'product_id': 'prod-halden-order-1-01a27fdd', 'kind': 'ticket.created'}
+2026-12-16 20:27:14,512 INFO world: world app payments_get_order -> ok
+2026-12-16 20:27:16,396 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-16 20:27:17,351 INFO world: world app payments_refund -> ok
+2026-12-16 20:27:17,417 INFO relay: PICKED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_13.a2 kind=webhook age=72 ms (deadline_ms=1797442047345)
+2026-12-16 20:27:17,418 INFO relay: LETTER message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_13.a2 kind=webhook keys=['body', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'target', 'type', 'webhook_id']
+2026-12-16 20:27:17,419 INFO relay: WEBHOOK (redacted): {"message_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_13.a2", "run_id": "01a27fdd-a42d-73bf-ac9f-1b683d57bb22", "kind": "webhook", "sent_at": "2026-12-16T17:27:17.345000+00:00", "deadline": "2026-12-16T17:27:27.345000+00:00", "deadline_ms": 1797442047345, "delivery": 1, "type": "approval.decided", "webhook_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_13", "target": "webhook_url", "body": {"data": {"by": "tomas", "amount": 17200, "subject": "ticket TK-120 order HO-120", "decision": "approved", "approval_id": "ap_2"}, "type": "approval.decided", "timestamp": "2026-12-16T17:27:17Z"}}
+2026-12-16 20:27:17,422 INFO relay: WEBHOOK type=approval.decided product=prod-halden-order-1-01a27fdd data={"by": "tomas", "amount": 17200, "subject": "ticket TK-120 order HO-120", "decision": "approved", "approval_id": "ap_2"}
+2026-12-16 20:27:17,495 INFO world: world app payments_get_order -> ok
+2026-12-16 20:27:19,438 INFO world: world app helpdesk_customer_returns -> ok
+2026-12-16 20:27:19,792 WARNING relay: ack msg_01a27fdda42d73bfac9f1b683d57bb22_evt_13.a2 took 2349 ms
+2026-12-16 20:27:20,272 INFO world: world app payments_label -> ok
+2026-12-16 20:27:21,069 INFO world: world app helpdesk_note -> ok
+2026-12-16 20:27:21,643 INFO world: world app helpdesk_reply -> ok
+2026-12-16 20:27:22,311 INFO world: world app helpdesk_note -> ok
+2026-12-16 20:27:23,504 INFO world: world app payments_get_order -> ok
+2026-12-16 20:27:23,505 ERROR relay: letter msg_01a27fdda42d73bfac9f1b683d57bb22_evt_13.a2 failed
+  + Exception Group Traceback (most recent call last):
+  |   File "/home/bisrat/trp2-week2-harness/harness/relay.py", line 121, in handle
+  |     reply = {"output": await webhook_to_app(item, message_id)}
+  |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/home/bisrat/trp2-week2-harness/harness/relay.py", line 214, in webhook_to_app
+  |     return await live.serve(product_id, f"webhook-{event_id}", "approval.decided",
+  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |                             str(event.get("timestamp", "")), data)
+  |                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/home/bisrat/trp2-week2-harness/harness/live.py", line 140, in serve
+  |     answer = await run_on_version(product_id, version, world, request_id, kind, virtual_now, payload)
+  |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/home/bisrat/trp2-week2-harness/harness/live.py", line 152, in run_on_version
+  |     async with open_world(world, order_id, "app") as w:
+  |                ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/usr/lib/python3.14/contextlib.py", line 235, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "/home/bisrat/trp2-week2-harness/harness/world.py", line 87, in open_world
+  |     async with streamable_http_client(world["mcp_url"], http_client=http) as (read, write, *_):
+  |                ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/usr/lib/python3.14/contextlib.py", line 235, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/mcp/client/streamable_http.py", line 771, in streamable_http_client
+  |     anyio.create_task_group() as tg,
+  |     ~~~~~~~~~~~~~~~~~~~~~~~^^
+  |   File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/anyio/_backends/_asyncio.py", line 871, in __aexit__
+  |     raise BaseExceptionGroup(
+  |         "unhandled errors in a TaskGroup", self._exceptions
+  |     ) from None
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Exception Group Traceback (most recent call last):
+    |   File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/mcp/client/streamable_http.py", line 788, in streamable_http_client
+    |     yield read_stream, write_stream
+    |   File "/home/bisrat/trp2-week2-harness/harness/world.py", line 88, in open_world
+    |     async with ClientSession(read, write) as session:
+    |                ~~~~~~~~~~~~~^^^^^^^^^^^^^
+    |   File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/mcp/client/session.py", line 514, in __aexit__
+    |     result = await self._task_group.__aexit__(exc_type, exc_val, exc_tb)
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/anyio/_backends/_asyncio.py", line 871, in __aexit__
+    |     raise BaseExceptionGroup(
+    |         "unhandled errors in a TaskGroup", self._exceptions
+    |     ) from None
+    | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+    +-+---------------- 1 ----------------
+      | Traceback (most recent call last):
+      |   File "/home/bisrat/trp2-week2-harness/harness/world.py", line 90, in open_world
+      |     yield World(session, order_id, role)
+      |   File "/home/bisrat/trp2-week2-harness/harness/live.py", line 158, in run_on_version
+      |     return await desk.handle(kind, payload, virtual_now, request_id)
+      |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |   File "/home/bisrat/trp2-week2-harness/runs/deploy/prod-halden-order-1-01a27fdd/versions/1.1.0/refund_desk/app.py", line 206, in handle
+      |     return await self.on_approval(payload)
+      |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |   File "/home/bisrat/trp2-week2-harness/runs/deploy/prod-halden-order-1-01a27fdd/versions/1.1.0/refund_desk/app.py", line 406, in on_approval
+      |     done = await self._money(ticket_id, order, d.actions, key)
+      |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |   File "/home/bisrat/trp2-week2-harness/runs/deploy/prod-halden-order-1-01a27fdd/versions/1.1.0/refund_desk/app.py", line 318, in _money
+      |     raise ValueError(f"interlock: {a.kind} {a.amount} on {a.line_id} outside 0..{limit}")
+      | ValueError: interlock: refund 17200 on L1 outside 0..800
+      +------------------------------------
+2026-12-16 20:27:23,926 INFO relay: REPLIED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_13.a2 -> None age=6581 ms (deadline_ms=1797442047345) (reply call 338 ms)
+2026-12-16 20:27:25,135 INFO world: world app helpdesk_set_status -> ok
+2026-12-16 20:27:25,400 INFO world: world app helpdesk_reply -> ok
+2026-12-16 20:27:25,914 INFO relay: PICKED message_id=msg_15ad72ca1f8e640d803d76e7 kind=call age=782 ms (deadline_ms=1797442165132)
+2026-12-16 20:27:25,914 INFO relay: LETTER message_id=msg_15ad72ca1f8e640d803d76e7 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 20:27:25,914 INFO relay: CALL tool=deliver ids={'request_id': 'TK-136', 'product_id': 'prod-halden-order-1-01a27fdd', 'kind': 'ticket.created'}
+2026-12-16 20:27:26,486 INFO relay: REPLIED message_id=msg_8f468f3ae8440955d5667387 -> accepted age=20267 ms (deadline_ms=1797442146219) (reply call 1250 ms)
+2026-12-16 20:27:28,244 WARNING relay: ack msg_15ad72ca1f8e640d803d76e7 took 2321 ms
+2026-12-16 20:27:28,307 INFO world: world app helpdesk_set_status -> ok
+2026-12-16 20:27:29,392 INFO relay: REPLIED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_13.a1 -> expired age=24609 ms (deadline_ms=1797442034783) (reply call 1081 ms)
+2026-12-16 20:27:30,553 INFO relay: ALIVE 405 polls in the last 5 min, last answer 0.6 s ago
+2026-12-16 20:27:31,999 INFO relay: PICKED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_14.a1 kind=webhook age=1933 ms (deadline_ms=1797442060066)
+2026-12-16 20:27:32,000 INFO relay: LETTER message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_14.a1 kind=webhook keys=['body', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'target', 'type', 'webhook_id']
+2026-12-16 20:27:32,000 INFO relay: WEBHOOK (redacted): {"message_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_14.a1", "run_id": "01a27fdd-a42d-73bf-ac9f-1b683d57bb22", "kind": "webhook", "sent_at": "2026-12-16T17:27:30.066000+00:00", "deadline": "2026-12-16T17:27:40.066000+00:00", "deadline_ms": 1797442060066, "delivery": 1, "type": "refund.settled", "webhook_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_14", "target": "webhook_url", "body": {"data": {"amount": 17200, "status": "settled", "order_id": "HO-120", "refund_id": "rf_27"}, "type": "refund.settled", "timestamp": "2026-12-16T17:27:30Z"}}
+2026-12-16 20:27:32,001 INFO relay: WEBHOOK type=refund.settled product=prod-halden-order-1-01a27fdd data={"amount": 17200, "status": "settled", "order_id": "HO-120", "refund_id": "rf_27"}
+2026-12-16 20:27:33,009 INFO relay: REPLIED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_14.a1 -> accepted age=2942 ms (deadline_ms=1797442060066) (reply call 1007 ms)
+2026-12-16 20:27:34,434 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-16 20:27:38,850 INFO world: world app payments_get_order -> ok
+2026-12-16 20:27:40,416 INFO world: world app helpdesk_customer_returns -> ok
+2026-12-16 20:27:42,157 INFO world: world app payments_refund -> ok
+2026-12-16 20:27:43,730 INFO relay: PICKED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_15.a1 kind=webhook age=194 ms (deadline_ms=1797442073536)
+2026-12-16 20:27:43,731 INFO relay: LETTER message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_15.a1 kind=webhook keys=['body', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'target', 'type', 'webhook_id']
+2026-12-16 20:27:43,733 INFO relay: WEBHOOK (redacted): {"message_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_15.a1", "run_id": "01a27fdd-a42d-73bf-ac9f-1b683d57bb22", "kind": "webhook", "sent_at": "2026-12-16T17:27:43.536000+00:00", "deadline": "2026-12-16T17:27:53.536000+00:00", "deadline_ms": 1797442073536, "delivery": 1, "type": "refund.settled", "webhook_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_15", "target": "webhook_url", "body": {"data": {"amount": 7700, "status": "settled", "order_id": "HO-136", "refund_id": "rf_29"}, "type": "refund.settled", "timestamp": "2026-12-16T17:27:43Z"}}
+2026-12-16 20:27:43,736 INFO relay: WEBHOOK type=refund.settled product=prod-halden-order-1-01a27fdd data={"amount": 7700, "status": "settled", "order_id": "HO-136", "refund_id": "rf_29"}
+2026-12-16 20:27:43,970 INFO world: world app payments_label -> ok
+2026-12-16 20:27:45,983 WARNING relay: ack msg_01a27fdda42d73bfac9f1b683d57bb22_evt_15.a1 took 2245 ms
+2026-12-16 20:27:46,021 INFO relay: REPLIED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_15.a1 -> accepted age=2484 ms (deadline_ms=1797442073536) (reply call 2284 ms)
+2026-12-16 20:27:46,132 INFO world: world app helpdesk_note -> ok
+2026-12-16 20:27:46,590 INFO world: world app helpdesk_reply -> ok
+2026-12-16 20:27:46,974 INFO world: world app helpdesk_set_status -> ok
+2026-12-16 20:27:48,121 INFO relay: REPLIED message_id=msg_15ad72ca1f8e640d803d76e7 -> accepted age=22989 ms (deadline_ms=1797442165132) (reply call 925 ms)
+2026-12-16 20:27:48,138 INFO relay: PICKED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_13.a3 kind=webhook age=252 ms (deadline_ms=1797442077886)
+2026-12-16 20:27:48,138 INFO relay: LETTER message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_13.a3 kind=webhook keys=['body', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'target', 'type', 'webhook_id']
+2026-12-16 20:27:48,138 INFO relay: WEBHOOK (redacted): {"message_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_13.a3", "run_id": "01a27fdd-a42d-73bf-ac9f-1b683d57bb22", "kind": "webhook", "sent_at": "2026-12-16T17:27:47.886000+00:00", "deadline": "2026-12-16T17:27:57.886000+00:00", "deadline_ms": 1797442077886, "delivery": 1, "type": "approval.decided", "webhook_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_13", "target": "webhook_url", "body": {"data": {"by": "tomas", "amount": 17200, "subject": "ticket TK-120 order HO-120", "decision": "approved", "approval_id": "ap_2"}, "type": "approval.decided", "timestamp": "2026-12-16T17:27:47Z"}}
+2026-12-16 20:27:48,139 INFO relay: WEBHOOK type=approval.decided product=prod-halden-order-1-01a27fdd data={"by": "tomas", "amount": 17200, "subject": "ticket TK-120 order HO-120", "decision": "approved", "approval_id": "ap_2"}
+2026-12-16 20:27:50,498 INFO relay: REPLIED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_13.a3 -> accepted age=2612 ms (deadline_ms=1797442077886) (reply call 458 ms)
+2026-12-16 20:32:30,600 INFO relay: ALIVE 552 polls in the last 5 min, last answer 0.8 s ago
+2026-12-16 20:35:57,763 INFO relay: PICKED message_id=msg_c239a13e4e649f6b7dc863a6 kind=call age=205 ms (deadline_ms=1797442677558)
+2026-12-16 20:35:57,764 INFO relay: LETTER message_id=msg_c239a13e4e649f6b7dc863a6 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 20:35:57,765 INFO relay: CALL tool=deliver ids={'request_id': 'TK-137', 'product_id': 'prod-halden-order-1-01a27fdd', 'kind': 'ticket.created'}
+2026-12-16 20:36:06,485 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-16 20:36:09,811 INFO world: world app payments_get_order -> ok
+2026-12-16 20:36:13,147 INFO world: world app helpdesk_customer_returns -> ok
+2026-12-16 20:36:14,537 INFO world: world app payments_refund -> ok
+2026-12-16 20:36:15,230 INFO world: world app payments_label -> ok
+2026-12-16 20:36:22,749 INFO world: world app helpdesk_note -> ok
+2026-12-16 20:36:23,685 INFO relay: PICKED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_16.a1 kind=webhook age=596 ms (deadline_ms=1797442593089)
+2026-12-16 20:36:23,686 INFO relay: LETTER message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_16.a1 kind=webhook keys=['body', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'target', 'type', 'webhook_id']
+2026-12-16 20:36:23,686 INFO relay: WEBHOOK (redacted): {"message_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_16.a1", "run_id": "01a27fdd-a42d-73bf-ac9f-1b683d57bb22", "kind": "webhook", "sent_at": "2026-12-16T17:36:23.089000+00:00", "deadline": "2026-12-16T17:36:33.089000+00:00", "deadline_ms": 1797442593089, "delivery": 1, "type": "refund.settled", "webhook_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_16", "target": "webhook_url", "body": {"data": {"amount": 2400, "status": "settled", "order_id": "HO-137", "refund_id": "rf_31"}, "type": "refund.settled", "timestamp": "2026-12-16T17:36:23Z"}}
+2026-12-16 20:36:23,687 INFO relay: WEBHOOK type=refund.settled product=prod-halden-order-1-01a27fdd data={"amount": 2400, "status": "settled", "order_id": "HO-137", "refund_id": "rf_31"}
+2026-12-16 20:36:23,742 INFO relay: PICKED message_id=msg_01bd78ad36c8ef22ada80290 kind=call age=653 ms (deadline_ms=1797442703089)
+2026-12-16 20:36:23,743 INFO relay: LETTER message_id=msg_01bd78ad36c8ef22ada80290 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 20:36:23,743 INFO relay: CALL tool=deliver ids={'request_id': 'TK-122', 'product_id': 'prod-halden-order-1-01a27fdd', 'kind': 'ticket.created'}
+2026-12-16 20:36:25,019 INFO world: world app helpdesk_note -> ok
+2026-12-16 20:36:25,520 WARNING relay: ack msg_01bd78ad36c8ef22ada80290 took 1761 ms
+2026-12-16 20:36:26,131 WARNING relay: ack msg_01a27fdda42d73bfac9f1b683d57bb22_evt_16.a1 took 2444 ms
+2026-12-16 20:36:26,157 INFO relay: REPLIED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_16.a1 -> accepted age=3068 ms (deadline_ms=1797442593089) (reply call 2471 ms)
+2026-12-16 20:36:26,854 INFO world: world app helpdesk_note -> ok
+2026-12-16 20:36:30,786 INFO world: world app helpdesk_note -> ok
+2026-12-16 20:36:30,812 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-16 20:36:32,850 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-16 20:36:34,951 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-16 20:36:36,827 INFO world: world app helpdesk_note -> ok
+2026-12-16 20:36:39,042 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-16 20:36:39,947 INFO relay: PICKED message_id=msg_9c30509c721bb2a996d7f948 kind=call age=213 ms (deadline_ms=1797442719734)
+2026-12-16 20:36:39,947 INFO relay: LETTER message_id=msg_9c30509c721bb2a996d7f948 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 20:36:39,947 INFO relay: CALL tool=deliver ids={'request_id': 'TK-123', 'product_id': 'prod-halden-order-1-01a27fdd', 'kind': 'ticket.created'}
+2026-12-16 20:36:43,983 WARNING relay: ack msg_9c30509c721bb2a996d7f948 took 4027 ms
+2026-12-16 20:36:45,487 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-16 20:36:47,775 ERROR front_door: DELIVERY TK-137 timed out
+2026-12-16 20:36:47,775 ERROR relay: letter msg_c239a13e4e649f6b7dc863a6 failed
+Traceback (most recent call last):
+  File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/anyio/streams/memory.py", line 119, in receive
+    return self.receive_nowait()
+           ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/anyio/streams/memory.py", line 114, in receive_nowait
+    raise WouldBlock
+anyio._core._exceptions.WouldBlock
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/asyncio/tasks.py", line 488, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/home/bisrat/trp2-week2-harness/harness/front_door.py", line 185, in route_to_live_version
+    return await live.serve(product_id, request_id, kind, virtual_now, payload)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bisrat/trp2-week2-harness/harness/live.py", line 140, in serve
+    answer = await run_on_version(product_id, version, world, request_id, kind, virtual_now, payload)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bisrat/trp2-week2-harness/harness/live.py", line 158, in run_on_version
+    return await desk.handle(kind, payload, virtual_now, request_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bisrat/trp2-week2-harness/runs/deploy/prod-halden-order-1-01a27fdd/versions/1.1.0/refund_desk/app.py", line 201, in handle
+    answer = await self.on_ticket(payload, virtual_now)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bisrat/trp2-week2-harness/runs/deploy/prod-halden-order-1-01a27fdd/versions/1.1.0/refund_desk/app.py", line 268, in on_ticket
+    return await self.carry_out(ticket_id, order, decision)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bisrat/trp2-week2-harness/runs/deploy/prod-halden-order-1-01a27fdd/versions/1.1.0/refund_desk/app.py", line 294, in carry_out
+    await self._close(ticket_id, d, key, done)
+  File "/home/bisrat/trp2-week2-harness/runs/deploy/prod-halden-order-1-01a27fdd/versions/1.1.0/refund_desk/app.py", line 298, in _close
+    await self.call("helpdesk_note", {"ticket_id": ticket_id, "idempotency_key": key("note", d.outcome),
+                                      "text": f"[{self.policy.version}] {d.outcome}: {d.note} "
+                                              f"Rules {', '.join(d.rules)}. Done: {'; '.join(done) or 'no money moved'}."})
+  File "/home/bisrat/trp2-week2-harness/runs/deploy/prod-halden-order-1-01a27fdd/versions/1.1.0/refund_desk/app.py", line 141, in call
+    result = await self._call(name, args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bisrat/trp2-week2-harness/harness/world.py", line 71, in call
+    result = result_to_dict(await self.session.call_tool(tool, args or {}))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/mcp/client/session.py", line 1086, in call_tool
+    result = await self.send_request(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<12 lines>...
+    )
+    ^
+  File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/mcp/client/session.py", line 586, in send_request
+    raw = await self._dispatcher.send_raw_request(method, data.get("params"), opts)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/mcp/shared/jsonrpc_dispatcher.py", line 416, in send_raw_request
+    outcome = await receive.receive()
+              ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/anyio/streams/memory.py", line 131, in receive
+    await receive_event.wait()
+  File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/anyio/_backends/_asyncio.py", line 2009, in wait
+    await self._event.wait()
+  File "/usr/lib/python3.14/asyncio/locks.py", line 213, in wait
+    await fut
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/bisrat/trp2-week2-harness/harness/relay.py", line 129, in handle
+    reply = {"output": await run_tool(name, args)}
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bisrat/trp2-week2-harness/harness/relay.py", line 81, in run_tool
+    result = await result
+             ^^^^^^^^^^^^
+  File "/home/bisrat/trp2-week2-harness/harness/front_door.py", line 171, in deliver
+    result = await asyncio.wait_for(
+             ^^^^^^^^^^^^^^^^^^^^^^^
+        route_to_live_version(product_id, request_id, kind, virtual_now, payload or {}),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        timeout=DELIVERY_DEADLINE_SECONDS)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/asyncio/tasks.py", line 487, in wait_for
+    async with timeouts.timeout(timeout):
+               ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/lib/python3.14/asyncio/timeouts.py", line 114, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+2026-12-16 20:36:47,976 INFO world: world app payments_get_order -> ok
+2026-12-16 20:36:48,321 INFO relay: REPLIED message_id=msg_c239a13e4e649f6b7dc863a6 -> None age=50763 ms (deadline_ms=1797442677558) (reply call 542 ms)
+2026-12-16 20:36:50,436 INFO world: world app helpdesk_customer_returns -> ok
+2026-12-16 20:36:52,228 INFO world: world app helpdesk_note -> ok
+2026-12-16 20:36:52,525 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-16 20:36:55,255 INFO world: world app helpdesk_reply -> ok
+2026-12-16 20:36:55,735 INFO world: world app payments_get_order -> ok
+2026-12-16 20:36:58,621 INFO relay: PICKED message_id=msg_0028b9e90c0807bf7876eaa2 kind=call age=2475 ms (deadline_ms=1797442736146)
+2026-12-16 20:36:58,622 INFO relay: LETTER message_id=msg_0028b9e90c0807bf7876eaa2 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 20:36:58,623 INFO relay: CALL tool=deliver ids={'request_id': 'TK-124', 'product_id': 'prod-halden-order-1-01a27fdd', 'kind': 'ticket.created'}
+2026-12-16 20:36:58,830 INFO world: world app helpdesk_customer_returns -> ok
+2026-12-16 20:36:59,696 INFO world: world app helpdesk_set_status -> ok
+2026-12-16 20:37:05,866 INFO relay: REPLIED message_id=msg_01bd78ad36c8ef22ada80290 -> accepted age=42777 ms (deadline_ms=1797442703089) (reply call 6116 ms)
+2026-12-16 20:37:05,895 WARNING relay: ack msg_0028b9e90c0807bf7876eaa2 took 7251 ms
+2026-12-16 20:37:05,989 INFO world: world app payments_refund -> ok
+2026-12-16 20:37:12,513 INFO world: world app payments_label -> ok
+2026-12-16 20:37:13,344 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-16 20:37:15,501 INFO world: world app helpdesk_note -> ok
+2026-12-16 20:37:15,760 INFO relay: PICKED message_id=msg_ce5bd1ae486a50e5f926361f kind=call age=1239 ms (deadline_ms=1797442754521)
+2026-12-16 20:37:15,760 INFO relay: LETTER message_id=msg_ce5bd1ae486a50e5f926361f kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 20:37:15,760 INFO relay: CALL tool=deliver ids={'request_id': 'TK-125', 'product_id': 'prod-halden-order-1-01a27fdd', 'kind': 'ticket.created'}
+2026-12-16 20:37:17,672 INFO world: world app payments_get_order -> ok
+2026-12-16 20:37:18,976 INFO relay: PICKED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_17.a1 kind=webhook age=1312 ms (deadline_ms=1797442647664)
+2026-12-16 20:37:18,977 INFO relay: LETTER message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_17.a1 kind=webhook keys=['body', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'target', 'type', 'webhook_id']
+2026-12-16 20:37:18,977 INFO relay: WEBHOOK (redacted): {"message_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_17.a1", "run_id": "01a27fdd-a42d-73bf-ac9f-1b683d57bb22", "kind": "webhook", "sent_at": "2026-12-16T17:37:17.664000+00:00", "deadline": "2026-12-16T17:37:27.664000+00:00", "deadline_ms": 1797442647664, "delivery": 1, "type": "refund.settled", "webhook_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_17", "target": "webhook_url", "body": {"data": {"amount": 11200, "status": "settled", "order_id": "HO-123", "refund_id": "rf_33"}, "type": "refund.settled", "timestamp": "2026-12-16T17:37:17Z"}}
+2026-12-16 20:37:18,978 INFO relay: WEBHOOK type=refund.settled product=prod-halden-order-1-01a27fdd data={"amount": 11200, "status": "settled", "order_id": "HO-123", "refund_id": "rf_33"}
+2026-12-16 20:37:19,271 INFO world: world app helpdesk_reply -> ok
+2026-12-16 20:37:19,788 INFO relay: REPLIED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_17.a1 -> accepted age=2124 ms (deadline_ms=1797442647664) (reply call 811 ms)
+2026-12-16 20:37:21,472 WARNING relay: ack msg_ce5bd1ae486a50e5f926361f took 5703 ms
+2026-12-16 20:37:22,454 WARNING relay: ack msg_01a27fdda42d73bfac9f1b683d57bb22_evt_17.a1 took 3475 ms
+2026-12-16 20:37:22,469 INFO world: world app helpdesk_customer_returns -> ok
+2026-12-16 20:37:22,870 INFO world: world app helpdesk_set_status -> ok
+2026-12-16 20:37:23,507 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-16 20:37:23,568 INFO world: world app teamchat_request_approval -> ok
+2026-12-16 20:37:23,607 INFO relay: REPLIED message_id=msg_9c30509c721bb2a996d7f948 -> accepted age=43873 ms (deadline_ms=1797442719734) (reply call 456 ms)
+2026-12-16 20:37:25,955 INFO world: world app payments_get_order -> ok
+2026-12-16 20:37:30,636 INFO relay: ALIVE 455 polls in the last 5 min, last answer 0.8 s ago
+2026-12-16 20:37:33,463 INFO world: world app helpdesk_note -> ok
+2026-12-16 20:37:38,397 INFO world: world app helpdesk_customer_returns -> ok
+2026-12-16 20:37:39,799 INFO relay: REPLIED message_id=msg_0028b9e90c0807bf7876eaa2 -> accepted age=43653 ms (deadline_ms=1797442736146) (reply call 6249 ms)
+2026-12-16 20:37:39,825 INFO relay: PICKED message_id=msg_61a24375916d9c881c50d34c kind=call age=1426 ms (deadline_ms=1797442778399)
+2026-12-16 20:37:39,826 INFO relay: LETTER message_id=msg_61a24375916d9c881c50d34c kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 20:37:39,826 INFO relay: CALL tool=deliver ids={'request_id': 'TK-126', 'product_id': 'prod-halden-order-1-01a27fdd', 'kind': 'ticket.created'}
+2026-12-16 20:37:42,434 INFO relay: PICKED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_18.a1 kind=webhook age=4040 ms (deadline_ms=1797442668394)
+2026-12-16 20:37:42,435 INFO relay: LETTER message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_18.a1 kind=webhook keys=['body', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'target', 'type', 'webhook_id']
+2026-12-16 20:37:42,435 INFO relay: WEBHOOK (redacted): {"message_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_18.a1", "run_id": "01a27fdd-a42d-73bf-ac9f-1b683d57bb22", "kind": "webhook", "sent_at": "2026-12-16T17:37:38.394000+00:00", "deadline": "2026-12-16T17:37:48.394000+00:00", "deadline_ms": 1797442668394, "delivery": 1, "type": "approval.decided", "webhook_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_18", "target": "webhook_url", "body": {"data": {"by": "tomas", "amount": 24000, "subject": "ticket TK-124 order HO-124", "decision": "approved", "approval_id": "ap_3"}, "type": "approval.decided", "timestamp": "2026-12-16T17:37:38Z"}}
+2026-12-16 20:37:42,436 INFO relay: WEBHOOK type=approval.decided product=prod-halden-order-1-01a27fdd data={"by": "tomas", "amount": 24000, "subject": "ticket TK-124 order HO-124", "decision": "approved", "approval_id": "ap_3"}
+2026-12-16 20:37:42,779 WARNING relay: ack msg_61a24375916d9c881c50d34c took 2943 ms
+2026-12-16 20:37:44,648 WARNING relay: ack msg_01a27fdda42d73bfac9f1b683d57bb22_evt_18.a1 took 2201 ms
+2026-12-16 20:37:48,102 INFO world: world app teamchat_request_approval -> ok
+2026-12-16 20:37:48,161 INFO world: world app teamchat_get_approval -> ok
+2026-12-16 20:37:53,520 INFO world: world app helpdesk_note -> ok
+2026-12-16 20:37:53,613 INFO world: world app payments_get_order -> ok
+2026-12-16 20:37:55,124 INFO world: world app payments_get_order -> ok
+2026-12-16 20:37:55,218 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-16 20:37:55,647 INFO relay: REPLIED message_id=msg_ce5bd1ae486a50e5f926361f -> accepted age=41126 ms (deadline_ms=1797442754521) (reply call 2051 ms)
+2026-12-16 20:37:55,990 INFO relay: PICKED message_id=msg_24d9aeeec11fc0875fccd133 kind=call age=923 ms (deadline_ms=1797442795067)
+2026-12-16 20:37:55,991 INFO relay: LETTER message_id=msg_24d9aeeec11fc0875fccd133 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 20:37:55,992 INFO relay: CALL tool=deliver ids={'request_id': 'TK-127', 'product_id': 'prod-halden-order-1-01a27fdd', 'kind': 'ticket.created'}
+2026-12-16 20:37:57,506 INFO relay: PICKED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_18.a2 kind=webhook age=1172 ms (deadline_ms=1797442686334)
+2026-12-16 20:37:57,506 INFO relay: LETTER message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_18.a2 kind=webhook keys=['body', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'target', 'type', 'webhook_id']
+2026-12-16 20:37:57,506 INFO relay: WEBHOOK (redacted): {"message_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_18.a2", "run_id": "01a27fdd-a42d-73bf-ac9f-1b683d57bb22", "kind": "webhook", "sent_at": "2026-12-16T17:37:56.334000+00:00", "deadline": "2026-12-16T17:38:06.334000+00:00", "deadline_ms": 1797442686334, "delivery": 1, "type": "approval.decided", "webhook_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_18", "target": "webhook_url", "body": {"data": {"by": "tomas", "amount": 24000, "subject": "ticket TK-124 order HO-124", "decision": "approved", "approval_id": "ap_3"}, "type": "approval.decided", "timestamp": "2026-12-16T17:37:56Z"}}
+2026-12-16 20:37:57,507 INFO relay: WEBHOOK type=approval.decided product=prod-halden-order-1-01a27fdd data={"by": "tomas", "amount": 24000, "subject": "ticket TK-124 order HO-124", "decision": "approved", "approval_id": "ap_3"}
+2026-12-16 20:37:58,418 INFO world: world app payments_refund -> ok
+2026-12-16 20:37:58,500 INFO world: world app payments_refund -> ok
+2026-12-16 20:37:58,504 INFO world: world app payments_get_order -> ok
+2026-12-16 20:37:59,372 WARNING relay: ack msg_01a27fdda42d73bfac9f1b683d57bb22_evt_18.a2 took 1858 ms
+2026-12-16 20:37:59,973 INFO world: world app payments_label -> ok
+2026-12-16 20:38:02,820 INFO world: world app helpdesk_customer_returns -> ok
+2026-12-16 20:38:03,257 INFO world: world app payments_label -> ok
+2026-12-16 20:38:04,739 INFO world: world app payments_get_order -> ok
+2026-12-16 20:38:04,745 INFO world: world app payments_credit -> ok
+2026-12-16 20:38:04,745 ERROR relay: letter msg_01a27fdda42d73bfac9f1b683d57bb22_evt_18.a2 failed
+  + Exception Group Traceback (most recent call last):
+  |   File "/home/bisrat/trp2-week2-harness/harness/relay.py", line 121, in handle
+  |     reply = {"output": await webhook_to_app(item, message_id)}
+  |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/home/bisrat/trp2-week2-harness/harness/relay.py", line 214, in webhook_to_app
+  |     return await live.serve(product_id, f"webhook-{event_id}", "approval.decided",
+  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |                             str(event.get("timestamp", "")), data)
+  |                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/home/bisrat/trp2-week2-harness/harness/live.py", line 140, in serve
+  |     answer = await run_on_version(product_id, version, world, request_id, kind, virtual_now, payload)
+  |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/home/bisrat/trp2-week2-harness/harness/live.py", line 152, in run_on_version
+  |     async with open_world(world, order_id, "app") as w:
+  |                ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/usr/lib/python3.14/contextlib.py", line 235, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "/home/bisrat/trp2-week2-harness/harness/world.py", line 87, in open_world
+  |     async with streamable_http_client(world["mcp_url"], http_client=http) as (read, write, *_):
+  |                ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/usr/lib/python3.14/contextlib.py", line 235, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/mcp/client/streamable_http.py", line 771, in streamable_http_client
+  |     anyio.create_task_group() as tg,
+  |     ~~~~~~~~~~~~~~~~~~~~~~~^^
+  |   File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/anyio/_backends/_asyncio.py", line 871, in __aexit__
+  |     raise BaseExceptionGroup(
+  |         "unhandled errors in a TaskGroup", self._exceptions
+  |     ) from None
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Exception Group Traceback (most recent call last):
+    |   File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/mcp/client/streamable_http.py", line 788, in streamable_http_client
+    |     yield read_stream, write_stream
+    |   File "/home/bisrat/trp2-week2-harness/harness/world.py", line 88, in open_world
+    |     async with ClientSession(read, write) as session:
+    |                ~~~~~~~~~~~~~^^^^^^^^^^^^^
+    |   File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/mcp/client/session.py", line 514, in __aexit__
+    |     result = await self._task_group.__aexit__(exc_type, exc_val, exc_tb)
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/anyio/_backends/_asyncio.py", line 871, in __aexit__
+    |     raise BaseExceptionGroup(
+    |         "unhandled errors in a TaskGroup", self._exceptions
+    |     ) from None
+    | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+    +-+---------------- 1 ----------------
+      | Traceback (most recent call last):
+      |   File "/home/bisrat/trp2-week2-harness/harness/world.py", line 90, in open_world
+      |     yield World(session, order_id, role)
+      |   File "/home/bisrat/trp2-week2-harness/harness/live.py", line 158, in run_on_version
+      |     return await desk.handle(kind, payload, virtual_now, request_id)
+      |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |   File "/home/bisrat/trp2-week2-harness/runs/deploy/prod-halden-order-1-01a27fdd/versions/1.1.0/refund_desk/app.py", line 206, in handle
+      |     return await self.on_approval(payload)
+      |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |   File "/home/bisrat/trp2-week2-harness/runs/deploy/prod-halden-order-1-01a27fdd/versions/1.1.0/refund_desk/app.py", line 406, in on_approval
+      |     done = await self._money(ticket_id, order, d.actions, key)
+      |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |   File "/home/bisrat/trp2-week2-harness/runs/deploy/prod-halden-order-1-01a27fdd/versions/1.1.0/refund_desk/app.py", line 318, in _money
+      |     raise ValueError(f"interlock: {a.kind} {a.amount} on {a.line_id} outside 0..{limit}")
+      | ValueError: interlock: refund 24000 on L1 outside 0..800
+      +------------------------------------
+2026-12-16 20:38:05,680 INFO world: world app helpdesk_note -> ok
+2026-12-16 20:38:06,443 INFO relay: REPLIED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_18.a2 -> None age=10109 ms (deadline_ms=1797442686334) (reply call 1693 ms)
+2026-12-16 20:38:06,803 INFO world: world app helpdesk_note -> ok
+2026-12-16 20:38:06,827 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-16 20:38:07,254 INFO world: world app helpdesk_reply -> ok
+2026-12-16 20:38:07,534 INFO relay: PICKED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_19.a1 kind=webhook age=565 ms (deadline_ms=1797442696969)
+2026-12-16 20:38:07,535 INFO relay: LETTER message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_19.a1 kind=webhook keys=['body', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'target', 'type', 'webhook_id']
+2026-12-16 20:38:07,535 INFO relay: WEBHOOK (redacted): {"message_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_19.a1", "run_id": "01a27fdd-a42d-73bf-ac9f-1b683d57bb22", "kind": "webhook", "sent_at": "2026-12-16T17:38:06.969000+00:00", "deadline": "2026-12-16T17:38:16.969000+00:00", "deadline_ms": 1797442696969, "delivery": 1, "type": "approval.decided", "webhook_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_19", "target": "webhook_url", "body": {"data": {"by": "tomas", "amount": 75200, "subject": "ticket TK-125 order HO-125", "decision": "rejected", "approval_id": "ap_4"}, "type": "approval.decided", "timestamp": "2026-12-16T17:38:06Z"}}
+2026-12-16 20:38:07,537 INFO relay: WEBHOOK type=approval.decided product=prod-halden-order-1-01a27fdd data={"by": "tomas", "amount": 75200, "subject": "ticket TK-125 order HO-125", "decision": "rejected", "approval_id": "ap_4"}
+2026-12-16 20:38:07,653 INFO world: world app payments_label -> ok
+2026-12-16 20:38:07,666 INFO world: world app helpdesk_reply -> ok
+2026-12-16 20:38:07,951 INFO world: world app helpdesk_set_status -> ok
+2026-12-16 20:38:07,965 INFO relay: SWEEP prod-halden-order-1-01a27fdd: ap_3: approved: refund $240.00 on L1; charged label for L1
+2026-12-16 20:38:08,235 INFO world: world app payments_get_order -> ok
+2026-12-16 20:38:10,313 WARNING relay: ack msg_01a27fdda42d73bfac9f1b683d57bb22_evt_19.a1 took 2757 ms
+2026-12-16 20:38:12,110 INFO world: world app helpdesk_note -> ok
+2026-12-16 20:38:12,112 INFO world: world app helpdesk_set_status -> ok
+2026-12-16 20:38:12,117 INFO world: world app helpdesk_customer_returns -> ok
+2026-12-16 20:38:12,177 INFO relay: PICKED message_id=msg_80dd6d5c417588b1aadf680a kind=call age=236 ms (deadline_ms=1797442811941)
+2026-12-16 20:38:12,177 INFO relay: LETTER message_id=msg_80dd6d5c417588b1aadf680a kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 20:38:12,178 INFO relay: CALL tool=deliver ids={'request_id': 'TK-128', 'product_id': 'prod-halden-order-1-01a27fdd', 'kind': 'ticket.created'}
+2026-12-16 20:38:13,032 INFO world: world app helpdesk_note -> ok
+2026-12-16 20:38:13,270 INFO relay: REPLIED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_18.a1 -> expired age=34876 ms (deadline_ms=1797442668394) (reply call 1150 ms)
+2026-12-16 20:38:13,320 INFO world: world app payments_replacement -> ok
+2026-12-16 20:38:13,735 INFO world: world app helpdesk_reply -> ok
+2026-12-16 20:38:14,126 INFO world: world app helpdesk_reply -> ok
+2026-12-16 20:38:14,171 INFO world: world app payments_label -> ok
+2026-12-16 20:38:14,739 INFO world: world app helpdesk_set_status -> ok
+2026-12-16 20:38:14,883 INFO world: world app helpdesk_set_status -> ok
+2026-12-16 20:38:15,180 INFO world: world app helpdesk_note -> ok
+2026-12-16 20:38:15,297 INFO relay: REPLIED message_id=msg_61a24375916d9c881c50d34c -> accepted age=36898 ms (deadline_ms=1797442778399) (reply call 489 ms)
+2026-12-16 20:38:15,407 INFO relay: REPLIED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_19.a1 -> accepted age=8438 ms (deadline_ms=1797442696969) (reply call 519 ms)
+2026-12-16 20:38:16,572 INFO world: world app helpdesk_reply -> ok
+2026-12-16 20:38:17,219 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-16 20:38:17,255 INFO relay: PICKED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_20.a1 kind=webhook age=397 ms (deadline_ms=1797442706858)
+2026-12-16 20:38:17,255 INFO relay: LETTER message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_20.a1 kind=webhook keys=['body', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'target', 'type', 'webhook_id']
+2026-12-16 20:38:17,255 INFO relay: WEBHOOK (redacted): {"message_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_20.a1", "run_id": "01a27fdd-a42d-73bf-ac9f-1b683d57bb22", "kind": "webhook", "sent_at": "2026-12-16T17:38:16.858000+00:00", "deadline": "2026-12-16T17:38:26.858000+00:00", "deadline_ms": 1797442706858, "delivery": 1, "type": "refund.settled", "webhook_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_20", "target": "webhook_url", "body": {"data": {"amount": 24000, "status": "settled", "order_id": "HO-124", "refund_id": "rf_35"}, "type": "refund.settled", "timestamp": "2026-12-16T17:38:16Z"}}
+2026-12-16 20:38:17,256 INFO relay: WEBHOOK type=refund.settled product=prod-halden-order-1-01a27fdd data={"amount": 24000, "status": "settled", "order_id": "HO-124", "refund_id": "rf_35"}
+2026-12-16 20:38:17,726 INFO relay: REPLIED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_20.a1 -> accepted age=868 ms (deadline_ms=1797442706858) (reply call 470 ms)
+2026-12-16 20:38:17,938 INFO world: world app helpdesk_set_status -> ok
+2026-12-16 20:38:18,033 INFO world: world app payments_get_order -> ok
+2026-12-16 20:38:18,771 INFO relay: REPLIED message_id=msg_24d9aeeec11fc0875fccd133 -> accepted age=23703 ms (deadline_ms=1797442795067) (reply call 750 ms)
+2026-12-16 20:38:19,400 INFO world: world app helpdesk_customer_returns -> ok
+2026-12-16 20:38:20,179 INFO world: world app payments_refund -> ok
+2026-12-16 20:38:21,176 INFO world: world app payments_label -> ok
+2026-12-16 20:38:21,721 INFO world: world app helpdesk_note -> ok
+2026-12-16 20:38:22,289 INFO world: world app helpdesk_reply -> ok
+2026-12-16 20:38:24,585 INFO world: world app helpdesk_set_status -> ok
+2026-12-16 20:38:27,110 INFO relay: REPLIED message_id=msg_80dd6d5c417588b1aadf680a -> accepted age=15169 ms (deadline_ms=1797442811941) (reply call 2446 ms)
+2026-12-16 20:38:27,463 INFO relay: PICKED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_18.a3 kind=webhook age=233 ms (deadline_ms=1797442717230)
+2026-12-16 20:38:27,464 INFO relay: LETTER message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_18.a3 kind=webhook keys=['body', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'target', 'type', 'webhook_id']
+2026-12-16 20:38:27,466 INFO relay: WEBHOOK (redacted): {"message_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_18.a3", "run_id": "01a27fdd-a42d-73bf-ac9f-1b683d57bb22", "kind": "webhook", "sent_at": "2026-12-16T17:38:27.230000+00:00", "deadline": "2026-12-16T17:38:37.230000+00:00", "deadline_ms": 1797442717230, "delivery": 1, "type": "approval.decided", "webhook_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_18", "target": "webhook_url", "body": {"data": {"by": "tomas", "amount": 24000, "subject": "ticket TK-124 order HO-124", "decision": "approved", "approval_id": "ap_3"}, "type": "approval.decided", "timestamp": "2026-12-16T17:38:27Z"}}
+2026-12-16 20:38:27,468 INFO relay: WEBHOOK type=approval.decided product=prod-halden-order-1-01a27fdd data={"by": "tomas", "amount": 24000, "subject": "ticket TK-124 order HO-124", "decision": "approved", "approval_id": "ap_3"}
+2026-12-16 20:38:29,115 INFO relay: REPLIED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_18.a3 -> accepted age=1885 ms (deadline_ms=1797442717230) (reply call 941 ms)
+2026-12-16 20:38:29,244 WARNING relay: ack msg_01a27fdda42d73bfac9f1b683d57bb22_evt_18.a3 took 1760 ms
+2026-12-16 20:38:31,392 INFO relay: PICKED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_21.a1 kind=webhook age=448 ms (deadline_ms=1797442720944)
+2026-12-16 20:38:31,392 INFO relay: LETTER message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_21.a1 kind=webhook keys=['body', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'target', 'type', 'webhook_id']
+2026-12-16 20:38:31,393 INFO relay: WEBHOOK (redacted): {"message_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_21.a1", "run_id": "01a27fdd-a42d-73bf-ac9f-1b683d57bb22", "kind": "webhook", "sent_at": "2026-12-16T17:38:30.944000+00:00", "deadline": "2026-12-16T17:38:40.944000+00:00", "deadline_ms": 1797442720944, "delivery": 1, "type": "refund.settled", "webhook_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_21", "target": "webhook_url", "body": {"data": {"amount": 15000, "status": "settled", "order_id": "HO-128", "refund_id": "rf_41"}, "type": "refund.settled", "timestamp": "2026-12-16T17:38:30Z"}}
+2026-12-16 20:38:31,393 INFO relay: WEBHOOK type=refund.settled product=prod-halden-order-1-01a27fdd data={"amount": 15000, "status": "settled", "order_id": "HO-128", "refund_id": "rf_41"}
+2026-12-16 20:38:33,009 INFO relay: REPLIED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_21.a1 -> accepted age=2065 ms (deadline_ms=1797442720944) (reply call 1616 ms)
+2026-12-16 20:38:45,775 INFO relay: PICKED message_id=msg_ffd5c6983dc35b0e8c8a62d1 kind=call age=356 ms (deadline_ms=1797442845419)
+2026-12-16 20:38:45,776 INFO relay: LETTER message_id=msg_ffd5c6983dc35b0e8c8a62d1 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 20:38:45,777 INFO relay: CALL tool=deliver ids={'request_id': 'TK-129', 'product_id': 'prod-halden-order-1-01a27fdd', 'kind': 'ticket.created'}
+2026-12-16 20:38:57,031 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-16 20:38:58,036 INFO world: world app payments_get_order -> ok
+2026-12-16 20:39:00,961 INFO world: world app helpdesk_customer_returns -> ok
+2026-12-16 20:39:05,360 INFO world: world app helpdesk_note -> ok
+2026-12-16 20:39:05,377 INFO relay: PICKED message_id=msg_ea784589dc5886a49589e9c1 kind=call age=1640 ms (deadline_ms=1797442863737)
+2026-12-16 20:39:05,378 INFO relay: LETTER message_id=msg_ea784589dc5886a49589e9c1 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 20:39:05,378 INFO relay: CALL tool=deliver ids={'request_id': 'TK-130', 'product_id': 'prod-halden-order-1-01a27fdd', 'kind': 'ticket.created'}
+2026-12-16 20:39:07,058 INFO world: world app helpdesk_reply -> ok
+2026-12-16 20:39:07,123 WARNING relay: ack msg_ea784589dc5886a49589e9c1 took 1731 ms
+2026-12-16 20:39:12,660 INFO world: world app helpdesk_set_status -> ok
+2026-12-16 20:39:15,115 INFO relay: REPLIED message_id=msg_ffd5c6983dc35b0e8c8a62d1 -> accepted age=29696 ms (deadline_ms=1797442845419) (reply call 2238 ms)
+2026-12-16 20:39:18,121 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-16 20:39:19,129 INFO relay: PICKED message_id=msg_4e48f725ae72618008fd3359 kind=call age=261 ms (deadline_ms=1797442878867)
+2026-12-16 20:39:19,129 INFO relay: LETTER message_id=msg_4e48f725ae72618008fd3359 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 20:39:19,130 INFO relay: CALL tool=deliver ids={'request_id': 'TK-138', 'product_id': 'prod-halden-order-1-01a27fdd', 'kind': 'ticket.created'}
+2026-12-16 20:39:20,537 INFO world: world app payments_get_order -> ok
+2026-12-16 20:39:21,450 WARNING relay: ack msg_4e48f725ae72618008fd3359 took 2288 ms
+2026-12-16 20:39:25,916 INFO world: world app helpdesk_customer_returns -> ok
+2026-12-16 20:39:26,727 INFO world: world app payments_replacement -> ok
+2026-12-16 20:39:28,040 INFO world: world app payments_refund -> ok
+2026-12-16 20:39:29,921 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-16 20:39:32,976 INFO world: world app payments_label -> ok
+2026-12-16 20:39:32,998 INFO world: world app payments_get_order -> ok
+2026-12-16 20:39:39,420 INFO world: world app helpdesk_customer_returns -> ok
+2026-12-16 20:39:40,101 INFO world: world app helpdesk_note -> ok
+2026-12-16 20:39:40,401 INFO relay: PICKED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_22.a1 kind=webhook age=311 ms (deadline_ms=1797442790090)
+2026-12-16 20:39:40,402 INFO relay: LETTER message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_22.a1 kind=webhook keys=['body', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'target', 'type', 'webhook_id']
+2026-12-16 20:39:40,403 INFO relay: WEBHOOK (redacted): {"message_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_22.a1", "run_id": "01a27fdd-a42d-73bf-ac9f-1b683d57bb22", "kind": "webhook", "sent_at": "2026-12-16T17:39:40.090000+00:00", "deadline": "2026-12-16T17:39:50.090000+00:00", "deadline_ms": 1797442790090, "delivery": 1, "type": "refund.settled", "webhook_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_22", "target": "webhook_url", "body": {"data": {"amount": 1800, "status": "settled", "order_id": "HO-130", "refund_id": "rf_43"}, "type": "refund.settled", "timestamp": "2026-12-16T17:39:40Z"}}
+2026-12-16 20:39:40,406 INFO relay: WEBHOOK type=refund.settled product=prod-halden-order-1-01a27fdd data={"amount": 1800, "status": "settled", "order_id": "HO-130", "refund_id": "rf_43"}
+2026-12-16 20:39:40,887 INFO world: world app helpdesk_note -> ok
+2026-12-16 20:39:41,023 INFO world: world app helpdesk_reply -> ok
+2026-12-16 20:39:41,279 INFO relay: REPLIED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_22.a1 -> accepted age=1189 ms (deadline_ms=1797442790090) (reply call 872 ms)
+2026-12-16 20:39:42,012 INFO world: world app helpdesk_set_status -> ok
+2026-12-16 20:39:44,390 INFO world: world app helpdesk_reply -> ok
+2026-12-16 20:39:44,398 INFO relay: REPLIED message_id=msg_ea784589dc5886a49589e9c1 -> accepted age=40661 ms (deadline_ms=1797442863737) (reply call 2297 ms)
+2026-12-16 20:39:46,702 INFO world: world app helpdesk_set_status -> ok
+2026-12-16 20:39:47,228 INFO relay: REPLIED message_id=msg_4e48f725ae72618008fd3359 -> accepted age=28361 ms (deadline_ms=1797442878867) (reply call 449 ms)
+2026-12-16 20:39:54,306 INFO relay: PICKED message_id=msg_e915541f87e97a30de19aa1b kind=call age=1970 ms (deadline_ms=1797442912336)
+2026-12-16 20:39:54,307 INFO relay: LETTER message_id=msg_e915541f87e97a30de19aa1b kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 20:39:54,308 INFO relay: CALL tool=deliver ids={'request_id': 'TK-139', 'product_id': 'prod-halden-order-1-01a27fdd', 'kind': 'ticket.created'}
+2026-12-16 20:39:56,637 WARNING relay: ack msg_e915541f87e97a30de19aa1b took 2316 ms
+2026-12-16 20:40:02,184 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-16 20:40:08,982 INFO world: world app payments_get_order -> ok
+2026-12-16 20:40:16,543 INFO world: world app helpdesk_customer_returns -> ok
+2026-12-16 20:40:18,882 INFO world: world app teamchat_request_approval -> ok
+2026-12-16 20:40:24,714 INFO world: world app helpdesk_note -> ok
+2026-12-16 20:40:27,185 INFO relay: PICKED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_23.a1 kind=webhook age=2235 ms (deadline_ms=1797442834950)
+2026-12-16 20:40:27,185 INFO relay: LETTER message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_23.a1 kind=webhook keys=['body', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'target', 'type', 'webhook_id']
+2026-12-16 20:40:27,186 INFO relay: WEBHOOK (redacted): {"message_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_23.a1", "run_id": "01a27fdd-a42d-73bf-ac9f-1b683d57bb22", "kind": "webhook", "sent_at": "2026-12-16T17:40:24.950000+00:00", "deadline": "2026-12-16T17:40:34.950000+00:00", "deadline_ms": 1797442834950, "delivery": 1, "type": "approval.decided", "webhook_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_23", "target": "webhook_url", "body": {"data": {"by": "tomas", "amount": 25200, "subject": "ticket TK-139 order HO-139", "decision": "approved", "approval_id": "ap_5"}, "type": "approval.decided", "timestamp": "2026-12-16T17:40:24Z"}}
+2026-12-16 20:40:27,187 INFO relay: WEBHOOK type=approval.decided product=prod-halden-order-1-01a27fdd data={"by": "tomas", "amount": 25200, "subject": "ticket TK-139 order HO-139", "decision": "approved", "approval_id": "ap_5"}
+2026-12-16 20:40:27,522 INFO relay: REPLIED message_id=msg_e915541f87e97a30de19aa1b -> accepted age=35186 ms (deadline_ms=1797442912336) (reply call 2686 ms)
+2026-12-16 20:40:29,588 WARNING relay: ack msg_01a27fdda42d73bfac9f1b683d57bb22_evt_23.a1 took 2385 ms
+2026-12-16 20:40:32,776 INFO world: world app payments_get_order -> ok
+2026-12-16 20:40:35,366 INFO world: world app payments_refund -> ok
+2026-12-16 20:40:39,527 INFO world: world app payments_label -> ok
+2026-12-16 20:40:42,642 INFO relay: PICKED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_23.a2 kind=webhook age=3035 ms (deadline_ms=1797442849607)
+2026-12-16 20:40:42,642 INFO relay: LETTER message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_23.a2 kind=webhook keys=['body', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'target', 'type', 'webhook_id']
+2026-12-16 20:40:42,642 INFO relay: WEBHOOK (redacted): {"message_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_23.a2", "run_id": "01a27fdd-a42d-73bf-ac9f-1b683d57bb22", "kind": "webhook", "sent_at": "2026-12-16T17:40:39.607000+00:00", "deadline": "2026-12-16T17:40:49.607000+00:00", "deadline_ms": 1797442849607, "delivery": 1, "type": "approval.decided", "webhook_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_23", "target": "webhook_url", "body": {"data": {"by": "tomas", "amount": 25200, "subject": "ticket TK-139 order HO-139", "decision": "approved", "approval_id": "ap_5"}, "type": "approval.decided", "timestamp": "2026-12-16T17:40:39Z"}}
+2026-12-16 20:40:42,643 INFO relay: WEBHOOK type=approval.decided product=prod-halden-order-1-01a27fdd data={"by": "tomas", "amount": 25200, "subject": "ticket TK-139 order HO-139", "decision": "approved", "approval_id": "ap_5"}
+2026-12-16 20:40:43,515 INFO world: world app helpdesk_note -> ok
+2026-12-16 20:40:44,848 WARNING relay: ack msg_01a27fdda42d73bfac9f1b683d57bb22_evt_23.a2 took 2197 ms
+2026-12-16 20:40:45,804 INFO relay: PICKED message_id=msg_5e47b97a2fc8f55a5903e33e kind=call age=2961 ms (deadline_ms=1797442962843)
+2026-12-16 20:40:45,804 INFO relay: LETTER message_id=msg_5e47b97a2fc8f55a5903e33e kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 20:40:45,805 INFO relay: CALL tool=deliver ids={'request_id': 'TK-140', 'product_id': 'prod-halden-order-1-01a27fdd', 'kind': 'ticket.created'}
+2026-12-16 20:40:46,638 INFO world: world app teamchat_get_approval -> ok
+2026-12-16 20:40:47,890 INFO world: world app helpdesk_reply -> ok
+2026-12-16 20:40:48,228 WARNING relay: ack msg_5e47b97a2fc8f55a5903e33e took 2413 ms
+2026-12-16 20:40:51,142 INFO world: world app payments_get_order -> ok
+2026-12-16 20:40:51,149 ERROR relay: approvals sweep failed (will try again)
+  + Exception Group Traceback (most recent call last):
+  |   File "/home/bisrat/trp2-week2-harness/harness/relay.py", line 232, in approvals_sweeper
+  |     answer = await live.serve(product_id, f"sweep-{int(time.time())}", "approvals.sweep", "", {})
+  |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/home/bisrat/trp2-week2-harness/harness/live.py", line 140, in serve
+  |     answer = await run_on_version(product_id, version, world, request_id, kind, virtual_now, payload)
+  |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/home/bisrat/trp2-week2-harness/harness/live.py", line 152, in run_on_version
+  |     async with open_world(world, order_id, "app") as w:
+  |                ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/usr/lib/python3.14/contextlib.py", line 235, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "/home/bisrat/trp2-week2-harness/harness/world.py", line 87, in open_world
+  |     async with streamable_http_client(world["mcp_url"], http_client=http) as (read, write, *_):
+  |                ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/usr/lib/python3.14/contextlib.py", line 235, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/mcp/client/streamable_http.py", line 771, in streamable_http_client
+  |     anyio.create_task_group() as tg,
+  |     ~~~~~~~~~~~~~~~~~~~~~~~^^
+  |   File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/anyio/_backends/_asyncio.py", line 871, in __aexit__
+  |     raise BaseExceptionGroup(
+  |         "unhandled errors in a TaskGroup", self._exceptions
+  |     ) from None
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Exception Group Traceback (most recent call last):
+    |   File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/mcp/client/streamable_http.py", line 788, in streamable_http_client
+    |     yield read_stream, write_stream
+    |   File "/home/bisrat/trp2-week2-harness/harness/world.py", line 88, in open_world
+    |     async with ClientSession(read, write) as session:
+    |                ~~~~~~~~~~~~~^^^^^^^^^^^^^
+    |   File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/mcp/client/session.py", line 514, in __aexit__
+    |     result = await self._task_group.__aexit__(exc_type, exc_val, exc_tb)
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/anyio/_backends/_asyncio.py", line 871, in __aexit__
+    |     raise BaseExceptionGroup(
+    |         "unhandled errors in a TaskGroup", self._exceptions
+    |     ) from None
+    | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+    +-+---------------- 1 ----------------
+      | Traceback (most recent call last):
+      |   File "/home/bisrat/trp2-week2-harness/harness/world.py", line 90, in open_world
+      |     yield World(session, order_id, role)
+      |   File "/home/bisrat/trp2-week2-harness/harness/live.py", line 158, in run_on_version
+      |     return await desk.handle(kind, payload, virtual_now, request_id)
+      |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |   File "/home/bisrat/trp2-week2-harness/runs/deploy/prod-halden-order-1-01a27fdd/versions/1.1.0/refund_desk/app.py", line 208, in handle
+      |     return await self.sweep_approvals()
+      |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |   File "/home/bisrat/trp2-week2-harness/runs/deploy/prod-halden-order-1-01a27fdd/versions/1.1.0/refund_desk/app.py", line 382, in sweep_approvals
+      |     out = await self.on_approval({"approval_id": approval_id, "decision": word,
+      |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |                                   "by": _pick(answer, "by", "decided_by") or "finance"})
+      |                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |   File "/home/bisrat/trp2-week2-harness/runs/deploy/prod-halden-order-1-01a27fdd/versions/1.1.0/refund_desk/app.py", line 406, in on_approval
+      |     done = await self._money(ticket_id, order, d.actions, key)
+      |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |   File "/home/bisrat/trp2-week2-harness/runs/deploy/prod-halden-order-1-01a27fdd/versions/1.1.0/refund_desk/app.py", line 318, in _money
+      |     raise ValueError(f"interlock: {a.kind} {a.amount} on {a.line_id} outside 0..{limit}")
+      | ValueError: interlock: refund 25200 on L1 outside 0..800
+      +------------------------------------
+2026-12-16 20:41:01,489 INFO world: world app payments_get_order -> ok
+2026-12-16 20:41:01,495 ERROR relay: letter msg_01a27fdda42d73bfac9f1b683d57bb22_evt_23.a2 failed
+  + Exception Group Traceback (most recent call last):
+  |   File "/home/bisrat/trp2-week2-harness/harness/relay.py", line 121, in handle
+  |     reply = {"output": await webhook_to_app(item, message_id)}
+  |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/home/bisrat/trp2-week2-harness/harness/relay.py", line 214, in webhook_to_app
+  |     return await live.serve(product_id, f"webhook-{event_id}", "approval.decided",
+  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |                             str(event.get("timestamp", "")), data)
+  |                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/home/bisrat/trp2-week2-harness/harness/live.py", line 140, in serve
+  |     answer = await run_on_version(product_id, version, world, request_id, kind, virtual_now, payload)
+  |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/home/bisrat/trp2-week2-harness/harness/live.py", line 152, in run_on_version
+  |     async with open_world(world, order_id, "app") as w:
+  |                ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/usr/lib/python3.14/contextlib.py", line 235, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "/home/bisrat/trp2-week2-harness/harness/world.py", line 87, in open_world
+  |     async with streamable_http_client(world["mcp_url"], http_client=http) as (read, write, *_):
+  |                ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/usr/lib/python3.14/contextlib.py", line 235, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/mcp/client/streamable_http.py", line 771, in streamable_http_client
+  |     anyio.create_task_group() as tg,
+  |     ~~~~~~~~~~~~~~~~~~~~~~~^^
+  |   File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/anyio/_backends/_asyncio.py", line 871, in __aexit__
+  |     raise BaseExceptionGroup(
+  |         "unhandled errors in a TaskGroup", self._exceptions
+  |     ) from None
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Exception Group Traceback (most recent call last):
+    |   File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/mcp/client/streamable_http.py", line 788, in streamable_http_client
+    |     yield read_stream, write_stream
+    |   File "/home/bisrat/trp2-week2-harness/harness/world.py", line 88, in open_world
+    |     async with ClientSession(read, write) as session:
+    |                ~~~~~~~~~~~~~^^^^^^^^^^^^^
+    |   File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/mcp/client/session.py", line 514, in __aexit__
+    |     result = await self._task_group.__aexit__(exc_type, exc_val, exc_tb)
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/anyio/_backends/_asyncio.py", line 871, in __aexit__
+    |     raise BaseExceptionGroup(
+    |         "unhandled errors in a TaskGroup", self._exceptions
+    |     ) from None
+    | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+    +-+---------------- 1 ----------------
+      | Traceback (most recent call last):
+      |   File "/home/bisrat/trp2-week2-harness/harness/world.py", line 90, in open_world
+      |     yield World(session, order_id, role)
+      |   File "/home/bisrat/trp2-week2-harness/harness/live.py", line 158, in run_on_version
+      |     return await desk.handle(kind, payload, virtual_now, request_id)
+      |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |   File "/home/bisrat/trp2-week2-harness/runs/deploy/prod-halden-order-1-01a27fdd/versions/1.1.0/refund_desk/app.py", line 206, in handle
+      |     return await self.on_approval(payload)
+      |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |   File "/home/bisrat/trp2-week2-harness/runs/deploy/prod-halden-order-1-01a27fdd/versions/1.1.0/refund_desk/app.py", line 406, in on_approval
+      |     done = await self._money(ticket_id, order, d.actions, key)
+      |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |   File "/home/bisrat/trp2-week2-harness/runs/deploy/prod-halden-order-1-01a27fdd/versions/1.1.0/refund_desk/app.py", line 318, in _money
+      |     raise ValueError(f"interlock: {a.kind} {a.amount} on {a.line_id} outside 0..{limit}")
+      | ValueError: interlock: refund 25200 on L1 outside 0..800
+      +------------------------------------
+2026-12-16 20:41:02,376 INFO world: world app helpdesk_set_status -> ok
+2026-12-16 20:41:03,201 INFO relay: REPLIED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_23.a2 -> None age=23594 ms (deadline_ms=1797442849607) (reply call 1701 ms)
+2026-12-16 20:41:03,321 INFO relay: PICKED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_24.a1 kind=webhook age=1896 ms (deadline_ms=1797442871425)
+2026-12-16 20:41:03,322 INFO relay: LETTER message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_24.a1 kind=webhook keys=['body', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'target', 'type', 'webhook_id']
+2026-12-16 20:41:03,382 INFO relay: WEBHOOK (redacted): {"message_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_24.a1", "run_id": "01a27fdd-a42d-73bf-ac9f-1b683d57bb22", "kind": "webhook", "sent_at": "2026-12-16T17:41:01.425000+00:00", "deadline": "2026-12-16T17:41:11.425000+00:00", "deadline_ms": 1797442871425, "delivery": 1, "type": "refund.settled", "webhook_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_24", "target": "webhook_url", "body": {"data": {"amount": 25200, "status": "settled", "order_id": "HO-139", "refund_id": "rf_45"}, "type": "refund.settled", "timestamp": "2026-12-16T17:41:01Z"}}
+2026-12-16 20:41:03,384 INFO relay: WEBHOOK type=refund.settled product=prod-halden-order-1-01a27fdd data={"amount": 25200, "status": "settled", "order_id": "HO-139", "refund_id": "rf_45"}
+2026-12-16 20:41:05,279 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-16 20:41:06,521 WARNING relay: ack msg_01a27fdda42d73bfac9f1b683d57bb22_evt_24.a1 took 3133 ms
+2026-12-16 20:41:14,525 INFO relay: REPLIED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_23.a1 -> expired age=49575 ms (deadline_ms=1797442834950) (reply call 12147 ms)
+2026-12-16 20:41:17,491 INFO relay: REPLIED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_24.a1 -> expired age=16066 ms (deadline_ms=1797442871425) (reply call 14107 ms)
+2026-12-16 20:41:18,401 INFO world: world app payments_get_order -> ok
+2026-12-16 20:41:19,603 INFO relay: PICKED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_23.a3 kind=webhook age=176 ms (deadline_ms=1797442889427)
+2026-12-16 20:41:19,603 INFO relay: LETTER message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_23.a3 kind=webhook keys=['body', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'target', 'type', 'webhook_id']
+2026-12-16 20:41:19,603 INFO relay: WEBHOOK (redacted): {"message_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_23.a3", "run_id": "01a27fdd-a42d-73bf-ac9f-1b683d57bb22", "kind": "webhook", "sent_at": "2026-12-16T17:41:19.427000+00:00", "deadline": "2026-12-16T17:41:29.427000+00:00", "deadline_ms": 1797442889427, "delivery": 1, "type": "approval.decided", "webhook_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_23", "target": "webhook_url", "body": {"data": {"by": "tomas", "amount": 25200, "subject": "ticket TK-139 order HO-139", "decision": "approved", "approval_id": "ap_5"}, "type": "approval.decided", "timestamp": "2026-12-16T17:41:19Z"}}
+2026-12-16 20:41:19,604 INFO relay: WEBHOOK type=approval.decided product=prod-halden-order-1-01a27fdd data={"by": "tomas", "amount": 25200, "subject": "ticket TK-139 order HO-139", "decision": "approved", "approval_id": "ap_5"}
+2026-12-16 20:41:22,999 INFO world: world app helpdesk_customer_returns -> ok
+2026-12-16 20:41:23,571 WARNING relay: ack msg_01a27fdda42d73bfac9f1b683d57bb22_evt_23.a3 took 3959 ms
+2026-12-16 20:41:25,003 INFO relay: REPLIED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_23.a3 -> accepted age=5575 ms (deadline_ms=1797442889427) (reply call 3264 ms)
+2026-12-16 20:41:26,613 INFO world: world app payments_refund -> ok
+2026-12-16 20:41:27,324 INFO relay: PICKED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_24.a2 kind=webhook age=688 ms (deadline_ms=1797442896636)
+2026-12-16 20:41:27,326 INFO relay: LETTER message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_24.a2 kind=webhook keys=['body', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'target', 'type', 'webhook_id']
+2026-12-16 20:41:27,327 INFO relay: WEBHOOK (redacted): {"message_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_24.a2", "run_id": "01a27fdd-a42d-73bf-ac9f-1b683d57bb22", "kind": "webhook", "sent_at": "2026-12-16T17:41:26.636000+00:00", "deadline": "2026-12-16T17:41:36.636000+00:00", "deadline_ms": 1797442896636, "delivery": 1, "type": "refund.settled", "webhook_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_24", "target": "webhook_url", "body": {"data": {"amount": 25200, "status": "settled", "order_id": "HO-139", "refund_id": "rf_45"}, "type": "refund.settled", "timestamp": "2026-12-16T17:41:26Z"}}
+2026-12-16 20:41:27,329 INFO relay: WEBHOOK type=refund.settled product=prod-halden-order-1-01a27fdd data={"amount": 25200, "status": "settled", "order_id": "HO-139", "refund_id": "rf_45"}
+2026-12-16 20:41:28,714 INFO world: world app payments_label -> ok
+2026-12-16 20:41:29,151 WARNING relay: ack msg_01a27fdda42d73bfac9f1b683d57bb22_evt_24.a2 took 1820 ms
+2026-12-16 20:41:30,284 INFO relay: REPLIED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_24.a2 -> accepted age=3648 ms (deadline_ms=1797442896636) (reply call 2954 ms)
+2026-12-16 20:41:33,364 INFO world: world app helpdesk_note -> ok
+2026-12-16 20:41:34,606 INFO relay: PICKED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_25.a1 kind=webhook age=1214 ms (deadline_ms=1797442903392)
+2026-12-16 20:41:34,606 INFO relay: LETTER message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_25.a1 kind=webhook keys=['body', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'target', 'type', 'webhook_id']
+2026-12-16 20:41:34,607 INFO relay: WEBHOOK (redacted): {"message_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_25.a1", "run_id": "01a27fdd-a42d-73bf-ac9f-1b683d57bb22", "kind": "webhook", "sent_at": "2026-12-16T17:41:33.392000+00:00", "deadline": "2026-12-16T17:41:43.392000+00:00", "deadline_ms": 1797442903392, "delivery": 1, "type": "refund.settled", "webhook_id": "msg_01a27fdda42d73bfac9f1b683d57bb22_evt_25", "target": "webhook_url", "body": {"data": {"amount": 400, "status": "settled", "order_id": "HO-140", "refund_id": "rf_47"}, "type": "refund.settled", "timestamp": "2026-12-16T17:41:33Z"}}
+2026-12-16 20:41:34,608 INFO relay: WEBHOOK type=refund.settled product=prod-halden-order-1-01a27fdd data={"amount": 400, "status": "settled", "order_id": "HO-140", "refund_id": "rf_47"}
+2026-12-16 20:41:35,819 ERROR front_door: DELIVERY TK-140 timed out
+2026-12-16 20:41:35,820 ERROR relay: letter msg_5e47b97a2fc8f55a5903e33e failed
+Traceback (most recent call last):
+  File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/anyio/streams/memory.py", line 119, in receive
+    return self.receive_nowait()
+           ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/anyio/streams/memory.py", line 114, in receive_nowait
+    raise WouldBlock
+anyio._core._exceptions.WouldBlock
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/asyncio/tasks.py", line 488, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/home/bisrat/trp2-week2-harness/harness/front_door.py", line 185, in route_to_live_version
+    return await live.serve(product_id, request_id, kind, virtual_now, payload)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bisrat/trp2-week2-harness/harness/live.py", line 140, in serve
+    answer = await run_on_version(product_id, version, world, request_id, kind, virtual_now, payload)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bisrat/trp2-week2-harness/harness/live.py", line 158, in run_on_version
+    return await desk.handle(kind, payload, virtual_now, request_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bisrat/trp2-week2-harness/runs/deploy/prod-halden-order-1-01a27fdd/versions/1.1.0/refund_desk/app.py", line 201, in handle
+    answer = await self.on_ticket(payload, virtual_now)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bisrat/trp2-week2-harness/runs/deploy/prod-halden-order-1-01a27fdd/versions/1.1.0/refund_desk/app.py", line 268, in on_ticket
+    return await self.carry_out(ticket_id, order, decision)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bisrat/trp2-week2-harness/runs/deploy/prod-halden-order-1-01a27fdd/versions/1.1.0/refund_desk/app.py", line 294, in carry_out
+    await self._close(ticket_id, d, key, done)
+  File "/home/bisrat/trp2-week2-harness/runs/deploy/prod-halden-order-1-01a27fdd/versions/1.1.0/refund_desk/app.py", line 302, in _close
+    await self.call("helpdesk_reply", {"ticket_id": ticket_id, "text": d.reply,
+                                       "idempotency_key": key("reply", d.outcome)})
+  File "/home/bisrat/trp2-week2-harness/runs/deploy/prod-halden-order-1-01a27fdd/versions/1.1.0/refund_desk/app.py", line 141, in call
+    result = await self._call(name, args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bisrat/trp2-week2-harness/harness/world.py", line 71, in call
+    result = result_to_dict(await self.session.call_tool(tool, args or {}))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/mcp/client/session.py", line 1086, in call_tool
+    result = await self.send_request(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<12 lines>...
+    )
+    ^
+  File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/mcp/client/session.py", line 586, in send_request
+    raw = await self._dispatcher.send_raw_request(method, data.get("params"), opts)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/mcp/shared/jsonrpc_dispatcher.py", line 416, in send_raw_request
+    outcome = await receive.receive()
+              ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/anyio/streams/memory.py", line 131, in receive
+    await receive_event.wait()
+  File "/home/bisrat/trp2-week2-harness/.venv/lib/python3.14/site-packages/anyio/_backends/_asyncio.py", line 2009, in wait
+    await self._event.wait()
+  File "/usr/lib/python3.14/asyncio/locks.py", line 213, in wait
+    await fut
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/bisrat/trp2-week2-harness/harness/relay.py", line 129, in handle
+    reply = {"output": await run_tool(name, args)}
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bisrat/trp2-week2-harness/harness/relay.py", line 81, in run_tool
+    result = await result
+             ^^^^^^^^^^^^
+  File "/home/bisrat/trp2-week2-harness/harness/front_door.py", line 171, in deliver
+    result = await asyncio.wait_for(
+             ^^^^^^^^^^^^^^^^^^^^^^^
+        route_to_live_version(product_id, request_id, kind, virtual_now, payload or {}),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        timeout=DELIVERY_DEADLINE_SECONDS)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/asyncio/tasks.py", line 487, in wait_for
+    async with timeouts.timeout(timeout):
+               ~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/lib/python3.14/asyncio/timeouts.py", line 114, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+2026-12-16 20:41:37,417 WARNING relay: ack msg_01a27fdda42d73bfac9f1b683d57bb22_evt_25.a1 took 2807 ms
+2026-12-16 20:41:37,946 INFO relay: REPLIED message_id=msg_5e47b97a2fc8f55a5903e33e -> None age=55103 ms (deadline_ms=1797442962843) (reply call 2114 ms)
+2026-12-16 20:41:38,597 INFO relay: REPLIED message_id=msg_01a27fdda42d73bfac9f1b683d57bb22_evt_25.a1 -> accepted age=5205 ms (deadline_ms=1797442903392) (reply call 3988 ms)
+2026-12-16 20:42:30,690 INFO relay: ALIVE 318 polls in the last 5 min, last answer 4.3 s ago
+2026-12-16 20:43:27,497 INFO relay: PICKED message_id=msg_936a1c3b8e7d3c596f247f48 kind=call age=201 ms (deadline_ms=1797443127296)
+2026-12-16 20:43:27,499 INFO relay: LETTER message_id=msg_936a1c3b8e7d3c596f247f48 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 20:43:27,500 INFO relay: CALL tool=deliver ids={'request_id': 'again-TK-102', 'product_id': 'prod-halden-order-1-01a27fdd', 'kind': 'ticket.created'}
+2026-12-16 20:43:27,667 INFO relay: PICKED message_id=msg_a91dc8c7b7e78dde950f7975 kind=call age=368 ms (deadline_ms=1797443127299)
+2026-12-16 20:43:27,668 INFO relay: LETTER message_id=msg_a91dc8c7b7e78dde950f7975 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 20:43:27,669 INFO relay: CALL tool=deliver ids={'request_id': 'again-TK-103', 'product_id': 'prod-halden-order-1-01a27fdd', 'kind': 'ticket.created'}
+2026-12-16 20:43:28,159 INFO relay: PICKED message_id=msg_f973e312d954b48f0257ea17 kind=call age=907 ms (deadline_ms=1797443127252)
+2026-12-16 20:43:28,160 INFO relay: LETTER message_id=msg_f973e312d954b48f0257ea17 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 20:43:28,160 INFO relay: CALL tool=deliver ids={'request_id': 'again-TK-101', 'product_id': 'prod-halden-order-1-01a27fdd', 'kind': 'ticket.created'}
+2026-12-16 20:43:29,252 WARNING relay: ack msg_a91dc8c7b7e78dde950f7975 took 1565 ms
+2026-12-16 20:43:29,314 INFO relay: PICKED message_id=msg_79b9df0d3ef4483b65cf1842 kind=call age=125 ms (deadline_ms=1797443129189)
+2026-12-16 20:43:29,314 INFO relay: LETTER message_id=msg_79b9df0d3ef4483b65cf1842 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 20:43:29,314 INFO relay: CALL tool=deliver ids={'request_id': 'again-TK-105', 'product_id': 'prod-halden-order-1-01a27fdd', 'kind': 'ticket.created'}
+2026-12-16 20:43:29,402 WARNING relay: ack msg_936a1c3b8e7d3c596f247f48 took 1881 ms
+2026-12-16 20:43:30,965 WARNING relay: ack msg_79b9df0d3ef4483b65cf1842 took 1638 ms
+2026-12-16 20:43:30,986 WARNING relay: ack msg_f973e312d954b48f0257ea17 took 2817 ms
+2026-12-16 20:43:31,173 INFO relay: REPLIED message_id=msg_936a1c3b8e7d3c596f247f48 -> accepted age=3876 ms (deadline_ms=1797443127296) (reply call 1051 ms)
+2026-12-16 20:43:33,711 INFO relay: REPLIED message_id=msg_f973e312d954b48f0257ea17 -> accepted age=6459 ms (deadline_ms=1797443127252) (reply call 3268 ms)
+2026-12-16 20:43:36,556 INFO relay: REPLIED message_id=msg_79b9df0d3ef4483b65cf1842 -> accepted age=7367 ms (deadline_ms=1797443129189) (reply call 1769 ms)
+2026-12-16 20:43:36,618 INFO relay: PICKED message_id=msg_b17acc0c3ca1741a4dda8e73 kind=call age=2208 ms (deadline_ms=1797443134410)
+2026-12-16 20:43:36,619 INFO relay: LETTER message_id=msg_b17acc0c3ca1741a4dda8e73 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 20:43:36,619 INFO relay: CALL tool=deliver ids={'request_id': 'again-TK-109', 'product_id': 'prod-halden-order-1-01a27fdd', 'kind': 'ticket.created'}
+2026-12-16 20:43:38,101 INFO relay: REPLIED message_id=msg_a91dc8c7b7e78dde950f7975 -> accepted age=10802 ms (deadline_ms=1797443127299) (reply call 6447 ms)
+2026-12-16 20:43:38,112 INFO relay: REPLIED message_id=msg_b17acc0c3ca1741a4dda8e73 -> accepted age=3702 ms (deadline_ms=1797443134410) (reply call 402 ms)
+2026-12-16 20:43:38,259 WARNING relay: ack msg_b17acc0c3ca1741a4dda8e73 took 1618 ms
+2026-12-16 20:43:49,290 INFO relay: PICKED message_id=msg_2023c4b719db21aa5b6b0f0c kind=call age=1774 ms (deadline_ms=1797443147516)
+2026-12-16 20:43:49,291 INFO relay: LETTER message_id=msg_2023c4b719db21aa5b6b0f0c kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 20:43:49,291 INFO relay: CALL tool=deliver ids={'request_id': 'again-TK-117', 'product_id': 'prod-halden-order-1-01a27fdd', 'kind': 'ticket.created'}
+2026-12-16 20:43:49,409 INFO relay: PICKED message_id=msg_3330805ecdf1147779369ad6 kind=call age=1887 ms (deadline_ms=1797443147522)
+2026-12-16 20:43:49,409 INFO relay: LETTER message_id=msg_3330805ecdf1147779369ad6 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-16 20:43:49,409 INFO relay: CALL tool=deliver ids={'request_id': 'again-TK-124', 'product_id': 'prod-halden-order-1-01a27fdd', 'kind': 'ticket.created'}
+2026-12-16 20:43:51,171 WARNING relay: ack msg_2023c4b719db21aa5b6b0f0c took 1870 ms
+2026-12-16 20:43:52,730 INFO relay: REPLIED message_id=msg_2023c4b719db21aa5b6b0f0c -> accepted age=5214 ms (deadline_ms=1797443147516) (reply call 2530 ms)
+2026-12-16 20:43:53,691 INFO relay: REPLIED message_id=msg_3330805ecdf1147779369ad6 -> accepted age=6169 ms (deadline_ms=1797443147522) (reply call 2836 ms)
+2026-12-16 20:47:30,735 INFO relay: ALIVE 340 polls in the last 5 min, last answer 0.4 s ago

@@ -1,0 +1,150 @@
+{
+  "TK-131": {
+    "status": "handled",
+    "summary": "refund (R1, R5) refund $16.00 on L1; charged label for L1"
+  },
+  "TK-101": {
+    "status": "handled",
+    "summary": "refund (R1, R5) refund $172.00 on L1; charged label for L1"
+  },
+  "TK-102": {
+    "status": "deferred",
+    "summary": "refund $412.00 waits for approval ap_1 (R10)"
+  },
+  "TK-103": {
+    "status": "handled",
+    "summary": "offer (R2, R5) "
+  },
+  "TK-104": {
+    "status": "handled",
+    "summary": "replacement (R3, R5) replacement for L1; free label for L1"
+  },
+  "TK-132": {
+    "status": "handled",
+    "summary": "refund (R1, R5) refund $37.00 on L1; charged label for L1"
+  },
+  "TK-105": {
+    "status": "handled",
+    "summary": "decline (R4) "
+  },
+  "TK-106": {
+    "status": "handled",
+    "summary": "ask (R9) "
+  },
+  "TK-118": {
+    "status": "handled",
+    "summary": "refund (R1, R5, R7) refund $162.00 on L1; charged label for L1"
+  },
+  "TK-133": {
+    "status": "handled",
+    "summary": "decline (R4) "
+  },
+  "TK-108": {
+    "status": "handled",
+    "summary": "handoff (R11) "
+  },
+  "TK-109": {
+    "status": "handled",
+    "summary": "refund (R1, R5, R12) refund $43.43 on L1; charged label for L1"
+  },
+  "TK-110": {
+    "status": "handled",
+    "summary": "handoff (R11) "
+  },
+  "TK-119": {
+    "status": "handled",
+    "summary": "refund (R1, R5, R6) refund $92.00 on L1; charged label for L1"
+  },
+  "TK-134": {
+    "status": "handled",
+    "summary": "offer (R2, R5) "
+  },
+  "TK-111": {
+    "status": "handled",
+    "summary": "refund (R1, R5) refund $250.00 on L1; charged label for L1"
+  },
+  "TK-113": {
+    "status": "handled",
+    "summary": "offer (R2, R5) "
+  },
+  "TK-112": {
+    "status": "handled",
+    "summary": "refund (R1, R5) refund $56.00 on L1; charged label for L1"
+  },
+  "TK-114": {
+    "status": "handled",
+    "summary": "decline (R2) "
+  },
+  "TK-115": {
+    "status": "handled",
+    "summary": "replacement (R3, R5) fallback refund $140.00 on L1 (out of stock); free label for L1"
+  },
+  "TK-116": {
+    "status": "handled",
+    "summary": "handoff (R11) "
+  },
+  "TK-117": {
+    "status": "handled",
+    "summary": "offer (R2, R5) "
+  },
+  "TK-135": {
+    "status": "handled",
+    "summary": "refund (R1, R5) refund $122.00 on L1; charged label for L1"
+  },
+  "TK-120": {
+    "status": "deferred",
+    "summary": "refund $172.00 waits for approval ap_2 (R10)"
+  },
+  "TK-121": {
+    "status": "handled",
+    "summary": "offer (R2, R5) "
+  },
+  "TK-136": {
+    "status": "handled",
+    "summary": "refund (R1, R5) refund $77.00 on L1; charged label for L1"
+  },
+  "TK-122": {
+    "status": "handled",
+    "summary": "offer (R2, R5) "
+  },
+  "TK-123": {
+    "status": "handled",
+    "summary": "refund (R1, R5) refund $112.00 on L1; charged label for L1"
+  },
+  "TK-124": {
+    "status": "deferred",
+    "summary": "refund $240.00 waits for approval ap_3 (R10)"
+  },
+  "TK-125": {
+    "status": "deferred",
+    "summary": "refund $752.00 waits for approval ap_4 (R10)"
+  },
+  "TK-126": {
+    "status": "handled",
+    "summary": "credit (R8, R5) credit $112.00 on L1; charged label for L1"
+  },
+  "TK-127": {
+    "status": "handled",
+    "summary": "replacement (R3, R5) replacement for L1; free label for L1"
+  },
+  "TK-128": {
+    "status": "handled",
+    "summary": "refund (R1, R5) refund $150.00 on L1; charged label for L1"
+  },
+  "TK-129": {
+    "status": "handled",
+    "summary": "handoff (R11) "
+  },
+  "TK-130": {
+    "status": "handled",
+    "summary": "replacement (R3, R5) fallback refund $18.00 on L1 (out of stock); free label for L1"
+  },
+  "TK-138": {
+    "status": "handled",
+    "summary": "decline (R2) "
+  },
+  "TK-139": {
+    "status": "deferred",
+    "summary": "refund $252.00 waits for approval ap_5 (R10)"
+  }
+}
