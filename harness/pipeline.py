@@ -55,19 +55,47 @@ def log_conversation(product_id: str, order_id: str, entry: dict) -> None:
         f.write(json.dumps(entry) + "\n")
 
 
+# Targeted questions by the person's role (guide: "ask specific questions naming the topic you
+# need; vague questions get vague answers"). Used after a person's own suggested questions.
+ROLE_QUESTIONS = [
+    (("operation", "head", "owner", "success"), [
+        "What share of routine tickets should close without your team, and which tickets must always go to a person?",
+        "Which situations count as a policy breach for you, and what should the app never do?"]),
+    (("finance", "money", "account"), [
+        "What is the exact refund approval limit, is a refund exactly at the limit allowed without approval, and in which channel?",
+        "Which fees are deducted from a refund (for example a return label), and is the original shipping ever refunded?"]),
+    (("support", "lead", "customer"), [
+        "What are the exact return windows in days, and how do you count the day of delivery?",
+        "How should replies to customers be written and signed, and must they name the policy rule?"]),
+    (("it", "system", "tech", "engineer"), [
+        "Which errors or outages should the app expect from the help desk or payments, and how should it retry?",
+        "How do approval decisions reach the app, and can the same event arrive twice?"]),
+]
+
+
+def role_questions(person: dict) -> list[str]:
+    role = f"{person.get('role', '')} {person.get('display_name', '')}".lower()
+    for words, questions in ROLE_QUESTIONS:
+        if any(w in role.split() or w in role for w in words):
+            return questions
+    return ["What rules, with exact numbers, should the app follow in your area?"]
+
+
 async def discover(w, product_id: str, order_id: str, people: list[dict]) -> int:
     asked = 0
     for person in people:
         pid = person.get("id") or person.get("persona_id")
-        questions = person.get("suggested_questions") or []
-        for question in questions[:MAX_QUESTIONS_PER_PERSON]:
+        own = [str(q) for q in (person.get("suggested_questions") or [])]
+        questions = (own[:MAX_QUESTIONS_PER_PERSON] + [q for q in role_questions(person) if q not in own])[:4]
+        for question in questions:
             if asked >= MAX_QUESTIONS_TOTAL:
                 return asked
             answer = await w.call("ask_person", {"persona_id": pid, "question": str(question)[:500]})
             asked += 1
             log_conversation(product_id, order_id, {
                 "at": time.time(), "persona_id": pid, "role": person.get("role"),
-                "question": question, "answer": answer, "why": "suggested question from view"})
+                "question": question, "answer": answer,
+                "why": "suggested question from view" if question in own else "targeted question for this role"})
     return asked
 
 
