@@ -155,19 +155,22 @@ async def build_new_product(order_id: str, order: dict, product_id: str, world: 
                                note=f"gate failed: {verdict['failing'][:3]}")
             return
 
-        rows = [{"version": "1.0.0", "date": time.strftime("%Y-%m-%d %H:%M", time.gmtime()), "run_id": run_id or "none",
-                 "order_id": order_id, "gate": f"pass {verdict['passed']}/{verdict['passed']}",
-                 "note": f"built by harness during run (issue #{issue})"}]
-        with open(os.path.join(work, "RELEASES.md"), "w") as f:
-            f.write(factory.releases_text(rows))
         with open(os.path.join(work, "README.md"), "w") as f:
             f.write(f"# {name}\n\nRefund desk built by the delivery harness (bot) for run `{run_id}`.\n"
                     "Rules: refund_desk/rules.py. Design basis: refund_desk/mold.json. Releases: RELEASES.md.\n")
+        rows = [{"version": "1.0.0", "date": time.strftime("%Y-%m-%d %H:%M", time.gmtime()), "run_id": run_id or "none",
+                 "order_id": order_id, "gate": f"pass {verdict['passed']}/{verdict['passed']}",
+                 "note": f"built by harness during run (issue #{issue})"}]
         sha, repo_url = harness_commit(), os.environ.get("HARNESS_REPO_URL", "https://github.com/bisrat-data/trp2-week2-harness")
         if repo:
             try:
                 sha = await asyncio.to_thread(repo.commit_and_push,
-                                              f"Refund desk 1.0.0 (closes #{issue}; run {run_id}; order {order_id})")
+                                              f"Refund desk 1.0.0 (issue #{issue}; run {run_id}; order {order_id})")
+                rows[0]["commit"] = sha
+                with open(os.path.join(work, "RELEASES.md"), "w") as f:
+                    f.write(factory.releases_text(rows))
+                await asyncio.to_thread(repo.commit_and_push,
+                                        f"RELEASES.md: 1.0.0 is {sha[:7]} (closes #{issue}; run {run_id})")
                 repo_url = repo.url
             except Exception as exc:
                 repo_problem = f"push failed: {str(exc)[:200]}"
@@ -227,13 +230,16 @@ async def apply_change(order_id: str, order: dict, product_id: str, world: dict)
                                 "run_id": run_id or "none", "order_id": order_id,
                                 "gate": f"pass {verdict['passed']}/{verdict['passed']}",
                                 "note": f"change order (issue #{issue}): {', '.join(change['edits'])}"}]
-    with open(os.path.join(work, "RELEASES.md"), "w") as f:
-        f.write(factory.releases_text(rows))
     sha = harness_commit()
     if repo:
         try:
             sha = await asyncio.to_thread(repo.commit_and_push,
-                                          f"Refund desk {version}: change order (closes #{issue}; run {run_id}; order {order_id})")
+                                          f"Refund desk {version}: change order (issue #{issue}; run {run_id}; order {order_id})")
+            rows[-1]["commit"] = sha
+            with open(os.path.join(work, "RELEASES.md"), "w") as f:
+                f.write(factory.releases_text(rows))
+            await asyncio.to_thread(repo.commit_and_push,
+                                    f"RELEASES.md: {version} is {sha[:7]} (closes #{issue}; run {run_id})")
         except Exception as exc:
             repo_problem = f"push failed: {str(exc)[:200]}"
     store.update_order(order_id, state="deploying", stage="switch")

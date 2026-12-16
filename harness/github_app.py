@@ -34,7 +34,8 @@ API = "https://api.github.com"
 APP_ID = os.environ.get("GITHUB_APP_ID", "")
 KEY_PATH = os.path.expanduser(os.environ.get("GITHUB_APP_KEY_PATH", "~/.trp2-keys/harness-app.pem"))
 ORG = os.environ.get("GITHUB_APP_ORG", "bisrat-trp2-products")
-PRIVATE_REPOS = os.environ.get("PRODUCT_REPOS_PRIVATE", "true").lower() == "true"
+# Graders open the repos from the submitted links, so product repos are PUBLIC (tutor, Slack 16 Dec).
+PRIVATE_REPOS = os.environ.get("PRODUCT_REPOS_PRIVATE", "false").lower() == "true"
 
 
 def make_jwt(app_id: str, private_key_pem: str, now: float | None = None) -> str:

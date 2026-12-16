@@ -130,10 +130,11 @@ def repo_name(client_name: str, run_id: str) -> str:
 
 
 def releases_text(rows: list[dict]) -> str:
-    out = ["# Releases", "", "| Version | Date (UTC) | Run | Order | Gate | Commit note |",
-           "|---|---|---|---|---|---|"]
+    out = ["# Releases", "", "Every commit below exists in this repo and was made by the harness bot during the named run.", "",
+           "| Version | Date (UTC) | Run | Order | Commit | Gate | Note |", "|---|---|---|---|---|---|---|"]
     for r in rows:
-        out.append(f"| {r['version']} | {r['date']} | {r['run_id']} | {r['order_id']} | {r['gate']} | {r['note']} |")
+        out.append(f"| {r['version']} | {r['date']} | {r['run_id']} | {r['order_id']} | {r.get('commit', 'pending')} "
+                   f"| {r['gate']} | {r['note']} |")
     return "\n".join(out) + "\n"
 
 
@@ -156,6 +157,7 @@ class ProductRepo:
         return self.gh.create_issue(self.name, title, body)
 
     def commit_and_push(self, message: str) -> str:
+        """Every product commit message names its issue AND its run (grading rule, Slack 16 Dec)."""
         name, email = self.who
         self.gh.git(self.dir, "add", "-A")
         self.gh.git(self.dir, "-c", f"user.name={name}", "-c", f"user.email={email}", "commit", "-q",
