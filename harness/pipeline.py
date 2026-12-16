@@ -193,6 +193,7 @@ async def build_new_product(order_id: str, order: dict, product_id: str, world: 
         store.update_order(order_id, state="deploying", stage="deploy")
         await asyncio.to_thread(factory.deploy_and_switch, product_id, "1.0.0", work)
         save_meta(product_id, {"repo_name": name, "work": work, "repo_ok": repo is not None, "version": "1.0.0",
+                               "who": list(repo.who) if repo else None,
                                "run_id": run_id, "releases": rows, "repo_url": repo_url,
                                "repo_problem": repo_problem})
         notes = (f"Refund desk R1-R12; gate {verdict['passed']} checks passed; issue #{issue}"
@@ -212,7 +213,11 @@ def next_version(version: str) -> str:
 
 
 async def apply_change(order_id: str, order: dict, product_id: str, world: dict) -> None:
+    """Fast path first, GitHub after: the change must be LIVE quickly (16 Dec: a 20 s GitHub timeout
+    made report_change_live arrive after the run ended). The commit is made locally first, so its
+    sha is known at once; it is pushed right after the switch, then RELEASES.md records it."""
     run_id = order.get("run_id") or ""
+    real_id = order.get("order_id", order_id)
     text = order.get("request_text", "")
     store.update_order(order_id, state="building", stage="change", note=text[:300])
     meta = load_meta(product_id)
@@ -223,13 +228,7 @@ async def apply_change(order_id: str, order: dict, product_id: str, world: dict)
         store.update_order(order_id, state="failed", note=f"could not read the change: {change['unread']}")
         return
     work = meta["work"]
-    repo, repo_problem = (await asyncio.to_thread(open_repo, meta["repo_name"], run_id, "")) if meta.get("repo_ok") \
-        else (None, "no product repo")
-    issue = 0
-    if repo:
-        issue = await asyncio.to_thread(repo.issue, f"Change order {order_id}: policy {version}",
-                                        f"Client text:\n\n> {text}\n\nMold edits: {change['edits']}\n\nUnread: {change['unread']}")
-    factory.change_mold(os.path.join(work, "refund_desk", "mold.json"), version, change["edits"], order_id, text)
+    factory.change_mold(os.path.join(work, "refund_desk", "mold.json"), version, change["edits"], real_id, text)
 
     store.update_order(order_id, state="testing", stage="gate")
     verdict = await asyncio.to_thread(factory.gate, work, version, run_id)
@@ -239,31 +238,45 @@ async def apply_change(order_id: str, order: dict, product_id: str, world: dict)
         store.update_order(order_id, state="failed", stage="gate", note=f"gate failed: {verdict['failing'][:3]}")
         return  # the old version stays live: the sign never turned
 
-    rows = meta["releases"] + [{"version": version, "date": time.strftime("%Y-%m-%d %H:%M", time.gmtime()),
-                                "run_id": run_id or "none", "order_id": order_id,
-                                "gate": f"pass {verdict['passed']}/{verdict['passed']}",
-                                "note": f"change order (issue #{issue}): {', '.join(change['edits'])}"}]
+    # Issue (at most ~15 s; the change does not wait longer for GitHub), then a LOCAL commit naming it.
+    repo, repo_problem, issue = None, "", 0
+    if meta.get("repo_ok") and meta.get("who"):
+        repo = factory.ProductRepo(GitHubApp(), meta["repo_name"], run_id)
+        repo.who = tuple(meta["who"])
+        try:
+            issue = await asyncio.wait_for(asyncio.to_thread(
+                repo.issue, f"Change order {real_id}: policy {version}",
+                f"Run `{run_id}`.\n\nClient text:\n\n> {text}\n\nMold edits: {change['edits']}"), timeout=15)
+        except Exception as exc:
+            repo_problem = f"issue not created in time: {type(exc).__name__}"
     sha = harness_commit()
     if repo:
-        try:
-            sha = await asyncio.to_thread(repo.commit_and_push,
-                                          f"Refund desk {version}: change order (issue #{issue}; run {run_id}; order {order_id})")
-            rows[-1]["commit"] = sha
-            with open(os.path.join(work, "RELEASES.md"), "w") as f:
-                f.write(factory.releases_text(rows))
-            await asyncio.to_thread(repo.commit_and_push,
-                                    f"RELEASES.md: {version} is {sha[:7]} (closes #{issue}; run {run_id})")
-        except Exception as exc:
-            repo_problem = f"push failed: {str(exc)[:200]}"
+        sha = await asyncio.to_thread(repo.commit, f"Refund desk {version}: change order "
+                                      f"(issue #{issue or 'pending'}; run {run_id}; order {real_id})")
+
     store.update_order(order_id, state="deploying", stage="switch")
     before = await asyncio.to_thread(factory.deploy_and_switch, product_id, version, work)
+    factory.ledger(run_id, "switch", order_id=order_id, before=before, after=version, commit=sha)
+    async with open_world(world, order_id, "factory") as w:
+        answer = await w.call("report_change_live", {"order_id": real_id, "version": version, "commit_sha": sha})
+    factory.ledger(run_id, "change-live", order_id=order_id, version=version, answer=answer)
+
+    rows = meta["releases"] + [{"version": version, "date": time.strftime("%Y-%m-%d %H:%M", time.gmtime()),
+                                "run_id": run_id or "none", "order_id": real_id, "commit": sha,
+                                "gate": f"pass {verdict['passed']}/{verdict['passed']}",
+                                "note": f"change order (issue #{issue or 'pending'}): {', '.join(change['edits'])}"}]
     meta.update(version=version, releases=rows)
     save_meta(product_id, meta)
-    factory.ledger(run_id, "switch", order_id=order_id, before=before, after=version, commit=sha, problem=repo_problem)
-    async with open_world(world, order_id, "factory") as w:
-        answer = await w.call("report_change_live", {"order_id": order.get("order_id", order_id), "version": version,
-                                                      "commit_sha": sha})
-    factory.ledger(run_id, "change-live", order_id=order_id, version=version, answer=answer)
     store.update_order(order_id, state="live", stage="live", note=f"change {version} live: {answer}"[:500],
                        release={"product_id": product_id, "version": version, "repo_url": meta.get("repo_url"),
                                 "commit_sha": sha})
+    if repo:  # now the slow part: push the commit, then record it in RELEASES.md
+        try:
+            await asyncio.to_thread(repo.push)
+            with open(os.path.join(work, "RELEASES.md"), "w") as f:
+                f.write(factory.releases_text(rows))
+            await asyncio.to_thread(repo.commit_and_push,
+                                    f"RELEASES.md: {version} is {sha[:7]} (closes #{issue or 'pending'}; run {run_id})")
+        except Exception as exc:
+            repo_problem += f"; push failed: {str(exc)[:200]}"
+    factory.ledger(run_id, "change-pushed", order_id=order_id, commit=sha, problem=repo_problem)

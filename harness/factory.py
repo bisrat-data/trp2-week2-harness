@@ -160,14 +160,38 @@ class ProductRepo:
     def issue(self, title: str, body: str) -> int:
         return self.gh.create_issue(self.name, title, body)
 
-    def commit_and_push(self, message: str) -> str:
-        """Every product commit message names its issue AND its run (grading rule, Slack 16 Dec)."""
+    def commit(self, message: str) -> str:
+        """A LOCAL bot commit (no network needed). Every product commit message names its issue
+        AND its run (grading rule, Slack 16 Dec)."""
         name, email = self.who
-        self.gh.git(self.dir, "add", "-A")
-        self.gh.git(self.dir, "-c", f"user.name={name}", "-c", f"user.email={email}", "commit", "-q",
-                    "--allow-empty", "-m", message)
-        self.gh.git(self.dir, "push", "-q", f"{self.url}.git", "HEAD:main")
-        return self.gh.git(self.dir, "rev-parse", "HEAD")
+        local_git(self.dir, "add", "-A")
+        local_git(self.dir, "-c", f"user.name={name}", "-c", f"user.email={email}", "commit", "-q",
+                  "--allow-empty", "-m", message)
+        return local_git(self.dir, "rev-parse", "HEAD")
+
+    def push(self, tries: int = 3) -> None:
+        last = None
+        for attempt in range(tries):
+            try:
+                self.gh.git(self.dir, "push", "-q", f"{self.url}.git", "HEAD:main")
+                return
+            except Exception as exc:
+                last = exc
+                time.sleep(2 + attempt * 3)
+        raise RuntimeError(f"push failed {tries} times: {last}")
+
+    def commit_and_push(self, message: str) -> str:
+        sha = self.commit(message)
+        self.push()
+        return sha
+
+
+def local_git(workdir: str, *args: str) -> str:
+    import subprocess
+    done = subprocess.run(["git", "-C", workdir, *args], capture_output=True, text=True)
+    if done.returncode != 0:
+        raise RuntimeError(f"git {args[-1] if args else ''} failed: {done.stderr[:300]}")
+    return done.stdout.strip()
 
 
 def copy_template(target: str) -> None:
