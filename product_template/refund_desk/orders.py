@@ -65,10 +65,24 @@ class Order:
     lines: list
 
 
+def _is_shipping(ln: dict) -> bool:
+    return (str(ln.get("sku", "")).lower() == "shipping"
+            or str(ln.get("line_id", "")).upper() in ("SHIP", "SHIPPING"))
+
+
 def parse_order(raw: dict) -> Order:
     o = _pick(raw, "order", default=raw) or {}
     lines = []
-    for ln in _pick(o, "lines", "items", default=[]) or []:
+    raw_lines = _pick(o, "lines", "items", default=[]) or []
+    if isinstance(raw_lines, dict):            # Halden: {"L1": {...}, "SHIP": {...}} keyed by line id
+        raw_lines = [{"line_id": k, **v} if isinstance(v, dict) else {} for k, v in raw_lines.items()]
+    ship_from_lines = None
+    for ln in raw_lines:
+        if not isinstance(ln, dict):
+            continue
+        if _is_shipping(ln):                   # Halden: shipping is a line (sku "shipping", id "SHIP")
+            ship_from_lines = ln
+            continue
         paid = cents(_pick(ln, "paid", "price_paid", "paid_cents", "amount_paid", default=0))
         refunded = cents(_pick(ln, "refunded", "refunded_cents", default=0))
         credited = cents(_pick(ln, "credited", "credited_cents", default=0))
@@ -83,6 +97,9 @@ def parse_order(raw: dict) -> Order:
             final_sale=bool(_pick(ln, "final_sale", "is_final_sale", default=False)),
             refunded=refunded, credited=credited, remaining=remaining, kit_parts=parts))
     ship = _pick(o, "shipping", "shipping_line", default=None)
+    if ship is None and ship_from_lines is not None:
+        ship = {"line_id": ship_from_lines.get("line_id"),
+                "amount": _pick(ship_from_lines, "remaining", "paid", default=0)}
     ship_fee = cents(ship) if ship is not None else cents(_pick(o, "shipping_fee", "shipping_cents", default=0))
     ship_id = _pick(ship, "line_id", "id") if isinstance(ship, dict) else None
     return Order(

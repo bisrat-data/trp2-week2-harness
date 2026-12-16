@@ -82,6 +82,15 @@ class Refused(Exception):
 def _error_text(result: dict) -> str:
     if isinstance(result, dict) and result.get("error") not in (None, "", {}):
         return json.dumps(result["error"])[:300].lower()
+    # Halden run 1: an outage came back as ok=true with the 503 one level down:
+    # {"ok": true, "data": {"status": "unavailable", "response": {"error": "service_unavailable", "status": 503}}}
+    data = result.get("data") if isinstance(result, dict) else None
+    if isinstance(data, dict):
+        inner = data.get("response")
+        if data.get("status") not in (None, "ok"):
+            return json.dumps({"status": data.get("status"), "response": inner})[:300].lower()
+        if isinstance(inner, dict) and inner.get("error") not in (None, "", {}):
+            return json.dumps(inner)[:300].lower()
     return ""
 
 

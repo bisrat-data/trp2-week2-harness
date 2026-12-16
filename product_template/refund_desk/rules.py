@@ -57,7 +57,8 @@ def pick_lines(order: Order, facts: Facts) -> list[tuple[Line, str | None]]:
     """Which line(s) the customer returns, and for a kit, which part. One line -> that line."""
     chosen = []
     for line in order.lines:
-        part = next((p.name for p in line.kit_parts if p.name and p.name in facts.mentioned_words), None)
+        part = next((p.name for p in line.kit_parts if p.name and p.name in facts.mentioned_words
+                     and p.name not in facts.kept_words), None)
         name_words = {w for w in line.name.split() if len(w) >= 3}
         if part or (name_words & facts.mentioned_words):
             chosen.append((line, part))
