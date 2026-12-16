@@ -56,11 +56,25 @@ _conn = _connect()
 
 
 # ---------- orders ----------
+# Sim Hours reuses order ids across runs ("check-order-1" in every contract check, 16 Dec), so an
+# order is stored under the key "<order_id>@<run_id>". Lookups by the bare order_id (order_status
+# carries no run_id) take the NEWEST order with that id.
+def order_key(order_id: str, run_id: str | None) -> str:
+    return f"{order_id}@{run_id}" if run_id else order_id
+
+
+def resolve(order_id: str) -> str | None:
+    row = _conn.execute("SELECT order_id FROM orders WHERE order_id=? OR order_id LIKE ? "
+                        "ORDER BY created_at DESC LIMIT 1", (order_id, order_id.replace("%", "") + "@%")).fetchone()
+    return row[0] if row else None
+
+
 def get_order(order_id: str) -> dict | None:
+    key = resolve(order_id)
     row = _conn.execute(
         "SELECT order_id, run_id, kind, product_id, state, stage, note, release FROM orders WHERE order_id=?",
-        (order_id,),
-    ).fetchone()
+        (key,),
+    ).fetchone() if key else None
     if not row:
         return None
     keys = ["order_id", "run_id", "kind", "product_id", "state", "stage", "note", "release"]
@@ -70,19 +84,21 @@ def get_order(order_id: str) -> dict | None:
 
 
 def add_order_once(order: dict, product_id: str) -> tuple[dict, bool]:
-    """Save a new order. Returns (order, is_new). The same order_id twice is ONE order."""
+    """Save a new order. Returns (order, is_new). The same order_id twice IN ONE RUN is one order;
+    the same order_id in a new run is a new order. The returned "order_id" is the storage key."""
+    key = order_key(order["order_id"], order.get("run_id"))
     with _lock:
-        existing = get_order(order["order_id"])
-        if existing:
-            return existing, False
+        row = _conn.execute("SELECT 1 FROM orders WHERE order_id=?", (key,)).fetchone()
+        if row:
+            return get_order(key), False
         now = time.time()
         _conn.execute(
             "INSERT INTO orders VALUES (?,?,?,?,?,?,?,?,?,?,?)",
-            (order["order_id"], order.get("run_id"), order.get("kind"), product_id, json.dumps(order),
+            (key, order.get("run_id"), order.get("kind"), product_id, json.dumps(order),
              "queued", "", "accepted", None, now, now),
         )
         _conn.commit()
-        return get_order(order["order_id"]), True
+        return get_order(key), True
 
 
 def update_order(order_id: str, **fields) -> None:
@@ -90,12 +106,13 @@ def update_order(order_id: str, **fields) -> None:
         fields["release"] = json.dumps(fields["release"])
     sets = ", ".join(f"{k}=?" for k in fields) + ", updated_at=?"
     with _lock:
-        _conn.execute(f"UPDATE orders SET {sets} WHERE order_id=?", (*fields.values(), time.time(), order_id))
+        _conn.execute(f"UPDATE orders SET {sets} WHERE order_id=?",
+                      (*fields.values(), time.time(), resolve(order_id) or order_id))
         _conn.commit()
 
 
 def get_order_payload(order_id: str) -> dict | None:
-    row = _conn.execute("SELECT payload FROM orders WHERE order_id=?", (order_id,)).fetchone()
+    row = _conn.execute("SELECT payload FROM orders WHERE order_id=?", (resolve(order_id),)).fetchone()
     return json.loads(row[0]) if row else None
 
 

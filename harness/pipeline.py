@@ -199,7 +199,7 @@ async def build_new_product(order_id: str, order: dict, product_id: str, world: 
                  + (f"; PRODUCT REPO PROBLEM: {repo_problem}" if repo_problem else ""))
         release = {"product_id": product_id, "version": "1.0.0", "repo_url": repo_url, "commit_sha": sha,
                    "notes": notes}
-        answer = await w.call("mark_build_complete", {"order_id": order_id, "release": release})
+        answer = await w.call("mark_build_complete", {"order_id": order.get("order_id", order_id), "release": release})
         factory.ledger(run_id, "release", order_id=order_id, version="1.0.0", answer=answer,
                        seconds_total=round(time.time() - t0, 1))
     store.update_order(order_id, state="live", stage="live", note=f"release 1.0.0 reported: {answer}"[:500],
@@ -261,7 +261,8 @@ async def apply_change(order_id: str, order: dict, product_id: str, world: dict)
     save_meta(product_id, meta)
     factory.ledger(run_id, "switch", order_id=order_id, before=before, after=version, commit=sha, problem=repo_problem)
     async with open_world(world, order_id, "factory") as w:
-        answer = await w.call("report_change_live", {"order_id": order_id, "version": version, "commit_sha": sha})
+        answer = await w.call("report_change_live", {"order_id": order.get("order_id", order_id), "version": version,
+                                                      "commit_sha": sha})
     factory.ledger(run_id, "change-live", order_id=order_id, version=version, answer=answer)
     store.update_order(order_id, state="live", stage="live", note=f"change {version} live: {answer}"[:500],
                        release={"product_id": product_id, "version": version, "repo_url": meta.get("repo_url"),

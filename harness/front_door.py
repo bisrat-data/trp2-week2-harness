@@ -95,11 +95,12 @@ async def submit_order(
         "virtual_now": virtual_now, "model_gateway": model_gateway,
     }
     # A new product gets its id from us; a change names the product it changes.
-    pid = product_id if kind == "change" and product_id else f"prod-{order_id}"
+    # The run id is part of a new product's id: Sim Hours reuses order ids across runs.
+    pid = product_id if kind == "change" and product_id else f"prod-{order_id}-{(run_id or 'norun')[:8]}"
     saved, is_new = store.add_order_once(order, pid)
     if is_new:
-        log.info("ORDER %s (%s) for %s accepted as %s", order_id, kind, client_name, pid)
-        asyncio.get_running_loop().create_task(work_on_order(order_id))
+        log.info("ORDER %s (%s) for %s accepted as %s (key %s)", order_id, kind, client_name, pid, saved["order_id"])
+        asyncio.get_running_loop().create_task(work_on_order(saved["order_id"]))
     else:
         log.info("ORDER %s repeated: same order, nothing new started", order_id)
     # Same order_id -> exactly the same answer (contract check "idempotent": a different message
