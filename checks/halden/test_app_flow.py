@@ -215,3 +215,17 @@ def test_status_fits_the_worlds_allowed_values(tmp_path):
     desk = RefundDesk(world, schema, policy=Policy(), data_dir=str(tmp_path))
     run(desk.handle("ticket.created", {"ticket_id": "t1", "order_id": "o1"}, "2026-12-14T15:00:00Z", "r1"))
     assert [a["status"] for t, a in world.writes if t == "helpdesk_set_ticket_status"] == ["closed"]
+
+
+def test_refused_label_does_not_stop_the_refund(tmp_path):
+    world = FakeWorld()
+
+    async def no_labels(tool, args):
+        if tool == "payments_label":
+            return {"error": {"ok": False, "error": {"code": "invalid_args", "message": "payments_label: check arguments"}}}
+        return await world(tool, args)
+
+    desk = RefundDesk(no_labels, policy=Policy(), data_dir=str(tmp_path))
+    r = run(desk.handle("ticket.created", {"ticket_id": "t1", "order_id": "o1"}, "2026-12-14T15:00:00Z", "r1"))
+    assert world.money() == [("payments_refund_line", "L1", 17200)] and "label NOT created" in r["summary"]
+    assert [a["status"] for t, a in world.writes if t == "helpdesk_set_ticket_status"] == ["solved"]
