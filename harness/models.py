@@ -47,8 +47,10 @@ DEFAULT_ROUTES = {
     "evaluate": ["small", "large"],
 }
 MODEL_NAMES = {  # logical name -> real model id; set per environment
-    "small": _env("MODEL_SMALL", default="gemini-2.5-flash"),
-    "large": _env("MODEL_LARGE", default="gemini-2.5-pro"),
+    # 17 Dec: Google's API answered 404 for gemini-2.5-* ("no longer available to new users") and named
+    # these replacements itself. Check with: python -m harness.models --list
+    "small": _env("MODEL_SMALL", default="gemini-3.5-flash-lite"),
+    "large": _env("MODEL_LARGE", default="gemini-3.8-flash"),
 }
 # USD per 1M tokens (input, output). Estimates unless the gateway returns a cost; labelled in the ledger.
 PRICES = {"small": (0.30, 2.50), "large": (1.25, 10.00)}
@@ -140,5 +142,17 @@ async def _smoke() -> None:
         print(f"{logical:5} {MODEL_NAMES[logical]:22} {time.time() - t0:5.1f} s  -> {str(text)[:80]!r}")
 
 
+async def _list() -> None:
+    """python -m harness.models --list : the model names this key may use (GET <base>/models)."""
+    async with httpx.AsyncClient(timeout=30) as http:
+        r = await http.get(f"{BASE_URL}/models", headers={"Authorization": f"Bearer {API_KEY}"})
+    if r.status_code != 200:
+        print(f"HTTP {r.status_code}: {r.text[:300]}")
+        return
+    names = sorted(m.get("id", "").removeprefix("models/") for m in r.json().get("data", []))
+    print("\n".join(n for n in names if "gemini" in n) or "\n".join(names))
+
+
 if __name__ == "__main__":
-    asyncio.run(_smoke())
+    import sys
+    asyncio.run(_list() if "--list" in sys.argv else _smoke())
