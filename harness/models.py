@@ -56,6 +56,7 @@ MODEL_NAMES = {  # logical name -> real model id; set per environment
 # Thinking effort per stage (Gemini 3.x "thinks" before answering; on 17 Dec gemini-3.8-flash took
 # over 60 s for "Say OK" with the default). Low is enough except for writing code. MODEL_REASONING_<STAGE>
 # overrides; "off" sends nothing. If a model refuses the field, the call is repeated once without it.
+BUSY_WAITS = (10, 30)   # 17 Dec rehearsal: gemini-3.8-flash answered 503 "high demand"; then the next model
 REASONING = {"analyse": "low", "plan": "low", "examine": "low", "evaluate": "low", "implement": "medium"}
 PRICES = {"small": (0.30, 2.50), "large": (1.25, 10.00)}
 
@@ -98,6 +99,15 @@ async def chat(stage: str, system: str, user: str, run_id: str = "", ledger=None
             async with httpx.AsyncClient(timeout=timeout, transport=transport) as http:
                 r = await http.post(f"{BASE_URL or 'http://model'}/chat/completions", json=body,
                                     headers={"Authorization": f"Bearer {API_KEY}"})
+                for wait in BUSY_WAITS:   # 503 "high demand" / 429: same model again after a pause
+                    if r.status_code not in (429, 503):
+                        break
+                    log.warning("model %s busy (HTTP %s); trying again in %d s", model, r.status_code, wait)
+                    if ledger:
+                        ledger(run_id, "model-busy", for_stage=stage, model=model, http=r.status_code, wait_s=wait)
+                    await asyncio.sleep(wait)
+                    r = await http.post(f"{BASE_URL or 'http://model'}/chat/completions", json=body,
+                                        headers={"Authorization": f"Bearer {API_KEY}"})
                 if r.status_code == 400 and "reasoning" in r.text.lower() and "reasoning_effort" in body:
                     body.pop("reasoning_effort")   # this model does not take the field: ask again without it
                     r = await http.post(f"{BASE_URL or 'http://model'}/chat/completions", json=body,

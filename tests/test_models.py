@@ -35,3 +35,22 @@ def test_bad_json_counts_as_failure():
     transport, calls = fake([(200, "not json"), (200, "{}")])
     assert asyncio.run(models.chat("analyse", "s", "u", want_json=True, transport=transport)) == "{}"
     assert len(calls) == 2
+
+
+def test_busy_model_is_retried_before_fallback(monkeypatch):
+    import asyncio
+    import httpx2 as httpx
+    from harness import models
+    monkeypatch.setattr(models, "BUSY_WAITS", (0, 0))
+    monkeypatch.setattr(models, "BASE_URL", "http://m")
+    answers = iter([503, 200])
+
+    def handler(request):
+        code = next(answers)
+        if code == 503:
+            return httpx.Response(503, json={"error": "high demand"})
+        return httpx.Response(200, json={"choices": [{"message": {"content": "OK"}}], "usage": {}})
+    events = []
+    out = asyncio.run(models.chat("plan", "s", "u", ledger=lambda run, kind, **k: events.append(kind),
+                                  transport=httpx.MockTransport(handler)))
+    assert out == "OK" and events == ["model-busy", "model-call"]
