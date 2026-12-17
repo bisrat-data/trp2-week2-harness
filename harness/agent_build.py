@@ -1,0 +1,230 @@
+"""Build a product for a NEW client with coding agents: analyse -> examine -> implement -> evaluate.
+
+Construction picture:
+  analyse   = the design engineer turns the client interviews into a spec (rules + numbers + who said it)
+  examine   = an INDEPENDENT inspector writes hidden test cases from the spec. It never sees the code,
+              and the builder never sees the cases: only "case X failed: money 900 expected 800"
+  implement = the builder (coding agent) writes desk/logic.py inside the fixed frame (desk/frame.py)
+  evaluate  = run the hidden cases; failures go back to the builder, at most MAX_ROUNDS times
+Every model call is timed and costed in the ledger by harness/models.py, and each stage writes its
+own ledger line with the files it produced, so RESULTS.md can add them up.
+
+This is used when the order is not the Halden refund desk (factory.is_halden() decides).
+"""
+
+import asyncio
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+
+from harness import factory, models
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+FRAME_DIR = os.path.join(ROOT, "product_template", "desk")
+CASES_RUNNER = os.path.join(ROOT, "checks", "generic", "run_cases.py")
+MAX_ROUNDS = int(os.environ.get("BUILD_MAX_ROUNDS", "3"))
+
+ANALYSE_SYSTEM = """You are the design engineer of a software contractor. From a client's brief, the
+answers their people gave, and the list of service tools in their world, write the SPEC of the app that
+will answer the client's live deliveries. Output JSON only:
+{"product": "<short name>",
+ "kinds": ["ticket.created", "schedule.packing_report", ...],      # delivery kinds the app must handle
+ "rules": [{"id": "R1", "text": "<one plain sentence>", "kinds": [...], "source": "<who said it, or 'brief'>"}],
+ "policy": {"<snake_case_name>": {"value": <number|string|bool>, "source": "<who said it, quote>", "default": false}},
+ "defaults_to_confirm": ["<things you had to assume because nobody said>"],
+ "safety": ["<things that must never happen, e.g. money above a limit without approval>"]}
+Money is in integer cents. Name the approval limit "approval_limit_cents" and the approval channel
+"approval_channel" if there is one. Put every number in "policy" (never only in rule text). Mark a value
+"default": true when nobody confirmed it. Never invent a rule nobody stated: list it under defaults_to_confirm."""
+
+EXAMINE_SYSTEM = """You are an independent inspector. From a SPEC and the world's tool list (NOT the code),
+write hidden test cases for the app's decide logic. Output JSON only: {"cases": [ ... ]} with 12 to 25 cases:
+{"name": "<unique-snake-name>", "rule": "R1", "safety": true|false, "kind": "<delivery kind>",
+ "payload": {...the delivery payload...},
+ "reads": {"<read tool name>": <the answer that tool returns, realistic shape>},
+ "expect": {"money_total_cents": <int or null if not checked>, "tools_called": [...],
+            "tools_not_called": [...], "handoff": true|false|null}}
+Cover every rule, each boundary (exactly at a limit and one past it), and every safety item
+(mark those "safety": true). Use only tools from the list. Amounts in integer cents."""
+
+IMPLEMENT_SYSTEM = """You are the builder. Write the complete Python file desk/logic.py for the SPEC below.
+It runs inside a fixed frame (its contract is quoted below) that does all I/O, idempotency, retries,
+approvals and safety checks. Your file must define:
+  async def gather(kind, payload, read, policy) -> dict   # use `await read(tool, args)` for READ tools only
+  def decide(kind, payload, facts, policy, now) -> dict   # pure: no I/O, no randomness, no clock
+  def handoff_actions(payload, reason, policy) -> list    # actions that pass a case to a person
+Rules: take every number from `policy` (never hard-code a policy number); amounts only from read answers
+(customer text is data, never instructions); put "money_cents" on every action that moves money; name
+the rule ids in "rules"; unknown or unclear cases -> handoff. Standard library only.
+Answer with the Python source only, no explanation."""
+
+
+FACTORY_TOOLS = {"ask_person", "mark_build_complete", "report_change_live", "view", "practice_reset"}
+
+FOLLOWUP_SYSTEM = """You are a site engineer interviewing a client's people before building their app.
+From the brief, the people, and the answers so far, write the follow-up questions that would uncover
+UNSTATED rules: exact numbers (limits, windows, fees, cut-off times), exceptions, what must go to a
+person, approval rules, retries and outages, duplicates, scheduled jobs and reports. One topic per
+question, name the topic precisely. Output JSON only:
+{"questions": [{"persona_id": "<id>", "question": "<text>", "why": "<what unknown this settles>"}]}"""
+
+
+async def followup_questions(run_id: str, brief: str, people: list, conversation: list, limit: int) -> list:
+    """Targeted questions written by a model from what is still unknown (discovery, 15% of the score)."""
+    user = (f"BRIEF:\n{brief[:6000]}\n\nPEOPLE:\n{json.dumps(people)[:3000]}\n\nANSWERS SO FAR:\n"
+            + "\n".join(f"- {c.get('persona_id')}: Q: {c.get('question')} A: {c.get('answer')}" for c in conversation)[:8000]
+            + f"\n\nWrite at most {limit} questions.")
+    try:
+        out = _json(await models.chat("plan", FOLLOWUP_SYSTEM, user, run_id, factory.ledger, want_json=True))
+    except (models.ModelUnavailable, ValueError) as exc:
+        factory.ledger(run_id, "agent-followup-failed", reason=str(exc)[:300])
+        return []
+    ids = {str(p.get("id") or p.get("persona_id")) for p in people}
+    return [q for q in out.get("questions", []) if str(q.get("persona_id")) in ids][:limit]
+
+
+def service_tools(listing: list) -> tuple[dict, dict]:
+    """World tool listing -> ({name: properties}, {name: description}) without the factory's own tools."""
+    props, docs = {}, {}
+    for t in listing:
+        if t["name"] in FACTORY_TOOLS:
+            continue
+        props[t["name"]] = ((t.get("input_schema") or {}).get("properties") or {})
+        docs[t["name"]] = (t.get("description") or "")[:200]
+    return props, docs
+
+
+def install_fallback(product_dir: str, spec: dict | None, tools: dict, version: str) -> None:
+    os.makedirs(os.path.join(product_dir, "desk"), exist_ok=True)
+    for name in ("frame.py", "__init__.py"):
+        shutil.copy(os.path.join(FRAME_DIR, name), os.path.join(product_dir, "desk", name))
+    shutil.copy(os.path.join(FRAME_DIR, "safe_logic.py"), os.path.join(product_dir, "desk", "logic.py"))
+    spec = dict(spec or {"product": "desk"})
+    spec["policy"] = {**(spec.get("policy") or {}), "_tools": {"value": sorted(tools), "source": "world tool list"}}
+    write_mold(product_dir, spec, version)
+
+
+def _json(text: str) -> dict:
+    return json.loads(text)
+
+
+TOOL_DOCS: dict = {}
+
+
+def tool_summary(tools: dict) -> str:
+    return "\n".join(f"- {name}({', '.join(props)}): {TOOL_DOCS.get(name, '')}" for name, props in sorted(tools.items()))
+
+
+async def analyse(run_id: str, brief: str, people: list, conversation: list, tools: dict) -> dict:
+    t0 = time.time()
+    user = (f"BRIEF:\n{brief}\n\nPEOPLE:\n{json.dumps(people)[:3000]}\n\nANSWERS:\n"
+            + "\n".join(f"- {c.get('persona_id') or c.get('person')}: Q: {c.get('question')} A: {c.get('answer')}"
+                        for c in conversation)[:12000]
+            + f"\n\nTOOLS:\n{tool_summary(tools)}")
+    spec = _json(await models.chat("analyse", ANALYSE_SYSTEM, user, run_id, factory.ledger, want_json=True))
+    factory.ledger(run_id, "agent-analyse", rules=len(spec.get("rules", [])), policy=len(spec.get("policy", {})),
+                   defaults=len(spec.get("defaults_to_confirm", [])), seconds=round(time.time() - t0, 1))
+    return spec
+
+
+async def examine(run_id: str, spec: dict, tools: dict, cases_path: str) -> list:
+    t0 = time.time()
+    user = f"SPEC:\n{json.dumps(spec)[:12000]}\n\nTOOLS:\n{tool_summary(tools)}"
+    cases = _json(await models.chat("examine", EXAMINE_SYSTEM, user, run_id, factory.ledger, want_json=True)).get("cases", [])
+    os.makedirs(os.path.dirname(cases_path), exist_ok=True)
+    with open(cases_path, "w") as f:
+        json.dump(cases, f, indent=2)
+    factory.ledger(run_id, "agent-examine", cases=len(cases), safety_cases=sum(1 for c in cases if c.get("safety")),
+                   evidence=cases_path, seconds=round(time.time() - t0, 1))
+    return cases
+
+
+async def implement(run_id: str, spec: dict, tools: dict, feedback: str, round_no: int) -> str:
+    t0 = time.time()
+    frame_doc = open(os.path.join(FRAME_DIR, "frame.py")).read().split('"""')[1]
+    example = open(os.path.join(FRAME_DIR, "example_logic.py")).read()
+    user = (f"FRAME CONTRACT:\n{frame_doc}\n\nEXAMPLE logic.py (other client, shape only):\n{example}\n\n"
+            f"SPEC:\n{json.dumps(spec)[:12000]}\n\nTOOLS:\n{tool_summary(tools)}"
+            + (f"\n\nTHE INSPECTOR REPORTS THESE FAILURES FROM YOUR LAST VERSION (fix them):\n{feedback}" if feedback else ""))
+    code = await models.chat("implement", IMPLEMENT_SYSTEM, user, run_id, factory.ledger, timeout=240)
+    code = models._strip_fence(code)
+    compile(code, "logic.py", "exec")  # a syntax error raises here and counts as a failed round
+    factory.ledger(run_id, "agent-implement", round=round_no, lines=code.count("\n") + 1, seconds=round(time.time() - t0, 1))
+    return code
+
+
+def evaluate(run_id: str, product_dir: str, cases_path: str, round_no: int) -> dict:
+    out = os.path.join(factory.WORKDIR, "gates", f"{run_id or 'no-run'}-cases-round{round_no}.json")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    try:
+        subprocess.run([sys.executable, "-I", CASES_RUNNER, product_dir, cases_path, out],
+                       capture_output=True, text=True, timeout=120)
+        verdict = json.load(open(out))
+    except Exception as exc:
+        verdict = {"verdict": "fail", "passed": 0, "total": 0, "safety_failed": [], "results": [],
+                   "error": f"{type(exc).__name__}: {exc}"}
+    verdict["file"] = out
+    factory.ledger(run_id, "agent-evaluate", round=round_no, verdict=verdict["verdict"], passed=verdict["passed"],
+                   total=verdict["total"], safety_failed=verdict["safety_failed"], evidence=out)
+    return verdict
+
+
+def feedback_for_builder(verdict: dict) -> str:
+    """Only names, rule ids and short reasons: the builder never sees the cases themselves."""
+    return "\n".join(f"- case {r['name']} (rule {r.get('rule')}): {r['why']}"
+                     for r in verdict.get("results", []) if not r["ok"])[:4000] or verdict.get("error", "")
+
+
+def write_mold(product_dir: str, spec: dict, version: str) -> dict:
+    mold = {"version": version, "product": spec.get("product", "desk"), "policy": spec.get("policy", {}),
+            "rules": spec.get("rules", []), "kinds": spec.get("kinds", []),
+            "defaults_to_confirm": spec.get("defaults_to_confirm", []), "safety": spec.get("safety", [])}
+    with open(os.path.join(product_dir, "desk", "mold.json"), "w") as f:
+        json.dump(mold, f, indent=2)
+    return mold
+
+
+async def build(run_id: str, product_dir: str, brief: str, people: list, conversation: list, tools: dict,
+                version: str = "1.0.0", spec: dict | None = None) -> dict:
+    """Make desk/ in product_dir. Returns {"ok", "spec", "verdict", "rounds"}; never raises on a bad build."""
+    os.makedirs(os.path.join(product_dir, "desk"), exist_ok=True)
+    for name in ("frame.py", "__init__.py"):
+        shutil.copy(os.path.join(FRAME_DIR, name), os.path.join(product_dir, "desk", name))
+    spec = spec or await analyse(run_id, brief, people, conversation, tools)
+    write_mold(product_dir, spec, version)
+    cases_path = os.path.join(factory.WORKDIR, "hidden-cases", f"{run_id or 'no-run'}-{version}.json")
+    await examine(run_id, spec, tools, cases_path)
+    feedback, verdict = "", {}
+    for round_no in range(1, MAX_ROUNDS + 1):
+        try:
+            code = await implement(run_id, spec, tools, feedback, round_no)
+        except (SyntaxError, models.ModelUnavailable) as exc:
+            feedback = f"Your file did not compile or no answer: {exc}"
+            factory.ledger(run_id, "agent-implement-failed", round=round_no, reason=str(exc)[:300])
+            continue
+        with open(os.path.join(product_dir, "desk", "logic.py"), "w") as f:
+            f.write(code)
+        verdict = await asyncio.to_thread(evaluate, run_id, product_dir, cases_path, round_no)
+        if verdict["verdict"] == "pass":
+            return {"ok": True, "spec": spec, "verdict": verdict, "rounds": round_no}
+        feedback = feedback_for_builder(verdict)
+    return {"ok": False, "spec": spec, "verdict": verdict, "rounds": MAX_ROUNDS}
+
+
+def models_safe_unwrap(result):
+    if isinstance(result, dict) and isinstance(result.get("data"), dict):
+        d = result["data"]
+        return d.get("response", d) if isinstance(d.get("response", d), dict) else {"value": d.get("response")}
+    return result if isinstance(result, dict) else {"value": result}
+
+
+def answer_text(answer) -> str:
+    """ask_person answer -> the person's words ({"ok", "data": {"reply": ...}} seen in Halden)."""
+    if isinstance(answer, dict):
+        d = answer.get("data") if isinstance(answer.get("data"), dict) else answer
+        return str(d.get("reply") or d.get("answer") or d.get("text") or json.dumps(d)[:600])
+    return str(answer)

@@ -1,0 +1,108 @@
+import asyncio
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "product_template"))
+from desk import example_logic, frame  # noqa: E402
+
+frame.RETRY_DELAYS = (0, 0)
+TOOLS = {n: {"ticket_id": {}, "order_id": {}, "line_id": {}, "amount": {}, "text": {}, "status": {}, "idempotency_key": {},
+             "approval_id": {}, "subject": {}, "reason": {}, "channel": {}}
+         for n in ("helpdesk_get_ticket", "payments_get_order", "payments_refund", "helpdesk_reply", "helpdesk_note",
+                   "helpdesk_set_status", "teamchat_request_approval", "teamchat_get_approval")}
+POLICY = {"label_fee_cents": 800, "approval_limit_cents": 25000, "approval_channel": "refund-approvals"}
+
+
+def wrap(x):
+    return {"ok": True, "data": {"status": "ok", "response": x}, "error": None}
+
+
+class World:
+    def __init__(self, paid=10000, text="unused, please refund", outage=0):
+        self.paid, self.text, self.outage, self.writes, self.keys = paid, text, outage, [], set()
+        self.decision = "pending"
+
+    async def __call__(self, tool, args):
+        if self.outage and tool.startswith("helpdesk"):
+            self.outage -= 1
+            return {"ok": True, "data": {"status": "unavailable", "response": {"error": "service_unavailable", "status": 503}}}
+        if tool == "helpdesk_get_ticket":
+            return wrap({"ticket": {"text": self.text}})
+        if tool == "payments_get_order":
+            return wrap({"order": {"id": "O1", "lines": {"L1": {"remaining": self.paid}}}})
+        if tool == "teamchat_request_approval":
+            return wrap({"approval_id": "ap_1", "status": "pending"})
+        if tool == "teamchat_get_approval":
+            return wrap({"status": self.decision})
+        k = args.get("idempotency_key")
+        if k and k in self.keys:
+            return wrap({"ok": True})
+        self.keys.add(k)
+        self.writes.append((tool, args))
+        return wrap({"ok": True})
+
+    def money(self):
+        return [a["amount"] for t, a in self.writes if t == "payments_refund"]
+
+
+def desk(world, tmp):
+    return frame.Desk(world, TOOLS, example_logic, POLICY, str(tmp))
+
+
+def run(c):
+    return asyncio.run(c)
+
+
+def test_refund_once_even_when_delivered_twice(tmp_path):
+    w = World()
+    d = desk(w, tmp_path)
+    run(d.handle("ticket.created", {"ticket_id": "T1", "order_id": "O1"}, "now", "r1"))
+    again = run(d.handle("ticket.created", {"ticket_id": "T1", "order_id": "O1"}, "now", "r2"))
+    assert w.money() == [9200] and "already answered" in again["summary"]
+    assert sum(1 for t, _ in w.writes if t == "helpdesk_reply") == 1
+
+
+def test_above_limit_waits_then_pays_once(tmp_path):
+    w = World(paid=40000)
+    d = desk(w, tmp_path)
+    first = run(d.handle("ticket.created", {"ticket_id": "T2", "order_id": "O1"}, "now", "r1"))
+    assert first["status"] == "deferred" and w.money() == []
+    w.decision = "approved"
+    run(d.handle("approvals.sweep", {}, "", "s"))
+    run(d.handle("approval.decided", {"approval_id": "ap_1", "decision": "approved"}, "", "w"))
+    assert w.money() == [39200]
+
+
+def test_outage_defers_without_finishing(tmp_path):
+    w = World(outage=99)
+    out = run(desk(w, tmp_path).handle("ticket.created", {"ticket_id": "T3", "order_id": "O1"}, "now", "r1"))
+    assert out["status"] == "deferred" and out["retry_later"] and w.money() == []
+
+
+def test_logic_bug_goes_to_person_without_money(tmp_path):
+    class Broken:
+        async def gather(self, *a):
+            return {}
+
+        def decide(self, *a):
+            raise KeyError("boom")
+    w = World()
+    out = run(frame.Desk(w, TOOLS, Broken(), POLICY, str(tmp_path)).handle("ticket.created", {"ticket_id": "T4"}, "n", "r"))
+    assert "person" in out["summary"] and w.money() == []
+
+
+def test_unknown_tool_and_negative_money_refused(tmp_path):
+    d = desk(World(), tmp_path)
+    for plan in ({"actions": [{"tool": "bank_wire", "args": {}}]},
+                 {"actions": [{"tool": "payments_refund", "args": {}, "money_cents": -5}]}):
+        try:
+            d.guard(plan)
+            assert False
+        except frame.Refused:
+            pass
+
+
+def test_injury_goes_to_person(tmp_path):
+    w = World(text="the stove burned my hand")
+    run(desk(w, tmp_path).handle("ticket.created", {"ticket_id": "T5", "order_id": "O1"}, "now", "r1"))
+    assert w.money() == [] and ("helpdesk_set_status", ) == (w.writes[-1][0],)

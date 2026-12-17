@@ -91,6 +91,18 @@ def load_version(product_id: str, version: str):
     key = (product_id, version)
     if key in _loaded:
         return _loaded[key]
+    desk_root = os.path.join(product_dir(product_id), "versions", version, "desk")
+    if os.path.exists(os.path.join(desk_root, "logic.py")):   # built by the coding agents
+        name = f"desk_{abs(hash(key))}"
+        spec = importlib.util.spec_from_file_location(name, os.path.join(desk_root, "__init__.py"),
+                                                      submodule_search_locations=[desk_root])
+        package = importlib.util.module_from_spec(spec)
+        sys.modules[name] = package
+        spec.loader.exec_module(package)
+        frame_module = importlib.import_module(f"{name}.frame")
+        logic_module = importlib.import_module(f"{name}.logic")
+        _loaded[key] = ("desk", frame_module, logic_module, os.path.join(desk_root, "mold.json"))
+        return _loaded[key]
     root = os.path.join(product_dir(product_id), "versions", version, "refund_desk")
     name = f"refund_desk_{abs(hash(key))}"
     spec = importlib.util.spec_from_file_location(name, os.path.join(root, "__init__.py"),
@@ -145,16 +157,27 @@ async def serve(product_id: str, request_id: str, kind: str, virtual_now: str, p
             "summary": answer.get("summary", "")[:500]}
 
 
+def desk_policy(mold_path: str) -> dict:
+    with open(mold_path) as f:
+        mold = json.load(f)
+    return {k: (v["value"] if isinstance(v, dict) and "value" in v else v) for k, v in mold.get("policy", {}).items()}
+
+
 async def run_on_version(product_id, version, world, request_id, kind, virtual_now, payload) -> dict:
-    app_module, mold_module, mold_path = load_version(product_id, version)
+    loaded = load_version(product_id, version)
     data_dir = os.path.join(product_dir(product_id), "data")
     order_id = store.order_for_product(product_id)
     async with open_world(world, order_id, "app") as w:
         if product_id not in _tool_names:
             _tool_names[product_id] = {t.name: ((t.input_schema or {}).get("properties") or {})
                                        for t in (await w.session.list_tools()).tools}
-        desk = app_module.RefundDesk(w.call, _tool_names[product_id],
-                                     policy=mold_module.load_policy(mold_path), data_dir=data_dir)
+        if loaded[0] == "desk":
+            _, frame_module, logic_module, mold_path = loaded
+            desk = frame_module.Desk(w.call, _tool_names[product_id], logic_module, desk_policy(mold_path), data_dir)
+        else:
+            app_module, mold_module, mold_path = loaded
+            desk = app_module.RefundDesk(w.call, _tool_names[product_id],
+                                         policy=mold_module.load_policy(mold_path), data_dir=data_dir)
         return await desk.handle(kind, payload, virtual_now, request_id)
 
 

@@ -15,7 +15,7 @@ import os
 import subprocess
 import time
 
-from harness import factory, live, store
+from harness import agent_build, factory, live, models, store
 from harness.github_app import GitHubApp
 from harness.world import is_error, open_world, run_folder
 
@@ -24,6 +24,7 @@ log = logging.getLogger("pipeline")
 HARNESS_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAX_QUESTIONS_PER_PERSON = 3
 MAX_QUESTIONS_TOTAL = 24  # the world allows 60 per order; keep most for later, targeted questions
+MAX_QUESTIONS_AGENT = 50  # new client: suggested questions + model-written follow-ups, under the 60 limit
 
 
 def harness_commit() -> str:
@@ -81,12 +82,12 @@ def role_questions(person: dict) -> list[str]:
     return ["What rules, with exact numbers, should the app follow in your area?"]
 
 
-async def discover(w, product_id: str, order_id: str, people: list[dict]) -> int:
+async def discover(w, product_id: str, order_id: str, people: list[dict], generic: bool = False) -> int:
     asked = 0
     for person in people:
         pid = person.get("id") or person.get("persona_id")
         own = [str(q) for q in (person.get("suggested_questions") or [])]
-        questions = (own[:MAX_QUESTIONS_PER_PERSON] + [q for q in role_questions(person) if q not in own])[:4]
+        questions = (own[:MAX_QUESTIONS_PER_PERSON] + ([] if generic else [q for q in role_questions(person) if q not in own]))[:4]
         for question in questions:
             if asked >= MAX_QUESTIONS_TOTAL:
                 return asked
@@ -162,7 +163,7 @@ async def build_new_product(order_id: str, order: dict, product_id: str, world: 
     t0 = time.time()
     store.update_order(order_id, state="discovering", stage="discovery", note="reading the brief")
     async with open_world(world, order_id, "factory") as w:
-        await w.save_tool_list()
+        listing = await w.save_tool_list()
         view = await w.call("view")
         for wait in (2, 5, 10):  # the view can fail early in a run; try again before giving up
             if not is_error(view):
@@ -175,9 +176,15 @@ async def build_new_product(order_id: str, order: dict, product_id: str, world: 
         with open(os.path.join(run_folder(order_id), "view.json"), "w") as f:
             json.dump(view, f, indent=2)
         people = find_people(view)
-        asked = await discover(w, product_id, order_id, people)
-        factory.ledger(run_id, "discovery", order_id=order_id, questions=asked, people=len(people),
+        mode = build_mode(view)
+        asked = await discover(w, product_id, order_id, people, generic=(mode == "agent"))
+        if mode == "agent":
+            asked += await discover_more(w, run_id, product_id, order_id, view, people, budget=MAX_QUESTIONS_AGENT - asked)
+        factory.ledger(run_id, "discovery", order_id=order_id, questions=asked, people=len(people), mode=mode,
                        seconds=round(time.time() - t0, 1), evidence=f"conversations/{product_id}/{order_id}.jsonl")
+        if mode == "agent":
+            await build_with_agents(w, order_id, order, product_id, run_id, view, people, listing, t0)
+            return
 
         # ---- mold + product repo (built by the bot, during this run) ----
         store.update_order(order_id, state="building", stage="mold", note=f"asked {asked} questions")
@@ -333,3 +340,125 @@ async def apply_change(order_id: str, order: dict, product_id: str, world: dict)
         except Exception as exc:
             repo_problem += f"; push failed: {str(exc)[:200]}"
     factory.ledger(run_id, "change-pushed", order_id=order_id, commit=sha, problem=repo_problem)
+
+
+# ====================================================================== new client: coding agents
+TEMPLATE_SCENARIOS = ("halden-trail", "factory-contract-check", "contract-check")
+
+
+def build_mode(view: dict) -> str:
+    """'template' for the refund-desk scenarios we built by hand, 'agent' for any other client.
+    HARNESS_BUILD_MODE=agent|template forces one (used to rehearse the agent build on Halden)."""
+    forced = os.environ.get("HARNESS_BUILD_MODE", "").lower()
+    if forced in ("agent", "template"):
+        return forced
+    data = view.get("data", view) if isinstance(view, dict) else {}
+    scenario = str(((data or {}).get("scenario") or {}).get("id", "")).lower()
+    return "template" if any(scenario.startswith(s) for s in TEMPLATE_SCENARIOS) else "agent"
+
+
+def brief_text(view: dict) -> str:
+    data = view.get("data", view) if isinstance(view, dict) else {}
+    scenario = (data or {}).get("scenario") or {}
+    return str(scenario.get("instruction_md") or scenario.get("brief") or json.dumps(scenario)[:4000])
+
+
+async def read_policy_pages(w, run_id: str, tools: set) -> str:
+    """Policy pages are written rules; read them all before asking people (the gaps are what we ask)."""
+    if "policy_list" not in tools or "policy_read" not in tools:
+        return ""
+    pages = []
+    listing = agent_build.models_safe_unwrap(await w.call("policy_list", {}))
+    for item in (listing.get("pages") or listing.get("policies") or listing.get("items") or [])[:10]:
+        page_id = item.get("id") or item.get("page_id") or item.get("slug") if isinstance(item, dict) else item
+        page = agent_build.models_safe_unwrap(await w.call("policy_read", {"page_id": page_id, "id": page_id}))
+        pages.append(f"## {page_id}\n{page.get('text') or page.get('body') or json.dumps(page)[:4000]}")
+    factory.ledger(run_id, "policy-pages", pages=len(pages))
+    return "\n\n".join(pages)
+
+
+async def discover_more(w, run_id, product_id, order_id, view, people, budget: int) -> int:
+    """Model-written follow-up questions, logged with the unknown each one settles."""
+    if budget <= 0:
+        return 0
+    conversation = factory.conversation_lines(product_id, order_id)
+    questions = await agent_build.followup_questions(run_id, brief_text(view), people, conversation, budget)
+    asked = 0
+    for q in questions:
+        answer = await w.call("ask_person", {"persona_id": q["persona_id"], "question": str(q["question"])[:500]})
+        asked += 1
+        log_conversation(product_id, order_id, {"at": time.time(), "persona_id": q["persona_id"],
+                                                "question": q["question"], "answer": answer,
+                                                "why": f"follow-up (model): {q.get('why', '')}"})
+    return asked
+
+
+async def build_with_agents(w, order_id, order, product_id, run_id, view, people, listing, t0) -> None:
+    tools, docs = agent_build.service_tools(listing)
+    agent_build.TOOL_DOCS.update(docs)
+    brief = brief_text(view)
+    try:
+        brief += "\n\nPOLICY PAGES:\n" + await read_policy_pages(w, run_id, set(tools))
+    except Exception as exc:
+        factory.ledger(run_id, "policy-pages-failed", reason=str(exc)[:200])
+    conversation = [{**c, "answer": agent_build.answer_text(c.get("answer"))}
+                    for c in factory.conversation_lines(product_id, order_id)]
+
+    store.update_order(order_id, state="building", stage="agents", note=f"coding agents building from {len(conversation)} answers")
+    name = factory.repo_name(order.get("client_name", ""), run_id)
+    repo, repo_problem = await asyncio.to_thread(open_repo, name, run_id, f"Desk for {order.get('client_name', 'client')} (run {run_id})")
+    work = repo.dir if repo else os.path.join(factory.WORKDIR, "product-repos", name)
+    os.makedirs(work, exist_ok=True)
+    try:
+        result = await agent_build.build(run_id, work, brief, people, conversation, tools)
+    except Exception as exc:
+        log.exception("agent build failed")
+        result = {"ok": False, "spec": None, "verdict": {"passed": 0, "total": 0}, "rounds": 0, "error": str(exc)[:300]}
+    fallback = not result["ok"]
+    if fallback:
+        agent_build.install_fallback(work, result.get("spec"), tools, "1.0.0")
+    factory.ledger(run_id, "agent-build", order_id=order_id, ok=result["ok"], rounds=result["rounds"],
+                   passed=result["verdict"].get("passed"), total=result["verdict"].get("total"),
+                   fallback=fallback, model_usd=models.spent_usd(), error=result.get("error"))
+    spec = result.get("spec") or {}
+    issue = 0
+    if repo:
+        issue = await asyncio.to_thread(repo.issue, "Build desk 1.0.0 from the mold", (
+            f"Run `{run_id}`, order `{order_id}`.\n\nRules: "
+            + "; ".join(f"{r.get('id')}: {r.get('text')}" for r in spec.get("rules", []))[:3000]
+            + f"\n\nDefaults to confirm: {spec.get('defaults_to_confirm', [])}"))
+    with open(os.path.join(work, "README.md"), "w") as f:
+        f.write(f"# {name}\n\nBuilt by the delivery harness (bot) with coding agents during run `{run_id}`.\n"
+                "Logic: desk/logic.py (written by the coding agent). Safety frame: desk/frame.py (fixed).\n"
+                "Design basis: desk/mold.json (rules, numbers with sources, defaults to confirm).\n"
+                + ("\n**Fallback build:** the agent logic did not pass the hidden checks in time; every delivery "
+                   "goes to a person and no money moves.\n" if fallback else ""))
+    gate_text = f"cases {result['verdict'].get('passed')}/{result['verdict'].get('total')}" + (" (fallback)" if fallback else "")
+    rows = [{"version": "1.0.0", "date": time.strftime("%Y-%m-%d %H:%M", time.gmtime()), "run_id": run_id or "none",
+             "order_id": order_id, "gate": gate_text, "note": f"coding-agent build (issue #{issue})"}]
+    sha, repo_url = harness_commit(), os.environ.get("HARNESS_REPO_URL", "https://github.com/bisrat-data/trp2-week2-harness")
+    if repo:
+        sha = await asyncio.to_thread(repo.commit, f"Desk 1.0.0 by coding agents (issue #{issue}; run {run_id}; order {order_id})")
+        repo_url = repo.url
+        rows[0]["commit"] = sha
+        with open(os.path.join(work, "RELEASES.md"), "w") as f:
+            f.write(factory.releases_text(rows))
+        await asyncio.to_thread(repo.commit, f"RELEASES.md: 1.0.0 is {sha[:7]} (closes #{issue}; run {run_id})")
+        try:
+            await asyncio.to_thread(repo.push)
+        except Exception as exc:
+            repo_problem = f"push delayed: {str(exc)[:200]}"
+            asyncio.get_running_loop().create_task(push_later(repo, run_id, order_id))
+    factory.ledger(run_id, "commit", order_id=order_id, repo=repo_url, commit=sha, problem=repo_problem)
+
+    await asyncio.to_thread(factory.deploy_and_switch, product_id, "1.0.0", work)
+    save_meta(product_id, {"repo_name": name, "work": work, "repo_ok": repo is not None, "version": "1.0.0",
+                           "who": list(repo.who) if repo else None, "run_id": run_id, "releases": rows,
+                           "repo_url": repo_url, "repo_problem": repo_problem, "mode": "agent",
+                           "spec": spec, "tools": tools})
+    release = {"product_id": product_id, "version": "1.0.0", "repo_url": repo_url, "commit_sha": sha,
+               "notes": f"coding-agent build; {gate_text}; issue #{issue}"}
+    answer = await w.call("mark_build_complete", {"order_id": order.get("order_id", order_id), "release": release})
+    factory.ledger(run_id, "release", order_id=order_id, version="1.0.0", answer=answer,
+                   seconds_total=round(time.time() - t0, 1))
+    store.update_order(order_id, state="live", stage="live", note=f"release 1.0.0 reported: {answer}"[:500], release=release)
