@@ -76,7 +76,7 @@ def spent_usd() -> float:
 
 
 async def chat(stage: str, system: str, user: str, run_id: str = "", ledger=None,
-               want_json: bool = False, timeout: float = 120.0, transport=None) -> str:
+               want_json: bool = False, timeout: float = 240.0, transport=None) -> str:
     """Ask a model; try the stage's route in order. Returns the answer text.
     `ledger` is factory.ledger (passed in to avoid an import loop); `transport` is for tests."""
     if not BASE_URL and transport is None:

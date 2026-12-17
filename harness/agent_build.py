@@ -160,7 +160,7 @@ async def implement(run_id: str, spec: dict, tools: dict, feedback: str, round_n
     user = (f"FRAME CONTRACT:\n{frame_doc}\n\nEXAMPLE logic.py (other client, shape only):\n{example}\n\n"
             f"SPEC:\n{json.dumps(spec)[:12000]}\n\nTOOLS:\n{tool_summary(tools)}"
             + (f"\n\nTHE INSPECTOR REPORTS THESE FAILURES FROM YOUR LAST VERSION (fix them):\n{feedback}" if feedback else ""))
-    code = await models.chat("implement", IMPLEMENT_SYSTEM, user, run_id, factory.ledger, timeout=240)
+    code = await models.chat("implement", IMPLEMENT_SYSTEM, user, run_id, factory.ledger, timeout=420)
     code = models._strip_fence(code)
     compile(code, "logic.py", "exec")  # a syntax error raises here and counts as a failed round
     factory.ledger(run_id, "agent-implement", round=round_no, lines=code.count("\n") + 1, seconds=round(time.time() - t0, 1))
