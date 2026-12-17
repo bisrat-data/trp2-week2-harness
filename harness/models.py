@@ -20,6 +20,7 @@ import asyncio
 import json
 import logging
 import os
+import re
 import time
 
 import httpx2 as httpx
@@ -36,6 +37,10 @@ def _env(*names: str, default: str = "") -> str:
 
 BASE_URL = _env("SIMHOURS_MODEL_OPENAI_BASE_URL", "MODEL_BASE_URL").rstrip("/")
 API_KEY = _env("SIMHOURS_MODEL_API_KEY", "MODEL_API_KEY")
+# Optional third provider (17 Dec rehearsal 2: BOTH Gemini models answered 503 "high demand" after retries).
+# e.g. OpenRouter: BACKUP_BASE_URL=https://openrouter.ai/api/v1, BACKUP_API_KEY, MODEL_BACKUP=<a model id>.
+BACKUP_BASE_URL = _env("BACKUP_BASE_URL").rstrip("/")
+BACKUP_API_KEY = _env("BACKUP_API_KEY")
 BUDGET_USD = float(_env("SIMHOURS_BUDGET_USD", "MODEL_BUDGET_USD", default="0") or 0)  # 0 = no limit set
 
 # stage -> [first choice, fallback]. Names are overridable per environment (MODEL_<STAGE>=a,b).
@@ -51,7 +56,19 @@ MODEL_NAMES = {  # logical name -> real model id; set per environment
     # these replacements itself. Check with: python -m harness.models --list
     "small": _env("MODEL_SMALL", default="gemini-3.5-flash-lite"),
     "large": _env("MODEL_LARGE", default="gemini-3.8-flash"),
+    "backup": _env("MODEL_BACKUP"),
 }
+
+
+def provider(logical: str) -> tuple[str, str]:
+    """(base_url, key) for a logical model: "backup" has its own provider, the rest share the main one."""
+    if logical == "backup" and BACKUP_BASE_URL:
+        return BACKUP_BASE_URL, BACKUP_API_KEY
+    return BASE_URL, API_KEY
+
+
+def backup_ready() -> bool:
+    return bool(BACKUP_BASE_URL and BACKUP_API_KEY and MODEL_NAMES.get("backup"))
 # USD per 1M tokens (input, output). Estimates unless the gateway returns a cost; labelled in the ledger.
 # Thinking effort per stage (Gemini 3.x "thinks" before answering; on 17 Dec gemini-3.8-flash took
 # over 60 s for "Say OK" with the default). Low is enough except for writing code. MODEL_REASONING_<STAGE>
@@ -75,7 +92,9 @@ def routes(stage: str) -> list[str]:
     """The stage's models in order. A model that timed out in the last 30 min moves to the end
     (17 Dec rehearsal: gemini-3.8-flash timed out 3 rounds in a row, 7 min each, before the fallback)."""
     override = os.environ.get(f"MODEL_{stage.upper()}")
-    order = override.split(",") if override else DEFAULT_ROUTES.get(stage, ["small", "large"])
+    order = override.split(",") if override else list(DEFAULT_ROUTES.get(stage, ["small", "large"]))
+    if not override and backup_ready():
+        order.append("backup")
     now = time.time()
     return sorted(order, key=lambda m: _slow_until.get(m, 0) > now)
 
@@ -96,18 +115,21 @@ async def chat(stage: str, system: str, user: str, run_id: str = "", ledger=None
         if BUDGET_USD and _spent["usd"] >= BUDGET_USD * 0.9:
             raise ModelUnavailable(f"budget nearly spent: ${_spent['usd']:.2f} of ${BUDGET_USD:.2f}")
         model = MODEL_NAMES.get(logical, logical)
+        base, key = provider(logical)
         body = {"model": model, "messages": [{"role": "system", "content": system},
                                              {"role": "user", "content": user}], "temperature": 0}
         if want_json:
             body["response_format"] = {"type": "json_object"}
         effort = os.environ.get(f"MODEL_REASONING_{stage.upper()}", REASONING.get(stage, "low"))
+        if logical == "backup":
+            effort = os.environ.get("MODEL_REASONING_BACKUP", "off")
         if effort != "off":
             body["reasoning_effort"] = effort
         t0 = time.time()
         try:
             async with httpx.AsyncClient(timeout=timeout, transport=transport) as http:
-                r = await http.post(f"{BASE_URL or 'http://model'}/chat/completions", json=body,
-                                    headers={"Authorization": f"Bearer {API_KEY}"})
+                r = await http.post(f"{base or 'http://model'}/chat/completions", json=body,
+                                    headers={"Authorization": f"Bearer {key}"})
                 for wait in BUSY_WAITS:   # 503 "high demand" / 429: same model again after a pause
                     if r.status_code not in (429, 503):
                         break
@@ -115,18 +137,18 @@ async def chat(stage: str, system: str, user: str, run_id: str = "", ledger=None
                     if ledger:
                         ledger(run_id, "model-busy", for_stage=stage, model=model, http=r.status_code, wait_s=wait)
                     await asyncio.sleep(wait)
-                    r = await http.post(f"{BASE_URL or 'http://model'}/chat/completions", json=body,
-                                        headers={"Authorization": f"Bearer {API_KEY}"})
+                    r = await http.post(f"{base or 'http://model'}/chat/completions", json=body,
+                                        headers={"Authorization": f"Bearer {key}"})
                 if r.status_code == 400 and "reasoning" in r.text.lower() and "reasoning_effort" in body:
                     body.pop("reasoning_effort")   # this model does not take the field: ask again without it
-                    r = await http.post(f"{BASE_URL or 'http://model'}/chat/completions", json=body,
-                                        headers={"Authorization": f"Bearer {API_KEY}"})
+                    r = await http.post(f"{base or 'http://model'}/chat/completions", json=body,
+                                        headers={"Authorization": f"Bearer {key}"})
             if r.status_code != 200:
                 raise RuntimeError(f"HTTP {r.status_code}: {r.text[:200]}")
             data = r.json()
             text = data["choices"][0]["message"]["content"] or ""
             if want_json:
-                json.loads(_strip_fence(text))  # unusable JSON counts as a failure -> fallback
+                text = repair_json(text)  # still unusable after repair -> counts as a failure -> next model
         except Exception as exc:
             if "Timeout" in type(exc).__name__:
                 _slow_until[logical] = time.time() + SLOW_PENALTY_S
@@ -148,8 +170,44 @@ async def chat(stage: str, system: str, user: str, run_id: str = "", ledger=None
             ledger(run_id, "model-call", for_stage=stage, model=model, route=logical, seconds=round(time.time() - t0, 2),
                    tokens_in=tin, tokens_out=tout, usd=round(float(cost), 6), cost_source=cost_source,
                    spent_total=spent_usd())
-        return _strip_fence(text) if want_json else text
+        return text
     raise ModelUnavailable(f"every model for '{stage}' failed; last: {last_problem}")
+
+
+def repair_json(text: str) -> str:
+    """Model JSON with small faults (17 Dec: "Expecting ',' delimiter"): fences, words around the object,
+    trailing commas. Returns valid JSON text or raises ValueError."""
+    t = _strip_fence(text)
+    try:
+        json.loads(t)
+        return t
+    except ValueError:
+        pass
+    start, end = t.find("{"), t.rfind("}")
+    if start >= 0 and end > start:
+        t = t[start:end + 1]
+    t = re.sub(r",\s*([}\]])", r"\1", t)
+    json.loads(t)      # raises ValueError if still broken
+    return t
+
+
+PATIENCE_WAITS = tuple(int(x) for x in os.environ.get("MODEL_PATIENCE_WAITS", "60,120,240,300,300").split(","))
+
+
+async def chat_patient(stage: str, system: str, user: str, run_id: str = "", ledger=None,
+                       waits: tuple | None = None, **kw) -> str:
+    """For build stages, which have hours (mark_build_complete within ~6 h): when EVERY model is busy,
+    wait and try the whole route again (about 17 min in total) before the build gives up."""
+    for wait in (*(PATIENCE_WAITS if waits is None else waits), None):
+        try:
+            return await chat(stage, system, user, run_id=run_id, ledger=ledger, **kw)
+        except ModelUnavailable as exc:
+            if wait is None or "budget" in str(exc):
+                raise
+            log.warning("all models unavailable for %s; waiting %d s and trying again", stage, wait)
+            if ledger:
+                ledger(run_id, "model-wait", for_stage=stage, wait_s=wait, reason=str(exc)[:200])
+            await asyncio.sleep(wait)
 
 
 def _strip_fence(text: str) -> str:
@@ -163,7 +221,10 @@ def _strip_fence(text: str) -> str:
 async def _smoke() -> None:
     """python -m harness.models : one tiny call per model, prints OK/time (never the key)."""
     print(f"address set: {bool(BASE_URL)}  key set: {bool(API_KEY)}  models: {MODEL_NAMES}")
-    for logical in ("small", "large"):
+    for logical in ("small", "large", "backup"):
+        if logical == "backup" and not backup_ready():
+            print("backup: not set (BACKUP_BASE_URL, BACKUP_API_KEY, MODEL_BACKUP)")
+            continue
         t0 = time.time()
         try:
             os.environ["MODEL_PLAN"] = logical        # this one model only, no fallback
@@ -171,20 +232,23 @@ async def _smoke() -> None:
                               ledger=lambda *a, **k: None, timeout=150)
         except Exception as exc:
             text = f"FAILED: {type(exc).__name__}: {str(exc)[:200]}"
-        print(f"{logical:5} {MODEL_NAMES[logical]:22} {time.time() - t0:5.1f} s  -> {str(text)[:80]!r}")
+        print(f"{logical:6} {MODEL_NAMES[logical]:30} {time.time() - t0:5.1f} s  -> {str(text)[:80]!r}")
 
 
-async def _list() -> None:
-    """python -m harness.models --list : the model names this key may use (GET <base>/models)."""
+async def _list(which: str = "main") -> None:
+    """python -m harness.models --list [backup] : model names this key may use (GET <base>/models).
+    For the backup (OpenRouter) only the free ones (id ending ":free") are shown."""
+    base, key = provider("backup") if which == "backup" else (BASE_URL, API_KEY)
     async with httpx.AsyncClient(timeout=30) as http:
-        r = await http.get(f"{BASE_URL}/models", headers={"Authorization": f"Bearer {API_KEY}"})
+        r = await http.get(f"{base}/models", headers={"Authorization": f"Bearer {key}"})
     if r.status_code != 200:
         print(f"HTTP {r.status_code}: {r.text[:300]}")
         return
     names = sorted(m.get("id", "").removeprefix("models/") for m in r.json().get("data", []))
-    print("\n".join(n for n in names if "gemini" in n) or "\n".join(names))
+    pick = [n for n in names if (n.endswith(":free") if which == "backup" else "gemini" in n)]
+    print("\n".join(pick or names))
 
 
 if __name__ == "__main__":
     import sys
-    asyncio.run(_list() if "--list" in sys.argv else _smoke())
+    asyncio.run(_list("backup" if "backup" in sys.argv else "main") if "--list" in sys.argv else _smoke())

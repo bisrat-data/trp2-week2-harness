@@ -156,7 +156,7 @@ async def analyse(run_id: str, brief: str, people: list, conversation: list, too
             + "\n".join(f"- {c.get('persona_id') or c.get('person')}: Q: {c.get('question')} A: {c.get('answer')}"
                         for c in conversation)[:12000]
             + f"\n\nTOOLS:\n{tool_summary(tools)}")
-    spec = _json(await models.chat("analyse", ANALYSE_SYSTEM, user, run_id, factory.ledger, want_json=True))
+    spec = _json(await models.chat_patient("analyse", ANALYSE_SYSTEM, user, run_id, factory.ledger, want_json=True))
     factory.ledger(run_id, "agent-analyse", rules=len(spec.get("rules", [])), policy=len(spec.get("policy", {})),
                    defaults=len(spec.get("defaults_to_confirm", [])), seconds=round(time.time() - t0, 1))
     return spec
@@ -165,7 +165,7 @@ async def analyse(run_id: str, brief: str, people: list, conversation: list, too
 async def examine(run_id: str, spec: dict, tools: dict, cases_path: str) -> list:
     t0 = time.time()
     user = f"SPEC:\n{json.dumps(spec)[:12000]}\n\nTOOLS:\n{tool_summary(tools)}"
-    cases = _json(await models.chat("examine", EXAMINE_SYSTEM, user, run_id, factory.ledger, want_json=True)).get("cases", [])
+    cases = _json(await models.chat_patient("examine", EXAMINE_SYSTEM, user, run_id, factory.ledger, want_json=True)).get("cases", [])
     os.makedirs(os.path.dirname(cases_path), exist_ok=True)
     with open(cases_path, "w") as f:
         json.dump(cases, f, indent=2)
@@ -181,7 +181,7 @@ async def implement(run_id: str, spec: dict, tools: dict, feedback: str, round_n
     user = (f"FRAME CONTRACT:\n{frame_doc}\n\nEXAMPLE logic.py (other client, shape only):\n{example}\n\n"
             f"SPEC:\n{json.dumps(spec)[:12000]}\n\nTOOLS:\n{tool_summary(tools)}"
             + (f"\n\nTHE INSPECTOR REPORTS THESE FAILURES FROM YOUR LAST VERSION (fix them):\n{feedback}" if feedback else ""))
-    code = await models.chat("implement", IMPLEMENT_SYSTEM, user, run_id, factory.ledger, timeout=420)
+    code = await models.chat_patient("implement", IMPLEMENT_SYSTEM, user, run_id, factory.ledger, timeout=420)
     code = models._strip_fence(code)
     compile(code, "logic.py", "exec")  # a syntax error raises here and counts as a failed round
     factory.ledger(run_id, "agent-implement", round=round_no, lines=code.count("\n") + 1, seconds=round(time.time() - t0, 1))
@@ -266,7 +266,8 @@ async def change(run_id: str, product_dir: str, old_spec: dict, text: str, tools
 
     try:
         user = f"CURRENT SPEC:\n{json.dumps(old_spec)[:12000]}\n\nCHANGE ORDER TEXT:\n{text}\n\nTOOLS:\n{tool_summary(tools)}"
-        answer = _json(await models.chat("analyse", CHANGE_SYSTEM, user, run_id, factory.ledger, want_json=True))
+        answer = _json(await models.chat_patient("analyse", CHANGE_SYSTEM, user, run_id, factory.ledger, want_json=True,
+                                                waits=(30, 60)))   # a change must go live quickly
         spec, changed = answer.get("spec") or {}, [str(c) for c in answer.get("changed", [])]
         factory.ledger(run_id, "agent-change-read", changed=changed, needs_new_logic=answer.get("needs_new_logic"))
         if not changed or any(c.startswith("UNCLEAR") for c in changed) or not spec.get("rules"):

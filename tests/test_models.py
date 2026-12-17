@@ -63,3 +63,34 @@ def test_timed_out_model_goes_last(monkeypatch):
     assert models.routes("implement") == ["small", "large"]
     monkeypatch.setattr(models, "_slow_until", {})
     assert models.routes("implement") == ["large", "small"]
+
+
+def test_repair_json_fixes_small_faults():
+    from harness import models
+    assert models.json.loads(models.repair_json('Here it is:\n```json\n{"a": [1, 2,], "b": 3,}\n```'))["b"] == 3
+
+
+def test_patient_chat_waits_when_all_busy(monkeypatch):
+    import asyncio
+    from harness import models
+    calls = []
+
+    async def fake(stage, system, user, run_id="", ledger=None, **kw):
+        calls.append(1)
+        if len(calls) < 3:
+            raise models.ModelUnavailable("every model busy")
+        return "ok"
+    monkeypatch.setattr(models, "chat", fake)
+    events = []
+    out = asyncio.run(models.chat_patient("analyse", "s", "u", "run", lambda r, k, **f: events.append(k), waits=(0, 0, 0)))
+    assert out == "ok" and len(calls) == 3 and events == ["model-wait", "model-wait"]
+
+
+def test_backup_joins_route_when_configured(monkeypatch):
+    from harness import models
+    monkeypatch.setattr(models, "BACKUP_BASE_URL", "https://openrouter.ai/api/v1")
+    monkeypatch.setattr(models, "BACKUP_API_KEY", "k")
+    monkeypatch.setitem(models.MODEL_NAMES, "backup", "some/model:free")
+    monkeypatch.setattr(models, "_slow_until", {})
+    assert models.routes("examine") == ["large", "small", "backup"]
+    assert models.provider("backup")[0].startswith("https://openrouter")
