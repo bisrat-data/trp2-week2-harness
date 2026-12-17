@@ -21,7 +21,17 @@ def view() -> dict:
 @server.tool()
 def ask_person(persona_id: str, question: str) -> dict:
     calls.append(("ask", persona_id, question))
-    return {"answer": f"{persona_id} answers: ...about '{question}'"}
+    # Real-sounding answers, so a rehearsal with a real model has something to build from.
+    facts = {
+        "rosa": "Unused items within 30 days of delivery get a full refund of what was paid for that line, "
+                "minus our $8.00 return label fee. Anything about an injury, burn or a lawyer goes to my team, "
+                "no money. Refunds above $250.00 need approval from finance in team chat channel #refund-approvals. "
+                "If the order can't be found, ask the customer for the order number.",
+        "sam": "Use helpdesk_get_ticket to read the message and payments_get_order for the order; "
+               "refund with payments_refund_line (amount in cents, line_id, order_id); always leave a "
+               "helpdesk_note, reply with helpdesk_reply and set the ticket status to solved. Retries reuse keys.",
+    }
+    return {"answer": facts.get(persona_id, f"{persona_id}: I don't know, ask Rosa.")}
 
 
 @server.tool()

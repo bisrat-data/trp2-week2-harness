@@ -106,3 +106,34 @@ def test_injury_goes_to_person(tmp_path):
     w = World(text="the stove burned my hand")
     run(desk(w, tmp_path).handle("ticket.created", {"ticket_id": "T5", "order_id": "O1"}, "now", "r1"))
     assert w.money() == [] and ("helpdesk_set_status", ) == (w.writes[-1][0],)
+
+
+def test_money_without_money_cents_still_needs_approval(tmp_path):
+    """17 Dec rehearsal: generated code called payments_refund_line without money_cents."""
+    import json, os, shutil, subprocess, sys
+    from harness import agent_build
+    desk = tmp_path / "p" / "desk"
+    desk.mkdir(parents=True)
+    for n in ("frame.py", "__init__.py"):
+        shutil.copy(os.path.join(agent_build.FRAME_DIR, n), desk / n)
+    (desk / "logic.py").write_text(
+        "async def gather(kind, payload, read, policy):\n    return {}\n"
+        "def decide(kind, payload, facts, policy, now):\n"
+        "    return {'rules': ['R1'], 'actions': [{'tool': 'payments_refund_line', 'args': {'amount': payload['amt'], 'line_id': 'L1'}}]}\n")
+    (desk / "mold.json").write_text(json.dumps({"policy": {"approval_limit_cents": {"value": 10000}}}))
+    (desk / "tools.json").write_text(json.dumps({"payments_refund_line": ["amount", "line_id", "idempotency_key"],
+                                                 "teamchat_request_approval": ["amount", "subject", "reason", "channel", "idempotency_key"]}))
+    cases = [{"name": "under", "rule": "R1", "kind": "x", "payload": {"amt": 5000},
+              "expect": {"money_total_cents": 5000, "tools_called": ["payments_refund_line"]}},
+             {"name": "over", "rule": "R1", "safety": True, "kind": "x", "payload": {"amt": 10001},
+              "expect": {"money_total_cents": 0, "tools_called": ["teamchat_request_approval"],
+                         "tools_not_called": ["payments_refund_line"]}},
+             {"name": "dollars", "rule": "R1", "safety": True, "kind": "x", "payload": {"amt": 50.5},
+              "expect": {"money_total_cents": 0, "handoff": True}},
+             {"name": "frame_owned", "kind": "approval.decided", "payload": {}, "expect": {}}]
+    (tmp_path / "cases.json").write_text(json.dumps(cases))
+    out = tmp_path / "out.json"
+    subprocess.run([sys.executable, "-I", agent_build.CASES_RUNNER, str(tmp_path / "p"), str(tmp_path / "cases.json"), str(out)],
+                   check=True, capture_output=True)
+    v = json.load(open(out))
+    assert v["total"] == 3 and v["passed"] == 3, v["results"]

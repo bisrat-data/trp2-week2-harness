@@ -50,6 +50,34 @@ def is_read_tool(name: str) -> bool:
     return verb in READ_VERBS
 
 
+MONEY_VERBS = ("refund", "credit", "charge", "payout", "compensat", "reimburs", "transfer", "pay")
+AMOUNT_FIELDS = ("amount_cents", "amount", "cents", "value_cents", "total_cents")
+
+
+def is_money_tool(name: str) -> bool:
+    """payments_refund_line, billing_issue_credit, ... (the verb part, never the service name)."""
+    short = name.split(".")[-1].split("__")[-1]
+    rest = "_".join(short.split("_")[1:]) or short
+    return not is_read_tool(name) and any(v in rest for v in MONEY_VERBS)
+
+
+def money_of(tool: str, args: dict, declared=None) -> int:
+    """The cents an action moves. Declared money_cents wins; otherwise, for a money tool, the amount
+    argument counts (17 Dec rehearsal: generated code called payments_refund_line without money_cents,
+    so the old frame counted $0 and skipped the approval check). A non-whole amount is refused."""
+    if declared is not None:
+        return declared
+    if not is_money_tool(tool):
+        return 0
+    for field in AMOUNT_FIELDS:
+        if field in args:
+            value = args[field]
+            if isinstance(value, bool) or not isinstance(value, int):
+                raise Refused(f"{tool}: amount {value!r} is not whole cents")
+            return value
+    return 0
+
+
 def unwrap(result):
     """{"ok", "data": {"status", "response"}} -> response; anything else as it is."""
     if isinstance(result, dict) and isinstance(result.get("data"), dict):
@@ -181,16 +209,25 @@ class Desk:
             if is_read_tool(tool):
                 continue  # reads belong in gather(); nothing to execute
             money = a.get("money_cents")
-            if money is not None and (not isinstance(money, int) or money < 0):
+            if money is not None and (isinstance(money, bool) or not isinstance(money, int) or money < 0):
                 raise Refused(f"bad money amount {money!r} for {tool}")
-            actions.append({"tool": tool, "args": dict(a.get("args") or {}), "money_cents": money, "key": a.get("key")})
+            if tool.endswith("request_approval"):
+                continue  # approvals are the frame's job (carry_out); the plan's own request is ignored
+            args = dict(a.get("args") or {})
+            money = money_of(tool, args, money)
+            if money < 0:
+                raise Refused(f"bad money amount {money!r} for {tool}")
+            actions.append({"tool": tool, "args": args, "money_cents": money or None, "key": a.get("key")})
         return actions
 
     async def carry_out(self, subject: str, plan: dict) -> dict:
         actions = self.guard(plan)
         limit = self.policy.get("approval_limit_cents")
         money_total = sum(a["money_cents"] or 0 for a in actions)
-        if limit is not None and money_total > int(limit) and not plan.get("approved"):
+        wants = plan.get("needs_approval") or any(str(a.get("tool", "")).endswith("request_approval")
+                                                  for a in plan.get("actions") or [])
+        over = limit is not None and money_total > int(limit)
+        if (over or (wants and money_total)) and not plan.get("approved"):
             return await self.ask_approval(subject, plan, actions, money_total)
         done = await self.execute(subject, actions)
         status = plan.get("status") or "handled"
