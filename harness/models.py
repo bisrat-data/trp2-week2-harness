@@ -53,6 +53,10 @@ MODEL_NAMES = {  # logical name -> real model id; set per environment
     "large": _env("MODEL_LARGE", default="gemini-3.8-flash"),
 }
 # USD per 1M tokens (input, output). Estimates unless the gateway returns a cost; labelled in the ledger.
+# Thinking effort per stage (Gemini 3.x "thinks" before answering; on 17 Dec gemini-3.8-flash took
+# over 60 s for "Say OK" with the default). Low is enough except for writing code. MODEL_REASONING_<STAGE>
+# overrides; "off" sends nothing. If a model refuses the field, the call is repeated once without it.
+REASONING = {"analyse": "low", "plan": "low", "examine": "low", "evaluate": "low", "implement": "medium"}
 PRICES = {"small": (0.30, 2.50), "large": (1.25, 10.00)}
 
 _spent = {"usd": 0.0}
@@ -86,11 +90,18 @@ async def chat(stage: str, system: str, user: str, run_id: str = "", ledger=None
                                              {"role": "user", "content": user}], "temperature": 0}
         if want_json:
             body["response_format"] = {"type": "json_object"}
+        effort = os.environ.get(f"MODEL_REASONING_{stage.upper()}", REASONING.get(stage, "low"))
+        if effort != "off":
+            body["reasoning_effort"] = effort
         t0 = time.time()
         try:
             async with httpx.AsyncClient(timeout=timeout, transport=transport) as http:
                 r = await http.post(f"{BASE_URL or 'http://model'}/chat/completions", json=body,
                                     headers={"Authorization": f"Bearer {API_KEY}"})
+                if r.status_code == 400 and "reasoning" in r.text.lower() and "reasoning_effort" in body:
+                    body.pop("reasoning_effort")   # this model does not take the field: ask again without it
+                    r = await http.post(f"{BASE_URL or 'http://model'}/chat/completions", json=body,
+                                        headers={"Authorization": f"Bearer {API_KEY}"})
             if r.status_code != 200:
                 raise RuntimeError(f"HTTP {r.status_code}: {r.text[:200]}")
             data = r.json()
@@ -136,7 +147,7 @@ async def _smoke() -> None:
         try:
             os.environ["MODEL_PLAN"] = logical        # this one model only, no fallback
             text = await chat("plan", "Answer with one word.", "Say OK.", run_id="smoke",
-                              ledger=lambda *a, **k: None, timeout=60)
+                              ledger=lambda *a, **k: None, timeout=150)
         except Exception as exc:
             text = f"FAILED: {type(exc).__name__}: {str(exc)[:200]}"
         print(f"{logical:5} {MODEL_NAMES[logical]:22} {time.time() - t0:5.1f} s  -> {str(text)[:80]!r}")
