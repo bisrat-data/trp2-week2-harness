@@ -4,6 +4,8 @@ Checks the wiring: discovery -> analyse -> inspector cases -> builder -> gate ->
 
     python tests/fake_world.py &          # port 8791
     HARNESS_LOCAL_TEST_WORLD=1 SIMHOURS_WORKDIR=/tmp/e2e-agent python tests/e2e_agent_fake.py
+Rehearsal with the REAL model (needs MODEL_BASE_URL + MODEL_API_KEY from ~/.trp2-secrets.env):
+    E2E_REAL_MODEL=1 HARNESS_LOCAL_TEST_WORLD=1 SIMHOURS_WORKDIR=/tmp/e2e-real python tests/e2e_agent_fake.py
 """
 import asyncio
 import json
@@ -69,7 +71,8 @@ async def fake_chat(stage, system, user, run_id="", ledger=None, want_json=False
         return json.dumps(CASES)
     return LOGIC
 
-models.chat = fake_chat
+if os.environ.get("E2E_REAL_MODEL") != "1":   # E2E_REAL_MODEL=1: rehearse with the real model
+    models.chat = fake_chat
 
 
 async def main():
@@ -86,6 +89,8 @@ async def main():
     print("ORDER 2:", store.get_order("ord-a2")["state"], store.get_order("ord-a2")["note"][:200])
     print("t3 v1.1:", await live.serve(pid, "r2", "ticket.created", now, {"ticket_id": "t3", "order_id": "o3"}))
     print("t1 again:", await live.serve(pid, "r3", "ticket.created", now, {"ticket_id": "t1", "order_id": "o1"}))
+    from harness import models as m
+    print(f"model cost so far: ${m.spent_usd()} (estimate unless the gateway reports it)")
     print("switches:", open(os.path.join(live.product_dir(pid), "switches.jsonl")).read())
 
 asyncio.run(main())

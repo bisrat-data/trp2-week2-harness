@@ -16,6 +16,7 @@ when the first choice fails (error, timeout, unusable answer); every switch is w
 ledger with its reason, so RESULTS.md can show "routing change, reason, effect" from real files.
 """
 
+import asyncio
 import json
 import logging
 import os
@@ -123,3 +124,21 @@ def _strip_fence(text: str) -> str:
         t = t.split("\n", 1)[1] if "\n" in t else ""
         t = t.rsplit("```", 1)[0]
     return t.strip()
+
+
+async def _smoke() -> None:
+    """python -m harness.models : one tiny call per model, prints OK/time (never the key)."""
+    print(f"address set: {bool(BASE_URL)}  key set: {bool(API_KEY)}  models: {MODEL_NAMES}")
+    for logical in ("small", "large"):
+        t0 = time.time()
+        try:
+            os.environ["MODEL_PLAN"] = logical        # this one model only, no fallback
+            text = await chat("plan", "Answer with one word.", "Say OK.", run_id="smoke",
+                              ledger=lambda *a, **k: None, timeout=60)
+        except Exception as exc:
+            text = f"FAILED: {type(exc).__name__}: {str(exc)[:200]}"
+        print(f"{logical:5} {MODEL_NAMES[logical]:22} {time.time() - t0:5.1f} s  -> {str(text)[:80]!r}")
+
+
+if __name__ == "__main__":
+    asyncio.run(_smoke())

@@ -150,15 +150,21 @@ def order_status(order_id: str) -> dict:
     return answer
 
 
-DELIVERY_DEADLINE_SECONDS = 50  # contract allows 60 s; we keep 10 s spare
+DELIVERY_DEADLINE_SECONDS = 45  # contract allows 60 s; we answer by 45 s whatever happens
 _delivery_locks: dict[tuple[str, str], asyncio.Lock] = {}
+_running: dict[tuple[str, str], asyncio.Task] = {}
 
 
 @server.tool()
 async def deliver(request_id: str, product_id: str = "", kind: str = "", virtual_now: str = "",
                   payload: dict | None = None) -> dict:
     """Pass one live request to the product's live version. The same request_id twice returns
-    the FIRST answer and changes nothing (exactly-once)."""
+    the FIRST answer and changes nothing (exactly-once).
+
+    Halden run 4 (16 Dec): 3 of 47 deliveries were late because the world answered slowly (calls of
+    10-17 s, an outage with retries). The old code cancelled the work at 50 s, leaving it half done.
+    Now the work is never cancelled: at 45 s we answer "deferred" (honest: still working), the work
+    finishes in the background, and its final answer is saved for any retry of the same request_id."""
     received_at = time.time()
     key = (product_id, request_id)
     lock = _delivery_locks.setdefault(key, asyncio.Lock())
@@ -167,16 +173,30 @@ async def deliver(request_id: str, product_id: str = "", kind: str = "", virtual
         if earlier:
             log.info("DELIVERY %s repeated: returning first answer", request_id)
             return earlier
+        task = _running.get(key)
+        if task is None:
+            task = asyncio.get_running_loop().create_task(
+                route_to_live_version(product_id, request_id, kind, virtual_now, payload or {}))
+            _running[key] = task
+
+            def finished(t: asyncio.Task) -> None:
+                _running.pop(key, None)
+                if not t.cancelled() and t.exception() is None:
+                    store.save_delivery(product_id, request_id, kind, virtual_now, t.result(), received_at)
+                    log.info("DELIVERY %s finished after %.1f s", request_id, time.time() - received_at)
+                elif not t.cancelled():
+                    log.error("DELIVERY %s failed: %r", request_id, t.exception())
+            task.add_done_callback(finished)
         try:
-            result = await asyncio.wait_for(
-                route_to_live_version(product_id, request_id, kind, virtual_now, payload or {}),
-                timeout=DELIVERY_DEADLINE_SECONDS)
+            return await asyncio.wait_for(asyncio.shield(task), timeout=DELIVERY_DEADLINE_SECONDS)
         except asyncio.TimeoutError:
-            # Not saved: Sim Hours retries once with the same request_id, and we try again.
-            log.error("DELIVERY %s timed out", request_id)
-            raise
-        store.save_delivery(product_id, request_id, kind, virtual_now, result, received_at)
-        return result
+            from harness import live
+            log.warning("DELIVERY %s still working at %d s: answering deferred, work continues", request_id,
+                        DELIVERY_DEADLINE_SECONDS)
+            return {"request_id": request_id, "status": "deferred",
+                    "served_by_version": live.live_version(product_id) or "",
+                    "summary": "The world is answering slowly; this request is still being carried out "
+                               "and will finish once (same request_id returns the final answer)."}
 
 
 async def route_to_live_version(product_id, request_id, kind, virtual_now, payload) -> dict:
