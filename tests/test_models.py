@@ -1,0 +1,37 @@
+import asyncio
+import json
+
+import httpx2 as httpx
+
+from harness import models
+
+
+def fake(answers):
+    calls = []
+
+    def handler(request):
+        body = json.loads(request.content)
+        calls.append(body["model"])
+        status, text = answers.pop(0)
+        if status != 200:
+            return httpx.Response(status, text="down")
+        return httpx.Response(200, json={"choices": [{"message": {"content": text}}],
+                                         "usage": {"prompt_tokens": 1000, "completion_tokens": 500}})
+    return httpx.MockTransport(handler), calls
+
+
+def test_fallback_is_logged_with_reason_and_cost_is_counted():
+    rows = []
+    transport, calls = fake([(500, ""), (200, '```json\n{"ok": true}\n```')])
+    out = asyncio.run(models.chat("implement", "s", "u", "run1", ledger=lambda run, stage, **f: rows.append((stage, f)),
+                                  want_json=True, transport=transport))
+    assert json.loads(out) == {"ok": True}
+    assert calls == [models.MODEL_NAMES["large"], models.MODEL_NAMES["small"]]
+    assert rows[0][0] == "model-fallback" and "HTTP 500" in rows[0][1]["reason"]
+    assert rows[1][0] == "model-call" and rows[1][1]["tokens_in"] == 1000 and rows[1][1]["usd"] > 0
+
+
+def test_bad_json_counts_as_failure():
+    transport, calls = fake([(200, "not json"), (200, "{}")])
+    assert asyncio.run(models.chat("analyse", "s", "u", want_json=True, transport=transport)) == "{}"
+    assert len(calls) == 2

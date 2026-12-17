@@ -1,0 +1,125 @@
+"""The model gateway: every call the harness makes to an AI model goes through here.
+
+Construction picture: the coding agents are subcontractors. This file is the site office's phone
+to them. It decides WHICH subcontractor gets each job (routing), keeps the timesheet (time, tokens,
+cost per stage, written to the ledger) and stops calling when the budget is spent.
+
+Where the model lives:
+  - Sim Hours sandbox (Final 2): SIMHOURS_MODEL_OPENAI_BASE_URL + SIMHOURS_MODEL_API_KEY, budget
+    SIMHOURS_BUDGET_USD. The sandbox allows no other internet, so these win when set.
+  - Laptop: MODEL_BASE_URL + MODEL_API_KEY in ~/.trp2-secrets.env (for example Gemini's
+    OpenAI-compatible address https://generativelanguage.googleapis.com/v1beta/openai/).
+Both speak the same OpenAI "chat/completions" shape, so one client serves both.
+
+Routing (ROUTES below): each stage has a first-choice model and a fallback. A fallback is used only
+when the first choice fails (error, timeout, unusable answer); every switch is written to the
+ledger with its reason, so RESULTS.md can show "routing change, reason, effect" from real files.
+"""
+
+import json
+import logging
+import os
+import time
+
+import httpx2 as httpx
+
+log = logging.getLogger("models")
+
+
+def _env(*names: str, default: str = "") -> str:
+    for n in names:
+        if os.environ.get(n):
+            return os.environ[n]
+    return default
+
+
+BASE_URL = _env("SIMHOURS_MODEL_OPENAI_BASE_URL", "MODEL_BASE_URL").rstrip("/")
+API_KEY = _env("SIMHOURS_MODEL_API_KEY", "MODEL_API_KEY")
+BUDGET_USD = float(_env("SIMHOURS_BUDGET_USD", "MODEL_BUDGET_USD", default="0") or 0)  # 0 = no limit set
+
+# stage -> [first choice, fallback]. Names are overridable per environment (MODEL_<STAGE>=a,b).
+DEFAULT_ROUTES = {
+    "analyse": ["small", "large"],      # read brief + conversations into a spec: cheap is enough
+    "plan": ["small", "large"],
+    "implement": ["large", "small"],    # writing code: the strongest model first
+    "examine": ["large", "small"],      # examiner writes hidden checks: never the builder's own call
+    "evaluate": ["small", "large"],
+}
+MODEL_NAMES = {  # logical name -> real model id; set per environment
+    "small": _env("MODEL_SMALL", default="gemini-2.5-flash"),
+    "large": _env("MODEL_LARGE", default="gemini-2.5-pro"),
+}
+# USD per 1M tokens (input, output). Estimates unless the gateway returns a cost; labelled in the ledger.
+PRICES = {"small": (0.30, 2.50), "large": (1.25, 10.00)}
+
+_spent = {"usd": 0.0}
+
+
+class ModelUnavailable(Exception):
+    pass
+
+
+def routes(stage: str) -> list[str]:
+    override = os.environ.get(f"MODEL_{stage.upper()}")
+    return override.split(",") if override else DEFAULT_ROUTES.get(stage, ["small", "large"])
+
+
+def spent_usd() -> float:
+    return round(_spent["usd"], 4)
+
+
+async def chat(stage: str, system: str, user: str, run_id: str = "", ledger=None,
+               want_json: bool = False, timeout: float = 120.0, transport=None) -> str:
+    """Ask a model; try the stage's route in order. Returns the answer text.
+    `ledger` is factory.ledger (passed in to avoid an import loop); `transport` is for tests."""
+    if not BASE_URL and transport is None:
+        raise ModelUnavailable("no model address set (SIMHOURS_MODEL_OPENAI_BASE_URL or MODEL_BASE_URL)")
+    last_problem = ""
+    for attempt, logical in enumerate(routes(stage)):
+        if BUDGET_USD and _spent["usd"] >= BUDGET_USD * 0.9:
+            raise ModelUnavailable(f"budget nearly spent: ${_spent['usd']:.2f} of ${BUDGET_USD:.2f}")
+        model = MODEL_NAMES.get(logical, logical)
+        body = {"model": model, "messages": [{"role": "system", "content": system},
+                                             {"role": "user", "content": user}], "temperature": 0}
+        if want_json:
+            body["response_format"] = {"type": "json_object"}
+        t0 = time.time()
+        try:
+            async with httpx.AsyncClient(timeout=timeout, transport=transport) as http:
+                r = await http.post(f"{BASE_URL or 'http://model'}/chat/completions", json=body,
+                                    headers={"Authorization": f"Bearer {API_KEY}"})
+            if r.status_code != 200:
+                raise RuntimeError(f"HTTP {r.status_code}: {r.text[:200]}")
+            data = r.json()
+            text = data["choices"][0]["message"]["content"] or ""
+            if want_json:
+                json.loads(_strip_fence(text))  # unusable JSON counts as a failure -> fallback
+        except Exception as exc:
+            last_problem = f"{model}: {type(exc).__name__}: {str(exc)[:200]}"
+            log.warning("model call failed (%s, %s): %s", stage, model, last_problem)
+            if ledger:
+                ledger(run_id, "model-fallback", for_stage=stage, model=model, reason=last_problem,
+                       next=routes(stage)[attempt + 1] if attempt + 1 < len(routes(stage)) else None)
+            continue
+        usage = data.get("usage") or {}
+        tin, tout = int(usage.get("prompt_tokens") or 0), int(usage.get("completion_tokens") or 0)
+        price_in, price_out = PRICES.get(logical, (0, 0))
+        cost = usage.get("cost")
+        cost_source = "gateway"
+        if cost is None:
+            cost, cost_source = (tin * price_in + tout * price_out) / 1_000_000, "estimate from PRICES"
+        _spent["usd"] += float(cost)
+        if ledger:
+            ledger(run_id, "model-call", for_stage=stage, model=model, route=logical, seconds=round(time.time() - t0, 2),
+                   tokens_in=tin, tokens_out=tout, usd=round(float(cost), 6), cost_source=cost_source,
+                   spent_total=spent_usd())
+        return _strip_fence(text) if want_json else text
+    raise ModelUnavailable(f"every model for '{stage}' failed; last: {last_problem}")
+
+
+def _strip_fence(text: str) -> str:
+    t = text.strip()
+    if t.startswith("```"):
+        t = t.split("\n", 1)[1] if "\n" in t else ""
+        t = t.rsplit("```", 1)[0]
+    return t.strip()
