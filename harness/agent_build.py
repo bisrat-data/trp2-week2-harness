@@ -65,6 +65,16 @@ Answer with the Python source only, no explanation."""
 
 FACTORY_TOOLS = {"ask_person", "mark_build_complete", "report_change_live", "view", "practice_reset"}
 
+CHANGE_SYSTEM = """You are the design engineer. The client sent a CHANGE ORDER for an app that is already
+live. You get the CURRENT SPEC and the client's text. Output JSON only:
+{"spec": <the complete updated SPEC, same shape as the current one>,
+ "changed": ["<one short line per change, e.g. approval_limit_cents 5000 -> 10000>"],
+ "needs_new_logic": true|false}
+Change only what the client asked. Keep every other rule and number exactly as it is. Set
+"needs_new_logic" to false when only numbers or names in "policy" change (the code reads them from the
+mold), true when a rule is added, removed or works differently. If the text is unclear, change nothing
+and put the question in "changed" starting with "UNCLEAR:"."""
+
 FOLLOWUP_SYSTEM = """You are a site engineer interviewing a client's people before building their app.
 From the brief, the people, and the answers so far, write the follow-up questions that would uncover
 UNSTATED rules: exact numbers (limits, windows, fees, cut-off times), exceptions, what must go to a
@@ -198,8 +208,14 @@ async def build(run_id: str, product_dir: str, brief: str, people: list, convers
     write_mold(product_dir, spec, version)
     cases_path = os.path.join(factory.WORKDIR, "hidden-cases", f"{run_id or 'no-run'}-{version}.json")
     await examine(run_id, spec, tools, cases_path)
+    return await implement_loop(run_id, product_dir, spec, tools, cases_path)
+
+
+async def implement_loop(run_id: str, product_dir: str, spec: dict, tools: dict, cases_path: str,
+                         first_round: int = 1) -> dict:
+    """Builder writes logic.py, inspector's cases judge it, failures go back as names and reasons only."""
     feedback, verdict = "", {}
-    for round_no in range(1, MAX_ROUNDS + 1):
+    for round_no in range(first_round, first_round + MAX_ROUNDS):
         try:
             code = await implement(run_id, spec, tools, feedback, round_no)
         except (SyntaxError, models.ModelUnavailable) as exc:
@@ -213,6 +229,42 @@ async def build(run_id: str, product_dir: str, brief: str, people: list, convers
             return {"ok": True, "spec": spec, "verdict": verdict, "rounds": round_no}
         feedback = feedback_for_builder(verdict)
     return {"ok": False, "spec": spec, "verdict": verdict, "rounds": MAX_ROUNDS}
+
+
+async def change(run_id: str, product_dir: str, old_spec: dict, text: str, tools: dict, version: str) -> dict:
+    """Change order for an agent-built desk. Returns {"ok", "spec", "changed", "verdict", "rounds"}.
+    On any failure the old logic.py and mold.json are put back, so the live version is untouched."""
+    desk = os.path.join(product_dir, "desk")
+    backup = {n: open(os.path.join(desk, n)).read() for n in ("logic.py", "mold.json") if os.path.exists(os.path.join(desk, n))}
+
+    def restore():
+        for n, body in backup.items():
+            with open(os.path.join(desk, n), "w") as f:
+                f.write(body)
+
+    try:
+        user = f"CURRENT SPEC:\n{json.dumps(old_spec)[:12000]}\n\nCHANGE ORDER TEXT:\n{text}\n\nTOOLS:\n{tool_summary(tools)}"
+        answer = _json(await models.chat("analyse", CHANGE_SYSTEM, user, run_id, factory.ledger, want_json=True))
+        spec, changed = answer.get("spec") or {}, [str(c) for c in answer.get("changed", [])]
+        factory.ledger(run_id, "agent-change-read", changed=changed, needs_new_logic=answer.get("needs_new_logic"))
+        if not changed or any(c.startswith("UNCLEAR") for c in changed) or not spec.get("rules"):
+            return {"ok": False, "spec": old_spec, "changed": changed, "verdict": {}, "rounds": 0,
+                    "error": "change not understood"}
+        write_mold(product_dir, spec, version)
+        cases_path = os.path.join(factory.WORKDIR, "hidden-cases", f"{run_id or 'no-run'}-{version}.json")
+        await examine(run_id, spec, tools, cases_path)
+        if not answer.get("needs_new_logic"):  # numbers only: the old code reads the new mold
+            verdict = await asyncio.to_thread(evaluate, run_id, product_dir, cases_path, 0)
+            if verdict["verdict"] == "pass":
+                return {"ok": True, "spec": spec, "changed": changed, "verdict": verdict, "rounds": 0}
+        result = await implement_loop(run_id, product_dir, spec, tools, cases_path)
+        if not result["ok"]:
+            restore()
+        return {**result, "changed": changed}
+    except Exception as exc:
+        restore()
+        factory.ledger(run_id, "agent-change-failed", reason=f"{type(exc).__name__}: {str(exc)[:300]}")
+        return {"ok": False, "spec": old_spec, "changed": [], "verdict": {}, "rounds": 0, "error": str(exc)[:300]}
 
 
 def models_safe_unwrap(result):

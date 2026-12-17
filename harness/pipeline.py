@@ -217,7 +217,7 @@ async def build_new_product(order_id: str, order: dict, product_id: str, world: 
             f.write(f"# {name}\n\nRefund desk built by the delivery harness (bot) for run `{run_id}`.\n"
                     "Rules: refund_desk/rules.py. Design basis: refund_desk/mold.json. Releases: RELEASES.md.\n")
         rows = [{"version": "1.0.0", "date": time.strftime("%Y-%m-%d %H:%M", time.gmtime()), "run_id": run_id or "none",
-                 "order_id": order_id, "gate": f"pass {verdict['passed']}/{verdict['passed']}",
+                 "order_id": order_id, "gate": f"pass {verdict['passed']}/{verdict['total']}",
                  "note": f"built by harness during run (issue #{issue})"}]
         sha, repo_url = harness_commit(), os.environ.get("HARNESS_REPO_URL", "https://github.com/bisrat-data/trp2-week2-harness")
         if repo:
@@ -282,21 +282,39 @@ async def apply_change(order_id: str, order: dict, product_id: str, world: dict)
     store.update_order(order_id, state="building", stage="change", note=text[:300])
     meta = load_meta(product_id)
     version = next_version(meta["version"])
-    change = factory.parse_change(text)
-    factory.ledger(run_id, "change-read", order_id=order_id, edits=change["edits"], unread=change["unread"])
-    if not change["edits"]:
-        store.update_order(order_id, state="failed", note=f"could not read the change: {change['unread']}")
-        return
     work = meta["work"]
-    factory.change_mold(os.path.join(work, "refund_desk", "mold.json"), version, change["edits"], real_id, text)
+    if meta.get("mode") == "agent":
+        store.update_order(order_id, state="testing", stage="agents", note="coding agents applying the change")
+        res = await agent_build.change(run_id, work, meta.get("spec") or {}, text, meta.get("tools") or {}, version)
+        v = res.get("verdict") or {}
+        factory.ledger(run_id, "gate", order_id=order_id, version=version, verdict="pass" if res["ok"] else "fail",
+                       passed=v.get("passed"), total=v.get("total"), rounds=res["rounds"], evidence=v.get("file"),
+                       changed=res.get("changed"), error=res.get("error"))
+        if not res["ok"]:
+            store.update_order(order_id, state="failed", stage="gate",
+                               note=f"change not live, old version stays: {res.get('error') or res.get('changed')}"[:300])
+            return  # the old version stays live: the sign never turned
+        change = {"edits": res["changed"]}
+        verdict = {"verdict": "pass", "passed": v.get("passed"), "total": v.get("total")}
+        meta["spec"] = res["spec"]
+        label = "Desk"
+    else:
+        change = factory.parse_change(text)
+        factory.ledger(run_id, "change-read", order_id=order_id, edits=change["edits"], unread=change["unread"])
+        if not change["edits"]:
+            store.update_order(order_id, state="failed", note=f"could not read the change: {change['unread']}")
+            return
+        factory.change_mold(os.path.join(work, "refund_desk", "mold.json"), version, change["edits"], real_id, text)
 
-    store.update_order(order_id, state="testing", stage="gate")
-    verdict = await asyncio.to_thread(factory.gate, work, version, run_id)
-    factory.ledger(run_id, "gate", order_id=order_id, version=version, verdict=verdict["verdict"],
-                   passed=verdict["passed"], failed=verdict["failed"], evidence=verdict["file"])
-    if verdict["verdict"] != "pass":
-        store.update_order(order_id, state="failed", stage="gate", note=f"gate failed: {verdict['failing'][:3]}")
-        return  # the old version stays live: the sign never turned
+        store.update_order(order_id, state="testing", stage="gate")
+        verdict = await asyncio.to_thread(factory.gate, work, version, run_id)
+        verdict["total"] = verdict["passed"]
+        factory.ledger(run_id, "gate", order_id=order_id, version=version, verdict=verdict["verdict"],
+                       passed=verdict["passed"], failed=verdict["failed"], evidence=verdict["file"])
+        if verdict["verdict"] != "pass":
+            store.update_order(order_id, state="failed", stage="gate", note=f"gate failed: {verdict['failing'][:3]}")
+            return  # the old version stays live: the sign never turned
+        label = "Refund desk"
 
     # Issue (at most ~15 s; the change does not wait longer for GitHub), then a LOCAL commit naming it.
     repo, repo_problem, issue = None, "", 0
@@ -311,7 +329,7 @@ async def apply_change(order_id: str, order: dict, product_id: str, world: dict)
             repo_problem = f"issue not created in time: {type(exc).__name__}"
     sha = harness_commit()
     if repo:
-        sha = await asyncio.to_thread(repo.commit, f"Refund desk {version}: change order "
+        sha = await asyncio.to_thread(repo.commit, f"{label} {version}: change order "
                                       f"(issue #{issue or 'pending'}; run {run_id}; order {real_id})")
 
     store.update_order(order_id, state="deploying", stage="switch")
@@ -323,7 +341,7 @@ async def apply_change(order_id: str, order: dict, product_id: str, world: dict)
 
     rows = meta["releases"] + [{"version": version, "date": time.strftime("%Y-%m-%d %H:%M", time.gmtime()),
                                 "run_id": run_id or "none", "order_id": real_id, "commit": sha,
-                                "gate": f"pass {verdict['passed']}/{verdict['passed']}",
+                                "gate": f"pass {verdict['passed']}/{verdict['total']}",
                                 "note": f"change order (issue #{issue or 'pending'}): {', '.join(change['edits'])}"}]
     meta.update(version=version, releases=rows)
     save_meta(product_id, meta)

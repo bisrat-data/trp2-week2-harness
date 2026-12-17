@@ -44,3 +44,62 @@ def test_build_loop_feeds_back_and_passes(tmp_path, monkeypatch):
     assert out["ok"] and out["rounds"] == 2 and out["verdict"]["passed"] == 2
     stages = [json.loads(l)["stage"] for l in open(tmp_path / "w" / "ledger" / "run1.jsonl")]
     assert stages.count("agent-evaluate") == 2 and "agent-examine" in stages
+
+
+def _build(tmp_path, monkeypatch):
+    monkeypatch.setattr(factory, "WORKDIR", str(tmp_path / "w"))
+
+    async def fake_chat(stage, system, user, run_id="", ledger=None, want_json=False, timeout=0, transport=None):
+        return {"analyse": json.dumps(SPEC), "examine": json.dumps(CASES)}.get(stage, EXAMPLE)
+    monkeypatch.setattr(models, "chat", fake_chat)
+    assert asyncio.run(agent_build.build("run1", str(tmp_path / "p"), "brief", [], [], TOOLS))["ok"]
+
+
+def test_change_numbers_only_keeps_code(tmp_path, monkeypatch):
+    """Fee 800 -> 500: old logic reads the new mold, cases pass with no new code (round 0)."""
+    _build(tmp_path, monkeypatch)
+    new_spec = json.loads(json.dumps(SPEC))
+    new_spec["policy"]["label_fee_cents"]["value"] = 500
+    new_cases = json.loads(json.dumps(CASES))
+    new_cases["cases"][0]["expect"]["money_total_cents"] = 9500
+    calls = []
+
+    async def fake_chat(stage, system, user, run_id="", ledger=None, want_json=False, timeout=0, transport=None):
+        calls.append(stage)
+        if stage == "analyse":
+            assert "CHANGE ORDER" in user
+            return json.dumps({"spec": new_spec, "changed": ["label_fee_cents 800 -> 500"], "needs_new_logic": False})
+        if stage == "examine":
+            return json.dumps(new_cases)
+        raise AssertionError("builder should not be called for a number change")
+    monkeypatch.setattr(models, "chat", fake_chat)
+    out = asyncio.run(agent_build.change("run1", str(tmp_path / "p"), SPEC, "fee is now $5", TOOLS, "1.1.0"))
+    assert out["ok"] and out["rounds"] == 0 and out["changed"] == ["label_fee_cents 800 -> 500"]
+    mold = json.load(open(tmp_path / "p" / "desk" / "mold.json"))
+    assert mold["version"] == "1.1.0" and mold["policy"]["label_fee_cents"]["value"] == 500
+
+
+def test_change_unclear_restores_old_files(tmp_path, monkeypatch):
+    _build(tmp_path, monkeypatch)
+    before = open(tmp_path / "p" / "desk" / "mold.json").read()
+
+    async def fake_chat(stage, system, user, run_id="", ledger=None, want_json=False, timeout=0, transport=None):
+        return json.dumps({"spec": SPEC, "changed": ["UNCLEAR: which fee?"], "needs_new_logic": False})
+    monkeypatch.setattr(models, "chat", fake_chat)
+    out = asyncio.run(agent_build.change("run1", str(tmp_path / "p"), SPEC, "change the fee", TOOLS, "1.1.0"))
+    assert not out["ok"] and open(tmp_path / "p" / "desk" / "mold.json").read() == before
+
+
+def test_change_failing_build_restores_old_logic(tmp_path, monkeypatch):
+    _build(tmp_path, monkeypatch)
+    old_logic = open(tmp_path / "p" / "desk" / "logic.py").read()
+
+    async def fake_chat(stage, system, user, run_id="", ledger=None, want_json=False, timeout=0, transport=None):
+        if stage == "analyse":
+            return json.dumps({"spec": SPEC, "changed": ["R12 added"], "needs_new_logic": True})
+        if stage == "examine":
+            return json.dumps(CASES)
+        return EXAMPLE.replace('- int(policy["label_fee_cents"])', "")   # always wrong
+    monkeypatch.setattr(models, "chat", fake_chat)
+    out = asyncio.run(agent_build.change("run1", str(tmp_path / "p"), SPEC, "add a rule", TOOLS, "1.1.0"))
+    assert not out["ok"] and open(tmp_path / "p" / "desk" / "logic.py").read() == old_logic

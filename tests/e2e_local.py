@@ -1,7 +1,7 @@
 """End-to-end on the fake world: build -> deliver -> change (blue-green) -> deliver -> approval twice.
 
 Start the fake world first:  python tests/fake_world.py
-Then:                        HARNESS_LOCAL_TEST_WORLD=1 SIMHOURS_WORKDIR=/tmp/e2e python tests/e2e_local.py
+Then:                        HARNESS_BUILD_MODE=template HARNESS_LOCAL_TEST_WORLD=1 SIMHOURS_WORKDIR=/tmp/e2e python tests/e2e_local.py
 With ~/.trp2-secrets.env sourced, the bot makes the TEST repo <org>/halden-trail-refund-desk-test.
 Without GitHub App settings the repo step is skipped and the release notes say so.
 """
@@ -12,6 +12,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+os.environ.setdefault("HARNESS_BUILD_MODE", "template")  # the fake world has no scenario id
 os.environ.setdefault("CONVERSATIONS_DIR", os.path.join(os.environ.get("SIMHOURS_WORKDIR", "/tmp/e2e"), "conversations"))
 
 from harness import live, pipeline, store   # noqa: E402
