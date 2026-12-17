@@ -143,7 +143,7 @@ def open_repo(name: str, run_id: str, description: str, patience_s: int = 300):
     deadline, last = time.time() + patience_s, ""
     while True:
         try:
-            repo = factory.ProductRepo(GitHubApp(), name, run_id)
+            repo = factory.make_repo(name, run_id)
             repo.create(description)
             return repo, ""
         except SystemExit as exc:  # App settings missing: retrying will not help
@@ -246,7 +246,7 @@ async def build_new_product(order_id: str, order: dict, product_id: str, world: 
         notes = (f"Refund desk R1-R12; gate {verdict['passed']} checks passed; issue #{issue}"
                  + (f"; PRODUCT REPO PROBLEM: {repo_problem}" if repo_problem else ""))
         release = {"product_id": product_id, "version": "1.0.0", "repo_url": repo_url, "commit_sha": sha,
-                   "notes": notes}
+                   "notes": notes, **public_endpoints(product_id)}
         answer = await w.call("mark_build_complete", {"order_id": order.get("order_id", order_id), "release": release})
         factory.ledger(run_id, "release", order_id=order_id, version="1.0.0", answer=answer,
                        seconds_total=round(time.time() - t0, 1))
@@ -319,7 +319,7 @@ async def apply_change(order_id: str, order: dict, product_id: str, world: dict)
     # Issue (at most ~15 s; the change does not wait longer for GitHub), then a LOCAL commit naming it.
     repo, repo_problem, issue = None, "", 0
     if meta.get("repo_ok") and meta.get("who"):
-        repo = factory.ProductRepo(GitHubApp(), meta["repo_name"], run_id)
+        repo = factory.make_repo(meta["repo_name"], run_id)
         repo.who = tuple(meta["who"])
         try:
             issue = await asyncio.wait_for(asyncio.to_thread(
@@ -336,7 +336,8 @@ async def apply_change(order_id: str, order: dict, product_id: str, world: dict)
     before = await asyncio.to_thread(factory.deploy_and_switch, product_id, version, work)
     factory.ledger(run_id, "switch", order_id=order_id, before=before, after=version, commit=sha)
     async with open_world(world, order_id, "factory") as w:
-        answer = await w.call("report_change_live", {"order_id": real_id, "version": version, "commit_sha": sha})
+        extra = {k: v for k, v in public_endpoints(product_id).items() if k == "endpoints"}
+        answer = await w.call("report_change_live", {"order_id": real_id, "version": version, "commit_sha": sha, **extra})
     factory.ledger(run_id, "change-live", order_id=order_id, version=version, answer=answer)
 
     rows = meta["releases"] + [{"version": version, "date": time.strftime("%Y-%m-%d %H:%M", time.gmtime()),
@@ -362,6 +363,15 @@ async def apply_change(order_id: str, order: dict, product_id: str, world: dict)
 
 # ====================================================================== new client: coding agents
 TEMPLATE_SCENARIOS = ("halden-trail", "factory-contract-check", "contract-check")
+
+
+def public_endpoints(product_id: str) -> dict:
+    """HTTPS mode only: where the world should POST webhooks for this product. Over the relay (no public
+    URL set) both are left out, as the guide says. HARNESS_PUBLIC_URL is set by the sandbox entrypoint."""
+    base = os.environ.get("HARNESS_PUBLIC_URL", "").rstrip("/")
+    if not base.startswith("http"):
+        return {}
+    return {"webhook_url": f"{base}/hooks/{product_id}", "endpoints": {"health": f"{base}/health"}}
 
 
 def build_mode(view: dict) -> str:
@@ -475,7 +485,7 @@ async def build_with_agents(w, order_id, order, product_id, run_id, view, people
                            "repo_url": repo_url, "repo_problem": repo_problem, "mode": "agent",
                            "spec": spec, "tools": tools})
     release = {"product_id": product_id, "version": "1.0.0", "repo_url": repo_url, "commit_sha": sha,
-               "notes": f"coding-agent build; {gate_text}; issue #{issue}"}
+               "notes": f"coding-agent build; {gate_text}; issue #{issue}", **public_endpoints(product_id)}
     answer = await w.call("mark_build_complete", {"order_id": order.get("order_id", order_id), "release": release})
     factory.ledger(run_id, "release", order_id=order_id, version="1.0.0", answer=answer,
                    seconds_total=round(time.time() - t0, 1))

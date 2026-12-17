@@ -264,6 +264,8 @@ class SimHoursGuard:
         self.key = secret_key(SECRET) if SECRET else b""
 
     async def __call__(self, scope, receive, send):
+        if scope["type"] == "http" and scope["method"] == "POST" and scope["path"].startswith("/hooks/"):
+            return await webhook_door(scope, receive, send)
         if scope["type"] == "http" and scope["method"] == "GET" and scope["path"].rstrip("/") == "/mcp":
             # We never push messages on a GET stream (stateless server), so say "not allowed" (MCP spec: 405).
             await send({"type": "http.response.start", "status": 405, "headers": [(b"allow", b"POST")]})
@@ -338,9 +340,45 @@ class SimHoursGuard:
             _answers.pop(msg_id, None)  # server error: let a retry try again
 
 
+_hooks_seen: dict[str, tuple[float, bytes]] = {}   # webhook-id -> (time, first answer)
+
+
+async def webhook_door(scope, receive, send):
+    """HTTPS mode (sandbox): the world POSTs approval.decided etc. to release.webhook_url = <public>/hooks/<product>.
+    Signed with world.webhook_secret (not the front-door secret). Retries reuse webhook-id: first answer again."""
+    chunks, more = [], True
+    while more:
+        message = await receive()
+        chunks.append(message.get("body", b""))
+        more = message.get("more_body", False)
+    raw_body = b"".join(chunks)
+    headers = {k.decode().lower(): v.decode() for k, v in scope["headers"]}
+    msg_id, now = headers.get("webhook-id", ""), time.time()
+    secrets = store.webhook_secrets()
+    if not any(signature_ok(headers, raw_body, secret_key(s), now)[0] for s in secrets):
+        log.warning("HOOK refused webhook-id=%s (%d secrets known)", msg_id or "-", len(secrets))
+        return await _refuse(send, "webhook signature does not match")
+    if msg_id in _hooks_seen:
+        body = _hooks_seen[msg_id][1]
+        log.info("HOOK REPEAT webhook-id=%s: first answer again", msg_id)
+    else:
+        from harness import relay   # same handling as a webhook letter over the relay
+        try:
+            event = json.loads(raw_body or b"{}")
+        except ValueError:
+            event = {}
+        answer = await relay.webhook_to_app(event if isinstance(event, dict) else {}, msg_id)
+        body = json.dumps({"received": True, "answer": answer}, default=str).encode()
+        _hooks_seen[msg_id] = (now, body)
+    await send({"type": "http.response.start", "status": 200, "headers": [(b"content-type", b"application/json")]})
+    await send({"type": "http.response.body", "body": body})
+
+
 def build_app():
     security = TransportSecuritySettings(
-        enable_dns_rebinding_protection=True,
+        # Sandbox (Final 2): Sim Hours reaches us by a host name we cannot know in advance; the
+        # signature check still guards every call, so the host-name check is turned off there.
+        enable_dns_rebinding_protection=os.environ.get("HARNESS_ANY_HOST") != "1",
         allowed_hosts=[PUBLIC_HOST, "127.0.0.1:*", "localhost:*"],
         allowed_origins=[f"https://{PUBLIC_HOST}", "http://127.0.0.1:*", "http://localhost:*"],
     )

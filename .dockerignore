@@ -1,0 +1,11 @@
+.git
+.venv
+runs
+evidence
+docs
+tests
+**/__pycache__
+*.pem
+*.env
+.env*
+checks/mutation-report.json

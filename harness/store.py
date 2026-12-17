@@ -144,3 +144,16 @@ def order_for_product(product_id: str) -> str | None:
         if ((json.loads(payload or "{}").get("world") or {}).get("app_token")):
             return order_id
     return rows[0][0] if rows else None
+
+
+def webhook_secrets() -> list[str]:
+    """Every world.webhook_secret we were given (HTTPS mode: outbound webhooks are signed with it)."""
+    found = []
+    for (payload,) in _conn.execute("SELECT payload FROM orders").fetchall():
+        try:
+            secret = (json.loads(payload or "{}").get("world") or {}).get("webhook_secret")
+        except ValueError:
+            continue
+        if secret and secret not in found:
+            found.append(secret)
+    return found

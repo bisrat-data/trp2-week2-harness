@@ -186,6 +186,72 @@ class ProductRepo:
         return sha
 
 
+class SandboxRepo:
+    """Final 2 (Sim Hours sandbox): no GitHub App there. The product repo is plain git, pushed to
+    SIMHOURS_GIT_REMOTE. Issues are files in issues/ (numbered), committed with the code, so every
+    commit can still name its issue and run. The remote URL may hold a password, so it is never logged.
+    ASSUMPTION (format not documented): a URL ending in "/" or containing {repo} is a base for one repo
+    per product; anything else is ONE repo and the product goes to its main branch."""
+
+    def __init__(self, name: str, run_id: str, remote: str | None = None):
+        self.name, self.run_id = name, run_id
+        remote = remote or os.environ.get("SIMHOURS_GIT_REMOTE", "")
+        if "{repo}" in remote:
+            remote = remote.replace("{repo}", name)
+        elif remote.endswith("/"):
+            remote = f"{remote}{name}.git"
+        self.remote = remote
+        self.dir = os.path.join(WORKDIR, "product-repos", name)
+        self.url = re.sub(r"//[^/@]*@", "//", remote)   # without any user:password part
+        self.who = ("delivery-harness-bot", "delivery-harness-bot@users.noreply.simhours")
+
+    def create(self, description: str) -> None:
+        os.makedirs(self.dir, exist_ok=True)
+        if not os.path.isdir(os.path.join(self.dir, ".git")):
+            local_git(self.dir, "init", "-q", "-b", "main")
+        with open(os.path.join(self.dir, "DESCRIPTION.md"), "w") as f:
+            f.write(f"{description}\n")
+
+    def issue(self, title: str, body: str) -> int:
+        folder = os.path.join(self.dir, "issues")
+        os.makedirs(folder, exist_ok=True)
+        number = len([n for n in os.listdir(folder) if n.endswith(".md")]) + 1
+        with open(os.path.join(folder, f"{number:03d}.md"), "w") as f:
+            f.write(f"# #{number} {title}\n\nRun `{self.run_id}`.\n\n{body}\n")
+        return number
+
+    def commit(self, message: str) -> str:
+        name, email = self.who
+        local_git(self.dir, "add", "-A")
+        local_git(self.dir, "-c", f"user.name={name}", "-c", f"user.email={email}", "commit", "-q",
+                  "--allow-empty", "-m", message)
+        return local_git(self.dir, "rev-parse", "HEAD")
+
+    def push(self, tries: int = 3) -> None:
+        last = ""
+        for attempt in range(tries):
+            try:
+                local_git(self.dir, "push", "-q", self.remote, "HEAD:main")
+                return
+            except Exception as exc:
+                last = str(exc).replace(self.remote, self.url)
+                time.sleep(2 + attempt * 3)
+        raise RuntimeError(f"push failed {tries} times: {last}")
+
+    def commit_and_push(self, message: str) -> str:
+        sha = self.commit(message)
+        self.push()
+        return sha
+
+
+def make_repo(name: str, run_id: str):
+    """Sandbox (SIMHOURS_GIT_REMOTE set) -> plain git; otherwise the GitHub App bot repo."""
+    if os.environ.get("SIMHOURS_GIT_REMOTE"):
+        return SandboxRepo(name, run_id)
+    from harness.github_app import GitHubApp
+    return ProductRepo(GitHubApp(), name, run_id)
+
+
 def local_git(workdir: str, *args: str) -> str:
     import subprocess
     done = subprocess.run(["git", "-C", workdir, *args], capture_output=True, text=True)
