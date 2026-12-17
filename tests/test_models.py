@@ -54,3 +54,12 @@ def test_busy_model_is_retried_before_fallback(monkeypatch):
     out = asyncio.run(models.chat("plan", "s", "u", ledger=lambda run, kind, **k: events.append(kind),
                                   transport=httpx.MockTransport(handler)))
     assert out == "OK" and events == ["model-busy", "model-call"]
+
+
+def test_timed_out_model_goes_last(monkeypatch):
+    import time
+    from harness import models
+    monkeypatch.setattr(models, "_slow_until", {"large": time.time() + 60})
+    assert models.routes("implement") == ["small", "large"]
+    monkeypatch.setattr(models, "_slow_until", {})
+    assert models.routes("implement") == ["large", "small"]

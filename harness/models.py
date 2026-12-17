@@ -57,7 +57,7 @@ MODEL_NAMES = {  # logical name -> real model id; set per environment
 # over 60 s for "Say OK" with the default). Low is enough except for writing code. MODEL_REASONING_<STAGE>
 # overrides; "off" sends nothing. If a model refuses the field, the call is repeated once without it.
 BUSY_WAITS = (10, 30)   # 17 Dec rehearsal: gemini-3.8-flash answered 503 "high demand"; then the next model
-REASONING = {"analyse": "low", "plan": "low", "examine": "low", "evaluate": "low", "implement": "medium"}
+REASONING = {"analyse": "low", "plan": "low", "examine": "low", "evaluate": "low", "implement": "low"}  # medium: >420 s on 17 Dec
 PRICES = {"small": (0.30, 2.50), "large": (1.25, 10.00)}
 
 _spent = {"usd": 0.0}
@@ -67,9 +67,17 @@ class ModelUnavailable(Exception):
     pass
 
 
+_slow_until: dict[str, float] = {}   # logical model -> time until which it goes LAST (it timed out)
+SLOW_PENALTY_S = 1800
+
+
 def routes(stage: str) -> list[str]:
+    """The stage's models in order. A model that timed out in the last 30 min moves to the end
+    (17 Dec rehearsal: gemini-3.8-flash timed out 3 rounds in a row, 7 min each, before the fallback)."""
     override = os.environ.get(f"MODEL_{stage.upper()}")
-    return override.split(",") if override else DEFAULT_ROUTES.get(stage, ["small", "large"])
+    order = override.split(",") if override else DEFAULT_ROUTES.get(stage, ["small", "large"])
+    now = time.time()
+    return sorted(order, key=lambda m: _slow_until.get(m, 0) > now)
 
 
 def spent_usd() -> float:
@@ -83,7 +91,8 @@ async def chat(stage: str, system: str, user: str, run_id: str = "", ledger=None
     if not BASE_URL and transport is None:
         raise ModelUnavailable("no model address set (SIMHOURS_MODEL_OPENAI_BASE_URL or MODEL_BASE_URL)")
     last_problem = ""
-    for attempt, logical in enumerate(routes(stage)):
+    order = routes(stage)
+    for attempt, logical in enumerate(order):
         if BUDGET_USD and _spent["usd"] >= BUDGET_USD * 0.9:
             raise ModelUnavailable(f"budget nearly spent: ${_spent['usd']:.2f} of ${BUDGET_USD:.2f}")
         model = MODEL_NAMES.get(logical, logical)
@@ -119,11 +128,13 @@ async def chat(stage: str, system: str, user: str, run_id: str = "", ledger=None
             if want_json:
                 json.loads(_strip_fence(text))  # unusable JSON counts as a failure -> fallback
         except Exception as exc:
+            if "Timeout" in type(exc).__name__:
+                _slow_until[logical] = time.time() + SLOW_PENALTY_S
             last_problem = f"{model}: {type(exc).__name__}: {str(exc)[:200]}"
             log.warning("model call failed (%s, %s): %s", stage, model, last_problem)
             if ledger:
                 ledger(run_id, "model-fallback", for_stage=stage, model=model, reason=last_problem,
-                       next=routes(stage)[attempt + 1] if attempt + 1 < len(routes(stage)) else None)
+                       next=order[attempt + 1] if attempt + 1 < len(order) else None)
             continue
         usage = data.get("usage") or {}
         tin, tout = int(usage.get("prompt_tokens") or 0), int(usage.get("completion_tokens") or 0)
