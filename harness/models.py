@@ -86,6 +86,8 @@ class ModelUnavailable(Exception):
 
 _slow_until: dict[str, float] = {}   # logical model -> time until which it goes LAST (it timed out)
 SLOW_PENALTY_S = 1800
+QUOTA_PENALTY_S = 6 * 3600
+_quota_out: dict[str, float] = {}   # logical model -> until when its daily quota is used up
 
 
 def routes(stage: str) -> list[str]:
@@ -96,7 +98,9 @@ def routes(stage: str) -> list[str]:
     if not override and backup_ready():
         order.append("backup")
     now = time.time()
-    return sorted(order, key=lambda m: _slow_until.get(m, 0) > now)
+    ordered = sorted(order, key=lambda m: _slow_until.get(m, 0) > now)
+    usable = [m for m in ordered if _quota_out.get(m, 0) <= now]
+    return usable or ordered
 
 
 def spent_usd() -> float:
@@ -131,8 +135,8 @@ async def chat(stage: str, system: str, user: str, run_id: str = "", ledger=None
                 r = await http.post(f"{base or 'http://model'}/chat/completions", json=body,
                                     headers={"Authorization": f"Bearer {key}"})
                 for wait in BUSY_WAITS:   # 503 "high demand" / 429: same model again after a pause
-                    if r.status_code not in (429, 503):
-                        break
+                    if r.status_code not in (429, 503) or "quota" in r.text.lower():
+                        break   # an exhausted daily quota does not come back in 30 s
                     log.warning("model %s busy (HTTP %s); trying again in %d s", model, r.status_code, wait)
                     if ledger:
                         ledger(run_id, "model-busy", for_stage=stage, model=model, http=r.status_code, wait_s=wait)
@@ -143,6 +147,11 @@ async def chat(stage: str, system: str, user: str, run_id: str = "", ledger=None
                     body.pop("reasoning_effort")   # this model does not take the field: ask again without it
                     r = await http.post(f"{base or 'http://model'}/chat/completions", json=body,
                                         headers={"Authorization": f"Bearer {key}"})
+            if r.status_code == 429 and "quota" in r.text.lower():
+                # 18 Dec 06:45 EAT: gemini-3.8-flash "You exceeded your current quota" on every call.
+                # Skip this model for QUOTA_PENALTY_S instead of wasting 40 s per call on it.
+                _slow_until[logical] = time.time() + QUOTA_PENALTY_S
+                _quota_out[logical] = time.time() + QUOTA_PENALTY_S
             if r.status_code != 200:
                 raise RuntimeError(f"HTTP {r.status_code}: {r.text[:200]}")
             data = r.json()

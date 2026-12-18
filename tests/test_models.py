@@ -94,3 +94,27 @@ def test_backup_joins_route_when_configured(monkeypatch):
     monkeypatch.setattr(models, "_slow_until", {})
     assert models.routes("examine") == ["large", "small", "backup"]
     assert models.provider("backup")[0].startswith("https://openrouter")
+
+
+def test_quota_exhausted_model_is_skipped(monkeypatch):
+    import asyncio
+    import httpx2 as httpx
+    from harness import models
+    monkeypatch.setattr(models, "BASE_URL", "http://m")
+    monkeypatch.setattr(models, "_slow_until", {})
+    monkeypatch.setattr(models, "_quota_out", {})
+    seen = []
+
+    def handler(request):
+        import json as j
+        model = j.loads(request.content)["model"]
+        seen.append(model)
+        if model == models.MODEL_NAMES["large"]:
+            return httpx.Response(429, json={"error": {"message": "You exceeded your current quota"}})
+        return httpx.Response(200, json={"choices": [{"message": {"content": "OK"}}], "usage": {}})
+    t = httpx.MockTransport(handler)
+    assert asyncio.run(models.chat("implement", "s", "u", transport=t)) == "OK"
+    assert seen == [models.MODEL_NAMES["large"], models.MODEL_NAMES["small"]]   # no 10 s / 30 s waits
+    seen.clear()
+    asyncio.run(models.chat("implement", "s", "u", transport=t))
+    assert seen == [models.MODEL_NAMES["small"]]   # large skipped while its quota is out
