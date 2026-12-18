@@ -220,7 +220,8 @@ class Desk:
             money = money_of(tool, args, money)
             if money < 0:
                 raise Refused(f"bad money amount {money!r} for {tool}")
-            actions.append({"tool": tool, "args": args, "money_cents": money or None, "key": a.get("key")})
+            actions.append({"tool": tool, "args": args, "money_cents": money or None, "key": a.get("key"),
+                            "when": a.get("when") or "after"})
         return actions
 
     async def carry_out(self, subject: str, plan: dict) -> dict:
@@ -231,8 +232,13 @@ class Desk:
                                                   for a in plan.get("actions") or [])
         over = limit is not None and money_total > int(limit)
         if (over or (wants and money_total)) and not plan.get("approved"):
-            return await self.ask_approval(subject, plan, actions, money_total)
-        done = await self.execute(subject, actions)
+            answer = await self.ask_approval(subject, plan, actions, money_total)
+            waiting = [a for a in actions if a["when"] == "waiting" and not a["money_cents"]]
+            if waiting:   # e.g. note + "your refund is being reviewed"; never money
+                done = await self.execute(subject + ":waiting", waiting)
+                answer["summary"] = f"{answer['summary']}; meanwhile: {'; '.join(done)}"[:500]
+            return answer
+        done = await self.execute(subject, [a for a in actions if a["when"] != "waiting"])
         status = plan.get("status") or "handled"
         return {"status": status, "summary": f"{plan.get('summary', '')} ({', '.join(plan.get('rules') or [])}) "
                                              f"done: {'; '.join(done) or 'nothing'}"[:500]}

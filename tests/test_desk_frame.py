@@ -137,3 +137,27 @@ def test_money_without_money_cents_still_needs_approval(tmp_path):
                    check=True, capture_output=True)
     v = json.load(open(out))
     assert v["total"] == 3 and v["passed"] == 3, v["results"]
+
+
+def test_waiting_actions_run_only_when_approval_needed(tmp_path):
+    import asyncio
+    from product_template.desk import frame
+    sent = []
+
+    async def call(tool, args):
+        sent.append(tool)
+        return {"approval_id": "ap1"} if tool.endswith("request_approval") else {"ok": True}
+
+    class L:
+        @staticmethod
+        def decide(amount):
+            return {"rules": ["R1"], "summary": "refund", "actions": [
+                {"tool": "payments_refund", "money_cents": amount, "args": {"amount": amount}},
+                {"tool": "helpdesk_reply", "args": {"text": "refunded"}},
+                {"tool": "helpdesk_reply", "when": "waiting", "args": {"text": "under review"}, "key": "wait"}]}
+    for amount, expect in ((100, ["payments_refund", "helpdesk_reply"]),
+                           (900, ["teamchat_request_approval", "helpdesk_reply"])):
+        sent.clear()
+        d = frame.Desk(call, {}, None, {"approval_limit_cents": 500}, str(tmp_path / str(amount)))
+        asyncio.run(d.carry_out(f"T{amount}", L.decide(amount)))
+        assert sent == expect, (amount, sent)

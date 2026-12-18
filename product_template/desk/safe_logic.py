@@ -13,6 +13,13 @@ def handoff_actions(payload, reason, policy):
     out = []
     if tid and "helpdesk_note" in tools:
         out.append({"tool": "helpdesk_note", "args": {"ticket_id": tid, "text": f"Passed to a person: {reason}"}})
+    reply = next((t for t in tools if t.endswith("_reply")), None)
+    if tid and reply:
+        out.append({"tool": reply, "args": {"ticket_id": tid, "text": "Thank you for your message. A member of "
+                                                                       "our team will look at it and get back to you."}})
+    status = next((t for t in tools if "set" in t and "status" in t), None)
+    if tid and status and status != "helpdesk_set_status":
+        out.append({"tool": status, "args": {"ticket_id": tid, "status": "with_person"}})
     if tid and "helpdesk_set_status" in tools:
         out.append({"tool": "helpdesk_set_status", "args": {"ticket_id": tid, "status": "with_person"}})
     return out
