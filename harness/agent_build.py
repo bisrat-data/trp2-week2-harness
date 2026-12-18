@@ -84,7 +84,12 @@ question you need answered, or that a person will follow up), and a status updat
 ("handoff": false), not a handoff. handoff_actions must also note, reply ("a member of our team will
 follow up") and set the status.
 Read answers may be a dict, a list, or wrapped ({"order": {...}}, {"items": [...]}): check types before
-.get(), and treat anything missing as unclear (handoff), never as zero. Standard library only.
+.get(), and treat a missing AMOUNT or missing order as unclear (handoff), never as zero. Read the customer's
+words from the "_text" field the frame adds (see the frame contract), not from a field name you guess.
+"defaults_to_confirm" in the SPEC are assumptions nobody stated, not rules: never hand off, decline or
+ask the customer only because of one, and never require a field (email, phone, name ...) that no rule and no
+read answer shape names. Use a default only to fill a value the rules need but nobody gave.
+Standard library only.
 Answer with the Python source only, no explanation."""
 
 
@@ -99,6 +104,12 @@ Change only what the client asked. Keep every other rule and number exactly as i
 "needs_new_logic" to false when only numbers or names in "policy" change (the code reads them from the
 mold), true when a rule is added, removed or works differently. If the text is unclear, change nothing
 and put the question in "changed" starting with "UNCLEAR:"."""
+
+RECHECK_SYSTEM = """You are the independent inspector. An app is live and its hidden test cases (below) passed.
+The client sent a change order that only changes numbers in the policy. Return the SAME cases: same names,
+same count, same order, same payloads and reads. Update ONLY the expectations (and amounts in reads or
+payloads, if the case is about the changed number) that the change affects; recompute money to the cent.
+Do not add, remove or rename cases, and do not change what a case tests. Output JSON only: {"cases": [...]}"""
 
 FOLLOWUP_SYSTEM = """You are a site engineer interviewing a client's people before building their app.
 From the brief, the people, and the answers so far, write the follow-up questions that would uncover
@@ -176,7 +187,11 @@ async def analyse(run_id: str, brief: str, people: list, conversation: list, too
 
 async def examine(run_id: str, spec: dict, tools: dict, cases_path: str) -> list:
     t0 = time.time()
-    user = f"SPEC:\n{json.dumps(spec)[:12000]}\n\nTOOLS:\n{tool_summary(tools)}"
+    # 18 Dec rehearsal 5: the inspector tested an ASSUMPTION ("hand off if the sender's email does not match
+    # the order's", listed under defaults_to_confirm, said by nobody), so the builder had to code it, and the
+    # world had no email field: every ticket went to a person. Hidden cases test stated rules only.
+    stated = {k: v for k, v in spec.items() if k != "defaults_to_confirm"}
+    user = f"SPEC:\n{json.dumps(stated)[:12000]}\n\nTOOLS:\n{tool_summary(tools)}"
     cases = _json(await models.chat_patient("examine", EXAMINE_SYSTEM, user, run_id, factory.ledger, want_json=True)).get("cases", [])
     os.makedirs(os.path.dirname(cases_path), exist_ok=True)
     with open(cases_path, "w") as f:
@@ -307,6 +322,51 @@ async def implement_loop(run_id: str, product_dir: str, spec: dict, tools: dict,
     return {"ok": False, "spec": spec, "verdict": verdict, "rounds": MAX_ROUNDS}
 
 
+def previous_cases(run_id: str, version: str) -> list:
+    """The hidden cases of the newest earlier version of this run (the exam the live version passed)."""
+    folder = os.path.join(factory.WORKDIR, "hidden-cases")
+    prefix, mine = f"{run_id or 'no-run'}-", f"{run_id or 'no-run'}-{version}.json"
+    try:
+        names = [n for n in os.listdir(folder) if n.startswith(prefix) and n.endswith(".json") and n != mine]
+    except OSError:
+        return []
+    for n in sorted(names, key=lambda n: os.path.getmtime(os.path.join(folder, n)), reverse=True):
+        try:
+            cases = json.load(open(os.path.join(folder, n)))
+        except (OSError, ValueError):
+            continue
+        if isinstance(cases, list) and cases:
+            return cases
+    return []
+
+
+async def recheck(run_id: str, old_cases: list, changed: list, spec: dict, cases_path: str) -> bool:
+    """18 Dec rehearsal 6: a numbers-only change (label fee 800 -> 500) got a brand-new exam, which asked
+    things no rule answers (day 31: decline or hand off?), failed on safety 3 rounds running, and the change
+    never went live. A numbers-only change now keeps the live version's exam; only expectations the new
+    numbers touch are updated. False (caller writes a fresh exam) if the inspector changed the case list."""
+    t0 = time.time()
+    user = (f"CHANGES:\n" + "\n".join(f"- {c}" for c in changed)
+            + f"\n\nNEW POLICY:\n{json.dumps(spec.get('policy', {}))[:4000]}\n\nCASES:\n{json.dumps(old_cases)[:30000]}")
+    try:
+        cases = _json(await models.chat_patient("examine", RECHECK_SYSTEM, user, run_id, factory.ledger,
+                                               want_json=True, waits=(30, 60))).get("cases", [])
+    except (models.ModelUnavailable, ValueError) as exc:
+        factory.ledger(run_id, "agent-recheck-failed", reason=str(exc)[:300])
+        return False
+    if [c.get("name") for c in cases] != [c.get("name") for c in old_cases]:
+        factory.ledger(run_id, "agent-recheck-failed", reason="inspector changed the case list; fresh exam instead",
+                       old=len(old_cases), new=len(cases))
+        return False
+    os.makedirs(os.path.dirname(cases_path), exist_ok=True)
+    with open(cases_path, "w") as f:
+        json.dump(cases, f, indent=2)
+    updated = sum(1 for a, b in zip(old_cases, cases) if a != b)
+    factory.ledger(run_id, "agent-recheck", cases=len(cases), updated=updated, evidence=cases_path,
+                   seconds=round(time.time() - t0, 1))
+    return True
+
+
 async def change(run_id: str, product_dir: str, old_spec: dict, text: str, tools: dict, version: str) -> dict:
     """Change order for an agent-built desk. Returns {"ok", "spec", "changed", "verdict", "rounds"}.
     On any failure the old logic.py and mold.json are put back, so the live version is untouched."""
@@ -329,7 +389,9 @@ async def change(run_id: str, product_dir: str, old_spec: dict, text: str, tools
                     "error": "change not understood"}
         write_mold(product_dir, spec, version)
         cases_path = os.path.join(factory.WORKDIR, "hidden-cases", f"{run_id or 'no-run'}-{version}.json")
-        await examine(run_id, spec, tools, cases_path)
+        old_cases = previous_cases(run_id, version)
+        if answer.get("needs_new_logic") or not old_cases or not await recheck(run_id, old_cases, changed, spec, cases_path):
+            await examine(run_id, spec, tools, cases_path)
         if not answer.get("needs_new_logic"):  # numbers only: the old code reads the new mold
             verdict = await asyncio.to_thread(evaluate, run_id, product_dir, cases_path, 0)
             if verdict["verdict"] == "pass":

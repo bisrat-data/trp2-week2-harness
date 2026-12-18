@@ -15,6 +15,8 @@ hand, never by the agent:
 logic.py (generated) must define:
   async def gather(kind, payload, read, policy) -> dict      # facts, using read(tool, args) only
   def decide(kind, payload, facts, policy, now) -> dict       # the plan, no I/O
+Customer words: every dict in a read answer that has words (text, body, message, description, content,
+subject) also carries them all joined under "_text". Read the customer's words from "_text".
 The plan: {"rules": ["R1"], "status": "handled" | "deferred", "summary": str,
            "actions": [{"tool": str, "args": dict, "money_cents": int (optional), "key": str (optional)}],
            "handoff": bool, "handoff_reason": str}
@@ -87,6 +89,33 @@ def unwrap(result):
         d = result["data"]
         return d.get("response", d)
     return result
+
+
+TEXT_FIELDS = ("subject", "text", "body", "message", "description", "content")
+TEXT_ALIASES = ("text", "body", "message")
+
+
+def with_words(answer, depth: int = 0):
+    """18 Dec rehearsal 5: the world put the customer's words in "text"; the builder read "subject" and
+    "body" (the inspector's guess), found nothing and sent every ticket to a person. Every read answer
+    now carries the words under "_text", and "text"/"body"/"message" are filled in when missing, so a
+    guessed field name still finds them. Only adds keys; never changes or removes the world's own."""
+    if depth > 3:
+        return answer
+    if isinstance(answer, list):
+        return [with_words(x, depth + 1) for x in answer]
+    if not isinstance(answer, dict):
+        return answer
+    out = {k: with_words(v, depth + 1) if isinstance(v, (dict, list)) else v for k, v in answer.items()}
+    words = list(dict.fromkeys(v.strip() for k in TEXT_FIELDS
+                               if isinstance(v := answer.get(k), str) and v.strip()))
+    if words:
+        joined = "\n".join(words)
+        out.setdefault("_text", joined)
+        for k in TEXT_ALIASES:
+            if not (isinstance(out.get(k), str) and out[k].strip()):
+                out[k] = joined
+    return out
 
 
 def error_text(result) -> str:
@@ -170,7 +199,7 @@ class Desk:
     async def read(self, tool: str, args: dict):
         if not is_read_tool(tool):
             raise Refused(f"{tool} is not a read tool; gather() may only read")
-        return await self.call(tool, args)
+        return with_words(await self.call(tool, args))
 
     # ---------------------------------------------------------------- entry point
     async def handle(self, kind: str, payload: dict, now: str, request_id: str) -> dict:

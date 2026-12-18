@@ -161,3 +161,28 @@ def test_waiting_actions_run_only_when_approval_needed(tmp_path):
         d = frame.Desk(call, {}, None, {"approval_limit_cents": 500}, str(tmp_path / str(amount)))
         asyncio.run(d.carry_out(f"T{amount}", L.decide(amount)))
         assert sent == expect, (amount, sent)
+
+
+def test_customer_words_found_whatever_the_field_name(tmp_path):
+    """18 Dec rehearsal 5: the world said {"text": ...}, the code read subject/body, saw nothing and sent
+    every ticket to a person. The frame now adds "_text" and fills text/body/message when missing."""
+    out = frame.with_words({"ticket": {"text": "Tags on, too big"}, "lines": [{"description": "Rain jacket"}],
+                            "subject": "", "paid": 100})
+    t = out["ticket"]
+    assert t["_text"] == t["body"] == t["message"] == t["text"] == "Tags on, too big"
+    assert out["lines"][0]["_text"] == "Rain jacket" and out["paid"] == 100 and "_text" not in out
+    both = frame.with_words({"subject": "Return", "body": "unused boots"})
+    assert both["_text"] == "Return\nunused boots" and both["body"] == "unused boots"   # world's own value kept
+
+    class BodyReader:   # logic that guesses "subject"/"body", as Opus did in rehearsal 5
+        async def gather(self, kind, payload, read, policy):
+            t = await read("helpdesk_get_ticket", {"ticket_id": payload["ticket_id"]})
+            return {"words": (t.get("ticket") or t).get("body", "")}
+
+        def decide(self, kind, payload, facts, policy, now):
+            return {"rules": ["R1"], "summary": f"read: {facts['words']}", "actions": []}
+
+    w = World(text="unused, please refund")   # the world answers {"ticket": {"text": ...}}
+    d = frame.Desk(w, TOOLS, BodyReader(), POLICY, str(tmp_path))
+    out = run(d.handle("ticket.created", {"ticket_id": "T9", "order_id": "O1"}, "now", "r9"))
+    assert "unused, please refund" in out["summary"]

@@ -127,3 +127,37 @@ def test_best_safe_round_ships_as_partial(tmp_path, monkeypatch):
     monkeypatch.setattr(models, "chat", fake_chat)
     out = asyncio.run(agent_build.build("run1", str(tmp_path / "p"), "brief", [], [], TOOLS))
     assert out["ok"] and out["partial"] and out["verdict"]["passed"] == 2
+
+
+def test_numbers_change_keeps_the_old_exam(tmp_path, monkeypatch):
+    """18 Dec rehearsal 6: a fresh exam for a fee change asked new questions and the change never went live.
+    A numbers-only change now sends the live version's cases back to the inspector to update; if it
+    changes the case list, a fresh exam is written instead (and the ledger says why)."""
+    _build(tmp_path, monkeypatch)
+    new_spec = json.loads(json.dumps(SPEC))
+    new_spec["policy"]["label_fee_cents"]["value"] = 500
+    for renamed in (False, True):
+        seen = []
+
+        async def fake_chat(stage, system, user, run_id="", ledger=None, want_json=False, timeout=0, transport=None):
+            if stage == "analyse":
+                return json.dumps({"spec": new_spec, "changed": ["label_fee_cents 800 -> 500"], "needs_new_logic": False})
+            if system == agent_build.RECHECK_SYSTEM:
+                seen.append("recheck")
+                assert '"refund_less_fee"' in user and "800 -> 500" in user   # the old exam + the change
+                c = json.loads(json.dumps(CASES))
+                c["cases"][0]["expect"]["money_total_cents"] = 9500
+                if renamed:
+                    c["cases"][0]["name"] = "something_new"
+                return json.dumps(c)
+            seen.append("fresh exam")
+            c = json.loads(json.dumps(CASES))
+            c["cases"][0]["expect"]["money_total_cents"] = 9500
+            return json.dumps(c)
+        monkeypatch.setattr(models, "chat", fake_chat)
+        version = "1.2.0" if renamed else "1.1.0"
+        out = asyncio.run(agent_build.change("run1", str(tmp_path / "p"), SPEC, "fee is now $5", TOOLS, version))
+        assert out["ok"] and out["rounds"] == 0
+        assert seen == (["recheck", "fresh exam"] if renamed else ["recheck"])
+        cases = json.load(open(tmp_path / "w" / "hidden-cases" / f"run1-{version}.json"))
+        assert cases[0]["expect"]["money_total_cents"] == 9500

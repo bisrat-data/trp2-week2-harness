@@ -9,7 +9,7 @@ async def gather(kind, payload, read, policy):
     facts = {}
     if kind == "ticket.created":
         ticket = await read("helpdesk_get_ticket", {"ticket_id": payload["ticket_id"]})
-        facts["text"] = (ticket.get("text") or (ticket.get("ticket") or {}).get("text") or "").lower()
+        facts["text"] = (ticket.get("_text") or (ticket.get("ticket") or {}).get("_text") or "").lower()
         if payload.get("order_id"):
             facts["order"] = (await read("payments_get_order", {"order_id": payload["order_id"]})).get("order", {})
     return facts
