@@ -72,6 +72,9 @@ def money_of(tool: str, args: dict, declared=None) -> int:
     for field in AMOUNT_FIELDS:
         if field in args:
             value = args[field]
+            if isinstance(value, float) and value.is_integer():
+                value = int(value)   # 9500.0 is whole cents; 95.5 is not
+                args[field] = value
             if isinstance(value, bool) or not isinstance(value, int):
                 raise Refused(f"{tool}: amount {value!r} is not whole cents")
             return value

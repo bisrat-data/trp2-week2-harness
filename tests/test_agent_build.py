@@ -103,3 +103,27 @@ def test_change_failing_build_restores_old_logic(tmp_path, monkeypatch):
     monkeypatch.setattr(models, "chat", fake_chat)
     out = asyncio.run(agent_build.change("run1", str(tmp_path / "p"), SPEC, "add a rule", TOOLS, "1.1.0"))
     assert not out["ok"] and open(tmp_path / "p" / "desk" / "logic.py").read() == old_logic
+
+
+def test_builder_gets_shapes_not_values(tmp_path):
+    path = tmp_path / "c.json"
+    path.write_text(json.dumps(CASES["cases"]))
+    shapes = agent_build.read_shapes(str(path))
+    assert '"remaining": "<int>"' in shapes and "10000" not in shapes and "burned" not in shapes
+
+
+def test_best_safe_round_ships_as_partial(tmp_path, monkeypatch):
+    """Two of three cases pass (no safety failure) every round: ship it labelled partial, not the fallback."""
+    monkeypatch.setattr(factory, "WORKDIR", str(tmp_path / "w"))
+    monkeypatch.setattr(agent_build, "PARTIAL_MIN", 0.6)
+    cases = json.loads(json.dumps(CASES))
+    cases["cases"].append({"name": "impossible", "rule": "R1", "kind": "ticket.created",
+                           "payload": {"ticket_id": "T3", "order_id": "O1"},
+                           "reads": {"helpdesk_get_ticket": {"text": "unused"}, "payments_get_order": ORDER},
+                           "expect": {"money_total_cents": 1}})
+
+    async def fake_chat(stage, system, user, run_id="", ledger=None, want_json=False, timeout=0, transport=None):
+        return {"analyse": json.dumps(SPEC), "examine": json.dumps(cases)}.get(stage, EXAMPLE)
+    monkeypatch.setattr(models, "chat", fake_chat)
+    out = asyncio.run(agent_build.build("run1", str(tmp_path / "p"), "brief", [], [], TOOLS))
+    assert out["ok"] and out["partial"] and out["verdict"]["passed"] == 2

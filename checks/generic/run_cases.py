@@ -94,8 +94,10 @@ def check_case(logic, policy: dict, case: dict, frame=None, tools: dict | None =
             problems.append(f"{t} called but must not be")
     if exp.get("handoff") is not None and handed != exp["handoff"]:
         problems.append(f"handoff {handed} expected {exp['handoff']}")
-    if problems and "logic error" in str(result.get("summary", "")):
-        problems.append(str(result["summary"])[:200])
+    if problems:
+        # 18 Dec rehearsal 3: "handoff True expected False" told neither us nor the builder WHY the frame
+        # passed the case to a person. The frame's own words go into the feedback.
+        problems.append(f"frame said: {str(result.get('summary', ''))[:220]}")
     return problems
 
 

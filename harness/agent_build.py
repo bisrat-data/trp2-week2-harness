@@ -26,6 +26,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 FRAME_DIR = os.path.join(ROOT, "product_template", "desk")
 CASES_RUNNER = os.path.join(ROOT, "checks", "generic", "run_cases.py")
+PARTIAL_MIN = 0.65   # share of hidden cases a no-safety-failure version must pass to ship as "partial"
 MAX_ROUNDS = int(os.environ.get("BUILD_MAX_ROUNDS", "3"))
 
 ANALYSE_SYSTEM = """You are the design engineer of a software contractor. From a client's brief, the
@@ -174,12 +175,41 @@ async def examine(run_id: str, spec: dict, tools: dict, cases_path: str) -> list
     return cases
 
 
-async def implement(run_id: str, spec: dict, tools: dict, feedback: str, round_no: int) -> str:
+def _shape(value, depth: int = 0):
+    """The structure of a read answer with every value hidden: {"order": {"lines": [{"paid": "<int>"}]}}."""
+    if depth > 6:
+        return "..."
+    if isinstance(value, dict):
+        if "by_args" in value and isinstance(value["by_args"], dict) and value["by_args"]:
+            return _shape(next(iter(value["by_args"].values())), depth)
+        return {k: _shape(v, depth + 1) for k, v in list(value.items())[:25]}
+    if isinstance(value, list):
+        return [_shape(value[0], depth + 1)] if value else []
+    return f"<{type(value).__name__}>"
+
+
+def read_shapes(cases_path: str) -> str:
+    """18 Dec rehearsal 3: the builder guessed other answer shapes than the inspector used, found 'nothing',
+    and handed every refund to a person. Both now work from the same shapes (the world's, in a live run);
+    the builder sees structure and types only, never a case's values or expectations."""
+    try:
+        cases = json.load(open(cases_path))
+    except (OSError, ValueError):
+        return ""
+    shapes = {}
+    for c in cases:
+        for tool, answer in (c.get("reads") or {}).items():
+            shapes.setdefault(tool, _shape(answer))
+    return json.dumps(shapes, indent=1)[:5000]
+
+
+async def implement(run_id: str, spec: dict, tools: dict, feedback: str, round_no: int, shapes: str = "") -> str:
     t0 = time.time()
     frame_doc = open(os.path.join(FRAME_DIR, "frame.py")).read().split('"""')[1]
     example = open(os.path.join(FRAME_DIR, "example_logic.py")).read()
     user = (f"FRAME CONTRACT:\n{frame_doc}\n\nEXAMPLE logic.py (other client, shape only):\n{example}\n\n"
             f"SPEC:\n{json.dumps(spec)[:12000]}\n\nTOOLS:\n{tool_summary(tools)}"
+            + (f"\n\nREAD ANSWER SHAPES (what the read tools return; values hidden):\n{shapes}" if shapes else "")
             + (f"\n\nTHE INSPECTOR REPORTS THESE FAILURES FROM YOUR LAST VERSION (fix them):\n{feedback}" if feedback else ""))
     code = await models.chat_patient("implement", IMPLEMENT_SYSTEM, user, run_id, factory.ledger, timeout=420)
     code = models._strip_fence(code)
@@ -236,10 +266,10 @@ async def build(run_id: str, product_dir: str, brief: str, people: list, convers
 async def implement_loop(run_id: str, product_dir: str, spec: dict, tools: dict, cases_path: str,
                          first_round: int = 1) -> dict:
     """Builder writes logic.py, inspector's cases judge it, failures go back as names and reasons only."""
-    feedback, verdict = "", {}
+    feedback, verdict, best = "", {}, None
     for round_no in range(first_round, first_round + MAX_ROUNDS):
         try:
-            code = await implement(run_id, spec, tools, feedback, round_no)
+            code = await implement(run_id, spec, tools, feedback, round_no, read_shapes(cases_path))
         except (SyntaxError, models.ModelUnavailable) as exc:
             feedback = f"Your file did not compile or no answer: {exc}"
             factory.ledger(run_id, "agent-implement-failed", round=round_no, reason=str(exc)[:300])
@@ -249,7 +279,20 @@ async def implement_loop(run_id: str, product_dir: str, spec: dict, tools: dict,
         verdict = await asyncio.to_thread(evaluate, run_id, product_dir, cases_path, round_no)
         if verdict["verdict"] == "pass":
             return {"ok": True, "spec": spec, "verdict": verdict, "rounds": round_no}
+        safe = not verdict.get("safety_failed") and verdict.get("total")
+        if safe and (best is None or verdict["passed"] > best[1]["passed"]):
+            best = (code, verdict, round_no)
         feedback = feedback_for_builder(verdict)
+    # 18 Dec rehearsal 3: round 1 passed EVERY safety case and 8/12 overall, yet the build shipped the
+    # all-to-a-person fallback. A version with no safety failure and at least PARTIAL_MIN of the cases is
+    # better for the client than no automation; it ships labelled "partial", never as a pass.
+    if best and best[1]["passed"] >= PARTIAL_MIN * best[1]["total"]:
+        code, v, round_no = best
+        with open(os.path.join(product_dir, "desk", "logic.py"), "w") as f:
+            f.write(code)
+        factory.ledger(run_id, "agent-partial", round=round_no, passed=v["passed"], total=v["total"],
+                       failing=[r["name"] for r in v.get("results", []) if not r["ok"]], evidence=v.get("file"))
+        return {"ok": True, "partial": True, "spec": spec, "verdict": v, "rounds": MAX_ROUNDS}
     return {"ok": False, "spec": spec, "verdict": verdict, "rounds": MAX_ROUNDS}
 
 

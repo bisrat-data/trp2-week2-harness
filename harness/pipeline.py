@@ -447,7 +447,8 @@ async def build_with_agents(w, order_id, order, product_id, run_id, view, people
         agent_build.install_fallback(work, result.get("spec"), tools, "1.0.0")
     factory.ledger(run_id, "agent-build", order_id=order_id, ok=result["ok"], rounds=result["rounds"],
                    passed=result["verdict"].get("passed"), total=result["verdict"].get("total"),
-                   fallback=fallback, model_usd=models.spent_usd(), error=result.get("error"))
+                   fallback=fallback, partial=bool(result.get("partial")), model_usd=models.spent_usd(),
+                   error=result.get("error"))
     spec = result.get("spec") or {}
     issue = 0
     if repo:
@@ -460,8 +461,12 @@ async def build_with_agents(w, order_id, order, product_id, run_id, view, people
                 "Logic: desk/logic.py (written by the coding agent). Safety frame: desk/frame.py (fixed).\n"
                 "Design basis: desk/mold.json (rules, numbers with sources, defaults to confirm).\n"
                 + ("\n**Fallback build:** the agent logic did not pass the hidden checks in time; every delivery "
-                   "goes to a person and no money moves.\n" if fallback else ""))
-    gate_text = f"cases {result['verdict'].get('passed')}/{result['verdict'].get('total')}" + (" (fallback)" if fallback else "")
+                   "goes to a person and no money moves.\n" if fallback else "")
+                + (f"\n**Partial build:** no safety case failed, but only {result['verdict'].get('passed')} of "
+                   f"{result['verdict'].get('total')} hidden cases passed (below the 85% gate). Failing cases are "
+                   "listed in the ledger (agent-partial).\n" if result.get("partial") else ""))
+    gate_text = (f"cases {result['verdict'].get('passed')}/{result['verdict'].get('total')}"
+                 + (" (fallback)" if fallback else "") + (" (partial: no safety failure, below 85%)" if result.get("partial") else ""))
     rows = [{"version": "1.0.0", "date": time.strftime("%Y-%m-%d %H:%M", time.gmtime()), "run_id": run_id or "none",
              "order_id": order_id, "gate": gate_text, "note": f"coding-agent build (issue #{issue})"}]
     sha, repo_url = harness_commit(), os.environ.get("HARNESS_REPO_URL", "https://github.com/bisrat-data/trp2-week2-harness")
