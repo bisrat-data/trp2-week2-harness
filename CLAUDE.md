@@ -88,3 +88,39 @@ Transport: RELAY (our laptop polls Sim Hours; HTTPS/ngrok never worked).
 - Plan: rehearsal 5 report -> Bisrat's predictions committed -> start relay -> Check health -> Larkspur
   run 1 early (to learn the real world shapes, as Halden run 1 did) -> evidence to evidence/larkspur-run-1/
   -> fix -> later runs -> Submit as final -> Final 3 docs -> interview scripts from run files.
+
+## Laptop and setup (read before giving commands)
+- HP Pavilion i5-6200U, 2 cores, 8 GB RAM, spinning HDD (slow disk). WSL2 Ubuntu has 6 GB RAM + 4 GB swap.
+  Run ONE heavy job at a time (no parallel test runs while the relay serves a graded run).
+- Use WSL Ubuntu, NOT PowerShell: the venv, scripts and paths are Linux. Open VS Code from an Ubuntu window:
+  `cd ~/trp2-week2-harness && code .` and check that the bottom-left corner says "WSL: Ubuntu".
+  If it does not, install the "WSL" extension in VS Code and run `code .` again from Ubuntu.
+- Repo: `~/trp2-week2-harness` (keep code inside WSL `~/`, never under /mnt/c: much slower).
+  Python venv: `source .venv/bin/activate` (Python 3.14, mcp 2.3.0).
+- Windows Bisrat keeps open (VS Code WSL terminals are fine):
+  1. relay window: `source ~/.trp2-secrets.env && python -m harness.relay` (leave running during a run)
+  2. spare window: git pull, tests, reports
+  3. fake_world window: only for rehearsals (`python tests/fake_world.py`)
+- Secrets: `~/.trp2-secrets.env` (Sim Hours signing secret + relay key, model keys, GitHub App settings)
+  and `~/.trp2-keys/` (GitHub App private key). NEVER read, cat, print or open either. Load them only with
+  `source`. New keys are typed by Bisrat with `read -rsp` alone on one line.
+- GitHub: `gh` is logged in as bisrat-data. Product repos are created by the GitHub App bot in a separate
+  free products org (the App cannot create repos in a personal account).
+- Git: copy-paste from chat once added U+00A0 spaces and CRLF; `.gitattributes` forces LF. Prefer files in
+  the repo over pasted code.
+
+## Background notes in this repo
+- `docs/context/01-summary.md`: the Week 2 task, deliverables, deadlines (EAT), Slack clarifications.
+- `docs/context/02-rubric.md`: the official 17-row rubric (1/3/5, no weights) and our reading of it.
+- `docs/context/03-checklist.md`: rubric row -> file -> evidence -> likely interview question.
+- `docs/context/halden-lessons.md`: what each Halden run taught us, and the interview lesson.
+- `docs/context/interview/`: TK-115 script and the run 4 delivery tables (from tests/delivery_table.py).
+- These are working notes from the claude.ai project; verify numbers against run files before quoting.
+
+## Course originals: keep OUTSIDE the repo (repo is public)
+Bisrat keeps these in `~/trp2-context/` on the laptop. Read them there when needed; never commit them:
+- Week 2 brief, Interim page and Final page (the 3 .docx from the "Technical Challenge" zip)
+- "Factory contract v1 & schema guide" (Sim Hours Practice > Help), as PDF or text
+- Halden world pages and the Larkspur Pantry preview pages from Sim Hours
+- Sim Hours run debrief PDFs / screenshots of run pages, and the week schedule .xlsx
+- Delivery Challenge files are a separate task (separate project); not needed here.
