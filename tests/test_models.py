@@ -96,6 +96,40 @@ def test_backup_joins_route_when_configured(monkeypatch):
     assert models.provider("backup")[0].startswith("https://openrouter")
 
 
+FAKE_CLAUDE = """#!/bin/sh
+# args: -p --output-format json --model M ...; answers by model name, records it and the env
+echo "$5 key=${ANTHROPIC_API_KEY:-none}" >> "$FAKE_LOG"
+cat > /dev/null
+if [ "$5" = "opus" ]; then echo '{"is_error":true,"result":"Claude usage limit reached; resets 5pm"}'; exit 1; fi
+printf '%s\\n' '{"type":"result","is_error":false,"result":"```json\\n{\\"ok\\": 1}\\n```","total_cost_usd":0.02,"usage":{"input_tokens":10,"cache_read_input_tokens":90,"output_tokens":7}}'
+"""
+
+
+def test_claude_cli_provider_uses_subscription_and_falls_back(monkeypatch, tmp_path):
+    import stat
+    from harness import models
+    fake_bin, log_file = tmp_path / "claude", tmp_path / "calls.log"
+    fake_bin.write_text(FAKE_CLAUDE)
+    fake_bin.chmod(fake_bin.stat().st_mode | stat.S_IEXEC)
+    monkeypatch.setenv("FAKE_LOG", str(log_file))
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "must-not-leak")
+    monkeypatch.setattr(models, "CLAUDE_CLI", True)
+    monkeypatch.setattr(models, "CLAUDE_BIN", str(fake_bin))
+    monkeypatch.setattr(models, "BASE_URL", "")
+    monkeypatch.setattr(models, "MODEL_NAMES", {"small": "sonnet", "large": "opus", "backup": ""})
+    monkeypatch.setattr(models, "_slow_until", {})
+    monkeypatch.setattr(models, "_quota_out", {})
+    rows = []
+    out = asyncio.run(models.chat("implement", "s", "u", "r", ledger=lambda run, kind, **f: rows.append((kind, f)),
+                                  want_json=True))
+    assert json.loads(out) == {"ok": 1}
+    assert log_file.read_text().split("\n")[:2] == ["opus key=none", "sonnet key=none"]
+    assert [k for k, _ in rows] == ["model-fallback", "model-call"]
+    call = rows[1][1]
+    assert call["tokens_in"] == 100 and call["usd"] == 0.0 and call["api_equivalent_usd"] == 0.02
+    assert models.routes("implement") == ["small"]   # opus parked until its usage window resets
+
+
 def test_quota_exhausted_model_is_skipped(monkeypatch):
     import asyncio
     import httpx2 as httpx

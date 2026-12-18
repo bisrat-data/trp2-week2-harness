@@ -10,6 +10,11 @@ Where the model lives:
   - Laptop: MODEL_BASE_URL + MODEL_API_KEY in ~/.trp2-secrets.env (for example Gemini's
     OpenAI-compatible address https://generativelanguage.googleapis.com/v1beta/openai/).
 Both speak the same OpenAI "chat/completions" shape, so one client serves both.
+  - Claude subscription (laptop): MODEL_PROVIDER=claude-cli. Each call runs the Claude Code CLI in
+    print mode (`claude -p`), which signs in with the Claude Pro/Max subscription (run `claude` once
+    and log in). No API key and no base URL needed. ANTHROPIC_API_KEY is removed from the child's
+    environment so the call cannot silently bill the API instead of the subscription.
+    Logical names default to the CLI aliases small=sonnet, large=opus (MODEL_SMALL / MODEL_LARGE override).
 
 Routing (ROUTES below): each stage has a first-choice model and a fallback. A fallback is used only
 when the first choice fails (error, timeout, unusable answer); every switch is written to the
@@ -35,6 +40,9 @@ def _env(*names: str, default: str = "") -> str:
     return default
 
 
+PROVIDER = _env("MODEL_PROVIDER", default="openai").lower()   # "openai" (HTTP gateway) or "claude-cli"
+CLAUDE_BIN = _env("CLAUDE_BIN", default="claude")
+CLAUDE_CLI = PROVIDER in ("claude-cli", "claude", "claude-code")
 BASE_URL = _env("SIMHOURS_MODEL_OPENAI_BASE_URL", "MODEL_BASE_URL").rstrip("/")
 API_KEY = _env("SIMHOURS_MODEL_API_KEY", "MODEL_API_KEY")
 # Optional third provider (17 Dec rehearsal 2: BOTH Gemini models answered 503 "high demand" after retries).
@@ -54,8 +62,8 @@ DEFAULT_ROUTES = {
 MODEL_NAMES = {  # logical name -> real model id; set per environment
     # 17 Dec: Google's API answered 404 for gemini-2.5-* ("no longer available to new users") and named
     # these replacements itself. Check with: python -m harness.models --list
-    "small": _env("MODEL_SMALL", default="gemini-3.5-flash-lite"),
-    "large": _env("MODEL_LARGE", default="gemini-3.8-flash"),
+    "small": _env("MODEL_SMALL", default="sonnet" if CLAUDE_CLI else "gemini-3.5-flash-lite"),
+    "large": _env("MODEL_LARGE", default="opus" if CLAUDE_CLI else "gemini-3.8-flash"),
     "backup": _env("MODEL_BACKUP"),
 }
 
@@ -111,7 +119,7 @@ async def chat(stage: str, system: str, user: str, run_id: str = "", ledger=None
                want_json: bool = False, timeout: float = 240.0, transport=None) -> str:
     """Ask a model; try the stage's route in order. Returns the answer text.
     `ledger` is factory.ledger (passed in to avoid an import loop); `transport` is for tests."""
-    if not BASE_URL and transport is None:
+    if not BASE_URL and transport is None and not CLAUDE_CLI:
         raise ModelUnavailable("no model address set (SIMHOURS_MODEL_OPENAI_BASE_URL or MODEL_BASE_URL)")
     last_problem = ""
     order = routes(stage)
@@ -119,6 +127,27 @@ async def chat(stage: str, system: str, user: str, run_id: str = "", ledger=None
         if BUDGET_USD and _spent["usd"] >= BUDGET_USD * 0.9:
             raise ModelUnavailable(f"budget nearly spent: ${_spent['usd']:.2f} of ${BUDGET_USD:.2f}")
         model = MODEL_NAMES.get(logical, logical)
+        if CLAUDE_CLI and transport is None and not (logical == "backup" and BACKUP_BASE_URL):
+            t0 = time.time()
+            try:
+                text, tin, tout, est = await _claude_cli(model, system, user, want_json, timeout)
+            except Exception as exc:
+                if "Timeout" in type(exc).__name__:
+                    _slow_until[logical] = time.time() + SLOW_PENALTY_S
+                if "limit" in str(exc).lower() and "reset" in str(exc).lower():
+                    # subscription usage limit: comes back only when the window resets
+                    _slow_until[logical] = _quota_out[logical] = time.time() + QUOTA_PENALTY_S
+                last_problem = f"{model}: {type(exc).__name__}: {str(exc)[:200]}"
+                log.warning("model call failed (%s, %s): %s", stage, model, last_problem)
+                if ledger:
+                    ledger(run_id, "model-fallback", for_stage=stage, model=model, reason=last_problem,
+                           next=order[attempt + 1] if attempt + 1 < len(order) else None)
+                continue
+            if ledger:   # subscription: nothing is billed per call; the CLI's dollar figure is only an estimate
+                ledger(run_id, "model-call", for_stage=stage, model=model, route=logical, seconds=round(time.time() - t0, 2),
+                       tokens_in=tin, tokens_out=tout, usd=0.0, cost_source="claude subscription (not billed)",
+                       api_equivalent_usd=round(est, 6), spent_total=spent_usd())
+            return text
         base, key = provider(logical)
         body = {"model": model, "messages": [{"role": "system", "content": system},
                                              {"role": "user", "content": user}], "temperature": 0}
@@ -183,6 +212,42 @@ async def chat(stage: str, system: str, user: str, run_id: str = "", ledger=None
     raise ModelUnavailable(f"every model for '{stage}' failed; last: {last_problem}")
 
 
+JSON_ONLY = "\n\nReply with exactly one JSON object and nothing else: no prose, no code fence."
+
+
+async def _claude_cli(model: str, system: str, user: str, want_json: bool, timeout: float):
+    """One answer from the Claude Code CLI on the user's subscription: no tools, no project files,
+    no saved session. Returns (text, tokens_in, tokens_out, api_equivalent_usd)."""
+    import tempfile
+    env = {k: v for k, v in os.environ.items() if k not in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN")}
+    cmd = [CLAUDE_BIN, "-p", "--output-format", "json", "--model", model,
+           "--system-prompt", system + (JSON_ONLY if want_json else ""),
+           "--tools", "", "--no-session-persistence"]
+    with tempfile.TemporaryDirectory(prefix="claude-call-") as empty:   # no CLAUDE.md / repo to pick up
+        proc = await asyncio.create_subprocess_exec(*cmd, cwd=empty, env=env, stdin=asyncio.subprocess.PIPE,
+                                                    stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE)
+        try:
+            out, err = await asyncio.wait_for(proc.communicate(user.encode()), timeout)
+        except asyncio.TimeoutError:
+            proc.kill()
+            await proc.wait()
+            raise TimeoutError(f"claude -p took over {timeout:.0f} s") from None
+    try:
+        data = json.loads(out.decode() or "{}")
+    except ValueError:
+        data = {}
+    if proc.returncode != 0 or data.get("is_error") or "result" not in data:
+        why = data.get("result") or err.decode(errors="replace").strip() or out.decode(errors="replace").strip()
+        raise RuntimeError(f"claude exit {proc.returncode}: {why[:300]}")
+    text = data["result"] or ""
+    if want_json:
+        text = repair_json(text)   # still broken -> counts as a failure -> next model
+    usage = data.get("usage") or {}
+    tin = int(usage.get("input_tokens") or 0) + int(usage.get("cache_read_input_tokens") or 0) \
+        + int(usage.get("cache_creation_input_tokens") or 0)
+    return text, tin, int(usage.get("output_tokens") or 0), float(data.get("total_cost_usd") or 0)
+
+
 def repair_json(text: str) -> str:
     """Model JSON with small faults (17 Dec: "Expecting ',' delimiter"): fences, words around the object,
     trailing commas. Returns valid JSON text or raises ValueError."""
@@ -229,7 +294,10 @@ def _strip_fence(text: str) -> str:
 
 async def _smoke() -> None:
     """python -m harness.models : one tiny call per model, prints OK/time (never the key)."""
-    print(f"address set: {bool(BASE_URL)}  key set: {bool(API_KEY)}  models: {MODEL_NAMES}")
+    if CLAUDE_CLI:
+        print(f"provider: claude-cli ({CLAUDE_BIN}, Claude subscription)  models: {MODEL_NAMES}")
+    else:
+        print(f"address set: {bool(BASE_URL)}  key set: {bool(API_KEY)}  models: {MODEL_NAMES}")
     for logical in ("small", "large", "backup"):
         if logical == "backup" and not backup_ready():
             print("backup: not set (BACKUP_BASE_URL, BACKUP_API_KEY, MODEL_BACKUP)")
