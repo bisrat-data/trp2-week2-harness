@@ -391,15 +391,17 @@ def brief_text(view: dict) -> str:
     return str(scenario.get("instruction_md") or scenario.get("brief") or json.dumps(scenario)[:4000])
 
 
-async def read_policy_pages(w, run_id: str, tools: set) -> str:
+async def read_policy_pages(w, run_id: str, tools: dict) -> str:
     """Policy pages are written rules; read them all before asking people (the gaps are what we ask)."""
     if "policy_list" not in tools or "policy_read" not in tools:
         return ""
     pages = []
+    # Larkspur run 1 (18 Dec): we sent both "page_id" and "id"; the world refused, so no page was read.
+    arg = next((a for a in ("page_id", "id", "slug") if a in (tools["policy_read"] or {})), "page_id")
     listing = agent_build.models_safe_unwrap(await w.call("policy_list", {}))
     for item in (listing.get("pages") or listing.get("policies") or listing.get("items") or [])[:10]:
         page_id = item.get("id") or item.get("page_id") or item.get("slug") if isinstance(item, dict) else item
-        page = agent_build.models_safe_unwrap(await w.call("policy_read", {"page_id": page_id, "id": page_id}))
+        page = agent_build.models_safe_unwrap(await w.call("policy_read", {arg: page_id}))
         pages.append(f"## {page_id}\n{page.get('text') or page.get('body') or json.dumps(page)[:4000]}")
     factory.ledger(run_id, "policy-pages", pages=len(pages))
     return "\n\n".join(pages)
@@ -426,7 +428,7 @@ async def build_with_agents(w, order_id, order, product_id, run_id, view, people
     agent_build.TOOL_DOCS.update(docs)
     brief = brief_text(view)
     try:
-        brief += "\n\nPOLICY PAGES:\n" + await read_policy_pages(w, run_id, set(tools))
+        brief += "\n\nPOLICY PAGES:\n" + await read_policy_pages(w, run_id, tools)
     except Exception as exc:
         factory.ledger(run_id, "policy-pages-failed", reason=str(exc)[:200])
     conversation = [{**c, "answer": agent_build.answer_text(c.get("answer"))}

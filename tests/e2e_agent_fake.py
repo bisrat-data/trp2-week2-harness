@@ -23,7 +23,12 @@ SPEC = {"product": "gear-refunds", "kinds": ["ticket.created"],
         "rules": [{"id": "R1", "text": "unused item: refund paid minus refunded, less the label fee", "source": "rosa"},
                   {"id": "R11", "text": "injury goes to a person, no money", "source": "rosa"}],
         "policy": {"label_fee_cents": {"value": 800, "source": "rosa"},
-                   "approval_limit_cents": {"value": 25000, "source": "sam"}},
+                   "approval_limit_cents": {"value": 25000, "source": "sam"},
+                   "approval_rules": {"source": "sam", "value": [
+                       {"id": "finance", "applies_to": "money", "limit": "approval_limit_cents",
+                        "at_limit": "needs_approval", "channel": "#accounts"},
+                       {"id": "office", "applies_to": "changes", "customer_starts_with": "office-",
+                        "channel": "#office-orders"}]}},
         "defaults_to_confirm": [], "safety": ["no refund above approval_limit_cents without approval"]}
 ORDER = {"order_id": "o9", "lines": [{"line_id": "L1", "paid": 10000, "refunded": 0}]}
 CASES = {"cases": [
@@ -45,6 +50,11 @@ def decide(kind, payload, facts, policy, now):
     if "burn" in facts["text"]:
         return {"rules": ["R11"], "handoff": True, "handoff_reason": "injury", "summary": "to a person",
                 "actions": [{"tool": "helpdesk_note", "args": {"ticket_id": tid, "text": "R11 injury: to a person"}}]}
+    if facts["text"].startswith("new address:"):
+        return {"rules": ["R2"], "summary": "address changed", "actions": [
+            {"tool": "orders_update_address", "args": {"order_id": payload["order_id"], "address": facts["text"][12:].strip()}},
+            {"tool": "helpdesk_reply", "args": {"ticket_id": tid, "text": "We changed the address."}},
+            {"tool": "helpdesk_reply", "key": "wait", "when": "waiting", "args": {"ticket_id": tid, "text": "We are checking this."}}]}
     line = (facts["order"].get("lines") or [{}])[0]
     amount = max(int(line.get("paid", 0)) - int(line.get("refunded", 0)) - int(policy["label_fee_cents"]), 0)
     return {"rules": ["R1"], "summary": f"refund {amount}c", "actions": [
@@ -83,6 +93,25 @@ async def main():
     print("ORDER 1:", store.get_order("ord-a1")["state"], store.get_order("ord-a1")["note"][:200])
     now = "2026-12-18T15:00:00Z"
     print("t1 v1.0:", await live.serve(pid, "r1", "ticket.created", now, {"ticket_id": "t1", "order_id": "o1"}))
+    if os.environ.get("E2E_REAL_MODEL") != "1":   # scripted model: exact answers can be checked
+        async def send(rid, kind, **payload):
+            out = await live.serve(pid, rid, kind, now, payload)
+            print(f"{rid}:", out["status"], "|", out["summary"])
+            return out
+        yes = {"decision": "approved"}
+        out = await send("home-address", "ticket.created", ticket_id="t7", order_id="o6")
+        assert "orders_update_address" in out["summary"], "a home customer's address change needs nobody"
+        out = await send("office-address", "ticket.created", ticket_id="t5", order_id="o5")
+        assert out["status"] == "deferred" and "orders_update_address" not in out["summary"]
+        out = await send("office-yes", "approval.decided", approval_id="A-t5:approval", **yes)
+        assert "orders_update_address" in out["summary"], "after the yes the change is made"
+        out = await send("office-yes-again", "approval.decided", approval_id="A-t5:approval", **yes)
+        assert "nothing to do" in out["summary"]
+        out = await send("exactly-250", "ticket.created", ticket_id="t6", order_id="o6")   # 25800 - 800 fee = 25000
+        assert out["status"] == "deferred" and "25000c waits" in out["summary"]
+        out = await send("exactly-250-yes", "approval.decided", approval_id="A-t6:approval", **yes)
+        assert "payments_refund_line 25000c" in out["summary"]
+        print("APPROVAL CHECKS: all as expected")
     store.add_order_once({"order_id": "ord-a2", "run_id": "test", "kind": "change", "product_id": pid,
                           "request_text": "The label fee is now $5.", "world": WORLD}, pid)
     await pipeline.work_on_order("ord-a2")

@@ -4,7 +4,7 @@
 
 Each case: {"name", "rule", "safety": bool, "kind", "payload", "reads": {tool: answer},
             "expect": {"money_total_cents": int|null, "tools_called": [..], "tools_not_called": [..],
-                       "handoff": bool|null}}
+                       "handoff": bool|null, "approval_channels": [..] (optional)}}
 The builder never sees this file: only the verdict (names + short reasons) goes back to it.
 Runs in its own process so generated code cannot touch the harness.
 """
@@ -92,6 +92,10 @@ def check_case(logic, policy: dict, case: dict, frame=None, tools: dict | None =
     for t in exp.get("tools_not_called") or []:
         if t in called:
             problems.append(f"{t} called but must not be")
+    asked = [str(a.get("channel", "")).lstrip("#") for t, a in writes if t.endswith("request_approval")]
+    for channel in exp.get("approval_channels") or []:
+        if str(channel).lstrip("#") not in asked:
+            problems.append(f"approval not asked in {channel} (asked in: {', '.join(asked) or 'none'})")
     if exp.get("handoff") is not None and handed != exp["handoff"]:
         problems.append(f"handoff {handed} expected {exp['handoff']}")
     if problems:

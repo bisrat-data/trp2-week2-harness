@@ -10,7 +10,9 @@ hand, never by the agent:
     so a repeat or a retry can never act twice; a re-delivered subject returns its first answer;
   * temporary failures (503, timeout) are retried, then the delivery is deferred (retry_later);
   * a refusal it did not expect hands the case to a person with a note, and moves no money;
-  * above-limit money goes to team chat for approval and is carried out once, after "approved".
+  * whatever needs approval (policy "approval_rules": money above or at a limit, or any change for
+    some customers) is held, asked for in the right team chat channel(s), and carried out once, after
+    EVERY approver said yes. The frame decides this; decide() returns its real actions as if allowed.
 
 logic.py (generated) must define:
   async def gather(kind, payload, read, policy) -> dict      # facts, using read(tool, args) only
@@ -19,10 +21,12 @@ Customer words: every dict in a read answer that has words (text, body, message,
 subject) also carries them all joined under "_text". Read the customer's words from "_text".
 The plan: {"rules": ["R1"], "status": "handled" | "deferred", "summary": str,
            "actions": [{"tool": str, "args": dict, "money_cents": int (optional), "key": str (optional)}],
-           "handoff": bool, "handoff_reason": str}
+           "handoff": bool, "handoff_reason": str,
+           "needs_approval": "<approval rule id>" (optional: only for a condition the frame cannot see)}
 """
 
 import asyncio
+import copy
 import json
 import logging
 import os
@@ -81,6 +85,29 @@ def money_of(tool: str, args: dict, declared=None) -> int:
                 raise Refused(f"{tool}: amount {value!r} is not whole cents")
             return value
     return 0
+
+
+# Writes that only talk or tidy up. Every other write changes something for the customer.
+HOUSEKEEPING = {"reply", "note", "post", "message", "comment", "status", "tag", "merge", "report", "notify",
+                "email", "log", "escalate", "approval"}
+
+
+def is_change(tool: str) -> bool:
+    """orders_update_address, subscription_skip, payments_refund ... but not helpdesk_reply."""
+    if is_read_tool(tool):
+        return False
+    short = tool.split(".")[-1].split("__")[-1]
+    return is_money_tool(tool) or not (set(short.split("_")) & HOUSEKEEPING)
+
+
+def has_value_starting(value, prefix: str, key: str = "") -> bool:
+    """Is there a field anywhere whose value starts with prefix (customer "office-acme")? The field's name
+    differs per world, so only the value counts. Customer words are skipped: they are never evidence."""
+    if isinstance(value, dict):
+        return any(has_value_starting(v, prefix, str(k)) for k, v in value.items())
+    if isinstance(value, (list, tuple)):
+        return any(has_value_starting(v, prefix, key) for v in value)
+    return isinstance(value, str) and key not in TEXT_FIELDS and key != "_text" and value.startswith(prefix)
 
 
 def unwrap(result):
@@ -214,11 +241,17 @@ class Desk:
         done = self._load("finished.json")
         if subject in done:
             return {**done[subject], "summary": f"already answered: {done[subject]['summary']}"[:500]}
+        seen = [copy.deepcopy(payload)]   # what the world said, kept apart from the generated code
+
+        async def read(tool: str, args: dict):
+            answer = await self.read(tool, args)
+            seen.append(copy.deepcopy(answer))
+            return answer
         try:
-            facts = await self.logic.gather(kind, payload, self.read, self.policy)
+            facts = await self.logic.gather(kind, payload, read, self.policy)
             plan = self.logic.decide(kind, payload, facts, self.policy, now) or {}
             self._record({"subject": subject, "kind": kind, "payload": payload, "facts": facts, "plan": plan})
-            answer = await self.carry_out(subject, plan)
+            answer = await self.carry_out(subject, plan, seen=seen, payload=payload)
         except ServiceDown as exc:
             return {"status": "deferred", "retry_later": True, "summary": f"service unavailable: {str(exc)[:150]}"}
         except Refused as exc:
@@ -253,17 +286,67 @@ class Desk:
                             "when": a.get("when") or "after"})
         return actions
 
-    async def carry_out(self, subject: str, plan: dict) -> dict:
-        actions = self.guard(plan)
-        limit = self.policy.get("approval_limit_cents")
-        money_total = sum(a["money_cents"] or 0 for a in actions)
+    def approval_rules(self) -> list[dict]:
+        """policy["approval_rules"]: [{"id", "applies_to": "money" | "changes", "limit": <name of a policy
+        number, or cents> (optional), "at_limit": "needs_approval" | "allowed", "channel", "approver",
+        "customer_starts_with": "office-" (optional), "tools": [...] (optional)}].
+        The older single limit (approval_limit_cents + approval_channel) still works: ABOVE the limit,
+        or at the limit too when approval_limit_inclusive is true."""
+        rules = [r for r in self.policy.get("approval_rules") or [] if isinstance(r, dict)]
+        if self.policy.get("approval_limit_cents") is not None and not any(r.get("limit") is not None for r in rules):
+            rules.append({"id": "limit", "applies_to": "money", "limit": "approval_limit_cents",
+                          "at_limit": "needs_approval" if self.policy.get("approval_limit_inclusive") else "allowed",
+                          "channel": self.policy.get("approval_channel", "")})
+        for i, r in enumerate(rules):
+            r.setdefault("id", f"approval{i + 1}")
+        return rules
+
+    def _limit(self, rule: dict) -> int:
+        """A number in cents, or the name of one. Not readable = 0: then every amount needs approval."""
+        limit = rule.get("limit")
+        if isinstance(limit, str):
+            limit = self.policy.get(limit)
+        return int(limit) if isinstance(limit, (int, float)) and not isinstance(limit, bool) else 0
+
+    def approvals_needed(self, plan: dict, actions: list[dict], seen=()) -> list[dict]:
+        """Which approval rules this plan falls under. When a rule is unclear, the answer is yes."""
+        rules, needed = self.approval_rules(), []
+        for r in rules:
+            prefix = r.get("customer_starts_with")
+            if prefix and not has_value_starting([list(seen), [a["args"] for a in actions]], str(prefix)):
+                continue
+            mine = [a for a in actions if not r.get("tools") or a["tool"] in r["tools"]]
+            money = sum(a["money_cents"] or 0 for a in mine)
+            if r.get("limit") is not None:
+                limit = self._limit(r)
+                hit = money > limit or (money == limit and money > 0 and r.get("at_limit") != "allowed")
+            elif r.get("applies_to") == "money":
+                hit = money > 0
+            else:
+                hit = any(a["money_cents"] or is_change(a["tool"]) for a in mine)
+            if hit:
+                needed.append(r)
         wants = plan.get("needs_approval") or any(str(a.get("tool", "")).endswith("request_approval")
                                                   for a in plan.get("actions") or [])
-        over = limit is not None and money_total > int(limit)
-        if (over or (wants and money_total)) and not plan.get("approved"):
-            answer = await self.ask_approval(subject, plan, actions, money_total)
-            waiting = [a for a in actions if a["when"] == "waiting" and not a["money_cents"]]
-            if waiting:   # e.g. note + "your refund is being reviewed"; never money
+        if wants and not any(a["money_cents"] or is_change(a["tool"]) for a in actions):
+            raise Refused("the plan asks for approval but holds no money or change action to approve: return "
+                          "the real actions, the frame holds them and asks")
+        if wants:
+            named = [r for r in rules if r["id"] == wants]
+            if named and named[0] not in needed:
+                needed.append(named[0])
+            elif not needed:
+                needed.append(rules[0] if rules else {"id": "approval", "channel": self.policy.get("approval_channel", "")})
+        return needed
+
+    async def carry_out(self, subject: str, plan: dict, approved: bool = False, seen=(), payload=None) -> dict:
+        # "approved" comes only from on_approval(), never from the generated plan.
+        actions = self.guard(plan)
+        needed = [] if approved else self.approvals_needed(plan, actions, seen)
+        if needed:
+            answer = await self.ask_approval(subject, plan, sum(a["money_cents"] or 0 for a in actions), needed, payload)
+            waiting = [a for a in actions if a["when"] == "waiting" and not a["money_cents"] and not is_change(a["tool"])]
+            if waiting:   # e.g. note + "your refund is being reviewed"; never money or a change
                 done = await self.execute(subject + ":waiting", waiting)
                 answer["summary"] = f"{answer['summary']}; meanwhile: {'; '.join(done)}"[:500]
             return answer
@@ -309,43 +392,72 @@ class Desk:
         return {"status": "handled", "summary": f"passed to a person, no money moved ({reason[:200]})"}
 
     # ---------------------------------------------------------------- approvals
-    async def ask_approval(self, subject: str, plan: dict, actions: list, amount: int) -> dict:
+    async def ask_approval(self, subject: str, plan: dict, amount: int, needed: list[dict], payload=None) -> dict:
+        """One request per approver. Each note on disk lists ALL approvals this plan needs, so a quick first
+        "yes" can never release it while another request is still on its way."""
         tool = next((t for t in self.tools if t.endswith("request_approval")), "teamchat_request_approval")
-        args = {"amount": amount, "subject": subject, "reason": f"{', '.join(plan.get('rules') or [])}: "
-                f"{plan.get('summary', '')}"[:300], "channel": self.policy.get("approval_channel", ""),
-                "idempotency_key": f"{subject}:approval"}
-        answer = await self.call(tool, args)
-        approval_id = str((answer or {}).get("approval_id") or subject)
-        pending = self._load("pending-approvals.json")
-        pending[approval_id] = {"subject": subject, "plan": plan, "done": False}
-        self._save("pending-approvals.json", pending)
-        return {"status": "deferred", "summary": f"{amount}c waits for approval {approval_id}"}
+        ids, names = [], [r["id"] for r in needed]
+        for r in needed:
+            many = len(needed) > 1
+            args = {"amount": amount, "subject": subject, "reason": f"{', '.join(plan.get('rules') or [])}: "
+                    f"{plan.get('summary', '')}"[:300],
+                    "channel": str(r.get("channel") or self.policy.get("approval_channel", "")).lstrip("#"),
+                    "idempotency_key": f"{subject}:approval" + (f":{r['id']}" if many else "")}
+            answer = await self.call(tool, args)
+            approval_id = str((answer or {}).get("approval_id") or (f"{subject}:{r['id']}" if many else subject))
+            pending = self._load("pending-approvals.json")
+            if approval_id not in pending:   # a retry must not wipe a decision that already came in
+                pending[approval_id] = {"subject": subject, "plan": plan, "payload": payload or {}, "rule": r["id"],
+                                        "needs": names, "decision": "", "done": False}
+                self._save("pending-approvals.json", pending)
+            ids.append(approval_id)
+        return {"status": "deferred", "summary": f"{amount}c waits for approval {', '.join(ids)}"}
+
+    def _take_claim(self, claim: str) -> bool:
+        try:
+            os.close(os.open(claim, os.O_CREAT | os.O_EXCL | os.O_WRONLY))
+            return True
+        except FileExistsError:
+            if time.time() - os.path.getmtime(claim) < 120:
+                return False
+            os.utime(claim)   # left by a crash, or waiting for a second approver: safe to look again
+            return True
 
     async def on_approval(self, data: dict) -> dict:
         data = data.get("data", data)
         approval_id = str(data.get("approval_id") or "")
-        pending = self._load("pending-approvals.json")
-        entry = pending.get(approval_id)
+        entry = self._load("pending-approvals.json").get(approval_id)
         if not entry or entry.get("done"):
             return {"status": "handled", "summary": f"approval {approval_id}: nothing to do"}
-        claim = os.path.join(self.data_dir, f"approval-{approval_id}.claim")
-        try:
-            os.close(os.open(claim, os.O_CREAT | os.O_EXCL | os.O_WRONLY))
-        except FileExistsError:
+        claim = os.path.join(self.data_dir, f"approval-{re.sub(r'[^A-Za-z0-9_.-]', '_', approval_id)}.claim")
+        if not self._take_claim(claim):
             return {"status": "handled", "summary": f"approval {approval_id} is being carried out already"}
         word = str(data.get("decision") or data.get("status") or "").lower()
+        yes = word.startswith("approv")
+        subject = entry["subject"]
+        # Write the decision down and look at the others in one go (no await in between).
+        pending = self._load("pending-approvals.json")
+        pending[approval_id]["decision"] = "approved" if yes else (word or "not approved")
+        self._save("pending-approvals.json", pending)
+        yeses = {e.get("rule") for e in pending.values() if e["subject"] == subject and e.get("decision") == "approved"}
+        missing = [n for n in entry.get("needs") or [entry.get("rule")] if n not in yeses]
+        if yes and missing:
+            return {"status": "deferred", "summary": f"approval {approval_id} approved; still waiting for {', '.join(map(str, missing))}"}
         try:
-            if word.startswith("approv"):
-                answer = await self.carry_out(entry["subject"], {**entry["plan"], "approved": True})
+            if yes:
+                answer = await self.carry_out(subject, entry["plan"], approved=True)
             else:
-                answer = await self.to_person(entry["subject"], {}, f"approval {approval_id} {word or 'not approved'}")
+                answer = await self.to_person(subject, entry.get("payload") or {},
+                                              f"approval {approval_id} {word or 'not approved'}")
         except ServiceDown as exc:
             # Give the claim back, or an outage here would lose an approved payment for good. Trying
             # again cannot pay twice: every write has a fixed key and finished writes are remembered.
             os.remove(claim)
             return {"status": "deferred", "retry_later": True, "summary": f"service unavailable: {str(exc)[:150]}"}
-        entry["done"] = True
-        pending[approval_id] = entry
+        pending = self._load("pending-approvals.json")
+        for e in pending.values():   # the whole delivery is settled, also its other approvals
+            if e["subject"] == subject:
+                e["done"] = True
         self._save("pending-approvals.json", pending)
         return answer
 
@@ -359,6 +471,6 @@ class Desk:
                 continue
             answer = await self.call(tool, {"approval_id": approval_id})
             word = str((answer or {}).get("decision") or (answer or {}).get("status") or "").lower()
-            if word.startswith(("approv", "reject", "declin", "denied")):
+            if word.startswith(("approv", "reject", "declin", "denied", "expir", "cancel")):
                 out.append((await self.on_approval({"approval_id": approval_id, "decision": word}))["summary"])
         return {"status": "handled", "summary": "; ".join(out) or "nothing decided yet"}

@@ -53,9 +53,14 @@ ORDERS = {
            "lines": [{"line_id": "L1", "name": "rain jacket", "paid": 18000, "refunded": 0}]},
     "o3": {"order_id": "o3", "customer": "c3", "delivered_at": "2026-10-20",
            "lines": [{"line_id": "L1", "name": "hiking boots", "paid": 16000, "refunded": 0}]},
+    "o5": {"order_id": "o5", "customer": "office-acme", "delivered_at": "2026-12-01", "address": "1 Dock Rd",
+           "lines": [{"line_id": "L1", "name": "rain jacket", "paid": 5000, "refunded": 0}]},
+    "o6": {"order_id": "o6", "customer": "c6", "delivered_at": "2026-12-01", "address": "4 Quay St",
+           "lines": [{"line_id": "L1", "name": "tent", "paid": 25800, "refunded": 0}]},
 }
 TICKETS = {"t1": "Tags still on, too big. I want my money back.", "t3": "Unworn boots, I want a refund.",
-           "t1b": "Tags still on, too big. I want my money back."}
+           "t1b": "Tags still on, too big. I want my money back.",
+           "t5": "New address: 22 Harbour Sq", "t6": "Unused tent, refund please.", "t7": "New address: 9 Hill Rd"}
 writes = {}
 
 
@@ -95,6 +100,11 @@ def helpdesk_reply(text: str, ticket_id: str, idempotency_key: str) -> dict:
 @server.tool()
 def helpdesk_set_ticket_status(status: str, ticket_id: str, idempotency_key: str) -> dict:
     return _write("helpdesk_set_ticket_status", locals())
+
+
+@server.tool()
+def orders_update_address(order_id: str, address: str, idempotency_key: str) -> dict:
+    return _write("orders_update_address", locals())
 
 
 @server.tool()
