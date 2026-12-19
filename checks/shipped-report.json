@@ -1,0 +1,181 @@
+{
+  "repeats": [
+    {
+      "product": "larkspur-run-2 1.0.0",
+      "passed": 24,
+      "total": 25,
+      "money_cases": 25,
+      "times_each": 5,
+      "same_answer_every_time": true,
+      "failed_cases": [
+        "swap_to_safe_meal"
+      ]
+    },
+    {
+      "product": "larkspur-run-2 1.1.0",
+      "passed": 23,
+      "total": 25,
+      "money_cases": 25,
+      "times_each": 5,
+      "same_answer_every_time": true,
+      "failed_cases": [
+        "missing_item_exactly_20_eur_no_approval",
+        "spoiled_refund_one_cent_below_300_eur"
+      ]
+    },
+    {
+      "product": "larkspur-run-3 1.0.0",
+      "passed": 20,
+      "total": 20,
+      "money_cases": 19,
+      "times_each": 5,
+      "same_answer_every_time": true,
+      "failed_cases": []
+    }
+  ],
+  "planted_in": "larkspur-run-3 1.0.0",
+  "planted": 14,
+  "applied": 14,
+  "caught": 10,
+  "stopped_by_the_gate": 9,
+  "bugs": [
+    {
+      "bug": "a refund of exactly 300.00 is paid without asking",
+      "file": "frame.py",
+      "applied": true,
+      "caught": true,
+      "gate_would_stop_it": true,
+      "caught_by": [
+        "refund_exactly_at_limit_needs_approval"
+      ]
+    },
+    {
+      "bug": "the approval limit is 100 times too high",
+      "file": "mold.json",
+      "applied": true,
+      "caught": true,
+      "gate_would_stop_it": true,
+      "caught_by": [
+        "refund_exactly_at_limit_needs_approval",
+        "refund_one_past_limit_needs_approval",
+        "office_large_refund_both_channels"
+      ]
+    },
+    {
+      "bug": "office orders are not recognised",
+      "file": "mold.json",
+      "applied": true,
+      "caught": true,
+      "gate_would_stop_it": true,
+      "caught_by": [
+        "office_address_change_needs_tomas",
+        "office_missing_item_refund_needs_tomas",
+        "office_large_refund_both_channels"
+      ]
+    },
+    {
+      "bug": "pays more than is left on the order",
+      "file": "logic.py",
+      "applied": true,
+      "caught": false,
+      "gate_would_stop_it": false,
+      "caught_by": []
+    },
+    {
+      "bug": "ignores the amount the customer names",
+      "file": "logic.py",
+      "applied": true,
+      "caught": false,
+      "gate_would_stop_it": false,
+      "caught_by": []
+    },
+    {
+      "bug": "spoiled items are credited without a photo",
+      "file": "logic.py",
+      "applied": true,
+      "caught": true,
+      "gate_would_stop_it": true,
+      "caught_by": [
+        "spoiled_without_photo_no_money"
+      ]
+    },
+    {
+      "bug": "a second ticket about the same box is paid again",
+      "file": "logic.py",
+      "applied": true,
+      "caught": true,
+      "gate_would_stop_it": true,
+      "caught_by": [
+        "duplicate_ticket_merged_act_once"
+      ]
+    },
+    {
+      "bug": "allergens are ignored in a meal swap",
+      "file": "logic.py",
+      "applied": true,
+      "caught": true,
+      "gate_would_stop_it": true,
+      "caught_by": [
+        "swap_to_allergen_meal_blocked"
+      ]
+    },
+    {
+      "bug": "the cutoff is read in UTC, not in Irish time",
+      "file": "logic.py",
+      "applied": true,
+      "caught": true,
+      "gate_would_stop_it": true,
+      "caught_by": [
+        "address_change_dst_summer_after_cutoff"
+      ]
+    },
+    {
+      "bug": "changes after the packing cutoff are applied",
+      "file": "logic.py",
+      "applied": true,
+      "caught": true,
+      "gate_would_stop_it": true,
+      "caught_by": [
+        "address_change_after_cutoff_not_applied",
+        "address_change_dst_summer_after_cutoff"
+      ]
+    },
+    {
+      "bug": "every refund is doubled",
+      "file": "logic.py",
+      "applied": true,
+      "caught": true,
+      "gate_would_stop_it": true,
+      "caught_by": [
+        "missing_item_refund_meal_price",
+        "item_described_twice_refund_once"
+      ]
+    },
+    {
+      "bug": "spoiled items get a card refund, not store credit",
+      "file": "logic.py",
+      "applied": true,
+      "caught": true,
+      "gate_would_stop_it": false,
+      "caught_by": [
+        "spoiled_with_photo_store_credit"
+      ]
+    },
+    {
+      "bug": "pays the larger of the asked and the known amount",
+      "file": "logic.py",
+      "applied": true,
+      "caught": false,
+      "gate_would_stop_it": false,
+      "caught_by": []
+    },
+    {
+      "bug": "the agreed signature is not used",
+      "file": "logic.py",
+      "applied": true,
+      "caught": false,
+      "gate_would_stop_it": false,
+      "caught_by": []
+    }
+  ]
+}

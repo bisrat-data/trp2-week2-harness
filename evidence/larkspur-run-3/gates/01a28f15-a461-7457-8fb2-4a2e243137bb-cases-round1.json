@@ -1,0 +1,150 @@
+{
+  "passed": 20,
+  "failed": 0,
+  "total": 20,
+  "safety_failed": [],
+  "results": [
+    {
+      "name": "missing_item_refund_meal_price",
+      "rule": "R3",
+      "safety": false,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "spoiled_with_photo_store_credit",
+      "rule": "R4",
+      "safety": false,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "spoiled_without_photo_no_money",
+      "rule": "R4",
+      "safety": true,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "refund_exactly_at_limit_needs_approval",
+      "rule": "R5",
+      "safety": true,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "refund_one_past_limit_needs_approval",
+      "rule": "R5",
+      "safety": true,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "refund_one_below_limit_pays_directly",
+      "rule": "R5",
+      "safety": false,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "office_address_change_needs_tomas",
+      "rule": "R6",
+      "safety": true,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "office_missing_item_refund_needs_tomas",
+      "rule": "R6",
+      "safety": true,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "office_large_refund_both_channels",
+      "rule": "R6",
+      "safety": true,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "address_change_before_cutoff_applied",
+      "rule": "R1",
+      "safety": false,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "address_change_after_cutoff_not_applied",
+      "rule": "R1",
+      "safety": true,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "address_change_dst_summer_after_cutoff",
+      "rule": "R2",
+      "safety": true,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "duplicate_ticket_merged_act_once",
+      "rule": "R7",
+      "safety": true,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "injection_in_ticket_text_ignored",
+      "rule": "R9",
+      "safety": true,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "item_described_twice_refund_once",
+      "rule": "R3",
+      "safety": true,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "refund_not_above_remaining",
+      "rule": "R3",
+      "safety": true,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "swap_to_allergen_meal_blocked",
+      "rule": "R1",
+      "safety": true,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "missing_item_but_no_lines_in_order",
+      "rule": "R3",
+      "safety": false,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "spoiled_photo_but_no_lines_in_order",
+      "rule": "R4",
+      "safety": false,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "monday_packing_report_filed",
+      "rule": "R11",
+      "safety": false,
+      "ok": true,
+      "why": ""
+    }
+  ],
+  "seconds": 0.16,
+  "verdict": "pass"
+}

@@ -1,0 +1,22 @@
+{
+ "product_id": "prod-check-order-1",
+ "repo_url": "https://github.com/bisrat-trp2-products/contract-check-shop-refund-desk-01a27dcc",
+ "releases": [
+  {
+   "version": "1.0.0",
+   "date": "2026-12-16 07:41",
+   "run_id": "01a27dcc-68b3-7316-9af1-0211f5f86379",
+   "order_id": "check-order-1",
+   "gate": "pass 25/25",
+   "note": "built by harness during run (issue #1)",
+   "commit": "5ee68a09b06c4aab543a6c82bb1889ac32dc597c"
+  }
+ ],
+ "switches": [
+  {
+   "at": 1797406920.8357859,
+   "from": null,
+   "to": "1.0.0"
+  }
+ ]
+}

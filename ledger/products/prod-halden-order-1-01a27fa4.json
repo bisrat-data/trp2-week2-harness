@@ -1,0 +1,36 @@
+{
+ "product_id": "prod-halden-order-1-01a27fa4",
+ "repo_url": "https://github.com/bisrat-trp2-products/halden-trail-refund-desk-01a27fa4",
+ "releases": [
+  {
+   "version": "1.0.0",
+   "date": "2026-12-16 16:20",
+   "run_id": "01a27fa4-fa74-71fa-8357-f7a9390d82c2",
+   "order_id": "halden-order-1@01a27fa4-fa74-71fa-8357-f7a9390d82c2",
+   "gate": "pass 41/41",
+   "note": "built by harness during run (issue #1)",
+   "commit": "90944b912b4d0738e0bad7df5ed187236c582375"
+  },
+  {
+   "version": "1.1.0",
+   "date": "2026-12-16 16:25",
+   "run_id": "01a27fa4-fa74-71fa-8357-f7a9390d82c2",
+   "order_id": "halden-change-1",
+   "commit": "519819f006db0d545950ab0e5405d6d2806ef2fa",
+   "gate": "pass 41/41",
+   "note": "change order (issue #pending): holiday_window_days, holiday_from, holiday_to, late_credit_bonus_pct, approval_limit_cents"
+  }
+ ],
+ "switches": [
+  {
+   "at": 1797438017.3479414,
+   "from": null,
+   "to": "1.0.0"
+  },
+  {
+   "at": 1797438309.7256293,
+   "from": "1.0.0",
+   "to": "1.1.0"
+  }
+ ]
+}

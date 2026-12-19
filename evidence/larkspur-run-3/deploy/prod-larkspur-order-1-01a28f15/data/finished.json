@@ -1,0 +1,22 @@
+{
+  "LR-1": {
+    "status": "handled",
+    "summary": "to a person: delivery day or cutoff unclear (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-1": {
+    "status": "handled",
+    "summary": "payments_refund 2500 on LKO-1 (R3) done: payments_refund 2500c; helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-3": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LM-2": {
+    "status": "handled",
+    "summary": "to a person: order has no lines (R3) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-8": {
+    "status": "handled",
+    "summary": "to a person: safety, legal, anger or delivery problem (R9) done: helpdesk_reply; helpdesk_set_status"
+  }
+}

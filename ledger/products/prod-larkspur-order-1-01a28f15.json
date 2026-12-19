@@ -1,0 +1,22 @@
+{
+ "product_id": "prod-larkspur-order-1-01a28f15",
+ "repo_url": "https://github.com/bisrat-trp2-products/larkspur-pantry-refund-desk-01a28f15",
+ "releases": [
+  {
+   "version": "1.0.0",
+   "date": "2026-12-19 16:20",
+   "run_id": "01a28f15-a461-7457-8fb2-4a2e243137bb",
+   "order_id": "larkspur-order-1@01a28f15-a461-7457-8fb2-4a2e243137bb",
+   "gate": "cases 20/20",
+   "note": "coding-agent build (issue #1)",
+   "commit": "464aba8dd17eb5c30cc089f975b2e18727d41913"
+  }
+ ],
+ "switches": [
+  {
+   "at": 1797697256.6345472,
+   "from": null,
+   "to": "1.0.0"
+  }
+ ]
+}

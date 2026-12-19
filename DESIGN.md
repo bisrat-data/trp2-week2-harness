@@ -1,6 +1,6 @@
 # Design
 
-> DRAFT, 19 Dec, before Larkspur run 2. Times, costs and scores belong in RESULTS.md, with the file each comes from.
+How the harness works, why, and where it stops holding. Times, costs and scores are in RESULTS.md. Known gaps are in CLAIMS.md.
 
 ## The path of an order
 
@@ -18,39 +18,59 @@ between tries, and we stop calling when the run has ended.
 
 ## Interview and mold
 
-The harness reads the brief and policy pages, then asks the people short questions, one thing each, at most 50 of the 60 allowed. Every question,
-answer and reason is saved in `conversations/`.
+The harness reads the brief and policy pages. It asks every person the same four general questions first (what needs your
+approval, which cases come to you, how do replies sound, what if a whole order never arrives). Then a model writes short
+follow-up questions, one thing each. It stops at 59 of the 60 questions allowed. Every question, answer and reason is saved in `conversations/`.
 
 The **mold** (`desk/mold.json` in the product repository) is the design basis. Every number and rule names who said it.
-What nobody said is listed under `defaults_to_confirm`, so a guess never looks like a fact.
+What nobody said is listed under `defaults_to_confirm`, so a guess never looks like a fact. A copy of each mold is in `molds/`.
 
 ## Who does which step, and why
 
-| Step | Done by | Why |
-|---|---|---|
-| Questions, spec | Sonnet | reading and sorting; mistakes show up in the mold |
-| Hidden cases | Opus, separate call | a weak exam lets bad code through |
-| Code | Opus | the hardest step |
-| Judging the code | Python, no model | the same code must always get the same result |
-| Live requests | Python, no model | fast, repeatable, and customer text cannot give orders to a model |
+| Step | Runs 1 and 2 | Run 3 | Why |
+|---|---|---|---|
+| Questions, spec | Sonnet | Sonnet | reading and sorting; mistakes show up in the mold |
+| Hidden cases | Opus, separate call | Sonnet, separate call | a weak exam lets bad code through |
+| Code | Opus | Sonnet | the hardest step |
+| Judging the code | Python, no model | same | the same code must always get the same result |
+| Live requests | Python, no model | same | fast, repeatable, and customer text cannot give orders to a model |
+
+We moved to Sonnet because the subscription was near its limit. RESULTS.md ("Routing") shows the measured effect and why it is
+not a clean comparison. If Claude reaches its limit, calls go to the tutors' OpenRouter key up to 2.30 USD, then to a free model
+(`harness/models.py`). The ledger names the model of every call.
 
 The builder gets at most 3 rounds and improves its last version each time.
 
 ## Where the checks live, and how builders are kept out
 
-- `checks/halden/`: checks for the Halden desk, written by hand from its published rules.
-- `checks/generic/run_cases.py`: runs the hidden cases of any other client.
-- The hidden cases are written during the run, from the spec, before any code exists. They are stored in the harness's
-  work folder `runs/hidden-cases/`, never in a product repository.
+| What | Where | Who writes it |
+|---|---|---|
+| Checks for the Halden desk | `checks/halden/` | by hand, from the published rules |
+| Hidden cases (the exam) for any other client | during a run `runs/hidden-cases/` on the laptop; copies in `evidence/larkspur-run-*/hidden-cases/` | the examiner, a model call |
+| The program that marks the exam | `checks/generic/run_cases.py` | by hand, no model |
+| The examiner's instructions | the prompt in `harness/agent_build.py` (`examine`) | by hand |
+| What each version scored | `ledger/gates/` | the marking program |
+| Tests of the checks themselves | `checks/mutants.py`, `checks/shipped.py`, with a report next to each | by hand |
 
-The builder is a model call in an empty folder with every tool switched off, so it cannot open a file. It gets
-the spec, the tool list, the structure of the systems' answers without values, and the name and reason of each
-failed case. It never gets the cases.
+**When.** The exam is written from the spec, before any code exists. It never goes into a product repository.
+
+**How the builder is kept out.** It is a model call in an empty folder with every tool switched off, so it cannot open a file.
+It gets the spec, the tool list, the structure of the systems' answers without values, and the name and reason of each failed case.
+It never gets the cases.
+
+**Which rule a case covers.** Every case names its rule (field `rule`), and a money case should name the exact cents expected (one in run 3 did not: CLAIMS.md, gap 2). Example:
+`refund_exactly_at_limit_needs_approval` covers "300.00 euro or more needs Aoife". It would miss two refunds of 200.00 on one order.
+Rules without a case are listed in CLAIMS.md, gap 3.
+
+**Real field names.** The examiner used to invent what the client's records look like. Now it and the builder get the field names and
+formats learned from earlier live runs (`knowledge/formats/`, no customer values). An exam that uses other names is sent back, at most twice.
 
 **The gate** releases a version only if every safety case passes and at least 85% of all cases pass. With no safety
 failure but only 65-85%, it ships marked "partial". Otherwise the **safe fallback** ships: every request goes to a
-person and no money moves. To test the checks themselves, `checks/mutants.py` plants 12 known bugs in the
-Halden desk; the result is in `checks/mutation-report.json`.
+person and no money moves. `ledger/` keeps the verdict of each round.
+
+**Testing the checks.** `checks/mutants.py` plants 12 known bugs in the Halden desk. `checks/shipped.py` plants 14 in the Larkspur run 3 product,
+and runs each money case 5 times. Results are in RESULTS.md; what got through is in CLAIMS.md, gap 2.
 
 ## The safety frame
 
@@ -60,7 +80,8 @@ The agent writes only the decisions (`desk/logic.py`). A fixed frame (`desk/fram
   certain customers. The frame holds the action, asks in the right channel, and acts once, after every approver agreed.
 - **Exactly once.** Each write has a fixed key, and a finished ticket repeats its first answer.
 - **Outages.** A failed call is retried, then the request is deferred and finished in the background. Unfinished
-  requests are noted on disk, so a restart picks them up.
+  requests are noted on disk, so a restart picks them up. At most 6 calls are open at once. After 3 unanswered calls in a row
+  only one test call goes out at a time, so we do not flood a system that is already struggling (`Gate` in `harness/world.py`).
 
 ## Deployment and change orders
 
@@ -70,14 +91,20 @@ finished by the version it started on, even if the sign turns meanwhile. Its ans
 For a change order the harness updates the mold, runs the gate on the new version while the old one keeps working,
 then replaces the `LIVE` file in one step and reports the change live. If the gate fails, the old version stays.
 
-Every release commit is made by the bot and names its issue and its run.
+**A request that arrives during the switch** is pinned to one version when it first arrives (`pinned_version` in `harness/live.py`). The old version stays in
+memory beside the new one, so both can finish their own requests. RESULTS.md ("Around each change-over") counts them per run.
+
+Every repository, issue and release commit is made by a GitHub App bot (`harness/github_app.py`, `harness/factory.py`), not by a person's account.
+The commit names its issue and its run. If GitHub is slow, the version goes live first and the push follows.
 
 ## Where this stops holding
 
 - A restart during a **change order** does not continue it. New builds and live requests are picked up again.
 - The hidden cases come from the same spec as the code. If the interview missed a rule, both miss it.
-- The inspector and the builder are separate calls but the same model, so they can share a blind spot.
-- The inspector invents what the client's systems answer. If the real answers look different, code that passed can
-  still send tickets to a person.
+- The examiner and the builder are separate calls but the same model, so they can share a blind spot.
+- The exam misses bugs: it let 4 of 14 planted ones through, and one real overpayment in run 3.
+- For a client never served before there are no learned field names. Then the examiner invents them, and code that
+  passed can still send tickets to a person, as in run 2.
+- In a long outage the "one test call at a time" rule also holds back requests that might have worked.
 - For Halden the product is a hand-written template filled from the interview. Only other clients get agent-written code.
 - One laptop runs everything. If it sleeps or loses its connection, live requests wait.
