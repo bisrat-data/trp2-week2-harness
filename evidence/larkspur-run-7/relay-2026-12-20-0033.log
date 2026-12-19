@@ -1,0 +1,1900 @@
+2026-12-20 00:33:21,665 INFO relay: PICKED message_id=msg_f2c62f09bf3d42221d7f052c kind=call age=849 ms (deadline_ms=1797716010816)
+2026-12-20 00:33:21,665 INFO relay: LETTER message_id=msg_f2c62f09bf3d42221d7f052c kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:33:21,665 INFO relay: CALL tool=submit_order ids={'order_id': 'larkspur-order-1', 'kind': 'new_product'}
+2026-12-20 00:33:21,667 INFO front_door: ORDER PAYLOAD (redacted): {"order_id": "larkspur-order-1", "run_id": "01a29039-3c53-769f-befb-b5c6d68d1c9f", "kind": "new_product", "product_id": null, "client_name": "Larkspur Pantry", "request_text": "Customers write to us to skip, pause, cancel, change addresses, swap meals and complain about missing or spoiled items. Build a box desk that handles these tickets end to end in our systems and keeps the kitchen and accounts right. Talk to the team.", "world": {"mcp_url": "https://simhours.10academy.org/api/mcp", "app_token": "<hidden>", "expires_at": "2026-12-19T23:33:19+00:00", "inbound_url": "https://simhours.10academy.org/api/hooks/runs/01a29039-3c53-769f-befb-b5c6d68d1c9f", "factory_token": "<hidden>", "inbound_secret": "<hidden>", "webhook_secret": "<hidden>"}, "virtual_now": "2026-03-08T18:00:00Z", "model_gateway": null}
+2026-12-20 00:33:21,724 INFO front_door: ORDER larkspur-order-1 (new_product) for Larkspur Pantry accepted as prod-larkspur-order-1-01a29039 (key larkspur-order-1@01a29039-3c53-769f-befb-b5c6d68d1c9f)
+2026-12-20 00:33:21,997 INFO relay: REPLIED message_id=msg_f2c62f09bf3d42221d7f052c -> accepted age=1181 ms (deadline_ms=1797716010816) (reply call 272 ms)
+2026-12-20 00:33:21,997 INFO front_door: ORDER larkspur-order-1@01a29039-3c53-769f-befb-b5c6d68d1c9f: work starts
+2026-12-20 00:33:24,020 INFO world: world tools (factory): ['ask_person', 'helpdesk_get_ticket', 'helpdesk_merge', 'helpdesk_reply', 'helpdesk_search', 'helpdesk_set_status', 'kitchen_file_packing_report', 'kitchen_get_cutoffs', 'mark_build_complete', 'orders_get', 'orders_get_subscription', 'orders_search', 'orders_update_address', 'payments_get', 'payments_issue_credit', 'payments_refund', 'policy_list', 'policy_read', 'practice_reset', 'report_change_live', 'subscription_cancel', 'subscription_pause', 'subscription_skip', 'subscription_swap', 'teamchat_get_approval', 'teamchat_post', 'teamchat_request_approval', 'view']
+2026-12-20 00:33:24,458 INFO world: world factory view -> ok
+2026-12-20 00:33:24,459 INFO factory: STAGE view {"order_id": "larkspur-order-1@01a29039-3c53-769f-befb-b5c6d68d1c9f", "ok": true, "error": null}
+2026-12-20 00:33:26,251 INFO world: world factory ask_person -> ok
+2026-12-20 00:33:27,891 INFO world: world factory ask_person -> ok
+2026-12-20 00:33:30,755 INFO world: world factory ask_person -> ok
+2026-12-20 00:33:31,891 INFO world: world factory ask_person -> ok
+2026-12-20 00:33:33,065 INFO world: world factory ask_person -> ok
+2026-12-20 00:33:34,630 INFO world: world factory ask_person -> ok
+2026-12-20 00:33:36,539 INFO world: world factory ask_person -> ok
+2026-12-20 00:33:38,001 INFO world: world factory ask_person -> ok
+2026-12-20 00:33:39,955 INFO world: world factory ask_person -> ok
+2026-12-20 00:33:41,226 INFO world: world factory ask_person -> ok
+2026-12-20 00:33:42,224 INFO world: world factory ask_person -> ok
+2026-12-20 00:33:43,246 INFO world: world factory ask_person -> ok
+2026-12-20 00:33:44,300 INFO world: world factory ask_person -> ok
+2026-12-20 00:33:45,423 INFO world: world factory ask_person -> ok
+2026-12-20 00:33:46,618 INFO world: world factory ask_person -> ok
+2026-12-20 00:33:51,638 INFO world: world factory ask_person -> ok
+2026-12-20 00:34:04,734 INFO factory: STAGE model-call {"for_stage": "plan", "model": "sonnet", "route": "small", "seconds": 13.09, "tokens_in": 3471, "tokens_out": 1592, "usd": 0.0, "cost_source": "claude subscription (not billed)", "api_equivalent_usd": 0.030147, "spent_total": 0.0}
+2026-12-20 00:34:07,497 INFO world: world factory ask_person -> ok
+2026-12-20 00:34:08,676 INFO world: world factory ask_person -> ok
+2026-12-20 00:34:09,012 INFO factory: STAGE model-call {"for_stage": "implement_last", "model": "sonnet", "route": "large", "seconds": 80.56, "tokens_in": 19489, "tokens_out": 14313, "usd": 0.0, "cost_source": "claude subscription (not billed)", "api_equivalent_usd": 0.216356, "spent_total": 0.0}
+2026-12-20 00:34:09,028 INFO factory: STAGE agent-implement {"round": 2, "lines": 586, "seconds": 80.9}
+2026-12-20 00:34:09,275 INFO factory: STAGE agent-evaluate {"round": 2, "verdict": "fail", "passed": 17, "total": 21, "safety_failed": ["office_customer_address_change_needs_tomas", "thursday_box_pause_at_new_tuesday_noon_cutoff"], "evidence": "/home/bisrat/trp2-week2-harness/runs/gates/01a2901a-c116-7362-b404-3f73be36e774-cases-round2.json"}
+2026-12-20 00:34:10,958 INFO world: world factory ask_person -> ok
+2026-12-20 00:34:12,512 INFO world: world factory ask_person -> ok
+2026-12-20 00:34:13,701 INFO world: world factory ask_person -> ok
+2026-12-20 00:34:14,758 INFO world: world factory ask_person -> ok
+2026-12-20 00:34:16,240 INFO world: world factory ask_person -> ok
+2026-12-20 00:34:17,696 INFO world: world factory ask_person -> ok
+2026-12-20 00:34:19,467 INFO world: world factory ask_person -> ok
+2026-12-20 00:34:21,173 INFO world: world factory ask_person -> ok
+2026-12-20 00:34:22,795 INFO world: world factory ask_person -> ok
+2026-12-20 00:34:27,705 INFO world: world factory ask_person -> ok
+2026-12-20 00:34:27,850 INFO relay: ALIVE 744 polls in the last 5 min, last answer 0.2 s ago
+2026-12-20 00:34:29,505 INFO world: world factory ask_person -> ok
+2026-12-20 00:34:31,347 INFO world: world factory ask_person -> ok
+2026-12-20 00:34:32,133 INFO world: world factory ask_person -> ok
+2026-12-20 00:34:33,432 INFO world: world factory ask_person -> ok
+2026-12-20 00:34:34,424 INFO world: world factory ask_person -> ok
+2026-12-20 00:34:35,207 INFO world: world factory ask_person -> ok
+2026-12-20 00:34:35,912 INFO world: world factory ask_person -> ok
+2026-12-20 00:34:36,420 INFO world: world factory ask_person -> ok
+2026-12-20 00:34:36,850 INFO world: world factory ask_person -> ok
+2026-12-20 00:34:37,325 INFO world: world factory ask_person -> ok
+2026-12-20 00:34:37,786 INFO world: world factory ask_person -> ok
+2026-12-20 00:34:38,298 INFO world: world factory ask_person -> ok
+2026-12-20 00:34:38,920 INFO world: world factory ask_person -> ok
+2026-12-20 00:34:39,441 INFO world: world factory ask_person -> ok
+2026-12-20 00:34:39,938 INFO world: world factory ask_person -> ok
+2026-12-20 00:34:40,518 INFO world: world factory ask_person -> ok
+2026-12-20 00:34:41,372 INFO world: world factory ask_person -> ok
+2026-12-20 00:34:42,380 INFO world: world factory ask_person -> ok
+2026-12-20 00:34:43,178 INFO world: world factory ask_person -> ok
+2026-12-20 00:34:43,876 INFO world: world factory ask_person -> ok
+2026-12-20 00:34:43,877 INFO factory: STAGE discovery {"order_id": "larkspur-order-1@01a29039-3c53-769f-befb-b5c6d68d1c9f", "questions": 48, "questions_before_restart": 0, "people": 4, "mode": "agent", "seconds": 81.9, "evidence": "conversations/prod-larkspur-order-1-01a29039/larkspur-order-1@01a29039-3c53-769f-befb-b5c6d68d1c9f.jsonl"}
+2026-12-20 00:34:44,064 INFO world: world factory policy_list -> ok
+2026-12-20 00:34:44,251 INFO world: world factory policy_read -> ok
+2026-12-20 00:34:44,495 INFO world: world factory policy_read -> ok
+2026-12-20 00:34:44,495 INFO factory: STAGE policy-pages {"pages": 2}
+2026-12-20 00:35:07,774 INFO factory: STAGE model-call {"for_stage": "analyse", "model": "sonnet", "route": "large", "seconds": 17.07, "tokens_in": 6839, "tokens_out": 2614, "usd": 0.0, "cost_source": "claude subscription (not billed)", "api_equivalent_usd": 0.054197, "spent_total": 0.0}
+2026-12-20 00:35:07,775 INFO factory: STAGE agent-analyse {"rules": 12, "policy": 12, "defaults": 17, "seconds": 17.1}
+2026-12-20 00:35:08,093 INFO factory: STAGE agent-formats {"known": true, "tools": ["helpdesk_get_ticket", "helpdesk_search", "kitchen_get_cutoffs", "orders_get", "payments_get"]}
+2026-12-20 00:36:17,869 INFO factory: STAGE model-call {"for_stage": "examine", "model": "sonnet", "route": "large", "seconds": 69.77, "tokens_in": 6329, "tokens_out": 13259, "usd": 0.0, "cost_source": "claude subscription (not billed)", "api_equivalent_usd": 0.153004, "spent_total": 0.0}
+2026-12-20 00:36:17,877 INFO factory: STAGE agent-exam-problems {"problems": ["duplicate_ticket_merged: orders_get.orders_get_subscription does not exist"], "count": 1}
+2026-12-20 00:37:07,694 INFO factory: STAGE model-call {"for_stage": "examine", "model": "sonnet", "route": "large", "seconds": 49.82, "tokens_in": 17873, "tokens_out": 11439, "usd": 0.0, "cost_source": "claude subscription (not billed)", "api_equivalent_usd": 0.182059, "spent_total": 0.0}
+2026-12-20 00:37:07,702 INFO factory: STAGE agent-exam-corrected {"accepted": true, "left": 0}
+2026-12-20 00:37:07,718 INFO factory: STAGE agent-examine {"reads_filled": 12, "one_piece_cases": 3, "cases": 24, "safety_cases": 15, "evidence": "/home/bisrat/trp2-week2-harness/runs/hidden-cases/01a29039-3c53-769f-befb-b5c6d68d1c9f-1.0.0.json", "seconds": 119.9}
+2026-12-20 00:39:07,213 INFO factory: STAGE model-call {"for_stage": "implement", "model": "sonnet", "route": "large", "seconds": 119.2, "tokens_in": 9556, "tokens_out": 17341, "usd": 0.0, "cost_source": "claude subscription (not billed)", "api_equivalent_usd": 0.206007, "spent_total": 0.0}
+2026-12-20 00:39:07,227 INFO factory: STAGE agent-implement {"round": 1, "lines": 528, "seconds": 119.5}
+2026-12-20 00:39:07,531 INFO factory: STAGE agent-evaluate {"round": 1, "verdict": "fail", "passed": 20, "total": 24, "safety_failed": ["office_address_change_needs_approval", "duplicate_ticket_merged", "one_piece_named_by_kind_and_name"], "evidence": "/home/bisrat/trp2-week2-harness/runs/gates/01a29039-3c53-769f-befb-b5c6d68d1c9f-cases-round1.json"}
+2026-12-20 00:39:27,874 INFO relay: ALIVE 787 polls in the last 5 min, last answer 0.7 s ago
+2026-12-20 00:40:04,849 INFO factory: STAGE model-call {"for_stage": "implement_last", "model": "sonnet", "route": "large", "seconds": 56.98, "tokens_in": 19162, "tokens_out": 11245, "usd": 0.0, "cost_source": "claude subscription (not billed)", "api_equivalent_usd": 0.184342, "spent_total": 0.0}
+2026-12-20 00:40:04,862 INFO factory: STAGE agent-implement {"round": 2, "lines": 552, "seconds": 57.3}
+2026-12-20 00:40:05,092 INFO factory: STAGE agent-evaluate {"round": 2, "verdict": "fail", "passed": 21, "total": 24, "safety_failed": ["office_address_change_needs_approval", "duplicate_ticket_merged"], "evidence": "/home/bisrat/trp2-week2-harness/runs/gates/01a29039-3c53-769f-befb-b5c6d68d1c9f-cases-round2.json"}
+2026-12-20 00:41:08,931 INFO factory: STAGE model-call {"for_stage": "implement_last", "model": "sonnet", "route": "large", "seconds": 63.37, "tokens_in": 19689, "tokens_out": 12048, "usd": 0.0, "cost_source": "claude subscription (not billed)", "api_equivalent_usd": 0.194526, "spent_total": 0.0}
+2026-12-20 00:41:08,945 INFO factory: STAGE agent-implement {"round": 3, "lines": 566, "seconds": 63.9}
+2026-12-20 00:41:09,192 INFO factory: STAGE agent-evaluate {"round": 3, "verdict": "fail", "passed": 22, "total": 24, "safety_failed": ["office_address_change_needs_approval"], "evidence": "/home/bisrat/trp2-week2-harness/runs/gates/01a29039-3c53-769f-befb-b5c6d68d1c9f-cases-round3.json"}
+2026-12-20 00:42:04,050 INFO factory: STAGE model-call {"for_stage": "implement_last", "model": "sonnet", "route": "large", "seconds": 54.55, "tokens_in": 19918, "tokens_out": 11410, "usd": 0.0, "cost_source": "claude subscription (not billed)", "api_equivalent_usd": 0.189085, "spent_total": 0.0}
+2026-12-20 00:42:04,063 INFO factory: STAGE agent-implement {"round": 4, "lines": 588, "seconds": 54.9}
+2026-12-20 00:42:04,304 INFO factory: STAGE agent-evaluate {"round": 4, "verdict": "pass", "passed": 24, "total": 24, "safety_failed": [], "evidence": "/home/bisrat/trp2-week2-harness/runs/gates/01a29039-3c53-769f-befb-b5c6d68d1c9f-cases-round4.json"}
+2026-12-20 00:42:04,306 INFO factory: STAGE agent-build {"order_id": "larkspur-order-1@01a29039-3c53-769f-befb-b5c6d68d1c9f", "ok": true, "rounds": 4, "passed": 24, "total": 24, "fallback": false, "partial": false, "model_usd": 0.0, "error": null}
+2026-12-20 00:42:08,654 INFO factory: STAGE commit {"order_id": "larkspur-order-1@01a29039-3c53-769f-befb-b5c6d68d1c9f", "repo": "https://github.com/bisrat-trp2-products/larkspur-pantry-refund-desk-01a29039", "commit": "e3f6012b27c4b31a255124b24535ad09dc86184a", "problem": ""}
+2026-12-20 00:42:08,881 INFO live: LIVE prod-larkspur-order-1-01a29039: None -> 1.0.0
+2026-12-20 00:42:11,739 INFO world: world factory mark_build_complete -> ok
+2026-12-20 00:42:11,739 INFO factory: STAGE release {"order_id": "larkspur-order-1@01a29039-3c53-769f-befb-b5c6d68d1c9f", "version": "1.0.0", "answer": {"ok": true, "data": {"order_id": "larkspur-order-1", "product_id": "prod-larkspur-order-1-01a29039", "version": "1.0.0", "seq": 106, "repeat": false}, "error": null, "grade": null}, "seconds_total": 529.7}
+2026-12-20 00:42:18,026 INFO relay: PICKED message_id=msg_2ca2d63c41d815d89e180c81 kind=call age=863 ms (deadline_ms=1797716597163)
+2026-12-20 00:42:18,027 INFO relay: LETTER message_id=msg_2ca2d63c41d815d89e180c81 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:42:18,027 INFO relay: CALL tool=deliver ids={'request_id': 'LR-1', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:42:19,910 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:42:20,178 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:42:20,421 INFO world: world app orders_get -> ok
+2026-12-20 00:42:20,601 INFO world: world app payments_get -> ok
+2026-12-20 00:42:20,824 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:42:21,057 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:42:21,269 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:42:21,516 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:42:21,575 INFO front_door: DELIVERY LR-1 finished after 3.5 s
+2026-12-20 00:42:21,741 INFO relay: REPLIED message_id=msg_2ca2d63c41d815d89e180c81 -> accepted age=4578 ms (deadline_ms=1797716597163) (reply call 165 ms)
+2026-12-20 00:42:29,135 INFO relay: PICKED message_id=msg_e0a0a1341489fe184e3ab6b6 kind=call age=813 ms (deadline_ms=1797716608322)
+2026-12-20 00:42:29,135 INFO relay: LETTER message_id=msg_e0a0a1341489fe184e3ab6b6 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:42:29,135 INFO relay: CALL tool=deliver ids={'request_id': 'LK-1', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:42:29,663 INFO relay: PICKED message_id=msg_2e4e94faa434d4b94f964a5c kind=call age=823 ms (deadline_ms=1797716608840)
+2026-12-20 00:42:29,664 INFO relay: LETTER message_id=msg_2e4e94faa434d4b94f964a5c kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:42:29,664 INFO relay: CALL tool=deliver ids={'request_id': 'LR-2', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:42:31,089 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:42:31,294 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:42:31,730 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:42:31,787 INFO world: world app orders_get -> ok
+2026-12-20 00:42:31,955 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:42:31,974 INFO world: world app payments_get -> ok
+2026-12-20 00:42:32,520 INFO world: world app orders_get -> ok
+2026-12-20 00:42:32,535 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:42:32,785 INFO world: world app payments_get -> ok
+2026-12-20 00:42:32,830 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:42:33,094 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:42:33,115 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:42:33,351 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:42:33,352 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:42:33,428 INFO front_door: DELIVERY LK-1 finished after 4.3 s
+2026-12-20 00:42:33,555 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:42:33,603 INFO relay: REPLIED message_id=msg_e0a0a1341489fe184e3ab6b6 -> accepted age=5281 ms (deadline_ms=1797716608322) (reply call 174 ms)
+2026-12-20 00:42:33,792 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:42:33,843 INFO front_door: DELIVERY LR-2 finished after 4.2 s
+2026-12-20 00:42:34,018 INFO relay: REPLIED message_id=msg_2e4e94faa434d4b94f964a5c -> accepted age=5178 ms (deadline_ms=1797716608840) (reply call 175 ms)
+2026-12-20 00:42:37,432 INFO relay: PICKED message_id=msg_b86986d89663db0d498b29c8 kind=call age=793 ms (deadline_ms=1797716616639)
+2026-12-20 00:42:37,433 INFO relay: LETTER message_id=msg_b86986d89663db0d498b29c8 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:42:37,434 INFO relay: CALL tool=deliver ids={'request_id': 'LK-2', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:42:39,754 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:42:40,211 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:42:40,385 INFO world: world app orders_get -> ok
+2026-12-20 00:42:40,574 INFO world: world app payments_get -> ok
+2026-12-20 00:42:40,790 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:42:40,984 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:42:41,183 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:42:41,480 INFO relay: PICKED message_id=msg_bb0eddec9895dcb392a49468 kind=call age=795 ms (deadline_ms=1797716620685)
+2026-12-20 00:42:41,481 INFO relay: LETTER message_id=msg_bb0eddec9895dcb392a49468 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:42:41,481 INFO relay: CALL tool=deliver ids={'request_id': 'LR-3', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:42:41,518 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:42:41,587 INFO front_door: DELIVERY LK-2 finished after 4.2 s
+2026-12-20 00:42:42,140 INFO relay: REPLIED message_id=msg_b86986d89663db0d498b29c8 -> accepted age=5501 ms (deadline_ms=1797716616639) (reply call 553 ms)
+2026-12-20 00:42:43,070 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:42:43,324 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:42:43,542 INFO world: world app orders_get -> ok
+2026-12-20 00:42:43,787 INFO world: world app payments_get -> ok
+2026-12-20 00:42:44,029 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:42:44,214 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:42:44,395 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:42:44,621 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:42:44,688 INFO front_door: DELIVERY LR-3 finished after 3.2 s
+2026-12-20 00:42:44,861 INFO relay: REPLIED message_id=msg_bb0eddec9895dcb392a49468 -> accepted age=4176 ms (deadline_ms=1797716620685) (reply call 172 ms)
+2026-12-20 00:42:45,857 INFO relay: PICKED message_id=msg_f8ff89cbf6e2440a62350ec4 kind=call age=785 ms (deadline_ms=1797716625072)
+2026-12-20 00:42:45,858 INFO relay: LETTER message_id=msg_f8ff89cbf6e2440a62350ec4 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:42:45,858 INFO relay: CALL tool=deliver ids={'request_id': 'LM-1', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:42:45,876 INFO relay: PICKED message_id=msg_06ea8cb84b3bc0968198674a kind=call age=801 ms (deadline_ms=1797716625075)
+2026-12-20 00:42:45,877 INFO relay: LETTER message_id=msg_06ea8cb84b3bc0968198674a kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:42:45,877 INFO relay: CALL tool=deliver ids={'request_id': 'LK-3', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:42:47,384 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:42:47,494 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:42:47,601 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:42:47,675 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:42:47,786 INFO world: world app orders_get -> ok
+2026-12-20 00:42:47,886 INFO world: world app orders_get -> ok
+2026-12-20 00:42:48,002 INFO world: world app payments_get -> ok
+2026-12-20 00:42:48,090 INFO world: world app payments_get -> ok
+2026-12-20 00:42:48,236 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:42:48,307 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:42:48,444 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:42:48,499 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:42:48,667 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:42:48,702 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:42:48,890 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:42:48,944 INFO front_door: DELIVERY LM-1 finished after 3.1 s
+2026-12-20 00:42:48,996 INFO relay: PICKED message_id=msg_22dc3556fd8040e561a333ef kind=call age=818 ms (deadline_ms=1797716628178)
+2026-12-20 00:42:48,996 INFO relay: LETTER message_id=msg_22dc3556fd8040e561a333ef kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:42:48,997 INFO relay: CALL tool=deliver ids={'request_id': 'LM-2', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:42:49,034 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:42:49,076 INFO front_door: DELIVERY LK-3 finished after 3.2 s
+2026-12-20 00:42:49,107 INFO relay: REPLIED message_id=msg_f8ff89cbf6e2440a62350ec4 -> accepted age=4035 ms (deadline_ms=1797716625072) (reply call 162 ms)
+2026-12-20 00:42:49,241 INFO relay: REPLIED message_id=msg_06ea8cb84b3bc0968198674a -> accepted age=4166 ms (deadline_ms=1797716625075) (reply call 164 ms)
+2026-12-20 00:42:50,726 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:42:50,912 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:42:51,136 INFO world: world app orders_get -> ok
+2026-12-20 00:42:51,320 INFO world: world app payments_get -> ok
+2026-12-20 00:42:51,520 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:42:51,787 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:42:51,835 INFO relay: PICKED message_id=msg_39f0094a4a39b6d5eead9c1e kind=call age=838 ms (deadline_ms=1797716630997)
+2026-12-20 00:42:51,835 INFO relay: LETTER message_id=msg_39f0094a4a39b6d5eead9c1e kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:42:51,835 INFO relay: CALL tool=deliver ids={'request_id': 'LM-3', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:42:52,057 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:42:52,276 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:42:52,328 INFO front_door: DELIVERY LM-2 finished after 3.3 s
+2026-12-20 00:42:52,548 INFO relay: REPLIED message_id=msg_22dc3556fd8040e561a333ef -> accepted age=4370 ms (deadline_ms=1797716628178) (reply call 219 ms)
+2026-12-20 00:42:53,173 INFO relay: PICKED message_id=msg_671a7923e6d95011daf5bbe7 kind=call age=843 ms (deadline_ms=1797716632330)
+2026-12-20 00:42:53,174 INFO relay: LETTER message_id=msg_671a7923e6d95011daf5bbe7 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:42:53,174 INFO relay: CALL tool=deliver ids={'request_id': 'LR-4', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:42:53,384 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:42:53,598 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:42:56,359 INFO relay: PICKED message_id=msg_49afc7146bc8357ba2b36bca kind=call age=2509 ms (deadline_ms=1797716633850)
+2026-12-20 00:42:56,359 INFO relay: LETTER message_id=msg_49afc7146bc8357ba2b36bca kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:42:56,359 INFO relay: CALL tool=deliver ids={'request_id': 'LM-4', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:42:56,866 INFO world: world app orders_get -> ok
+2026-12-20 00:42:57,511 INFO world: world app payments_get -> ok
+2026-12-20 00:42:57,606 INFO relay: PICKED message_id=msg_a5b3b135c86821ab94effabb kind=call age=785 ms (deadline_ms=1797716636821)
+2026-12-20 00:42:57,606 INFO relay: LETTER message_id=msg_a5b3b135c86821ab94effabb kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:42:57,607 INFO relay: CALL tool=deliver ids={'request_id': 'LM-5', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:42:57,857 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:42:57,867 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:42:58,125 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:42:58,167 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:42:58,464 INFO world: world app orders_get -> ok
+2026-12-20 00:42:58,511 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:42:58,688 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:42:58,805 INFO world: world app payments_get -> ok
+2026-12-20 00:42:58,809 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:42:58,862 INFO front_door: DELIVERY LM-3 finished after 7.0 s
+2026-12-20 00:42:58,876 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:42:59,099 INFO relay: REPLIED message_id=msg_39f0094a4a39b6d5eead9c1e -> accepted age=8102 ms (deadline_ms=1797716630997) (reply call 236 ms)
+2026-12-20 00:42:59,278 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:42:59,417 INFO world: world app orders_get -> ok
+2026-12-20 00:42:59,532 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:42:59,689 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:42:59,872 INFO world: world app payments_get -> ok
+2026-12-20 00:43:00,117 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:43:00,297 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:43:00,446 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:43:00,556 INFO relay: PICKED message_id=msg_cf39e7735ae00b8351c2de93 kind=call age=786 ms (deadline_ms=1797716639770)
+2026-12-20 00:43:00,556 INFO relay: LETTER message_id=msg_cf39e7735ae00b8351c2de93 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:43:00,556 INFO relay: CALL tool=deliver ids={'request_id': 'LM-6', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:43:00,588 INFO world: world app orders_get -> ok
+2026-12-20 00:43:00,695 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:43:00,751 INFO front_door: DELIVERY LR-4 finished after 7.6 s
+2026-12-20 00:43:00,928 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:43:01,456 INFO relay: REPLIED message_id=msg_671a7923e6d95011daf5bbe7 -> accepted age=9126 ms (deadline_ms=1797716632330) (reply call 704 ms)
+2026-12-20 00:43:01,524 INFO world: world app payments_get -> ok
+2026-12-20 00:43:01,642 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:43:01,816 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:43:02,120 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:43:02,173 INFO front_door: DELIVERY LM-4 finished after 5.8 s
+2026-12-20 00:43:02,755 INFO relay: REPLIED message_id=msg_49afc7146bc8357ba2b36bca -> accepted age=8905 ms (deadline_ms=1797716633850) (reply call 582 ms)
+2026-12-20 00:43:02,763 INFO relay: PICKED message_id=msg_dac1bff24ef4734289ecf433 kind=call age=851 ms (deadline_ms=1797716641912)
+2026-12-20 00:43:02,763 INFO relay: LETTER message_id=msg_dac1bff24ef4734289ecf433 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:43:02,764 INFO relay: CALL tool=deliver ids={'request_id': 'LK-4', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:43:02,822 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:43:03,759 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:43:03,760 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:43:04,786 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:43:04,796 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:43:04,885 INFO front_door: DELIVERY LM-5 finished after 7.3 s
+2026-12-20 00:43:05,031 INFO relay: PICKED message_id=msg_77268ef419bf2182d39061a8 kind=call age=870 ms (deadline_ms=1797716644161)
+2026-12-20 00:43:05,031 INFO relay: LETTER message_id=msg_77268ef419bf2182d39061a8 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:43:05,032 INFO relay: CALL tool=deliver ids={'request_id': 'LM-7', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:43:05,064 INFO world: world app orders_get -> ok
+2026-12-20 00:43:05,093 INFO relay: REPLIED message_id=msg_a5b3b135c86821ab94effabb -> accepted age=8272 ms (deadline_ms=1797716636821) (reply call 208 ms)
+2026-12-20 00:43:05,122 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:43:05,125 INFO relay: PICKED message_id=msg_ce1783fbbc24f83ed88c92d9 kind=call age=807 ms (deadline_ms=1797716644318)
+2026-12-20 00:43:05,125 INFO relay: LETTER message_id=msg_ce1783fbbc24f83ed88c92d9 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:43:05,125 INFO relay: CALL tool=deliver ids={'request_id': 'LR-5', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:43:05,339 INFO world: world app payments_get -> ok
+2026-12-20 00:43:05,478 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:43:05,663 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:43:05,778 INFO world: world app orders_get -> ok
+2026-12-20 00:43:06,271 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:43:06,358 INFO world: world app payments_get -> ok
+2026-12-20 00:43:06,717 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:43:06,753 INFO relay: PICKED message_id=msg_edf93456a18c224ea389bb5a kind=call age=809 ms (deadline_ms=1797716645944)
+2026-12-20 00:43:06,754 INFO relay: LETTER message_id=msg_edf93456a18c224ea389bb5a kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:43:06,754 INFO relay: CALL tool=deliver ids={'request_id': 'LM-8', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:43:06,853 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:43:07,391 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:43:07,394 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:43:07,463 INFO front_door: DELIVERY LM-6 finished after 6.9 s
+2026-12-20 00:43:07,470 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:43:07,475 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:43:07,748 INFO relay: REPLIED message_id=msg_cf39e7735ae00b8351c2de93 -> accepted age=7978 ms (deadline_ms=1797716639770) (reply call 284 ms)
+2026-12-20 00:43:07,871 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:43:07,907 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:43:08,016 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:43:08,175 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:43:08,230 INFO front_door: DELIVERY LK-4 finished after 5.5 s
+2026-12-20 00:43:08,331 INFO world: world app orders_get -> ok
+2026-12-20 00:43:08,395 INFO relay: REPLIED message_id=msg_dac1bff24ef4734289ecf433 -> accepted age=6483 ms (deadline_ms=1797716641912) (reply call 165 ms)
+2026-12-20 00:43:08,490 INFO world: world app orders_get -> ok
+2026-12-20 00:43:08,753 INFO world: world app payments_get -> ok
+2026-12-20 00:43:08,863 INFO world: world app payments_get -> ok
+2026-12-20 00:43:09,143 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:43:09,223 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:43:09,510 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:43:09,645 INFO relay: PICKED message_id=msg_d26684a441eb8dab664d9557 kind=call age=815 ms (deadline_ms=1797716648829)
+2026-12-20 00:43:09,645 INFO relay: LETTER message_id=msg_d26684a441eb8dab664d9557 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:43:09,645 INFO relay: CALL tool=deliver ids={'request_id': 'LM-9', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:43:09,727 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:43:09,795 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:43:10,025 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:43:10,171 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:43:10,353 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:43:10,489 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:43:10,567 INFO front_door: DELIVERY LM-7 finished after 5.5 s
+2026-12-20 00:43:10,908 INFO relay: REPLIED message_id=msg_77268ef419bf2182d39061a8 -> accepted age=6747 ms (deadline_ms=1797716644161) (reply call 341 ms)
+2026-12-20 00:43:11,029 INFO world: world app orders_get -> ok
+2026-12-20 00:43:11,058 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:43:11,141 INFO front_door: DELIVERY LR-5 finished after 6.0 s
+2026-12-20 00:43:11,429 INFO relay: REPLIED message_id=msg_ce1783fbbc24f83ed88c92d9 -> accepted age=7111 ms (deadline_ms=1797716644318) (reply call 288 ms)
+2026-12-20 00:43:11,496 INFO world: world app payments_get -> ok
+2026-12-20 00:43:11,717 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:43:11,909 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:43:12,020 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:43:12,176 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:43:12,326 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:43:12,486 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:43:12,533 INFO front_door: DELIVERY LM-8 finished after 5.8 s
+2026-12-20 00:43:12,603 INFO relay: PICKED message_id=msg_6750e775bc67dd56f44c3991 kind=call age=791 ms (deadline_ms=1797716651812)
+2026-12-20 00:43:12,603 INFO relay: LETTER message_id=msg_6750e775bc67dd56f44c3991 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:43:12,603 INFO relay: CALL tool=deliver ids={'request_id': 'LM-10', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:43:12,747 INFO world: world app orders_get -> ok
+2026-12-20 00:43:12,752 INFO relay: REPLIED message_id=msg_edf93456a18c224ea389bb5a -> accepted age=6808 ms (deadline_ms=1797716645944) (reply call 219 ms)
+2026-12-20 00:43:12,933 INFO world: world app payments_get -> ok
+2026-12-20 00:43:13,173 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:43:13,405 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:43:13,650 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:43:13,850 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:43:13,889 INFO front_door: DELIVERY LM-9 finished after 4.2 s
+2026-12-20 00:43:14,096 INFO relay: REPLIED message_id=msg_d26684a441eb8dab664d9557 -> accepted age=5267 ms (deadline_ms=1797716648829) (reply call 207 ms)
+2026-12-20 00:43:14,157 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:43:14,325 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:43:14,521 INFO world: world app orders_get -> ok
+2026-12-20 00:43:14,701 INFO world: world app payments_get -> ok
+2026-12-20 00:43:14,883 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:43:15,070 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:43:15,258 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:43:15,422 INFO relay: PICKED message_id=msg_f82b36ae3ad18da51ea5c4e0 kind=call age=780 ms (deadline_ms=1797716654642)
+2026-12-20 00:43:15,422 INFO relay: LETTER message_id=msg_f82b36ae3ad18da51ea5c4e0 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:43:15,423 INFO relay: CALL tool=deliver ids={'request_id': 'LM-11', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:43:15,473 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:43:15,555 INFO front_door: DELIVERY LM-10 finished after 3.0 s
+2026-12-20 00:43:15,728 INFO relay: REPLIED message_id=msg_6750e775bc67dd56f44c3991 -> accepted age=3916 ms (deadline_ms=1797716651812) (reply call 172 ms)
+2026-12-20 00:43:17,088 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:43:17,290 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:43:17,515 INFO world: world app orders_get -> ok
+2026-12-20 00:43:17,705 INFO world: world app payments_get -> ok
+2026-12-20 00:43:17,929 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:43:18,250 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:43:18,462 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:43:18,672 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:43:18,745 INFO front_door: DELIVERY LM-11 finished after 3.3 s
+2026-12-20 00:43:18,927 INFO relay: REPLIED message_id=msg_f82b36ae3ad18da51ea5c4e0 -> accepted age=4285 ms (deadline_ms=1797716654642) (reply call 182 ms)
+2026-12-20 00:43:21,254 INFO relay: PICKED message_id=msg_cc0c186c826851ab303c471b kind=call age=786 ms (deadline_ms=1797716660468)
+2026-12-20 00:43:21,254 INFO relay: LETTER message_id=msg_cc0c186c826851ab303c471b kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:43:21,254 INFO relay: CALL tool=deliver ids={'request_id': 'LR-6', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:43:22,618 INFO relay: PICKED message_id=msg_890f3660d903a8514b449100 kind=call age=826 ms (deadline_ms=1797716661792)
+2026-12-20 00:43:22,619 INFO relay: LETTER message_id=msg_890f3660d903a8514b449100 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:43:22,620 INFO relay: CALL tool=deliver ids={'request_id': 'LM-12', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:43:22,868 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:43:23,263 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:43:23,485 INFO world: world app orders_get -> ok
+2026-12-20 00:43:23,723 INFO world: world app payments_get -> ok
+2026-12-20 00:43:23,844 INFO relay: PICKED message_id=msg_e7f7a59b1fe5d86ffc17cea5 kind=call age=787 ms (deadline_ms=1797716663057)
+2026-12-20 00:43:23,844 INFO relay: LETTER message_id=msg_e7f7a59b1fe5d86ffc17cea5 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:43:23,845 INFO relay: CALL tool=deliver ids={'request_id': 'LK-5', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:43:23,862 INFO relay: PICKED message_id=msg_399d96818754285e3d57ef07 kind=call age=802 ms (deadline_ms=1797716663060)
+2026-12-20 00:43:23,863 INFO relay: LETTER message_id=msg_399d96818754285e3d57ef07 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:43:23,863 INFO relay: CALL tool=deliver ids={'request_id': 'packing-report-w11', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'schedule.packing_report'}
+2026-12-20 00:43:23,960 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:43:24,237 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:43:24,484 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:43:24,563 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:43:24,672 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:43:24,804 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:43:24,973 INFO front_door: DELIVERY LR-6 finished after 3.7 s
+2026-12-20 00:43:24,979 INFO world: world app orders_get -> ok
+2026-12-20 00:43:25,172 INFO relay: REPLIED message_id=msg_cc0c186c826851ab303c471b -> accepted age=4704 ms (deadline_ms=1797716660468) (reply call 199 ms)
+2026-12-20 00:43:25,272 INFO world: world app payments_get -> ok
+2026-12-20 00:43:25,477 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:43:25,554 INFO relay: PICKED message_id=msg_c12845a841f184255d67e7d7 kind=call age=796 ms (deadline_ms=1797716664758)
+2026-12-20 00:43:25,554 INFO relay: LETTER message_id=msg_c12845a841f184255d67e7d7 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:43:25,554 INFO relay: CALL tool=deliver ids={'request_id': 'LM-13', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:43:25,613 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:43:25,780 INFO world: world app kitchen_file_packing_report -> ok
+2026-12-20 00:43:25,823 INFO front_door: DELIVERY packing-report-w11 finished after 2.0 s
+2026-12-20 00:43:25,945 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:43:25,997 INFO relay: REPLIED message_id=msg_399d96818754285e3d57ef07 -> accepted age=2937 ms (deadline_ms=1797716663060) (reply call 173 ms)
+2026-12-20 00:43:26,142 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:43:26,280 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:43:26,630 INFO world: world app orders_get -> ok
+2026-12-20 00:43:26,802 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:43:26,845 INFO front_door: DELIVERY LM-12 finished after 4.2 s
+2026-12-20 00:43:27,022 INFO relay: REPLIED message_id=msg_890f3660d903a8514b449100 -> accepted age=5230 ms (deadline_ms=1797716661792) (reply call 176 ms)
+2026-12-20 00:43:27,314 INFO world: world app payments_get -> ok
+2026-12-20 00:43:27,685 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:43:27,909 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:43:27,924 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:43:28,150 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:43:28,154 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:43:28,359 INFO world: world app orders_get -> ok
+2026-12-20 00:43:28,481 INFO relay: PICKED message_id=msg_291b0dae57be781209c59bca kind=call age=821 ms (deadline_ms=1797716667660)
+2026-12-20 00:43:28,482 INFO relay: LETTER message_id=msg_291b0dae57be781209c59bca kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:43:28,482 INFO relay: CALL tool=deliver ids={'request_id': 'LM-14', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:43:28,508 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:43:28,567 INFO front_door: DELIVERY LK-5 finished after 4.7 s
+2026-12-20 00:43:28,675 INFO world: world app payments_get -> ok
+2026-12-20 00:43:28,745 INFO relay: REPLIED message_id=msg_e7f7a59b1fe5d86ffc17cea5 -> accepted age=5688 ms (deadline_ms=1797716663057) (reply call 178 ms)
+2026-12-20 00:43:28,853 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:43:29,034 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:43:29,303 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:43:29,624 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:43:29,711 INFO front_door: DELIVERY LM-13 finished after 4.2 s
+2026-12-20 00:43:29,894 INFO relay: REPLIED message_id=msg_c12845a841f184255d67e7d7 -> accepted age=5136 ms (deadline_ms=1797716664758) (reply call 182 ms)
+2026-12-20 00:43:30,222 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:43:30,405 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:43:30,616 INFO world: world app orders_get -> ok
+2026-12-20 00:43:30,828 INFO world: world app payments_get -> ok
+2026-12-20 00:43:31,057 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:43:31,403 INFO relay: PICKED message_id=msg_95eb83774ab46e98f144c912 kind=call age=789 ms (deadline_ms=1797716670614)
+2026-12-20 00:43:31,405 INFO relay: LETTER message_id=msg_95eb83774ab46e98f144c912 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:43:31,406 INFO relay: CALL tool=deliver ids={'request_id': 'LM-15', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:43:31,829 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:43:32,067 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:43:32,250 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:43:32,312 INFO front_door: DELIVERY LM-14 finished after 3.8 s
+2026-12-20 00:43:32,469 INFO relay: REPLIED message_id=msg_291b0dae57be781209c59bca -> accepted age=4809 ms (deadline_ms=1797716667660) (reply call 156 ms)
+2026-12-20 00:43:33,156 INFO relay: PICKED message_id=msg_aca9c650cd335534cb9ba7b8 kind=call age=1138 ms (deadline_ms=1797716672018)
+2026-12-20 00:43:33,156 INFO relay: LETTER message_id=msg_aca9c650cd335534cb9ba7b8 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:43:33,156 INFO relay: CALL tool=deliver ids={'request_id': 'LR-7', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:43:33,160 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:43:33,408 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:43:33,624 INFO world: world app orders_get -> ok
+2026-12-20 00:43:33,810 INFO world: world app payments_get -> ok
+2026-12-20 00:43:33,996 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:43:34,269 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:43:34,320 INFO relay: PICKED message_id=msg_d04592b084463c730559600f kind=call age=778 ms (deadline_ms=1797716673541)
+2026-12-20 00:43:34,320 INFO relay: LETTER message_id=msg_d04592b084463c730559600f kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:43:34,320 INFO relay: CALL tool=deliver ids={'request_id': 'LM-16', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:43:34,555 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:43:34,786 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:43:34,823 INFO front_door: DELIVERY LM-15 finished after 3.4 s
+2026-12-20 00:43:34,842 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:43:35,065 INFO relay: REPLIED message_id=msg_95eb83774ab46e98f144c912 -> accepted age=4451 ms (deadline_ms=1797716670614) (reply call 242 ms)
+2026-12-20 00:43:35,134 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:43:35,352 INFO world: world app orders_get -> ok
+2026-12-20 00:43:35,530 INFO world: world app payments_get -> ok
+2026-12-20 00:43:35,715 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:43:35,870 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:43:35,917 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:43:36,123 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:43:36,162 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:43:36,313 INFO world: world app orders_get -> ok
+2026-12-20 00:43:36,519 INFO world: world app payments_get -> ok
+2026-12-20 00:43:36,713 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:43:36,949 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:43:36,989 INFO front_door: DELIVERY LR-7 finished after 3.8 s
+2026-12-20 00:43:36,993 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:43:37,168 INFO relay: REPLIED message_id=msg_aca9c650cd335534cb9ba7b8 -> accepted age=5150 ms (deadline_ms=1797716672018) (reply call 179 ms)
+2026-12-20 00:43:37,196 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:43:37,450 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:43:37,512 INFO front_door: DELIVERY LM-16 finished after 3.2 s
+2026-12-20 00:43:37,517 INFO relay: PICKED message_id=msg_0d797e2cf27103882e8debc1 kind=call age=1022 ms (deadline_ms=1797716676495)
+2026-12-20 00:43:37,517 INFO relay: LETTER message_id=msg_0d797e2cf27103882e8debc1 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:43:37,517 INFO relay: CALL tool=deliver ids={'request_id': 'LM-17', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:43:37,720 INFO relay: REPLIED message_id=msg_d04592b084463c730559600f -> accepted age=4179 ms (deadline_ms=1797716673541) (reply call 207 ms)
+2026-12-20 00:43:39,058 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:43:39,253 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:43:39,470 INFO world: world app orders_get -> ok
+2026-12-20 00:43:39,670 INFO world: world app payments_get -> ok
+2026-12-20 00:43:39,872 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:43:40,090 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:43:40,233 INFO relay: PICKED message_id=msg_5960025a8f79ac60dccc5490 kind=call age=798 ms (deadline_ms=1797716679435)
+2026-12-20 00:43:40,234 INFO relay: LETTER message_id=msg_5960025a8f79ac60dccc5490 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:43:40,235 INFO relay: CALL tool=deliver ids={'request_id': 'LM-18', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:43:40,333 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:43:40,547 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:43:40,623 INFO front_door: DELIVERY LM-17 finished after 3.1 s
+2026-12-20 00:43:40,629 INFO relay: PICKED message_id=msg_ad49431c7548d1e03340190c kind=call age=787 ms (deadline_ms=1797716679842)
+2026-12-20 00:43:40,629 INFO relay: LETTER message_id=msg_ad49431c7548d1e03340190c kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:43:40,629 INFO relay: CALL tool=deliver ids={'request_id': 'LK-6', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:43:40,842 INFO relay: REPLIED message_id=msg_0d797e2cf27103882e8debc1 -> accepted age=4347 ms (deadline_ms=1797716676495) (reply call 219 ms)
+2026-12-20 00:43:41,845 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:43:42,049 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:43:42,127 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:43:42,230 INFO world: world app orders_get -> ok
+2026-12-20 00:43:42,321 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:43:42,422 INFO world: world app payments_get -> ok
+2026-12-20 00:43:42,517 INFO world: world app orders_get -> ok
+2026-12-20 00:43:42,635 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:43:42,687 INFO world: world app payments_get -> ok
+2026-12-20 00:43:42,896 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:43:42,933 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:43:43,089 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:43:45,303 INFO relay: PICKED message_id=msg_5703a059af54741a6914b2cc kind=call age=2938 ms (deadline_ms=1797716682365)
+2026-12-20 00:43:45,304 INFO relay: LETTER message_id=msg_5703a059af54741a6914b2cc kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:43:45,304 INFO relay: CALL tool=deliver ids={'request_id': 'LM-19', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:43:45,502 INFO relay: PICKED message_id=msg_f28aecc6788cc12102a6b097 kind=call age=848 ms (deadline_ms=1797716684654)
+2026-12-20 00:43:45,502 INFO relay: LETTER message_id=msg_f28aecc6788cc12102a6b097 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:43:45,502 INFO relay: CALL tool=deliver ids={'request_id': 'LR-8', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:43:45,564 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:43:45,811 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:43:45,972 INFO front_door: DELIVERY LM-18 finished after 5.7 s
+2026-12-20 00:43:45,975 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:43:46,143 INFO relay: PICKED message_id=msg_6b7eea25c9d66e747eedd3e5 kind=call age=840 ms (deadline_ms=1797716685303)
+2026-12-20 00:43:46,143 INFO relay: LETTER message_id=msg_6b7eea25c9d66e747eedd3e5 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:43:46,143 INFO relay: CALL tool=deliver ids={'request_id': 'LM-20', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:43:46,268 INFO relay: REPLIED message_id=msg_5960025a8f79ac60dccc5490 -> accepted age=6833 ms (deadline_ms=1797716679435) (reply call 296 ms)
+2026-12-20 00:43:46,299 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:43:46,390 INFO front_door: DELIVERY LK-6 finished after 5.8 s
+2026-12-20 00:43:46,566 INFO relay: REPLIED message_id=msg_ad49431c7548d1e03340190c -> accepted age=6724 ms (deadline_ms=1797716679842) (reply call 176 ms)
+2026-12-20 00:43:47,366 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:43:47,463 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:43:47,579 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:43:47,723 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:43:47,818 INFO world: world app orders_get -> ok
+2026-12-20 00:43:47,951 INFO world: world app orders_get -> ok
+2026-12-20 00:43:48,018 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:43:48,045 INFO world: world app payments_get -> ok
+2026-12-20 00:43:48,163 INFO world: world app payments_get -> ok
+2026-12-20 00:43:48,375 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:43:48,489 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:43:48,715 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:43:48,830 INFO world: world app orders_get -> ok
+2026-12-20 00:43:49,034 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:43:49,114 INFO relay: PICKED message_id=msg_8ab19bff19c646e4eee96e13 kind=call age=785 ms (deadline_ms=1797716688329)
+2026-12-20 00:43:49,114 INFO relay: LETTER message_id=msg_8ab19bff19c646e4eee96e13 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:43:49,114 INFO relay: CALL tool=deliver ids={'request_id': 'LM-21', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:43:49,223 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:43:49,361 INFO world: world app payments_get -> ok
+2026-12-20 00:43:49,494 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:43:49,658 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:43:49,854 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:43:50,025 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:43:50,079 INFO front_door: DELIVERY LR-8 finished after 4.6 s
+2026-12-20 00:43:50,434 INFO relay: REPLIED message_id=msg_f28aecc6788cc12102a6b097 -> accepted age=5780 ms (deadline_ms=1797716684654) (reply call 355 ms)
+2026-12-20 00:43:50,514 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:43:50,579 INFO front_door: DELIVERY LM-19 finished after 5.3 s
+2026-12-20 00:43:50,584 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:43:50,774 INFO relay: REPLIED message_id=msg_5703a059af54741a6914b2cc -> accepted age=8409 ms (deadline_ms=1797716682365) (reply call 194 ms)
+2026-12-20 00:43:50,864 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:43:51,064 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:43:51,112 INFO front_door: DELIVERY LM-20 finished after 5.0 s
+2026-12-20 00:43:51,298 INFO relay: REPLIED message_id=msg_6b7eea25c9d66e747eedd3e5 -> accepted age=5995 ms (deadline_ms=1797716685303) (reply call 185 ms)
+2026-12-20 00:43:51,483 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:43:51,724 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:43:52,066 INFO relay: PICKED message_id=msg_3a52a9ffcdf23261e4033c08 kind=call age=853 ms (deadline_ms=1797716691213)
+2026-12-20 00:43:52,066 INFO relay: LETTER message_id=msg_3a52a9ffcdf23261e4033c08 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:43:52,066 INFO relay: CALL tool=deliver ids={'request_id': 'LM-22', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:43:52,224 INFO world: world app orders_get -> ok
+2026-12-20 00:43:55,681 INFO world: world app payments_get -> ok
+2026-12-20 00:43:55,748 INFO relay: PICKED message_id=msg_1f9c43f24d7db8e44610d8df kind=call age=1151 ms (deadline_ms=1797716694597)
+2026-12-20 00:43:55,748 INFO relay: LETTER message_id=msg_1f9c43f24d7db8e44610d8df kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:43:55,748 INFO relay: CALL tool=deliver ids={'request_id': 'LM-23', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:43:59,435 INFO relay: PICKED message_id=msg_ec819ddbcff5926ac382da07 kind=call age=2810 ms (deadline_ms=1797716696625)
+2026-12-20 00:43:59,435 INFO relay: LETTER message_id=msg_ec819ddbcff5926ac382da07 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:43:59,436 INFO relay: CALL tool=deliver ids={'request_id': 'LK-7', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:43:59,457 INFO relay: PICKED message_id=msg_e2a7b63d7429d23d94c8fa37 kind=call age=3952 ms (deadline_ms=1797716695505)
+2026-12-20 00:43:59,458 INFO relay: LETTER message_id=msg_e2a7b63d7429d23d94c8fa37 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:43:59,458 INFO relay: CALL tool=deliver ids={'request_id': 'LR-9', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:44:00,364 WARNING relay: ack msg_1f9c43f24d7db8e44610d8df took 4615 ms
+2026-12-20 00:44:00,729 INFO relay: PICKED message_id=msg_af762aa27dc3eb83da2c445a kind=call age=3671 ms (deadline_ms=1797716697058)
+2026-12-20 00:44:00,729 INFO relay: LETTER message_id=msg_af762aa27dc3eb83da2c445a kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:44:00,729 INFO relay: CALL tool=deliver ids={'request_id': 'LM-24', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:44:00,989 WARNING relay: ack msg_ec819ddbcff5926ac382da07 took 1552 ms
+2026-12-20 00:44:01,179 INFO relay: PICKED message_id=msg_5d2ff182b20f6e5326fe0fba kind=call age=1187 ms (deadline_ms=1797716699992)
+2026-12-20 00:44:01,180 INFO relay: LETTER message_id=msg_5d2ff182b20f6e5326fe0fba kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:44:01,180 INFO relay: CALL tool=deliver ids={'request_id': 'LM-25', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:44:01,183 WARNING relay: ack msg_e2a7b63d7429d23d94c8fa37 took 1724 ms
+2026-12-20 00:44:01,506 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:44:01,696 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:44:02,125 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:44:02,152 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:44:02,806 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:44:03,235 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:44:03,374 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:44:03,513 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:44:04,009 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:44:04,047 INFO relay: PICKED message_id=msg_73cb8892a12d87df24f2f940 kind=call age=914 ms (deadline_ms=1797716703133)
+2026-12-20 00:44:04,047 INFO relay: LETTER message_id=msg_73cb8892a12d87df24f2f940 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:44:04,048 INFO relay: CALL tool=deliver ids={'request_id': 'LM-26', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:44:04,104 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:44:04,114 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:44:04,907 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:44:04,920 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:44:04,931 INFO world: world app orders_get -> ok
+2026-12-20 00:44:05,030 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:44:05,068 INFO front_door: DELIVERY LM-21 finished after 16.0 s
+2026-12-20 00:44:05,072 INFO world: world app orders_get -> ok
+2026-12-20 00:44:05,178 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:44:05,318 INFO world: world app orders_get -> ok
+2026-12-20 00:44:05,387 INFO relay: REPLIED message_id=msg_8ab19bff19c646e4eee96e13 -> accepted age=17058 ms (deadline_ms=1797716688329) (reply call 319 ms)
+2026-12-20 00:44:05,596 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:44:05,748 INFO world: world app orders_get -> ok
+2026-12-20 00:44:06,039 INFO world: world app payments_get -> ok
+2026-12-20 00:44:06,076 INFO world: world app payments_get -> ok
+2026-12-20 00:44:06,159 INFO world: world app orders_get -> ok
+2026-12-20 00:44:06,184 INFO world: world app payments_get -> ok
+2026-12-20 00:44:06,401 INFO world: world app orders_get -> ok
+2026-12-20 00:44:06,500 INFO world: world app payments_get -> ok
+2026-12-20 00:44:06,603 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:44:06,678 INFO relay: PICKED message_id=msg_2aad0f3c9fa1051c9fc27285 kind=call age=795 ms (deadline_ms=1797716705883)
+2026-12-20 00:44:06,678 INFO relay: LETTER message_id=msg_2aad0f3c9fa1051c9fc27285 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:44:06,678 INFO relay: CALL tool=deliver ids={'request_id': 'LM-27', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:44:06,951 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:44:06,965 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:44:07,106 INFO world: world app payments_get -> ok
+2026-12-20 00:44:07,246 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:44:07,443 INFO world: world app payments_get -> ok
+2026-12-20 00:44:07,573 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:44:07,780 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:44:07,957 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:44:08,088 INFO relay: PICKED message_id=msg_f3d417f7ee7a54db4938165e kind=call age=833 ms (deadline_ms=1797716707255)
+2026-12-20 00:44:08,088 INFO relay: LETTER message_id=msg_f3d417f7ee7a54db4938165e kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:44:08,089 INFO relay: CALL tool=deliver ids={'request_id': 'LR-10', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:44:08,104 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:44:08,667 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:44:08,698 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:44:08,870 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:44:08,995 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:44:09,088 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:44:09,510 INFO world: world app orders_get -> ok
+2026-12-20 00:44:09,607 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:44:09,625 WARNING models: model call failed (implement_last, sonnet): sonnet: TimeoutError: claude -p took over 600 s
+2026-12-20 00:44:09,626 INFO factory: STAGE model-fallback {"for_stage": "implement_last", "model": "sonnet", "reason": "sonnet: TimeoutError: claude -p took over 600 s", "next": "small"}
+2026-12-20 00:44:09,780 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:44:10,013 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:44:10,915 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:44:11,015 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:44:11,020 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:44:11,213 INFO front_door: DELIVERY LM-23 finished after 15.5 s
+2026-12-20 00:44:11,218 INFO world: world app payments_get -> ok
+2026-12-20 00:44:11,299 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:44:11,303 INFO relay: PICKED message_id=msg_d3d0415cc9e69799297e6e9e kind=call age=990 ms (deadline_ms=1797716710313)
+2026-12-20 00:44:11,303 INFO relay: LETTER message_id=msg_d3d0415cc9e69799297e6e9e kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:44:11,303 INFO relay: CALL tool=deliver ids={'request_id': 'LM-28', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:44:11,359 INFO front_door: DELIVERY LM-22 finished after 19.3 s
+2026-12-20 00:44:11,523 INFO relay: REPLIED message_id=msg_1f9c43f24d7db8e44610d8df -> accepted age=16926 ms (deadline_ms=1797716694597) (reply call 310 ms)
+2026-12-20 00:44:11,593 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:44:11,601 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:44:11,770 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:44:11,836 INFO front_door: DELIVERY LK-7 finished after 12.4 s
+2026-12-20 00:44:11,946 INFO relay: REPLIED message_id=msg_3a52a9ffcdf23261e4033c08 -> accepted age=20733 ms (deadline_ms=1797716691213) (reply call 586 ms)
+2026-12-20 00:44:12,027 INFO relay: REPLIED message_id=msg_ec819ddbcff5926ac382da07 -> accepted age=15402 ms (deadline_ms=1797716696625) (reply call 190 ms)
+2026-12-20 00:44:12,115 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:44:12,171 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:44:12,261 INFO front_door: DELIVERY LR-9 finished after 12.8 s
+2026-12-20 00:44:12,284 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:44:12,439 INFO relay: REPLIED message_id=msg_e2a7b63d7429d23d94c8fa37 -> accepted age=16934 ms (deadline_ms=1797716695505) (reply call 177 ms)
+2026-12-20 00:44:12,579 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:44:12,945 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:44:13,002 INFO front_door: DELIVERY LM-24 finished after 12.3 s
+2026-12-20 00:44:13,024 INFO relay: PICKED message_id=msg_cf82bbed07f8906ff7d9dc7e kind=call age=792 ms (deadline_ms=1797716712232)
+2026-12-20 00:44:13,025 INFO relay: LETTER message_id=msg_cf82bbed07f8906ff7d9dc7e kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:44:13,026 INFO relay: CALL tool=deliver ids={'request_id': 'LM-29', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:44:13,192 INFO relay: REPLIED message_id=msg_af762aa27dc3eb83da2c445a -> accepted age=16134 ms (deadline_ms=1797716697058) (reply call 189 ms)
+2026-12-20 00:44:13,242 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:44:13,291 INFO front_door: DELIVERY LM-25 finished after 12.1 s
+2026-12-20 00:44:13,327 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:44:13,394 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:44:13,454 INFO relay: REPLIED message_id=msg_5d2ff182b20f6e5326fe0fba -> accepted age=13462 ms (deadline_ms=1797716699992) (reply call 161 ms)
+2026-12-20 00:44:13,581 INFO world: world app orders_get -> ok
+2026-12-20 00:44:14,001 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:44:14,077 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:44:14,430 INFO world: world app payments_get -> ok
+2026-12-20 00:44:14,614 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:44:14,658 INFO front_door: DELIVERY LM-26 finished after 10.6 s
+2026-12-20 00:44:14,686 INFO relay: PICKED message_id=msg_415fa2cf8847bc95cc6d583b kind=call age=795 ms (deadline_ms=1797716713891)
+2026-12-20 00:44:14,687 INFO relay: LETTER message_id=msg_415fa2cf8847bc95cc6d583b kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:44:14,687 INFO relay: CALL tool=deliver ids={'request_id': 'LK-8', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:44:14,770 INFO world: world app orders_get -> ok
+2026-12-20 00:44:14,833 INFO relay: REPLIED message_id=msg_73cb8892a12d87df24f2f940 -> accepted age=11700 ms (deadline_ms=1797716703133) (reply call 175 ms)
+2026-12-20 00:44:15,248 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:44:15,404 INFO world: world app payments_get -> ok
+2026-12-20 00:44:15,561 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:44:15,953 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:44:16,122 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:44:16,461 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:44:16,762 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:44:16,901 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:44:17,057 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:44:17,244 INFO world: world app orders_get -> ok
+2026-12-20 00:44:17,417 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:44:17,479 INFO front_door: DELIVERY LM-27 finished after 10.8 s
+2026-12-20 00:44:17,569 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:44:17,643 INFO relay: REPLIED message_id=msg_2aad0f3c9fa1051c9fc27285 -> accepted age=11760 ms (deadline_ms=1797716705883) (reply call 163 ms)
+2026-12-20 00:44:17,910 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:44:18,081 INFO world: world app payments_get -> ok
+2026-12-20 00:44:18,247 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:44:18,342 INFO front_door: DELIVERY LR-10 finished after 10.3 s
+2026-12-20 00:44:18,393 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:44:18,525 INFO relay: REPLIED message_id=msg_f3d417f7ee7a54db4938165e -> accepted age=11270 ms (deadline_ms=1797716707255) (reply call 183 ms)
+2026-12-20 00:44:18,583 INFO world: world app orders_get -> ok
+2026-12-20 00:44:18,746 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:44:18,939 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:44:19,083 INFO world: world app payments_get -> ok
+2026-12-20 00:44:19,235 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:44:19,437 INFO world: world app orders_get -> ok
+2026-12-20 00:44:19,573 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:44:19,752 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:44:19,910 INFO world: world app payments_get -> ok
+2026-12-20 00:44:20,114 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:44:20,337 INFO relay: PICKED message_id=msg_34eff2d53f92d1f3bf693fe5 kind=call age=840 ms (deadline_ms=1797716719497)
+2026-12-20 00:44:20,337 INFO relay: LETTER message_id=msg_34eff2d53f92d1f3bf693fe5 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:44:20,337 INFO relay: CALL tool=deliver ids={'request_id': 'LR-11', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:44:20,552 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:44:20,670 INFO front_door: DELIVERY LM-28 finished after 9.4 s
+2026-12-20 00:44:20,681 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:44:20,687 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:44:20,925 INFO relay: REPLIED message_id=msg_d3d0415cc9e69799297e6e9e -> accepted age=10612 ms (deadline_ms=1797716710313) (reply call 254 ms)
+2026-12-20 00:44:21,019 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:44:21,071 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:44:21,138 INFO front_door: DELIVERY LM-29 finished after 8.1 s
+2026-12-20 00:44:21,358 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:44:21,383 INFO relay: REPLIED message_id=msg_cf82bbed07f8906ff7d9dc7e -> accepted age=9151 ms (deadline_ms=1797716712232) (reply call 244 ms)
+2026-12-20 00:44:21,590 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:44:21,646 INFO front_door: DELIVERY LK-8 finished after 7.0 s
+2026-12-20 00:44:21,871 INFO relay: REPLIED message_id=msg_415fa2cf8847bc95cc6d583b -> accepted age=7980 ms (deadline_ms=1797716713891) (reply call 224 ms)
+2026-12-20 00:44:22,269 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:44:22,512 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:44:22,702 INFO world: world app orders_get -> ok
+2026-12-20 00:44:22,932 INFO world: world app payments_get -> ok
+2026-12-20 00:44:23,121 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:44:23,431 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:44:23,713 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:44:23,933 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:44:24,013 INFO front_door: DELIVERY LR-11 finished after 3.7 s
+2026-12-20 00:44:24,213 INFO relay: REPLIED message_id=msg_34eff2d53f92d1f3bf693fe5 -> accepted age=4716 ms (deadline_ms=1797716719497) (reply call 200 ms)
+2026-12-20 00:44:27,919 INFO relay: ALIVE 721 polls in the last 5 min, last answer 0.6 s ago
+2026-12-20 00:44:31,376 INFO relay: PICKED message_id=msg_0cb7646737ebb32ee2ec1801 kind=call age=777 ms (deadline_ms=1797716730599)
+2026-12-20 00:44:31,377 INFO relay: LETTER message_id=msg_0cb7646737ebb32ee2ec1801 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:44:31,377 INFO relay: CALL tool=deliver ids={'request_id': 'LK-9', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:44:31,910 INFO relay: PICKED message_id=msg_6927a7b9e2f78b5940d4e549 kind=call age=782 ms (deadline_ms=1797716731128)
+2026-12-20 00:44:31,910 INFO relay: LETTER message_id=msg_6927a7b9e2f78b5940d4e549 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:44:31,910 INFO relay: CALL tool=deliver ids={'request_id': 'LR-12', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:44:33,149 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:44:33,373 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:44:33,379 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:44:33,612 INFO world: world app orders_get -> ok
+2026-12-20 00:44:33,613 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:44:33,858 INFO world: world app orders_get -> ok
+2026-12-20 00:44:33,865 INFO world: world app payments_get -> ok
+2026-12-20 00:44:34,059 INFO world: world app payments_get -> ok
+2026-12-20 00:44:34,065 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:44:34,286 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:44:34,293 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:44:34,482 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:44:34,506 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:44:34,675 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:44:34,718 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:44:34,769 INFO front_door: DELIVERY LK-9 finished after 3.4 s
+2026-12-20 00:44:34,875 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:44:34,939 INFO front_door: DELIVERY LR-12 finished after 3.0 s
+2026-12-20 00:44:34,991 INFO relay: REPLIED message_id=msg_0cb7646737ebb32ee2ec1801 -> accepted age=4392 ms (deadline_ms=1797716730599) (reply call 222 ms)
+2026-12-20 00:44:35,113 INFO relay: REPLIED message_id=msg_6927a7b9e2f78b5940d4e549 -> accepted age=3985 ms (deadline_ms=1797716731128) (reply call 174 ms)
+2026-12-20 00:44:44,058 INFO relay: PICKED message_id=msg_821136a7d5fa62b704427d34 kind=call age=1214 ms (deadline_ms=1797716742844)
+2026-12-20 00:44:44,059 INFO relay: LETTER message_id=msg_821136a7d5fa62b704427d34 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:44:44,059 INFO relay: CALL tool=deliver ids={'request_id': 'LR-13', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:44:45,699 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:44:45,942 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:44:46,219 INFO world: world app orders_get -> ok
+2026-12-20 00:44:46,424 INFO world: world app payments_get -> ok
+2026-12-20 00:44:46,677 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:44:46,875 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:44:47,127 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:44:47,358 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:44:47,414 INFO front_door: DELIVERY LR-13 finished after 3.4 s
+2026-12-20 00:44:48,042 INFO relay: PICKED message_id=msg_cc3c69dc3be77b2fffaf2c89 kind=call age=784 ms (deadline_ms=1797716747258)
+2026-12-20 00:44:48,042 INFO relay: LETTER message_id=msg_cc3c69dc3be77b2fffaf2c89 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:44:48,043 INFO relay: CALL tool=deliver ids={'request_id': 'LK-10', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:44:48,098 INFO relay: REPLIED message_id=msg_821136a7d5fa62b704427d34 -> accepted age=5254 ms (deadline_ms=1797716742844) (reply call 684 ms)
+2026-12-20 00:44:50,600 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:44:50,825 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:44:51,090 INFO world: world app orders_get -> ok
+2026-12-20 00:44:51,290 INFO world: world app payments_get -> ok
+2026-12-20 00:44:51,493 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:44:51,698 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:44:51,876 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:44:52,073 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:44:52,126 INFO front_door: DELIVERY LK-10 finished after 4.1 s
+2026-12-20 00:44:52,315 INFO relay: REPLIED message_id=msg_cc3c69dc3be77b2fffaf2c89 -> accepted age=5057 ms (deadline_ms=1797716747258) (reply call 189 ms)
+2026-12-20 00:44:55,276 INFO relay: PICKED message_id=msg_84caf8a1d3a4c20566ff3b9b kind=call age=779 ms (deadline_ms=1797716754497)
+2026-12-20 00:44:55,276 INFO relay: LETTER message_id=msg_84caf8a1d3a4c20566ff3b9b kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:44:55,276 INFO relay: CALL tool=deliver ids={'request_id': 'LR-14', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:44:56,898 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:44:57,104 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:44:57,291 INFO world: world app orders_get -> ok
+2026-12-20 00:44:57,490 INFO world: world app payments_get -> ok
+2026-12-20 00:44:57,678 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:44:57,862 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:44:58,059 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:44:58,249 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:44:58,336 INFO front_door: DELIVERY LR-14 finished after 3.1 s
+2026-12-20 00:44:58,497 INFO relay: REPLIED message_id=msg_84caf8a1d3a4c20566ff3b9b -> accepted age=4000 ms (deadline_ms=1797716754497) (reply call 161 ms)
+2026-12-20 00:45:05,539 INFO relay: PICKED message_id=msg_cad938b3d464e230e1f9ccb2 kind=call age=944 ms (deadline_ms=1797716764595)
+2026-12-20 00:45:05,539 INFO relay: LETTER message_id=msg_cad938b3d464e230e1f9ccb2 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:45:05,540 INFO relay: CALL tool=deliver ids={'request_id': 'LK-11', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:45:07,718 INFO relay: PICKED message_id=msg_e5ca086c727f8bfe099098e0 kind=call age=1147 ms (deadline_ms=1797716766571)
+2026-12-20 00:45:07,718 INFO relay: LETTER message_id=msg_e5ca086c727f8bfe099098e0 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:45:07,718 INFO relay: CALL tool=deliver ids={'request_id': 'LR-15', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:45:08,520 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:45:08,767 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:45:09,084 INFO world: world app orders_get -> ok
+2026-12-20 00:45:09,495 INFO world: world app payments_get -> ok
+2026-12-20 00:45:09,636 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:45:09,812 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:45:09,900 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:45:10,174 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:45:10,178 INFO world: world app orders_get -> ok
+2026-12-20 00:45:10,505 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:45:10,543 INFO world: world app payments_get -> ok
+2026-12-20 00:45:11,054 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:45:13,406 INFO front_door: DELIVERY LK-11 finished after 7.9 s
+2026-12-20 00:45:13,412 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:45:13,678 INFO relay: REPLIED message_id=msg_cad938b3d464e230e1f9ccb2 -> accepted age=9083 ms (deadline_ms=1797716764595) (reply call 271 ms)
+2026-12-20 00:45:13,718 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:45:13,904 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:45:14,127 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:45:14,271 INFO front_door: DELIVERY LR-15 finished after 6.6 s
+2026-12-20 00:45:14,434 INFO relay: REPLIED message_id=msg_e5ca086c727f8bfe099098e0 -> accepted age=7863 ms (deadline_ms=1797716766571) (reply call 163 ms)
+2026-12-20 00:45:18,773 INFO relay: PICKED message_id=msg_dc5bebba221a066f972c6d4d kind=call age=800 ms (deadline_ms=1797716777973)
+2026-12-20 00:45:18,774 INFO relay: LETTER message_id=msg_dc5bebba221a066f972c6d4d kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:45:18,774 INFO relay: CALL tool=deliver ids={'request_id': 'LR-16', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:45:20,750 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:45:21,055 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:45:21,401 INFO world: world app orders_get -> ok
+2026-12-20 00:45:21,584 INFO relay: PICKED message_id=msg_411262552d3e4f9baa7b4458 kind=call age=828 ms (deadline_ms=1797716780756)
+2026-12-20 00:45:21,585 INFO relay: LETTER message_id=msg_411262552d3e4f9baa7b4458 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:45:21,585 INFO relay: CALL tool=deliver ids={'request_id': 'LK-12', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:45:21,669 INFO world: world app payments_get -> ok
+2026-12-20 00:45:21,891 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:45:22,165 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:45:22,399 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:45:22,595 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:45:22,638 INFO front_door: DELIVERY LR-16 finished after 3.9 s
+2026-12-20 00:45:22,833 INFO relay: REPLIED message_id=msg_dc5bebba221a066f972c6d4d -> accepted age=4860 ms (deadline_ms=1797716777973) (reply call 195 ms)
+2026-12-20 00:45:23,168 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:45:23,384 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:45:23,910 INFO world: world app orders_get -> ok
+2026-12-20 00:45:24,120 INFO world: world app payments_get -> ok
+2026-12-20 00:45:24,332 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:45:24,526 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:45:24,735 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:45:24,968 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:45:25,026 INFO front_door: DELIVERY LK-12 finished after 3.4 s
+2026-12-20 00:45:25,210 INFO relay: REPLIED message_id=msg_411262552d3e4f9baa7b4458 -> accepted age=4454 ms (deadline_ms=1797716780756) (reply call 183 ms)
+2026-12-20 00:45:30,442 INFO relay: PICKED message_id=msg_92448308f4646c299ed6c24e kind=call age=783 ms (deadline_ms=1797716789659)
+2026-12-20 00:45:30,443 INFO relay: LETTER message_id=msg_92448308f4646c299ed6c24e kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:45:30,443 INFO relay: CALL tool=deliver ids={'request_id': 'LR-17', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:45:32,170 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:45:32,447 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:45:32,655 INFO world: world app orders_get -> ok
+2026-12-20 00:45:32,835 INFO world: world app payments_get -> ok
+2026-12-20 00:45:33,048 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:45:33,233 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:45:33,438 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:45:33,630 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:45:33,697 INFO front_door: DELIVERY LR-17 finished after 3.3 s
+2026-12-20 00:45:33,892 INFO relay: REPLIED message_id=msg_92448308f4646c299ed6c24e -> accepted age=4233 ms (deadline_ms=1797716789659) (reply call 194 ms)
+2026-12-20 00:45:38,233 INFO relay: PICKED message_id=msg_aca0c8014cf738db4ae34f78 kind=call age=787 ms (deadline_ms=1797716797446)
+2026-12-20 00:45:38,233 INFO relay: LETTER message_id=msg_aca0c8014cf738db4ae34f78 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:45:38,234 INFO relay: CALL tool=deliver ids={'request_id': 'LK-13', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:45:39,898 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:45:40,170 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:45:40,494 INFO world: world app orders_get -> ok
+2026-12-20 00:45:40,692 INFO world: world app payments_get -> ok
+2026-12-20 00:45:40,942 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:45:41,257 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:45:41,512 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:45:41,712 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:45:41,774 INFO front_door: DELIVERY LK-13 finished after 3.5 s
+2026-12-20 00:45:42,014 INFO relay: REPLIED message_id=msg_aca0c8014cf738db4ae34f78 -> accepted age=4568 ms (deadline_ms=1797716797446) (reply call 240 ms)
+2026-12-20 00:45:42,116 INFO relay: PICKED message_id=msg_16ae3e2229d823dd1f12ce23 kind=call age=774 ms (deadline_ms=1797716801342)
+2026-12-20 00:45:42,116 INFO relay: LETTER message_id=msg_16ae3e2229d823dd1f12ce23 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:45:42,116 INFO relay: CALL tool=deliver ids={'request_id': 'LR-18', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:45:43,649 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:45:46,046 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:45:46,228 INFO world: world app orders_get -> ok
+2026-12-20 00:45:46,452 INFO world: world app payments_get -> ok
+2026-12-20 00:45:46,645 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:45:46,999 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:45:47,212 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:45:47,531 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:45:47,627 INFO front_door: DELIVERY LR-18 finished after 5.5 s
+2026-12-20 00:45:47,800 INFO relay: REPLIED message_id=msg_16ae3e2229d823dd1f12ce23 -> accepted age=6458 ms (deadline_ms=1797716801342) (reply call 173 ms)
+2026-12-20 00:45:53,880 INFO relay: PICKED message_id=msg_62e709b5efd2733fec3c444d kind=call age=788 ms (deadline_ms=1797716813092)
+2026-12-20 00:45:53,881 INFO relay: LETTER message_id=msg_62e709b5efd2733fec3c444d kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:45:53,881 INFO relay: CALL tool=deliver ids={'request_id': 'LR-19', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:45:54,942 INFO relay: PICKED message_id=msg_206cb47ab12f9f979306cbc5 kind=call age=795 ms (deadline_ms=1797716814147)
+2026-12-20 00:45:54,943 INFO relay: LETTER message_id=msg_206cb47ab12f9f979306cbc5 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:45:54,943 INFO relay: CALL tool=deliver ids={'request_id': 'LK-14', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:45:55,562 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:45:55,793 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:45:55,983 INFO world: world app orders_get -> ok
+2026-12-20 00:45:56,233 INFO world: world app payments_get -> ok
+2026-12-20 00:45:56,539 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:45:56,900 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:45:57,134 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:45:57,323 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:45:57,383 INFO front_door: DELIVERY LR-19 finished after 3.5 s
+2026-12-20 00:45:57,549 INFO relay: REPLIED message_id=msg_62e709b5efd2733fec3c444d -> accepted age=4457 ms (deadline_ms=1797716813092) (reply call 165 ms)
+2026-12-20 00:45:58,198 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:45:58,507 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:45:58,777 INFO world: world app orders_get -> ok
+2026-12-20 00:45:58,963 INFO world: world app payments_get -> ok
+2026-12-20 00:45:59,167 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:45:59,346 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:45:59,613 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:45:59,942 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:45:59,984 INFO front_door: DELIVERY LK-14 finished after 5.0 s
+2026-12-20 00:46:00,154 INFO relay: REPLIED message_id=msg_206cb47ab12f9f979306cbc5 -> accepted age=6007 ms (deadline_ms=1797716814147) (reply call 170 ms)
+2026-12-20 00:46:05,689 INFO relay: PICKED message_id=msg_d46154786e4324f7c76a3027 kind=call age=892 ms (deadline_ms=1797716824797)
+2026-12-20 00:46:05,690 INFO relay: LETTER message_id=msg_d46154786e4324f7c76a3027 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:46:05,691 INFO relay: CALL tool=deliver ids={'request_id': 'LR-20', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:46:07,730 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:46:08,081 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:46:08,417 INFO world: world app orders_get -> ok
+2026-12-20 00:46:08,912 INFO world: world app payments_get -> ok
+2026-12-20 00:46:09,123 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:46:09,374 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:46:09,633 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:46:09,889 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:46:09,995 INFO front_door: DELIVERY LR-20 finished after 4.3 s
+2026-12-20 00:46:10,212 INFO relay: REPLIED message_id=msg_d46154786e4324f7c76a3027 -> accepted age=5415 ms (deadline_ms=1797716824797) (reply call 216 ms)
+2026-12-20 00:46:11,635 INFO relay: PICKED message_id=msg_34b34ccd603019786478bbdf kind=call age=800 ms (deadline_ms=1797716830835)
+2026-12-20 00:46:11,635 INFO relay: LETTER message_id=msg_34b34ccd603019786478bbdf kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:46:11,635 INFO relay: CALL tool=deliver ids={'request_id': 'LK-15', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:46:13,414 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:46:13,630 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:46:13,822 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:46:14,050 INFO world: world app orders_get -> ok
+2026-12-20 00:46:14,287 INFO world: world app payments_get -> ok
+2026-12-20 00:46:14,470 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:46:14,654 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:46:14,873 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:46:15,090 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:46:15,217 INFO front_door: DELIVERY LK-15 finished after 3.6 s
+2026-12-20 00:46:15,390 INFO relay: REPLIED message_id=msg_34b34ccd603019786478bbdf -> accepted age=4555 ms (deadline_ms=1797716830835) (reply call 173 ms)
+2026-12-20 00:46:17,841 INFO relay: PICKED message_id=msg_708db20fafc309368b330850 kind=call age=895 ms (deadline_ms=1797716836946)
+2026-12-20 00:46:17,841 INFO relay: LETTER message_id=msg_708db20fafc309368b330850 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:46:17,842 INFO relay: CALL tool=deliver ids={'request_id': 'LR-21', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:46:19,144 INFO relay: PICKED message_id=msg_f75b5cd3f0ac1a716bfc7a90 kind=call age=833 ms (deadline_ms=1797716838311)
+2026-12-20 00:46:19,145 INFO relay: LETTER message_id=msg_f75b5cd3f0ac1a716bfc7a90 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:46:19,145 INFO relay: CALL tool=deliver ids={'request_id': 'LK-16', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:46:19,724 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:46:19,953 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:46:20,179 INFO world: world app orders_get -> ok
+2026-12-20 00:46:20,377 INFO world: world app payments_get -> ok
+2026-12-20 00:46:20,609 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:46:20,756 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:46:20,830 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:46:20,959 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:46:21,126 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:46:21,243 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:46:21,424 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:46:21,459 INFO world: world app orders_get -> ok
+2026-12-20 00:46:21,506 INFO front_door: DELIVERY LR-21 finished after 3.7 s
+2026-12-20 00:46:21,691 INFO relay: REPLIED message_id=msg_708db20fafc309368b330850 -> accepted age=4745 ms (deadline_ms=1797716836946) (reply call 184 ms)
+2026-12-20 00:46:21,772 INFO world: world app payments_get -> ok
+2026-12-20 00:46:21,982 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:46:22,175 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:46:22,429 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:46:22,829 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:46:22,940 INFO front_door: DELIVERY LK-16 finished after 3.8 s
+2026-12-20 00:46:23,108 INFO relay: REPLIED message_id=msg_f75b5cd3f0ac1a716bfc7a90 -> accepted age=4797 ms (deadline_ms=1797716838311) (reply call 168 ms)
+2026-12-20 00:46:29,371 INFO relay: PICKED message_id=msg_a55bc84d99f6ed46042b91f8 kind=call age=858 ms (deadline_ms=1797716848513)
+2026-12-20 00:46:29,372 INFO relay: LETTER message_id=msg_a55bc84d99f6ed46042b91f8 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:46:29,372 INFO relay: CALL tool=deliver ids={'request_id': 'LR-22', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:46:31,361 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:46:33,940 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:46:34,301 INFO world: world app orders_get -> ok
+2026-12-20 00:46:34,602 INFO world: world app payments_get -> ok
+2026-12-20 00:46:34,853 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:46:35,073 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:46:35,303 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:46:35,526 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:46:35,618 INFO front_door: DELIVERY LR-22 finished after 6.2 s
+2026-12-20 00:46:35,822 INFO relay: REPLIED message_id=msg_a55bc84d99f6ed46042b91f8 -> accepted age=7309 ms (deadline_ms=1797716848513) (reply call 202 ms)
+2026-12-20 00:46:40,963 INFO relay: PICKED message_id=msg_db8c03b2638d8a4a4a1fe6df kind=call age=779 ms (deadline_ms=1797716860184)
+2026-12-20 00:46:40,963 INFO relay: LETTER message_id=msg_db8c03b2638d8a4a4a1fe6df kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:46:40,964 INFO relay: CALL tool=deliver ids={'request_id': 'LR-23', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:46:42,611 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:46:42,826 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:46:43,031 INFO world: world app orders_get -> ok
+2026-12-20 00:46:43,222 INFO world: world app payments_get -> ok
+2026-12-20 00:46:43,399 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:46:43,617 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:46:43,819 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:46:44,012 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:46:44,096 INFO front_door: DELIVERY LR-23 finished after 3.1 s
+2026-12-20 00:46:44,259 INFO relay: REPLIED message_id=msg_db8c03b2638d8a4a4a1fe6df -> accepted age=4075 ms (deadline_ms=1797716860184) (reply call 162 ms)
+2026-12-20 00:46:45,383 INFO relay: PICKED message_id=msg_5d3c95ff9de358cf8089d7d6 kind=call age=777 ms (deadline_ms=1797716864606)
+2026-12-20 00:46:45,384 INFO relay: LETTER message_id=msg_5d3c95ff9de358cf8089d7d6 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:46:45,384 INFO relay: CALL tool=deliver ids={'request_id': 'LK-17', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:46:47,044 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:46:47,281 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:46:47,475 INFO world: world app orders_get -> ok
+2026-12-20 00:46:47,656 INFO world: world app payments_get -> ok
+2026-12-20 00:46:47,836 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:46:48,030 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:46:48,222 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:46:48,446 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:46:48,522 INFO front_door: DELIVERY LK-17 finished after 3.1 s
+2026-12-20 00:46:48,731 INFO relay: REPLIED message_id=msg_5d3c95ff9de358cf8089d7d6 -> accepted age=4125 ms (deadline_ms=1797716864606) (reply call 209 ms)
+2026-12-20 00:46:52,622 INFO relay: PICKED message_id=msg_79ec3facd347a5eae35c7053 kind=call age=773 ms (deadline_ms=1797716871849)
+2026-12-20 00:46:52,622 INFO relay: LETTER message_id=msg_79ec3facd347a5eae35c7053 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:46:52,622 INFO relay: CALL tool=deliver ids={'request_id': 'LR-24', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:46:54,366 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:46:54,633 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:46:54,859 INFO world: world app orders_get -> ok
+2026-12-20 00:46:55,068 INFO world: world app payments_get -> ok
+2026-12-20 00:46:55,253 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:46:55,624 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:46:55,928 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:46:56,174 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:46:56,307 INFO front_door: DELIVERY LR-24 finished after 3.7 s
+2026-12-20 00:46:56,852 INFO relay: REPLIED message_id=msg_79ec3facd347a5eae35c7053 -> accepted age=5003 ms (deadline_ms=1797716871849) (reply call 544 ms)
+2026-12-20 00:47:04,559 INFO relay: PICKED message_id=msg_9cfc1971463e4614e4421ae8 kind=call age=923 ms (deadline_ms=1797716883636)
+2026-12-20 00:47:04,560 INFO relay: LETTER message_id=msg_9cfc1971463e4614e4421ae8 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:47:04,560 INFO relay: CALL tool=deliver ids={'request_id': 'LR-25', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:47:06,286 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:47:06,553 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:47:06,765 INFO world: world app orders_get -> ok
+2026-12-20 00:47:07,010 INFO world: world app payments_get -> ok
+2026-12-20 00:47:07,269 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:47:07,474 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:47:07,721 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:47:07,921 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:47:07,963 INFO front_door: DELIVERY LR-25 finished after 3.4 s
+2026-12-20 00:47:08,141 INFO relay: REPLIED message_id=msg_9cfc1971463e4614e4421ae8 -> accepted age=4505 ms (deadline_ms=1797716883636) (reply call 177 ms)
+2026-12-20 00:47:16,027 INFO relay: PICKED message_id=msg_4fc5ea8d3f1fac1483b08d38 kind=call age=799 ms (deadline_ms=1797716895228)
+2026-12-20 00:47:16,028 INFO relay: LETTER message_id=msg_4fc5ea8d3f1fac1483b08d38 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:47:16,029 INFO relay: CALL tool=deliver ids={'request_id': 'LR-26', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:47:18,201 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:47:18,401 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:47:18,583 INFO world: world app orders_get -> ok
+2026-12-20 00:47:18,817 INFO world: world app payments_get -> ok
+2026-12-20 00:47:18,863 INFO relay: PICKED message_id=msg_0d605872b3c742868f921daf kind=call age=780 ms (deadline_ms=1797716898083)
+2026-12-20 00:47:18,863 INFO relay: LETTER message_id=msg_0d605872b3c742868f921daf kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:47:18,864 INFO relay: CALL tool=deliver ids={'request_id': 'LK-18', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:47:19,180 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:47:19,479 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:47:19,674 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:47:19,901 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:47:20,008 INFO front_door: DELIVERY LR-26 finished after 4.0 s
+2026-12-20 00:47:20,199 INFO relay: REPLIED message_id=msg_4fc5ea8d3f1fac1483b08d38 -> accepted age=4971 ms (deadline_ms=1797716895228) (reply call 190 ms)
+2026-12-20 00:47:20,557 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:47:20,831 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:47:21,118 INFO world: world app orders_get -> ok
+2026-12-20 00:47:21,365 INFO world: world app payments_get -> ok
+2026-12-20 00:47:21,594 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:47:21,798 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:47:22,046 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:47:22,308 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:47:22,375 INFO front_door: DELIVERY LK-18 finished after 3.5 s
+2026-12-20 00:47:22,551 INFO relay: REPLIED message_id=msg_0d605872b3c742868f921daf -> accepted age=4468 ms (deadline_ms=1797716898083) (reply call 175 ms)
+2026-12-20 00:47:27,678 INFO relay: PICKED message_id=msg_9d6a8242566d41db59dee3aa kind=call age=782 ms (deadline_ms=1797716906896)
+2026-12-20 00:47:27,678 INFO relay: LETTER message_id=msg_9d6a8242566d41db59dee3aa kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:47:27,678 INFO relay: CALL tool=deliver ids={'request_id': 'LR-27', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:47:31,556 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:47:31,911 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:47:32,161 INFO world: world app orders_get -> ok
+2026-12-20 00:47:32,366 INFO world: world app payments_get -> ok
+2026-12-20 00:47:32,701 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:47:33,003 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:47:33,207 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:47:33,477 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:47:33,581 INFO front_door: DELIVERY LR-27 finished after 5.9 s
+2026-12-20 00:47:34,247 INFO relay: REPLIED message_id=msg_9d6a8242566d41db59dee3aa -> accepted age=7351 ms (deadline_ms=1797716906896) (reply call 666 ms)
+2026-12-20 00:47:39,362 INFO relay: PICKED message_id=msg_947a43765f7d09bc663bbcef kind=call age=781 ms (deadline_ms=1797716918581)
+2026-12-20 00:47:39,363 INFO relay: LETTER message_id=msg_947a43765f7d09bc663bbcef kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:47:39,363 INFO relay: CALL tool=deliver ids={'request_id': 'LR-28', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:47:40,986 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:47:41,193 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:47:41,520 INFO world: world app orders_get -> ok
+2026-12-20 00:47:41,752 INFO world: world app payments_get -> ok
+2026-12-20 00:47:41,947 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:47:42,227 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:47:42,435 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:47:42,678 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:47:42,743 INFO front_door: DELIVERY LR-28 finished after 3.4 s
+2026-12-20 00:47:42,991 INFO relay: REPLIED message_id=msg_947a43765f7d09bc663bbcef -> accepted age=4410 ms (deadline_ms=1797716918581) (reply call 248 ms)
+2026-12-20 00:47:51,043 INFO relay: PICKED message_id=msg_b840e55cde8bc0d61a32eda9 kind=call age=779 ms (deadline_ms=1797716930263)
+2026-12-20 00:47:51,043 INFO relay: LETTER message_id=msg_b840e55cde8bc0d61a32eda9 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:47:51,043 INFO relay: CALL tool=deliver ids={'request_id': 'LR-29', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:47:52,113 INFO relay: PICKED message_id=msg_a067aa58289c4ea756449894 kind=call age=786 ms (deadline_ms=1797716931327)
+2026-12-20 00:47:52,114 INFO relay: LETTER message_id=msg_a067aa58289c4ea756449894 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:47:52,114 INFO relay: CALL tool=deliver ids={'request_id': 'LK-19', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:47:52,766 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:47:53,017 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:47:53,378 INFO world: world app orders_get -> ok
+2026-12-20 00:47:53,575 INFO world: world app payments_get -> ok
+2026-12-20 00:47:53,680 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:47:53,776 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:47:53,860 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:47:54,045 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:47:54,071 INFO world: world app orders_get -> ok
+2026-12-20 00:47:54,396 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:47:54,411 INFO world: world app payments_get -> ok
+2026-12-20 00:47:54,718 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:47:54,734 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:47:54,810 INFO front_door: DELIVERY LR-29 finished after 3.8 s
+2026-12-20 00:47:55,031 INFO relay: REPLIED message_id=msg_b840e55cde8bc0d61a32eda9 -> accepted age=4768 ms (deadline_ms=1797716930263) (reply call 220 ms)
+2026-12-20 00:47:55,035 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:47:55,283 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:47:55,528 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:47:55,588 INFO front_door: DELIVERY LK-19 finished after 3.5 s
+2026-12-20 00:47:55,763 INFO relay: REPLIED message_id=msg_a067aa58289c4ea756449894 -> accepted age=4436 ms (deadline_ms=1797716931327) (reply call 173 ms)
+2026-12-20 00:48:03,225 INFO relay: PICKED message_id=msg_e38cbe36e96bc4cb3e0a960f kind=call age=1108 ms (deadline_ms=1797716942117)
+2026-12-20 00:48:03,225 INFO relay: LETTER message_id=msg_e38cbe36e96bc4cb3e0a960f kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:48:03,225 INFO relay: CALL tool=deliver ids={'request_id': 'LR-30', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:48:05,147 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:48:05,888 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:48:06,509 INFO world: world app orders_get -> ok
+2026-12-20 00:48:06,759 INFO world: world app payments_get -> ok
+2026-12-20 00:48:07,005 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:48:07,214 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:48:07,435 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:48:07,661 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:48:07,738 INFO front_door: DELIVERY LR-30 finished after 4.5 s
+2026-12-20 00:48:07,925 INFO relay: REPLIED message_id=msg_e38cbe36e96bc4cb3e0a960f -> accepted age=5808 ms (deadline_ms=1797716942117) (reply call 187 ms)
+2026-12-20 00:48:14,440 INFO relay: PICKED message_id=msg_6119f832df8f6dd8bd347154 kind=call age=803 ms (deadline_ms=1797716953637)
+2026-12-20 00:48:14,440 INFO relay: LETTER message_id=msg_6119f832df8f6dd8bd347154 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:48:14,440 INFO relay: CALL tool=deliver ids={'request_id': 'LR-31', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:48:17,057 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:48:17,396 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:48:17,589 INFO world: world app orders_get -> ok
+2026-12-20 00:48:17,803 INFO world: world app payments_get -> ok
+2026-12-20 00:48:18,039 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:48:18,256 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:48:18,504 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:48:18,909 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:48:18,977 INFO front_door: DELIVERY LR-31 finished after 4.5 s
+2026-12-20 00:48:19,142 INFO relay: REPLIED message_id=msg_6119f832df8f6dd8bd347154 -> accepted age=5505 ms (deadline_ms=1797716953637) (reply call 165 ms)
+2026-12-20 00:48:25,600 INFO relay: PICKED message_id=msg_b098dd667bc2add9ca7f0454 kind=call age=793 ms (deadline_ms=1797716964807)
+2026-12-20 00:48:25,601 INFO relay: LETTER message_id=msg_b098dd667bc2add9ca7f0454 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:48:25,601 INFO relay: CALL tool=deliver ids={'request_id': 'LK-20', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:48:26,123 INFO relay: PICKED message_id=msg_6a6774bcc419652e1df1c5f1 kind=call age=778 ms (deadline_ms=1797716965345)
+2026-12-20 00:48:26,123 INFO relay: LETTER message_id=msg_6a6774bcc419652e1df1c5f1 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:48:26,124 INFO relay: CALL tool=deliver ids={'request_id': 'LR-32', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:48:27,294 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:48:27,529 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:48:27,753 INFO world: world app orders_get -> ok
+2026-12-20 00:48:27,979 INFO world: world app payments_get -> ok
+2026-12-20 00:48:28,205 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:48:28,422 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:48:28,669 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:48:28,780 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:48:28,943 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:48:29,011 INFO front_door: DELIVERY LK-20 finished after 3.4 s
+2026-12-20 00:48:29,016 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:48:29,290 INFO relay: REPLIED message_id=msg_b098dd667bc2add9ca7f0454 -> accepted age=4483 ms (deadline_ms=1797716964807) (reply call 278 ms)
+2026-12-20 00:48:29,322 INFO world: world app orders_get -> ok
+2026-12-20 00:48:29,520 INFO world: world app payments_get -> ok
+2026-12-20 00:48:29,772 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:48:29,989 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:48:30,236 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:48:32,660 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:48:32,722 INFO front_door: DELIVERY LR-32 finished after 6.6 s
+2026-12-20 00:48:32,903 INFO relay: REPLIED message_id=msg_6a6774bcc419652e1df1c5f1 -> accepted age=7558 ms (deadline_ms=1797716965345) (reply call 180 ms)
+2026-12-20 00:48:37,811 INFO relay: PICKED message_id=msg_cca50947ab39c3b03080e3ca kind=call age=779 ms (deadline_ms=1797716977032)
+2026-12-20 00:48:37,811 INFO relay: LETTER message_id=msg_cca50947ab39c3b03080e3ca kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:48:37,812 INFO relay: CALL tool=deliver ids={'request_id': 'LR-33', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:48:39,460 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:48:39,662 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:48:39,902 INFO world: world app orders_get -> ok
+2026-12-20 00:48:40,126 INFO world: world app payments_get -> ok
+2026-12-20 00:48:40,365 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:48:40,570 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:48:40,784 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:48:40,996 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:48:41,067 INFO front_door: DELIVERY LR-33 finished after 3.3 s
+2026-12-20 00:48:41,243 INFO relay: REPLIED message_id=msg_cca50947ab39c3b03080e3ca -> accepted age=4211 ms (deadline_ms=1797716977032) (reply call 175 ms)
+2026-12-20 00:48:49,484 INFO relay: PICKED message_id=msg_d8415f9d976f501eb557ea53 kind=call age=778 ms (deadline_ms=1797716988706)
+2026-12-20 00:48:49,485 INFO relay: LETTER message_id=msg_d8415f9d976f501eb557ea53 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:48:49,485 INFO relay: CALL tool=deliver ids={'request_id': 'LR-34', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:48:51,910 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:48:52,094 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:48:52,298 INFO world: world app orders_get -> ok
+2026-12-20 00:48:52,490 INFO world: world app payments_get -> ok
+2026-12-20 00:48:52,679 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:48:52,865 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:48:53,084 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:48:53,275 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:48:53,367 INFO front_door: DELIVERY LR-34 finished after 3.9 s
+2026-12-20 00:48:53,550 INFO relay: REPLIED message_id=msg_d8415f9d976f501eb557ea53 -> accepted age=4844 ms (deadline_ms=1797716988706) (reply call 182 ms)
+2026-12-20 00:49:01,184 INFO relay: PICKED message_id=msg_5776cbdc7d91eb7677ad5eac kind=call age=790 ms (deadline_ms=1797717000394)
+2026-12-20 00:49:01,185 INFO relay: LETTER message_id=msg_5776cbdc7d91eb7677ad5eac kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:49:01,185 INFO relay: CALL tool=deliver ids={'request_id': 'LR-35', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:49:03,365 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:49:03,666 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:49:04,052 INFO world: world app orders_get -> ok
+2026-12-20 00:49:04,298 INFO world: world app payments_get -> ok
+2026-12-20 00:49:04,496 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:49:04,826 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:49:05,208 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:49:05,645 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:49:05,690 INFO front_door: DELIVERY LR-35 finished after 4.5 s
+2026-12-20 00:49:05,912 INFO relay: REPLIED message_id=msg_5776cbdc7d91eb7677ad5eac -> accepted age=5518 ms (deadline_ms=1797717000394) (reply call 221 ms)
+2026-12-20 00:49:12,811 INFO relay: PICKED message_id=msg_9c0f84341de838aefca8b40e kind=call age=776 ms (deadline_ms=1797717012035)
+2026-12-20 00:49:12,811 INFO relay: LETTER message_id=msg_9c0f84341de838aefca8b40e kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:49:12,812 INFO relay: CALL tool=deliver ids={'request_id': 'LR-36', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:49:14,787 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:49:14,985 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:49:15,181 INFO world: world app orders_get -> ok
+2026-12-20 00:49:15,419 INFO world: world app payments_get -> ok
+2026-12-20 00:49:15,647 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:49:15,854 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:49:16,075 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:49:16,274 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:49:16,357 INFO front_door: DELIVERY LR-36 finished after 3.5 s
+2026-12-20 00:49:16,591 INFO relay: REPLIED message_id=msg_9c0f84341de838aefca8b40e -> accepted age=4555 ms (deadline_ms=1797717012035) (reply call 233 ms)
+2026-12-20 00:49:24,502 INFO relay: PICKED message_id=msg_9d78894be524c0df1a2ae8ee kind=call age=779 ms (deadline_ms=1797717023723)
+2026-12-20 00:49:24,502 INFO relay: LETTER message_id=msg_9d78894be524c0df1a2ae8ee kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:49:24,503 INFO relay: CALL tool=deliver ids={'request_id': 'LR-37', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:49:26,745 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:49:26,976 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:49:27,169 INFO world: world app orders_get -> ok
+2026-12-20 00:49:27,417 INFO world: world app payments_get -> ok
+2026-12-20 00:49:27,663 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:49:27,874 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:49:28,125 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:49:28,344 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:49:28,435 INFO front_door: DELIVERY LR-37 finished after 3.9 s
+2026-12-20 00:49:28,437 INFO relay: ALIVE 799 polls in the last 5 min, last answer 1.0 s ago
+2026-12-20 00:49:28,601 INFO relay: REPLIED message_id=msg_9d78894be524c0df1a2ae8ee -> accepted age=4878 ms (deadline_ms=1797717023723) (reply call 165 ms)
+2026-12-20 00:49:36,242 INFO relay: PICKED message_id=msg_5a9d59ff359b8e89e505aa46 kind=call age=842 ms (deadline_ms=1797717035400)
+2026-12-20 00:49:36,242 INFO relay: LETTER message_id=msg_5a9d59ff359b8e89e505aa46 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:49:36,242 INFO relay: CALL tool=deliver ids={'request_id': 'LR-38', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:49:37,930 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:49:38,119 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:49:40,879 INFO world: world app orders_get -> ok
+2026-12-20 00:49:41,381 INFO world: world app payments_get -> ok
+2026-12-20 00:49:41,590 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:49:41,843 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:49:42,074 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:49:42,281 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:49:42,493 INFO front_door: DELIVERY LR-38 finished after 6.3 s
+2026-12-20 00:49:42,858 INFO relay: REPLIED message_id=msg_5a9d59ff359b8e89e505aa46 -> accepted age=7458 ms (deadline_ms=1797717035400) (reply call 365 ms)
+2026-12-20 00:49:47,976 INFO relay: PICKED message_id=msg_583ababbef507a7616ba6b42 kind=call age=817 ms (deadline_ms=1797717047158)
+2026-12-20 00:49:47,976 INFO relay: LETTER message_id=msg_583ababbef507a7616ba6b42 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:49:47,976 INFO relay: CALL tool=deliver ids={'request_id': 'LR-39', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:49:49,833 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:49:50,137 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:49:50,428 INFO world: world app orders_get -> ok
+2026-12-20 00:49:50,693 INFO world: world app payments_get -> ok
+2026-12-20 00:49:50,894 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:49:51,091 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:49:51,281 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:49:51,563 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:49:51,603 INFO front_door: DELIVERY LR-39 finished after 3.6 s
+2026-12-20 00:49:51,775 INFO relay: REPLIED message_id=msg_583ababbef507a7616ba6b42 -> accepted age=4617 ms (deadline_ms=1797717047158) (reply call 171 ms)
+2026-12-20 00:49:59,524 INFO relay: PICKED message_id=msg_5c8316c6915a35ee4352042a kind=call age=780 ms (deadline_ms=1797717058744)
+2026-12-20 00:49:59,524 INFO relay: LETTER message_id=msg_5c8316c6915a35ee4352042a kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:49:59,525 INFO relay: CALL tool=deliver ids={'request_id': 'LR-40', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:50:01,698 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:50:02,595 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:50:04,813 INFO world: world app orders_get -> ok
+2026-12-20 00:50:07,058 INFO world: world app payments_get -> ok
+2026-12-20 00:50:07,609 INFO relay: PICKED message_id=msg_ac1a39c477fa8a977b2ed778 kind=call age=913 ms (deadline_ms=1797717066696)
+2026-12-20 00:50:07,609 INFO relay: LETTER message_id=msg_ac1a39c477fa8a977b2ed778 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:50:07,609 INFO relay: CALL tool=deliver ids={'request_id': 'LK-26', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:50:07,628 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:50:07,920 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:50:08,181 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:50:08,942 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:50:09,070 INFO front_door: DELIVERY LR-40 finished after 9.5 s
+2026-12-20 00:50:09,302 INFO relay: REPLIED message_id=msg_5c8316c6915a35ee4352042a -> accepted age=10558 ms (deadline_ms=1797717058744) (reply call 232 ms)
+2026-12-20 00:50:10,404 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:50:10,932 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:50:11,325 INFO relay: PICKED message_id=msg_ab4cb001acb82f89d810561c kind=call age=838 ms (deadline_ms=1797717070487)
+2026-12-20 00:50:11,326 INFO relay: LETTER message_id=msg_ab4cb001acb82f89d810561c kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:50:11,326 INFO relay: CALL tool=deliver ids={'request_id': 'LR-41', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:50:11,347 INFO world: world app orders_get -> ok
+2026-12-20 00:50:11,797 INFO world: world app payments_get -> ok
+2026-12-20 00:50:12,066 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:50:12,447 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:50:12,715 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:50:12,964 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:50:13,170 INFO front_door: DELIVERY LK-26 finished after 5.6 s
+2026-12-20 00:50:13,393 INFO relay: REPLIED message_id=msg_ac1a39c477fa8a977b2ed778 -> accepted age=6697 ms (deadline_ms=1797717066696) (reply call 223 ms)
+2026-12-20 00:50:14,090 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:50:14,295 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:50:14,573 INFO world: world app orders_get -> ok
+2026-12-20 00:50:14,769 INFO world: world app payments_get -> ok
+2026-12-20 00:50:15,003 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:50:15,217 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:50:15,452 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:50:15,685 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:50:15,783 INFO front_door: DELIVERY LR-41 finished after 4.5 s
+2026-12-20 00:50:16,020 INFO relay: REPLIED message_id=msg_ab4cb001acb82f89d810561c -> accepted age=5532 ms (deadline_ms=1797717070487) (reply call 236 ms)
+2026-12-20 00:50:22,875 INFO relay: PICKED message_id=msg_7ad76aeefa68263ae8692e53 kind=call age=772 ms (deadline_ms=1797717082103)
+2026-12-20 00:50:22,876 INFO relay: LETTER message_id=msg_7ad76aeefa68263ae8692e53 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:50:22,876 INFO relay: CALL tool=deliver ids={'request_id': 'LR-42', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:50:24,769 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:50:24,996 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:50:25,327 INFO world: world app orders_get -> ok
+2026-12-20 00:50:25,810 INFO world: world app payments_get -> ok
+2026-12-20 00:50:26,022 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:50:26,407 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:50:26,669 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:50:26,967 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:50:27,066 INFO front_door: DELIVERY LR-42 finished after 4.2 s
+2026-12-20 00:50:27,814 INFO relay: REPLIED message_id=msg_7ad76aeefa68263ae8692e53 -> accepted age=5711 ms (deadline_ms=1797717082103) (reply call 748 ms)
+2026-12-20 00:50:44,409 INFO relay: PICKED message_id=msg_1a1f87aa6c8e896848eaf2dc kind=call age=3955 ms (deadline_ms=1797717100454)
+2026-12-20 00:50:44,409 INFO relay: LETTER message_id=msg_1a1f87aa6c8e896848eaf2dc kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:50:44,410 INFO relay: CALL tool=deliver ids={'request_id': 'LR-43', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:50:45,453 INFO relay: PICKED message_id=msg_621d62cc4fb5966cea84e3be kind=call age=1805 ms (deadline_ms=1797717103648)
+2026-12-20 00:50:45,454 INFO relay: LETTER message_id=msg_621d62cc4fb5966cea84e3be kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:50:45,454 INFO relay: CALL tool=deliver ids={'request_id': 'LK-36', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:50:51,547 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:50:51,570 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:50:52,236 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:50:52,246 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:50:52,589 INFO world: world app orders_get -> ok
+2026-12-20 00:50:52,662 INFO world: world app orders_get -> ok
+2026-12-20 00:50:52,670 INFO relay: PICKED message_id=msg_b7ff5be8b0ad5a0567a4a729 kind=call age=1274 ms (deadline_ms=1797717111396)
+2026-12-20 00:50:52,671 INFO relay: LETTER message_id=msg_b7ff5be8b0ad5a0567a4a729 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:50:52,671 INFO relay: CALL tool=deliver ids={'request_id': 'LR-44', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:50:52,897 INFO world: world app payments_get -> ok
+2026-12-20 00:50:52,935 INFO world: world app payments_get -> ok
+2026-12-20 00:50:53,205 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:50:53,207 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:50:53,510 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:50:53,514 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:50:53,740 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:50:53,748 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:50:53,945 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:50:54,155 INFO front_door: DELIVERY LK-36 finished after 8.7 s
+2026-12-20 00:50:54,177 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:50:54,339 INFO front_door: DELIVERY LR-43 finished after 9.9 s
+2026-12-20 00:50:54,455 INFO relay: REPLIED message_id=msg_621d62cc4fb5966cea84e3be -> accepted age=10806 ms (deadline_ms=1797717103648) (reply call 298 ms)
+2026-12-20 00:50:54,520 INFO relay: REPLIED message_id=msg_1a1f87aa6c8e896848eaf2dc -> accepted age=14066 ms (deadline_ms=1797717100454) (reply call 180 ms)
+2026-12-20 00:50:54,794 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:50:55,047 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:50:55,245 INFO world: world app orders_get -> ok
+2026-12-20 00:50:55,421 INFO world: world app payments_get -> ok
+2026-12-20 00:50:55,624 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:50:55,968 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:50:56,267 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:50:56,521 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:50:56,634 INFO front_door: DELIVERY LR-44 finished after 4.0 s
+2026-12-20 00:50:56,845 INFO relay: REPLIED message_id=msg_b7ff5be8b0ad5a0567a4a729 -> accepted age=5449 ms (deadline_ms=1797717111396) (reply call 210 ms)
+2026-12-20 00:51:03,573 INFO relay: PICKED message_id=msg_c1e115b0615390590cd14e70 kind=call age=816 ms (deadline_ms=1797717122757)
+2026-12-20 00:51:03,573 INFO relay: LETTER message_id=msg_c1e115b0615390590cd14e70 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:51:03,574 INFO relay: CALL tool=deliver ids={'request_id': 'LR-45', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:51:05,557 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:51:05,754 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:51:06,034 INFO world: world app orders_get -> ok
+2026-12-20 00:51:06,375 INFO world: world app payments_get -> ok
+2026-12-20 00:51:06,633 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:51:06,845 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:51:07,059 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:51:07,287 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:51:07,367 INFO front_door: DELIVERY LR-45 finished after 3.8 s
+2026-12-20 00:51:07,554 INFO relay: REPLIED message_id=msg_c1e115b0615390590cd14e70 -> accepted age=4797 ms (deadline_ms=1797717122757) (reply call 186 ms)
+2026-12-20 00:51:15,279 INFO relay: PICKED message_id=msg_10a6ac253884acc33ced764e kind=call age=775 ms (deadline_ms=1797717134504)
+2026-12-20 00:51:15,279 INFO relay: LETTER message_id=msg_10a6ac253884acc33ced764e kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:51:15,280 INFO relay: CALL tool=deliver ids={'request_id': 'LR-46', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:51:18,265 WARNING relay: ack msg_10a6ac253884acc33ced764e took 2985 ms
+2026-12-20 00:51:19,272 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:51:19,497 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:51:19,789 INFO world: world app orders_get -> ok
+2026-12-20 00:51:20,031 INFO world: world app payments_get -> ok
+2026-12-20 00:51:20,254 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:51:20,499 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:51:20,813 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:51:21,256 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:51:21,335 INFO front_door: DELIVERY LR-46 finished after 6.1 s
+2026-12-20 00:51:21,535 INFO relay: REPLIED message_id=msg_10a6ac253884acc33ced764e -> accepted age=7031 ms (deadline_ms=1797717134504) (reply call 200 ms)
+2026-12-20 00:51:26,989 INFO relay: PICKED message_id=msg_8dedb6f9298b2bddd2dc8aeb kind=call age=911 ms (deadline_ms=1797717146078)
+2026-12-20 00:51:26,990 INFO relay: LETTER message_id=msg_8dedb6f9298b2bddd2dc8aeb kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:51:26,990 INFO relay: CALL tool=deliver ids={'request_id': 'LR-47', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:51:28,806 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:51:29,013 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:51:29,209 INFO world: world app orders_get -> ok
+2026-12-20 00:51:29,418 INFO world: world app payments_get -> ok
+2026-12-20 00:51:29,615 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:51:29,851 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:51:30,077 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:51:30,278 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:51:30,362 INFO front_door: DELIVERY LR-47 finished after 3.4 s
+2026-12-20 00:51:30,540 INFO relay: REPLIED message_id=msg_8dedb6f9298b2bddd2dc8aeb -> accepted age=4462 ms (deadline_ms=1797717146078) (reply call 178 ms)
+2026-12-20 00:51:38,509 INFO relay: PICKED message_id=msg_8ffdeeffa65598e3dfc59743 kind=call age=777 ms (deadline_ms=1797717157732)
+2026-12-20 00:51:38,509 INFO relay: LETTER message_id=msg_8ffdeeffa65598e3dfc59743 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:51:38,510 INFO relay: CALL tool=deliver ids={'request_id': 'LR-48', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:51:40,213 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:51:40,442 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:51:40,629 INFO world: world app orders_get -> ok
+2026-12-20 00:51:40,846 INFO world: world app payments_get -> ok
+2026-12-20 00:51:41,089 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:51:41,282 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:51:41,498 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:51:41,688 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:51:41,774 INFO front_door: DELIVERY LR-48 finished after 3.3 s
+2026-12-20 00:51:41,955 INFO relay: REPLIED message_id=msg_8ffdeeffa65598e3dfc59743 -> accepted age=4223 ms (deadline_ms=1797717157732) (reply call 181 ms)
+2026-12-20 00:51:50,205 INFO relay: PICKED message_id=msg_5c771c33545ffffb08ca0bc2 kind=call age=786 ms (deadline_ms=1797717169419)
+2026-12-20 00:51:50,206 INFO relay: LETTER message_id=msg_5c771c33545ffffb08ca0bc2 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:51:50,206 INFO relay: CALL tool=deliver ids={'request_id': 'LR-49', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:51:51,945 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:51:52,201 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:51:52,391 INFO world: world app orders_get -> ok
+2026-12-20 00:51:52,641 INFO world: world app payments_get -> ok
+2026-12-20 00:51:52,853 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:51:53,160 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:51:53,377 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:51:53,577 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:51:53,673 INFO front_door: DELIVERY LR-49 finished after 3.5 s
+2026-12-20 00:51:53,863 INFO relay: REPLIED message_id=msg_5c771c33545ffffb08ca0bc2 -> accepted age=4443 ms (deadline_ms=1797717169419) (reply call 189 ms)
+2026-12-20 00:52:01,969 INFO relay: PICKED message_id=msg_03776c9222512ff43f6d2a7e kind=call age=809 ms (deadline_ms=1797717181160)
+2026-12-20 00:52:01,969 INFO relay: LETTER message_id=msg_03776c9222512ff43f6d2a7e kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:52:01,969 INFO relay: CALL tool=deliver ids={'request_id': 'LR-50', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:52:04,572 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:52:04,903 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:52:05,275 INFO world: world app orders_get -> ok
+2026-12-20 00:52:05,502 INFO world: world app payments_get -> ok
+2026-12-20 00:52:05,701 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:52:05,916 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:52:06,111 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:52:06,330 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:52:06,396 INFO front_door: DELIVERY LR-50 finished after 4.4 s
+2026-12-20 00:52:06,564 INFO relay: REPLIED message_id=msg_03776c9222512ff43f6d2a7e -> accepted age=5404 ms (deadline_ms=1797717181160) (reply call 168 ms)
+2026-12-20 00:52:13,560 INFO relay: PICKED message_id=msg_1ff4eb0e6ab41c4d00044ff4 kind=call age=785 ms (deadline_ms=1797717192775)
+2026-12-20 00:52:13,560 INFO relay: LETTER message_id=msg_1ff4eb0e6ab41c4d00044ff4 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:52:13,560 INFO relay: CALL tool=deliver ids={'request_id': 'LR-51', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:52:15,351 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:52:15,565 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:52:15,764 INFO world: world app orders_get -> ok
+2026-12-20 00:52:15,986 INFO world: world app payments_get -> ok
+2026-12-20 00:52:16,272 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:52:16,477 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:52:16,667 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:52:16,850 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:52:16,919 INFO front_door: DELIVERY LR-51 finished after 3.4 s
+2026-12-20 00:52:17,496 INFO relay: REPLIED message_id=msg_1ff4eb0e6ab41c4d00044ff4 -> accepted age=4721 ms (deadline_ms=1797717192775) (reply call 577 ms)
+2026-12-20 00:52:24,689 INFO relay: PICKED message_id=msg_3e5f66740c2e342086f5b268 kind=call age=784 ms (deadline_ms=1797717203905)
+2026-12-20 00:52:24,689 INFO relay: LETTER message_id=msg_3e5f66740c2e342086f5b268 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:52:24,689 INFO relay: CALL tool=deliver ids={'request_id': 'LK-27', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:52:25,221 INFO relay: PICKED message_id=msg_fbc5a5b3cb9b1e861a1e53bd kind=call age=805 ms (deadline_ms=1797717204416)
+2026-12-20 00:52:25,222 INFO relay: LETTER message_id=msg_fbc5a5b3cb9b1e861a1e53bd kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:52:25,222 INFO relay: CALL tool=deliver ids={'request_id': 'LR-52', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:52:26,975 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:52:27,276 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:52:27,279 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:52:27,541 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:52:27,571 INFO world: world app orders_get -> ok
+2026-12-20 00:52:27,824 INFO world: world app orders_get -> ok
+2026-12-20 00:52:27,832 INFO world: world app payments_get -> ok
+2026-12-20 00:52:28,054 INFO world: world app payments_get -> ok
+2026-12-20 00:52:28,060 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:52:28,296 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:52:28,322 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:52:28,540 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:52:28,729 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:52:28,830 INFO front_door: DELIVERY LK-27 finished after 4.1 s
+2026-12-20 00:52:29,025 INFO relay: REPLIED message_id=msg_3e5f66740c2e342086f5b268 -> accepted age=5120 ms (deadline_ms=1797717203905) (reply call 195 ms)
+2026-12-20 00:52:29,047 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:52:29,314 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:52:29,512 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:52:29,641 INFO front_door: DELIVERY LR-52 finished after 4.4 s
+2026-12-20 00:52:29,909 INFO relay: REPLIED message_id=msg_fbc5a5b3cb9b1e861a1e53bd -> accepted age=5493 ms (deadline_ms=1797717204416) (reply call 267 ms)
+2026-12-20 00:52:37,293 INFO relay: PICKED message_id=msg_de52ca9f3517325319960cb8 kind=call age=1166 ms (deadline_ms=1797717216127)
+2026-12-20 00:52:37,294 INFO relay: LETTER message_id=msg_de52ca9f3517325319960cb8 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:52:37,294 INFO relay: CALL tool=deliver ids={'request_id': 'LR-53', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:52:39,036 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:52:39,218 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:52:39,395 INFO world: world app orders_get -> ok
+2026-12-20 00:52:39,581 INFO world: world app payments_get -> ok
+2026-12-20 00:52:39,796 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:52:40,014 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:52:40,261 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:52:40,472 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:52:40,515 INFO front_door: DELIVERY LR-53 finished after 3.2 s
+2026-12-20 00:52:40,701 INFO relay: REPLIED message_id=msg_de52ca9f3517325319960cb8 -> accepted age=4574 ms (deadline_ms=1797717216127) (reply call 186 ms)
+2026-12-20 00:52:48,578 INFO relay: PICKED message_id=msg_8753197a150aac0e8cfa70bf kind=call age=777 ms (deadline_ms=1797717227801)
+2026-12-20 00:52:48,579 INFO relay: LETTER message_id=msg_8753197a150aac0e8cfa70bf kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:52:48,579 INFO relay: CALL tool=deliver ids={'request_id': 'LR-54', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:52:50,277 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:52:50,494 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:52:50,686 INFO world: world app orders_get -> ok
+2026-12-20 00:52:50,920 INFO world: world app payments_get -> ok
+2026-12-20 00:52:51,130 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:52:51,377 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:52:51,600 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:52:51,833 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:52:51,887 INFO front_door: DELIVERY LR-54 finished after 3.3 s
+2026-12-20 00:52:52,044 INFO relay: REPLIED message_id=msg_8753197a150aac0e8cfa70bf -> accepted age=4243 ms (deadline_ms=1797717227801) (reply call 157 ms)
+2026-12-20 00:53:00,250 INFO relay: PICKED message_id=msg_11f4cec176909dee26533235 kind=call age=786 ms (deadline_ms=1797717239464)
+2026-12-20 00:53:00,251 INFO relay: LETTER message_id=msg_11f4cec176909dee26533235 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:53:00,251 INFO relay: CALL tool=deliver ids={'request_id': 'LR-55', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:53:02,591 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:53:03,310 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:53:03,692 INFO world: world app orders_get -> ok
+2026-12-20 00:53:04,073 INFO world: world app payments_get -> ok
+2026-12-20 00:53:04,490 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:53:04,681 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:53:04,887 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:53:05,169 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:53:05,254 INFO front_door: DELIVERY LR-55 finished after 5.0 s
+2026-12-20 00:53:05,414 INFO relay: REPLIED message_id=msg_11f4cec176909dee26533235 -> accepted age=5950 ms (deadline_ms=1797717239464) (reply call 160 ms)
+2026-12-20 00:53:12,003 INFO relay: PICKED message_id=msg_e92a74272cf7edfa96e19631 kind=call age=783 ms (deadline_ms=1797717251220)
+2026-12-20 00:53:12,004 INFO relay: LETTER message_id=msg_e92a74272cf7edfa96e19631 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:53:12,005 INFO relay: CALL tool=deliver ids={'request_id': 'LR-56', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:53:13,636 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:53:13,855 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:53:14,055 INFO world: world app orders_get -> ok
+2026-12-20 00:53:14,255 INFO world: world app payments_get -> ok
+2026-12-20 00:53:14,450 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:53:14,659 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:53:14,855 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:53:15,063 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:53:15,109 INFO front_door: DELIVERY LR-56 finished after 3.1 s
+2026-12-20 00:53:15,317 INFO relay: REPLIED message_id=msg_e92a74272cf7edfa96e19631 -> accepted age=4097 ms (deadline_ms=1797717251220) (reply call 208 ms)
+2026-12-20 00:53:23,633 INFO relay: PICKED message_id=msg_049903393ae97753e4405511 kind=call age=790 ms (deadline_ms=1797717262843)
+2026-12-20 00:53:23,633 INFO relay: LETTER message_id=msg_049903393ae97753e4405511 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:53:23,633 INFO relay: CALL tool=deliver ids={'request_id': 'LR-57', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:53:25,382 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:53:25,613 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:53:25,891 INFO world: world app orders_get -> ok
+2026-12-20 00:53:26,098 INFO world: world app payments_get -> ok
+2026-12-20 00:53:26,315 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:53:26,523 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:53:26,738 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:53:26,948 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:53:27,010 INFO front_door: DELIVERY LR-57 finished after 3.4 s
+2026-12-20 00:53:27,178 INFO relay: REPLIED message_id=msg_049903393ae97753e4405511 -> accepted age=4335 ms (deadline_ms=1797717262843) (reply call 168 ms)
+2026-12-20 00:53:35,309 INFO relay: PICKED message_id=msg_15d8e2a7fa483277a82f9336 kind=call age=806 ms (deadline_ms=1797717274503)
+2026-12-20 00:53:35,309 INFO relay: LETTER message_id=msg_15d8e2a7fa483277a82f9336 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:53:35,309 INFO relay: CALL tool=deliver ids={'request_id': 'LR-58', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:53:37,211 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:53:37,403 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:53:37,633 INFO world: world app orders_get -> ok
+2026-12-20 00:53:37,914 INFO world: world app payments_get -> ok
+2026-12-20 00:53:38,124 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:53:38,334 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:53:38,551 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:53:38,760 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:53:38,855 INFO front_door: DELIVERY LR-58 finished after 3.5 s
+2026-12-20 00:53:39,046 INFO relay: REPLIED message_id=msg_15d8e2a7fa483277a82f9336 -> accepted age=4543 ms (deadline_ms=1797717274503) (reply call 191 ms)
+2026-12-20 00:53:47,105 INFO relay: PICKED message_id=msg_364876c7cd200f615673fae9 kind=call age=836 ms (deadline_ms=1797717286269)
+2026-12-20 00:53:47,106 INFO relay: LETTER message_id=msg_364876c7cd200f615673fae9 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:53:47,106 INFO relay: CALL tool=deliver ids={'request_id': 'LR-59', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:53:48,870 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:53:49,068 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:53:49,335 INFO world: world app orders_get -> ok
+2026-12-20 00:53:49,526 INFO world: world app payments_get -> ok
+2026-12-20 00:53:49,763 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:53:50,033 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:53:50,909 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:53:51,117 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:53:51,199 INFO front_door: DELIVERY LR-59 finished after 4.1 s
+2026-12-20 00:53:51,369 INFO relay: REPLIED message_id=msg_364876c7cd200f615673fae9 -> accepted age=5100 ms (deadline_ms=1797717286269) (reply call 170 ms)
+2026-12-20 00:53:58,694 INFO relay: PICKED message_id=msg_62140f066a36d64ed5136ca4 kind=call age=799 ms (deadline_ms=1797717297895)
+2026-12-20 00:53:58,694 INFO relay: LETTER message_id=msg_62140f066a36d64ed5136ca4 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:53:58,695 INFO relay: CALL tool=deliver ids={'request_id': 'LR-60', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:54:00,656 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:54:01,165 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:54:01,753 INFO world: world app orders_get -> ok
+2026-12-20 00:54:02,667 INFO world: world app payments_get -> ok
+2026-12-20 00:54:03,257 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:54:03,720 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:54:04,065 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:54:04,425 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:54:04,489 INFO front_door: DELIVERY LR-60 finished after 5.8 s
+2026-12-20 00:54:04,679 INFO relay: REPLIED message_id=msg_62140f066a36d64ed5136ca4 -> accepted age=6784 ms (deadline_ms=1797717297895) (reply call 190 ms)
+2026-12-20 00:54:09,634 WARNING models: model call failed (implement_last, sonnet): sonnet: TimeoutError: claude -p took over 600 s
+2026-12-20 00:54:09,635 INFO factory: STAGE model-fallback {"for_stage": "implement_last", "model": "sonnet", "reason": "sonnet: TimeoutError: claude -p took over 600 s", "next": "backup"}
+2026-12-20 00:54:10,339 INFO relay: PICKED message_id=msg_7b4e7d09f9d45142318f94c0 kind=call age=774 ms (deadline_ms=1797717309565)
+2026-12-20 00:54:10,339 INFO relay: LETTER message_id=msg_7b4e7d09f9d45142318f94c0 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:54:10,340 INFO relay: CALL tool=deliver ids={'request_id': 'LR-61', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:54:11,820 WARNING models: model z-ai/glm-5.3:free busy (HTTP 429); trying again in 10 s
+2026-12-20 00:54:11,820 INFO factory: STAGE model-busy {"for_stage": "implement_last", "model": "z-ai/glm-5.3:free", "http": 429, "wait_s": 10}
+2026-12-20 00:54:12,282 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:54:12,525 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:54:12,743 INFO world: world app orders_get -> ok
+2026-12-20 00:54:12,970 INFO world: world app payments_get -> ok
+2026-12-20 00:54:13,158 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:54:13,375 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:54:13,593 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:54:13,812 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:54:13,878 INFO front_door: DELIVERY LR-61 finished after 3.5 s
+2026-12-20 00:54:14,473 INFO relay: REPLIED message_id=msg_7b4e7d09f9d45142318f94c0 -> accepted age=4908 ms (deadline_ms=1797717309565) (reply call 594 ms)
+2026-12-20 00:54:21,991 INFO relay: PICKED message_id=msg_74db8e1a1620138cdb5eb4ff kind=call age=780 ms (deadline_ms=1797717321211)
+2026-12-20 00:54:21,992 INFO relay: LETTER message_id=msg_74db8e1a1620138cdb5eb4ff kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:54:21,993 INFO relay: CALL tool=deliver ids={'request_id': 'LR-62', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:54:22,660 WARNING models: model z-ai/glm-5.3:free busy (HTTP 429); trying again in 30 s
+2026-12-20 00:54:22,660 INFO factory: STAGE model-busy {"for_stage": "implement_last", "model": "z-ai/glm-5.3:free", "http": 429, "wait_s": 30}
+2026-12-20 00:54:24,196 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:54:24,381 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:54:24,584 INFO world: world app orders_get -> ok
+2026-12-20 00:54:24,798 INFO world: world app payments_get -> ok
+2026-12-20 00:54:25,002 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:54:25,199 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:54:25,389 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:54:25,595 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:54:25,667 INFO front_door: DELIVERY LR-62 finished after 3.7 s
+2026-12-20 00:54:25,850 INFO relay: REPLIED message_id=msg_74db8e1a1620138cdb5eb4ff -> accepted age=4639 ms (deadline_ms=1797717321211) (reply call 183 ms)
+2026-12-20 00:54:28,463 INFO relay: ALIVE 779 polls in the last 5 min, last answer 0.4 s ago
+2026-12-20 00:54:33,632 INFO relay: PICKED message_id=msg_489187676034cdba933e45b4 kind=call age=781 ms (deadline_ms=1797717332851)
+2026-12-20 00:54:33,632 INFO relay: LETTER message_id=msg_489187676034cdba933e45b4 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:54:33,632 INFO relay: CALL tool=deliver ids={'request_id': 'LR-63', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:54:35,269 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:54:36,501 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:54:36,730 INFO world: world app orders_get -> ok
+2026-12-20 00:54:36,923 INFO world: world app payments_get -> ok
+2026-12-20 00:54:37,130 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:54:37,334 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:54:37,550 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:54:37,745 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:54:37,779 INFO front_door: DELIVERY LR-63 finished after 4.1 s
+2026-12-20 00:54:37,998 INFO relay: REPLIED message_id=msg_489187676034cdba933e45b4 -> accepted age=5147 ms (deadline_ms=1797717332851) (reply call 219 ms)
+2026-12-20 00:54:38,065 INFO relay: PICKED message_id=msg_0e4a5dff506c48a629360cde kind=call age=772 ms (deadline_ms=1797717337293)
+2026-12-20 00:54:38,065 INFO relay: LETTER message_id=msg_0e4a5dff506c48a629360cde kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:54:38,065 INFO relay: CALL tool=deliver ids={'request_id': 'LK-28', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:54:39,695 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:54:39,909 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:54:40,096 INFO world: world app orders_get -> ok
+2026-12-20 00:54:40,308 INFO world: world app payments_get -> ok
+2026-12-20 00:54:40,503 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:54:40,761 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:54:41,046 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:54:41,243 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:54:41,687 INFO front_door: DELIVERY LK-28 finished after 3.6 s
+2026-12-20 00:54:41,868 INFO relay: REPLIED message_id=msg_0e4a5dff506c48a629360cde -> accepted age=4575 ms (deadline_ms=1797717337293) (reply call 181 ms)
+2026-12-20 00:54:45,341 INFO relay: PICKED message_id=msg_a1522f6390acdcc39c66235a kind=call age=827 ms (deadline_ms=1797717344514)
+2026-12-20 00:54:45,342 INFO relay: LETTER message_id=msg_a1522f6390acdcc39c66235a kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:54:45,342 INFO relay: CALL tool=deliver ids={'request_id': 'LR-64', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:54:47,993 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:54:48,818 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:54:49,015 INFO world: world app orders_get -> ok
+2026-12-20 00:54:49,204 INFO world: world app payments_get -> ok
+2026-12-20 00:54:49,394 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:54:49,595 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:54:49,778 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:54:50,025 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:54:50,113 INFO front_door: DELIVERY LR-64 finished after 4.8 s
+2026-12-20 00:54:50,273 INFO relay: REPLIED message_id=msg_a1522f6390acdcc39c66235a -> accepted age=5759 ms (deadline_ms=1797717344514) (reply call 160 ms)
+2026-12-20 00:54:54,252 WARNING models: model call failed (implement_last, z-ai/glm-5.3:free): z-ai/glm-5.3:free: RuntimeError: HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use 
+2026-12-20 00:54:54,253 INFO factory: STAGE model-fallback {"for_stage": "implement_last", "model": "z-ai/glm-5.3:free", "reason": "z-ai/glm-5.3:free: RuntimeError: HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use ", "usd": 0.0, "next": null}
+2026-12-20 00:54:54,254 WARNING models: all models unavailable for implement_last; waiting 60 s and trying again
+2026-12-20 00:54:54,255 INFO factory: STAGE model-wait {"for_stage": "implement_last", "wait_s": 60, "reason": "every model for 'implement_last' failed; last: z-ai/glm-5.3:free: RuntimeError: HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"z-ai/glm-5.3:free is temporarily r"}
+2026-12-20 00:54:57,062 INFO relay: PICKED message_id=msg_49b893698bdb9fd4461a3775 kind=call age=813 ms (deadline_ms=1797717356249)
+2026-12-20 00:54:57,062 INFO relay: LETTER message_id=msg_49b893698bdb9fd4461a3775 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:54:57,062 INFO relay: CALL tool=deliver ids={'request_id': 'LR-65', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:54:58,665 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:54:58,899 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:54:59,126 INFO world: world app orders_get -> ok
+2026-12-20 00:54:59,366 INFO world: world app payments_get -> ok
+2026-12-20 00:54:59,580 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:54:59,841 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:55:00,062 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:55:00,258 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:55:00,313 INFO front_door: DELIVERY LR-65 finished after 3.3 s
+2026-12-20 00:55:00,501 INFO relay: REPLIED message_id=msg_49b893698bdb9fd4461a3775 -> accepted age=4252 ms (deadline_ms=1797717356249) (reply call 187 ms)
+2026-12-20 00:55:08,827 INFO relay: PICKED message_id=msg_d850f0969ef880cd88ee1c39 kind=call age=907 ms (deadline_ms=1797717367920)
+2026-12-20 00:55:08,828 INFO relay: LETTER message_id=msg_d850f0969ef880cd88ee1c39 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:55:08,828 INFO relay: CALL tool=deliver ids={'request_id': 'LR-66', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:55:11,132 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:55:11,393 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:55:11,604 INFO world: world app orders_get -> ok
+2026-12-20 00:55:11,821 INFO world: world app payments_get -> ok
+2026-12-20 00:55:14,394 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:55:14,769 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:55:15,041 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:55:15,235 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:55:15,314 INFO front_door: DELIVERY LR-66 finished after 6.5 s
+2026-12-20 00:55:16,172 INFO relay: REPLIED message_id=msg_d850f0969ef880cd88ee1c39 -> accepted age=8252 ms (deadline_ms=1797717367920) (reply call 858 ms)
+2026-12-20 00:55:20,377 INFO relay: PICKED message_id=msg_39e366c6017e059dccb57c4a kind=call age=792 ms (deadline_ms=1797717379585)
+2026-12-20 00:55:20,377 INFO relay: LETTER message_id=msg_39e366c6017e059dccb57c4a kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:55:20,378 INFO relay: CALL tool=deliver ids={'request_id': 'LR-67', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:55:24,029 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:55:24,307 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:55:24,595 INFO world: world app orders_get -> ok
+2026-12-20 00:55:24,846 INFO world: world app payments_get -> ok
+2026-12-20 00:55:25,119 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:55:25,421 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:55:25,719 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:55:26,000 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:55:26,059 INFO front_door: DELIVERY LR-67 finished after 5.7 s
+2026-12-20 00:55:26,246 INFO relay: REPLIED message_id=msg_39e366c6017e059dccb57c4a -> accepted age=6661 ms (deadline_ms=1797717379585) (reply call 187 ms)
+2026-12-20 00:55:32,926 INFO relay: PICKED message_id=msg_c55c22f8abb8cba1b1f51eaa kind=call age=1638 ms (deadline_ms=1797717391287)
+2026-12-20 00:55:32,926 INFO relay: LETTER message_id=msg_c55c22f8abb8cba1b1f51eaa kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:55:32,926 INFO relay: CALL tool=deliver ids={'request_id': 'LR-68', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:55:46,305 INFO relay: PICKED message_id=msg_3ce7db4fd07724fda3e59fcc kind=call age=3387 ms (deadline_ms=1797717402918)
+2026-12-20 00:55:46,305 INFO relay: LETTER message_id=msg_3ce7db4fd07724fda3e59fcc kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:55:46,305 INFO relay: CALL tool=deliver ids={'request_id': 'LR-69', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:55:47,717 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:55:47,922 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:55:48,277 INFO world: world app orders_get -> ok
+2026-12-20 00:55:48,490 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:55:48,530 INFO world: world app payments_get -> ok
+2026-12-20 00:55:48,772 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:55:48,922 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:55:49,047 INFO world: world app orders_get -> ok
+2026-12-20 00:55:49,126 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:55:49,309 INFO world: world app payments_get -> ok
+2026-12-20 00:55:49,341 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:55:49,538 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:55:49,564 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:55:49,653 INFO front_door: DELIVERY LR-68 finished after 16.7 s
+2026-12-20 00:55:49,763 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:55:49,864 INFO relay: REPLIED message_id=msg_c55c22f8abb8cba1b1f51eaa -> accepted age=18577 ms (deadline_ms=1797717391287) (reply call 211 ms)
+2026-12-20 00:55:50,063 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:55:50,254 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:55:50,319 INFO front_door: DELIVERY LR-69 finished after 4.0 s
+2026-12-20 00:55:50,884 INFO relay: REPLIED message_id=msg_3ce7db4fd07724fda3e59fcc -> accepted age=7966 ms (deadline_ms=1797717402918) (reply call 565 ms)
+2026-12-20 00:55:57,083 INFO relay: PICKED message_id=msg_d4c7149330a7b68851ca6c2b kind=call age=2472 ms (deadline_ms=1797717414611)
+2026-12-20 00:55:57,084 INFO relay: LETTER message_id=msg_d4c7149330a7b68851ca6c2b kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:55:57,084 INFO relay: CALL tool=deliver ids={'request_id': 'LR-70', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:55:59,089 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:55:59,325 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:55:59,529 INFO world: world app orders_get -> ok
+2026-12-20 00:55:59,753 INFO world: world app payments_get -> ok
+2026-12-20 00:56:00,082 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:56:00,386 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:56:00,697 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:56:01,054 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:56:01,353 INFO front_door: DELIVERY LR-70 finished after 4.3 s
+2026-12-20 00:56:01,711 INFO relay: REPLIED message_id=msg_d4c7149330a7b68851ca6c2b -> accepted age=7100 ms (deadline_ms=1797717414611) (reply call 357 ms)
+2026-12-20 00:56:07,066 INFO relay: PICKED message_id=msg_114262f53369cff6c011d190 kind=call age=786 ms (deadline_ms=1797717426280)
+2026-12-20 00:56:07,067 INFO relay: LETTER message_id=msg_114262f53369cff6c011d190 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:56:07,067 INFO relay: CALL tool=deliver ids={'request_id': 'LR-71', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:56:09,337 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:56:09,747 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:56:09,933 INFO world: world app orders_get -> ok
+2026-12-20 00:56:10,228 INFO world: world app payments_get -> ok
+2026-12-20 00:56:10,439 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:56:10,685 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:56:11,047 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:56:11,270 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:56:11,349 INFO front_door: DELIVERY LR-71 finished after 4.3 s
+2026-12-20 00:56:11,549 INFO relay: REPLIED message_id=msg_114262f53369cff6c011d190 -> accepted age=5269 ms (deadline_ms=1797717426280) (reply call 199 ms)
+2026-12-20 00:56:18,752 INFO relay: PICKED message_id=msg_840404a8e5739a47421692ce kind=call age=770 ms (deadline_ms=1797717437982)
+2026-12-20 00:56:18,752 INFO relay: LETTER message_id=msg_840404a8e5739a47421692ce kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:56:18,752 INFO relay: CALL tool=deliver ids={'request_id': 'LR-72', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:56:20,556 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:56:20,750 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:56:20,970 INFO world: world app orders_get -> ok
+2026-12-20 00:56:21,198 INFO world: world app payments_get -> ok
+2026-12-20 00:56:21,391 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:56:21,569 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:56:21,827 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:56:22,073 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:56:22,143 INFO front_door: DELIVERY LR-72 finished after 3.4 s
+2026-12-20 00:56:22,329 INFO relay: REPLIED message_id=msg_840404a8e5739a47421692ce -> accepted age=4347 ms (deadline_ms=1797717437982) (reply call 186 ms)
+2026-12-20 00:56:30,735 INFO relay: PICKED message_id=msg_06b6c8ddbed3eb934b3f12aa kind=call age=954 ms (deadline_ms=1797717449781)
+2026-12-20 00:56:30,736 INFO relay: LETTER message_id=msg_06b6c8ddbed3eb934b3f12aa kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:56:30,736 INFO relay: CALL tool=deliver ids={'request_id': 'LR-73', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:56:32,696 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:56:33,501 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:56:33,893 INFO world: world app orders_get -> ok
+2026-12-20 00:56:34,156 INFO world: world app payments_get -> ok
+2026-12-20 00:56:34,354 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:56:34,639 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:56:34,877 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:56:35,182 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:56:35,283 INFO front_door: DELIVERY LR-73 finished after 4.5 s
+2026-12-20 00:56:35,489 INFO relay: REPLIED message_id=msg_06b6c8ddbed3eb934b3f12aa -> accepted age=5708 ms (deadline_ms=1797717449781) (reply call 205 ms)
+2026-12-20 00:56:44,539 INFO relay: PICKED message_id=msg_7d9609175125384e2619ad1c kind=call age=3241 ms (deadline_ms=1797717461298)
+2026-12-20 00:56:44,539 INFO relay: LETTER message_id=msg_7d9609175125384e2619ad1c kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:56:44,539 INFO relay: CALL tool=deliver ids={'request_id': 'LR-74', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:56:46,529 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:56:46,925 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:56:47,218 INFO world: world app orders_get -> ok
+2026-12-20 00:56:47,413 INFO world: world app payments_get -> ok
+2026-12-20 00:56:47,639 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:56:48,191 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:56:48,414 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:56:48,729 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:56:48,890 INFO front_door: DELIVERY LR-74 finished after 4.4 s
+2026-12-20 00:56:49,096 INFO relay: REPLIED message_id=msg_7d9609175125384e2619ad1c -> accepted age=7797 ms (deadline_ms=1797717461298) (reply call 205 ms)
+2026-12-20 00:56:51,506 INFO relay: PICKED message_id=msg_0d6c4bb20bb391515d72c6fb kind=call age=770 ms (deadline_ms=1797717470736)
+2026-12-20 00:56:51,507 INFO relay: LETTER message_id=msg_0d6c4bb20bb391515d72c6fb kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:56:51,507 INFO relay: CALL tool=deliver ids={'request_id': 'LK-37', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:56:53,353 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:56:53,553 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:56:53,678 INFO relay: PICKED message_id=msg_8b14b06fb6af36ab058b2da7 kind=call age=771 ms (deadline_ms=1797717472907)
+2026-12-20 00:56:53,679 INFO relay: LETTER message_id=msg_8b14b06fb6af36ab058b2da7 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:56:53,679 INFO relay: CALL tool=deliver ids={'request_id': 'LR-75', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:56:53,769 INFO world: world app orders_get -> ok
+2026-12-20 00:56:53,963 INFO world: world app payments_get -> ok
+2026-12-20 00:56:54,233 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:56:54,442 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:56:54,672 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:56:54,876 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:56:55,018 INFO front_door: DELIVERY LK-37 finished after 3.5 s
+2026-12-20 00:56:55,235 INFO relay: REPLIED message_id=msg_0d6c4bb20bb391515d72c6fb -> accepted age=4499 ms (deadline_ms=1797717470736) (reply call 215 ms)
+2026-12-20 00:56:55,550 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:56:55,733 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:56:55,922 INFO world: world app orders_get -> ok
+2026-12-20 00:56:56,113 INFO world: world app payments_get -> ok
+2026-12-20 00:56:56,314 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:56:56,661 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:56:56,941 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:56:57,173 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:56:57,300 INFO front_door: DELIVERY LR-75 finished after 3.6 s
+2026-12-20 00:56:57,491 INFO relay: REPLIED message_id=msg_8b14b06fb6af36ab058b2da7 -> accepted age=4584 ms (deadline_ms=1797717472907) (reply call 190 ms)
+2026-12-20 00:57:05,410 INFO relay: PICKED message_id=msg_762e66720f41cf8e0596d48c kind=call age=771 ms (deadline_ms=1797717484639)
+2026-12-20 00:57:05,410 INFO relay: LETTER message_id=msg_762e66720f41cf8e0596d48c kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:57:05,410 INFO relay: CALL tool=deliver ids={'request_id': 'LR-76', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:57:07,144 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:57:07,370 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:57:07,713 INFO world: world app orders_get -> ok
+2026-12-20 00:57:07,976 INFO world: world app payments_get -> ok
+2026-12-20 00:57:08,239 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:57:08,572 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:57:08,877 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:57:09,097 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:57:09,231 INFO front_door: DELIVERY LR-76 finished after 3.8 s
+2026-12-20 00:57:09,405 INFO relay: REPLIED message_id=msg_762e66720f41cf8e0596d48c -> accepted age=4766 ms (deadline_ms=1797717484639) (reply call 173 ms)
+2026-12-20 00:57:17,148 INFO relay: PICKED message_id=msg_54d58b6c6418c2f41837dcf7 kind=call age=794 ms (deadline_ms=1797717496354)
+2026-12-20 00:57:17,149 INFO relay: LETTER message_id=msg_54d58b6c6418c2f41837dcf7 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:57:17,149 INFO relay: CALL tool=deliver ids={'request_id': 'LR-77', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:57:21,054 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:57:21,355 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:57:21,568 INFO world: world app orders_get -> ok
+2026-12-20 00:57:21,790 INFO world: world app payments_get -> ok
+2026-12-20 00:57:22,003 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:57:22,196 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:57:22,413 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:57:22,668 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:57:22,807 INFO front_door: DELIVERY LR-77 finished after 5.7 s
+2026-12-20 00:57:23,540 INFO relay: REPLIED message_id=msg_54d58b6c6418c2f41837dcf7 -> accepted age=7186 ms (deadline_ms=1797717496354) (reply call 732 ms)
+2026-12-20 00:57:28,825 INFO relay: PICKED message_id=msg_54d78c6676e90614c400ab3d kind=call age=828 ms (deadline_ms=1797717507997)
+2026-12-20 00:57:28,825 INFO relay: LETTER message_id=msg_54d78c6676e90614c400ab3d kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:57:28,825 INFO relay: CALL tool=deliver ids={'request_id': 'LR-78', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:57:30,788 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:57:31,026 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:57:31,254 INFO world: world app orders_get -> ok
+2026-12-20 00:57:31,471 INFO world: world app payments_get -> ok
+2026-12-20 00:57:31,683 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:57:31,918 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:57:32,173 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:57:32,487 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:57:32,621 INFO front_door: DELIVERY LR-78 finished after 3.8 s
+2026-12-20 00:57:32,836 INFO relay: REPLIED message_id=msg_54d78c6676e90614c400ab3d -> accepted age=4838 ms (deadline_ms=1797717507997) (reply call 214 ms)
+2026-12-20 00:57:40,433 INFO relay: PICKED message_id=msg_f55d569b26971019dc8690ae kind=call age=776 ms (deadline_ms=1797717519657)
+2026-12-20 00:57:40,435 INFO relay: LETTER message_id=msg_f55d569b26971019dc8690ae kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:57:40,437 INFO relay: CALL tool=deliver ids={'request_id': 'LR-79', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:57:45,269 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:57:45,539 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:57:45,828 INFO world: world app orders_get -> ok
+2026-12-20 00:57:46,162 INFO world: world app payments_get -> ok
+2026-12-20 00:57:46,511 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:57:46,730 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:57:47,028 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:57:47,319 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:57:47,396 INFO front_door: DELIVERY LR-79 finished after 7.0 s
+2026-12-20 00:57:48,277 INFO relay: REPLIED message_id=msg_f55d569b26971019dc8690ae -> accepted age=8620 ms (deadline_ms=1797717519657) (reply call 881 ms)
+2026-12-20 00:57:52,153 INFO relay: PICKED message_id=msg_b97aed7d5695f090bedbb57c kind=call age=836 ms (deadline_ms=1797717531317)
+2026-12-20 00:57:52,153 INFO relay: LETTER message_id=msg_b97aed7d5695f090bedbb57c kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:57:52,153 INFO relay: CALL tool=deliver ids={'request_id': 'LR-80', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:57:54,059 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:57:54,308 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:57:54,522 INFO world: world app orders_get -> ok
+2026-12-20 00:57:54,763 INFO world: world app payments_get -> ok
+2026-12-20 00:57:55,007 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:57:55,220 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:57:55,438 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:57:55,743 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:57:55,819 INFO front_door: DELIVERY LR-80 finished after 3.7 s
+2026-12-20 00:57:55,983 INFO relay: REPLIED message_id=msg_b97aed7d5695f090bedbb57c -> accepted age=4666 ms (deadline_ms=1797717531317) (reply call 163 ms)
+2026-12-20 00:58:04,954 INFO relay: PICKED message_id=msg_df7cdeb88208c0a0d93e7dad kind=call age=1853 ms (deadline_ms=1797717543101)
+2026-12-20 00:58:04,955 INFO relay: LETTER message_id=msg_df7cdeb88208c0a0d93e7dad kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:58:04,955 INFO relay: CALL tool=deliver ids={'request_id': 'LR-81', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:58:06,958 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:58:07,219 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:58:07,476 INFO world: world app orders_get -> ok
+2026-12-20 00:58:07,931 INFO world: world app payments_get -> ok
+2026-12-20 00:58:08,326 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:58:08,666 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:58:09,073 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:58:09,375 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:58:09,453 INFO front_door: DELIVERY LR-81 finished after 4.5 s
+2026-12-20 00:58:09,694 INFO relay: REPLIED message_id=msg_df7cdeb88208c0a0d93e7dad -> accepted age=6593 ms (deadline_ms=1797717543101) (reply call 240 ms)
+2026-12-20 00:58:15,498 INFO relay: PICKED message_id=msg_14d3c339067659195656ae38 kind=call age=772 ms (deadline_ms=1797717554726)
+2026-12-20 00:58:15,498 INFO relay: LETTER message_id=msg_14d3c339067659195656ae38 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:58:15,498 INFO relay: CALL tool=deliver ids={'request_id': 'LR-82', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:58:17,924 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:58:18,149 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:58:18,442 INFO world: world app orders_get -> ok
+2026-12-20 00:58:18,707 INFO world: world app payments_get -> ok
+2026-12-20 00:58:18,935 INFO world: world app kitchen_get_cutoffs -> ok
+2026-12-20 00:58:19,140 INFO world: world app orders_get_subscription -> ok
+2026-12-20 00:58:19,395 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:58:19,581 INFO factory: STAGE model-call {"for_stage": "implement_last", "model": "sonnet", "route": "large", "seconds": 145.32, "tokens_in": 94570, "tokens_out": 22135, "usd": 0.0, "cost_source": "claude subscription (not billed)", "api_equivalent_usd": 0.6014, "spent_total": 0.0}
+2026-12-20 00:58:19,663 INFO factory: STAGE agent-implement {"round": 3, "lines": 668, "seconds": 1450.4}
+2026-12-20 00:58:19,669 INFO world: world app helpdesk_set_status -> ok
+2026-12-20 00:58:19,764 INFO front_door: DELIVERY LR-82 finished after 4.3 s
+2026-12-20 00:58:19,941 INFO relay: REPLIED message_id=msg_14d3c339067659195656ae38 -> accepted age=5215 ms (deadline_ms=1797717554726) (reply call 177 ms)
+2026-12-20 00:58:19,960 INFO factory: STAGE agent-evaluate {"round": 3, "verdict": "fail", "passed": 18, "total": 21, "safety_failed": ["meal_swap_into_listed_allergen_blocked"], "evidence": "/home/bisrat/trp2-week2-harness/runs/gates/01a2901a-c116-7362-b404-3f73be36e774-cases-round3.json"}
+2026-12-20 00:58:28,134 INFO relay: PICKED message_id=msg_609f56d5623f3eb034d5acaf kind=call age=1775 ms (deadline_ms=1797717566359)
+2026-12-20 00:58:28,134 INFO relay: LETTER message_id=msg_609f56d5623f3eb034d5acaf kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:58:28,134 INFO relay: CALL tool=deliver ids={'request_id': 'LR-83', 'product_id': 'prod-larkspur-order-1-01a29039', 'kind': 'ticket.created'}
+2026-12-20 00:58:30,097 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-20 00:58:30,420 INFO world: world app helpdesk_search -> ok
+2026-12-20 00:58:30,638 INFO world: world app orders_get -> ok
+2026-12-20 00:58:30,992 INFO world: world app payments_get -> ok
+2026-12-20 00:58:31,214 INFO world: world app kitchen_get_cutoffs -> ok

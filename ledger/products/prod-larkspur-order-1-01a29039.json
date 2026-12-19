@@ -1,0 +1,36 @@
+{
+ "product_id": "prod-larkspur-order-1-01a29039",
+ "repo_url": "https://github.com/bisrat-trp2-products/larkspur-pantry-refund-desk-01a29039",
+ "releases": [
+  {
+   "version": "1.0.0",
+   "date": "2026-12-19 21:42",
+   "run_id": "01a29039-3c53-769f-befb-b5c6d68d1c9f",
+   "order_id": "larkspur-order-1@01a29039-3c53-769f-befb-b5c6d68d1c9f",
+   "gate": "cases 24/24",
+   "note": "coding-agent build (issue #1)",
+   "commit": "e3f6012b27c4b31a255124b24535ad09dc86184a"
+  },
+  {
+   "version": "1.1.0",
+   "date": "2026-12-19 22:10",
+   "run_id": "01a29039-3c53-769f-befb-b5c6d68d1c9f",
+   "order_id": "larkspur-change-1",
+   "commit": "184619aa0002acd403fd0c823751f0162db9b4dd",
+   "gate": "pass 23/25",
+   "note": "change order (issue #2): R4: missing-item refunds over €20.00 now need Aoife's approval in #accounts before money moves (new rule, previously only the €300.00 limit applied), policy: added missing_item_approval_limit_cents 2000, policy.approval_rules: added accounts_missing_item_refund (Aoife, #accounts, missing_item, limit 2000, no approval at the limit), R5: spoiled items with a photo are refunded to the card instead of store credit, spoiled_item_remedy store_credit_with_photo -> card_refund_with_photo, packing_cutoff_thursday Tuesday 18:00 Europe/Dublin -> Tuesday 12:00 Europe/Dublin, R1 source text updated to show Thursday cutoff Tuesday 12:00, safety and defaults_to_confirm updated to match (spoiled refund needs photo, €20 missing-item approval, exact €20 assumed no approval)"
+  }
+ ],
+ "switches": [
+  {
+   "at": 1797716528.8818324,
+   "from": null,
+   "to": "1.0.0"
+  },
+  {
+   "at": 1797718168.8846602,
+   "from": "1.0.0",
+   "to": "1.1.0"
+  }
+ ]
+}

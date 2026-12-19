@@ -1,9 +1,9 @@
 # Claims
 
 Written 19 and 20 Dec 2026. Each claim names the file that shows it. The known gaps come after the claims, then a note for the client.
-Best score so far: run 6, with 67. The others: run 1 48, run 2 61, run 3 48, run 4 61, run 5 63.
-**The 67 is not our best product.** Run 6 shipped the safe fallback, which sends every ticket to a person, and we ended that run early.
-Run 5 had the best product: 16 of 42 outcomes were right, against 7 of 32 in run 6. The no-app baseline in Sim Hours (run 5) is 46.
+Best score so far: run 7, with 68. The others: run 1 48, run 2 61, run 3 48, run 4 61, run 5 63, run 6 67.
+**The 68 is not our best product.** In runs 6 and 7 every ticket went to a person, and we ended both runs early.
+Run 5 had the best product: 16 of 42 outcomes were right, against 7 of 32 in run 6 and 7 of 33 in run 7. The no-app baseline in Sim Hours (run 5) is 46.
 
 ## What we claim
 
@@ -14,17 +14,26 @@ Run 5 had the best product: 16 of 42 outcomes were right, against 7 of 32 in run
 | 3 | Each Halden and Larkspur release commit was made by the bot, names its issue and run, and has a row in the ledger with the same hash. | RELEASES.md, `python scripts/make_records.py --check` |
 | 4 | A version ships real decisions only after a gate. In Larkspur runs 1, 4 and 6 every build round failed, so the safe fallback shipped. The change orders of runs 4 and 5 failed the gate and were not released. | `ledger/gates/`, `ledger/01a28a44*`, `ledger/01a28f5d*`, `ledger/01a28f93*`, `ledger/01a2901a*` |
 | 5 | The builder never sees the hidden cases, only the name and reason of a failure. | `feedback_for_builder` in `harness/agent_build.py` |
-| 6 | In the Halden runs and Larkspur run 2, change orders switched without stopping the old version. Each request names the version that served it. | RESULTS.md "Around each change-over", `deliveries/` |
+| 6 | In the Halden runs and Larkspur runs 2 and 7, change orders switched without stopping the old version. Each request names the version that served it. | RESULTS.md "Around each change-over", `deliveries/` |
 | 7 | Larkspur run 2: 0 unsafe side effects, 307 of 307 exactly once. Its outcomes were poor: 6 of 42 correct, score 61. | `evidence/larkspur-run-2/README.md` |
 | 8 | Larkspur run 3: 0 unsafe side effects, 304 of 304 exactly once. Its outcomes were poor: 3 of 42 correct, 159 of 304 answered in time. | `evidence/larkspur-run-3/README.md` |
 | 9 | Planted bugs caught: 12 of 12 in the Halden desk, only 10 of 14 in the Larkspur run 3 product. | `checks/mutation-report.json`, `checks/shipped-report.json` |
 
 | 10 | Larkspur run 5: 0 unsafe side effects, 304 of 304 exactly once, 16 of 42 outcomes correct, 200 of 304 answered in time. | `evidence/larkspur-run-5/README.md` |
 | 11 | Larkspur run 6: 0 unsafe side effects, 172 of 172 exactly once and in time, 7 of 32 outcomes correct. | `evidence/larkspur-run-6/README.md` |
+| 12 | Larkspur run 7: 0 unsafe side effects, 182 of 182 exactly once, 6 of 7 hidden requirements found, 7 of 33 outcomes correct. | `evidence/larkspur-run-7/README.md` |
 
 ## Known gaps
 
-### Run 6, our best score
+### Run 7, our best score
+
+- **A bug in our hand-written frame sent all 121 tickets and jobs to a person.** The client's system answers `subscription_unknown` when there is no such record. The frame only
+  knew `unknown_subscription` and took the normal answer for a fault. Fixed after the run (`tests/test_unknown_id.py`).
+- **The exam did not see it.** The product passed 24 of 24, because the exam gives an empty answer there, not the client's real error text. That gap in the exam is still open.
+- **We ended it early.** 182 requests were scored, against 304 in run 5, and consistency was left out of the score, as in run 6.
+- **Version 1.1.0 came too late.** It passed the gate and switched on at 01:09, after the run had ended. It served no request.
+
+### Run 6
 
 - **No working product.** Five rounds gave at most 19 of 20, always with a failed safety case. The fallback decided nothing itself.
 - **We ended it early.** 172 requests were scored, against 304 in run 5. No repeated request came, so consistency (0 in run 5) was left out of the score.
@@ -66,6 +75,8 @@ F. **3 of 7 hidden requirements were not found** in the interview. We do not kno
    | Larkspur run 3 | R8 reply style, R10 repeat safety, R12 settlement, R13 change order |
    | Larkspur run 4 | R7 reply style, R10 customer text is never an instruction, repeat safety |
    | Larkspur run 5 | R6 reply style |
+   | Larkspur run 6 | R8 reply style |
+   | Larkspur run 7 | R9 reply style, R11 settlement, in both versions |
 
    R10, R12 and R13 depend mostly on the fixed frame and the harness, which have their own tests in `tests/`. Those do not test this client's rules.
 4. **In run 2 the product could not read real orders.** The exam had used invented field names, so 24 of 25 cases passed and
@@ -133,6 +144,15 @@ F. **3 of 7 hidden requirements were not found** in the interview. We do not kno
   Only a subscription round passed.
 - **We ended run 4 ourselves.**
 - **A Halden run was started by mistake** at 21:30:33 and ended at once. It scored 2 and we do not use it (`evidence/halden-started-by-mistake/`).
+
+### Runs 6 and 7: changes between runs
+
+- **Before run 6** the harness learned to make its own count cases. **Before run 7** the builder started to continue from its best version and got general
+  rules about time zones. **After run 7** the frame learned the second wording of "unknown". No client rule or answer was typed in.
+- **We checked with real data of run 5:** 25 of its tickets were replayed through a practice build and through run 7's code. They were not put into the exam or the prompts.
+  We did read them when we chose the general rules.
+- **Models:** the tutors' key paid for the questions and the rules of run 6. The rest, and all of run 7, ran on our Claude subscription.
+- **The relay was restarted** at 00:24 (run 6 still open) and at 00:58 (run 7 still open). Live requests went on after both.
 
 ## Note for the client (Larkspur Pantry)
 

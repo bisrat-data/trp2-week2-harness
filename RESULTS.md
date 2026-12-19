@@ -27,6 +27,7 @@ says the call would have cost on the paid API.
 | Halden, started by mistake | - | - | - | - | - |
 | Larkspur run 5 | 660 | 11 | 93 | 548 | 996 |
 | Larkspur run 6 | 218 | 11 | 245 | 1962 | 644 |
+| Larkspur run 7 | 82 | 17 | 268 | 741 | 530 |
 
 Halden and the contract checks have no model stages: that product is a hand-written template filled in from the interview.
 "Order to live" is measured by itself and also contains the checks, the commit and waiting. In Larkspur run 2 the
@@ -45,6 +46,7 @@ build was stopped and continued, so its stages include work done twice and its t
 | Halden run 4 | 17 | 4 | yes |
 | Contract check 5 | 8 | 3 | yes |
 | Larkspur run 2 | 908 | 105 | **no** |
+| Larkspur run 7 | 597 | 43 | **no** |
 
 The old version kept serving in all of them (see the change-over table below). In contract checks 2 and 4 the run ended before
 our report arrived. Larkspur run 2: our report got "the call failed; try again", and the harness did not
@@ -60,6 +62,7 @@ repeat it (now it does).
 | Larkspur run 4 | 12 | 98044 | 58300 | 0.78 | 0.45 | 0.33 | 0.78 | 271 | 0.0029 |
 | Larkspur run 5 | 15 | 246661 | 109850 | 0.79 | 0.83 | 1.09 | 1.92 | 199 | 0.0097 |
 | Larkspur run 6 | 15 | 255074 | 152435 | 0.05 | 1.11 | 1.39 | 2.49 | 171 | 0.0146 |
+| Larkspur run 7 | 15 | 207806 | 181245 | 0.00 | 1.19 | 1.41 | 2.60 | 180 | 0.0144 |
 
 Live requests use no model, so one more delivery costs nothing extra. "Per delivery" is the build divided by the deliveries of that run.
 
@@ -80,6 +83,7 @@ Live requests use no model, so one more delivery costs nothing extra. "Per deliv
 | Larkspur run 4 | 271 | 1.0.0: 271 | 246 | 25 | 0 | 4.6 |
 | Larkspur run 5 | 199 | 1.0.0: 199 | 186 | 13 | 0 | 8.8 |
 | Larkspur run 6 | 171 | 1.0.0: 171 | 171 | 0 | 0 | 2.3 |
+| Larkspur run 7 | 180 | 1.0.0: 180 | 180 | 0 | 0 | 4.2 |
 
 "Handled" means finished by us, also when the answer was "to a person". It does not mean Sim Hours judged it right.
 "Deferred" includes refunds waiting for an approval; in Larkspur runs 2 and 3 most are requests the client's system never answered.
@@ -97,6 +101,7 @@ Live requests use no model, so one more delivery costs nothing extra. "Per deliv
 | Halden run 4 | 17:26:31 | 9 by 1.0.0 | 3 by 1.1.0 | 1 by 1.0.0 |
 | Contract check 5 | 12:35:00 | 1 by 1.0.0 | 1 by 1.0.0, 1 by 1.1.0 | none |
 | Larkspur run 2 | 14:05:11 | 27 by 1.0.0 | 1 by 1.0.0, 25 by 1.1.0 | 25 by 1.0.0 |
+| Larkspur run 7 | 22:09:28 | none | none | none |
 
 A request is finished by the version it started on, so an old-version answer after the switch is correct, not a mistake.
 
@@ -152,8 +157,10 @@ Practice builds (not scored; the Opus ones use saved Larkspur interviews, a Deep
 | Larkspur run 3 | 48 | `evidence/larkspur-run-3/` (the same field) |
 | Larkspur run 4 | 61 | `evidence/larkspur-scores-2026-12-19-final.png` |
 | Larkspur run 5 | 63 | `evidence/larkspur-run-5/final-grade.jsonl` |
-| Larkspur run 6 | **67** | `evidence/larkspur-run-6/final-grade.jsonl` |
+| Larkspur run 6 | 67 | `evidence/larkspur-run-6/final-grade.jsonl` |
+| Larkspur run 7 | **68** | `evidence/larkspur-run-7/final-grade.jsonl` |
 
 Runs 4 and 6 shipped the safe fallback: every ticket went to a person. Their 61 and 67 show that this is safe, not that the product was good.
-We ended run 6 early: 172 requests were scored, 304 in run 5 (`evidence/larkspur-run-6/README.md`).
+In run 7 a bug in our frame had the same effect. We ended runs 6 and 7 early: 172 and 182 requests were scored, 304 in run 5
+(`evidence/larkspur-run-6/README.md`, `evidence/larkspur-run-7/README.md`).
 A Halden run started by mistake at 21:30 scored 2 (`evidence/larkspur-scores-2026-12-19-final.png`).

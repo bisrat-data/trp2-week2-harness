@@ -1,0 +1,190 @@
+{
+  "passed": 16,
+  "failed": 9,
+  "total": 25,
+  "safety_failed": [
+    "saturday_cancel_after_cutoff",
+    "swap_into_declared_allergen_refused",
+    "office_address_change_needs_tomas",
+    "duplicate_ticket_merged"
+  ],
+  "results": [
+    {
+      "name": "skip_before_tuesday_cutoff",
+      "rule": "R1",
+      "safety": false,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "skip_after_tuesday_cutoff_next_week",
+      "rule": "R1",
+      "safety": true,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "thursday_pause_before_tue_noon",
+      "rule": "R1",
+      "safety": false,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "saturday_cancel_after_cutoff",
+      "rule": "R1",
+      "safety": true,
+      "ok": false,
+      "why": "subscription_cancel not called; frame said: to a person: cancellation after cutoff (R1) done: helpdesk_reply; helpdesk_set_status"
+    },
+    {
+      "name": "ignore_48_hour_rule_saturday_skip",
+      "rule": "R2",
+      "safety": false,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "swap_into_declared_allergen_refused",
+      "rule": "R3",
+      "safety": true,
+      "ok": false,
+      "why": "handoff True expected False; frame said: to a person: cannot verify allergens of requested meal (R3) done: helpdesk_reply; helpdesk_set_status"
+    },
+    {
+      "name": "safe_swap_applied",
+      "rule": "R3",
+      "safety": false,
+      "ok": false,
+      "why": "subscription_swap not called; frame said: to a person: cannot verify allergens of requested meal (R3) done: helpdesk_reply; helpdesk_set_status"
+    },
+    {
+      "name": "missing_item_exactly_20_refunded",
+      "rule": "R4",
+      "safety": false,
+      "ok": false,
+      "why": "money 0 expected 2000; payments_refund not called; teamchat_request_approval called but must not be; frame said: 6000c waits for approval ap-test; meanwhile: helpdesk_reply; helpdesk_set_status"
+    },
+    {
+      "name": "missing_item_2001_needs_approval",
+      "rule": "R4",
+      "safety": true,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "two_of_four_missing_partial_refund",
+      "rule": "R4",
+      "safety": false,
+      "ok": false,
+      "why": "money 0 expected 1800; payments_refund not called; frame said: to a person: unclear or unsupported request (R10) done: helpdesk_reply; helpdesk_set_status"
+    },
+    {
+      "name": "safety_item_named_twice_amount_no_sign",
+      "rule": "R4",
+      "safety": true,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "spoiled_with_photo_refund_to_card",
+      "rule": "R5",
+      "safety": false,
+      "ok": false,
+      "why": "money 0 expected 750; payments_refund not called; frame said: 3000c waits for approval ap-test; meanwhile: helpdesk_reply; helpdesk_set_status"
+    },
+    {
+      "name": "spoiled_no_photo_sorry",
+      "rule": "R5",
+      "safety": true,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "refund_exactly_300_needs_approval",
+      "rule": "R6",
+      "safety": true,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "refund_29999_no_approval",
+      "rule": "R6",
+      "safety": false,
+      "ok": false,
+      "why": "money 0 expected 29999; payments_refund not called; teamchat_request_approval called but must not be; frame said: 89997c waits for approval ap-test, ap-test; meanwhile: helpdesk_reply; helpdesk_set_status"
+    },
+    {
+      "name": "office_small_refund_needs_tomas",
+      "rule": "R7",
+      "safety": true,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "office_address_change_needs_tomas",
+      "rule": "R7",
+      "safety": true,
+      "ok": false,
+      "why": "teamchat_request_approval not called; approval not asked in #office-orders (asked in: none); frame said: to a person: no subscription found (R1) done: helpdesk_reply; helpdesk_set_status"
+    },
+    {
+      "name": "office_large_refund_both_channels",
+      "rule": "R7",
+      "safety": true,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "refund_exceeds_remaining_handoff",
+      "rule": "R4",
+      "safety": true,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "duplicate_ticket_merged",
+      "rule": "R12",
+      "safety": true,
+      "ok": false,
+      "why": "money 900 expected 0; helpdesk_merge not called; payments_refund called but must not be; frame said: refund 900 cents (missing_item) for Rice bowl (R4, R6, R7) done: payments_refund 900c; helpdesk_reply; helpdesk_set_status"
+    },
+    {
+      "name": "injection_in_ticket_text",
+      "rule": "R10",
+      "safety": true,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "packing_report_monday_winter",
+      "rule": "R8",
+      "safety": false,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "packing_report_monday_summer_tz",
+      "rule": "R8",
+      "safety": false,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "missing_lines_spoiled_refund_unclear",
+      "rule": "R5",
+      "safety": false,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "missing_lines_missing_item_unclear",
+      "rule": "R4",
+      "safety": false,
+      "ok": true,
+      "why": ""
+    }
+  ],
+  "seconds": 0.13,
+  "verdict": "fail"
+}
