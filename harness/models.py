@@ -49,6 +49,10 @@ API_KEY = _env("SIMHOURS_MODEL_API_KEY", "MODEL_API_KEY")
 # e.g. OpenRouter: BACKUP_BASE_URL=https://openrouter.ai/api/v1, BACKUP_API_KEY, MODEL_BACKUP=<a model id>.
 BACKUP_BASE_URL = _env("BACKUP_BASE_URL").rstrip("/")
 BACKUP_API_KEY = _env("BACKUP_API_KEY")
+# Tutors' OpenRouter key (3 USD a week): used ONLY after the Claude subscription says its usage limit is reached.
+TUTOR_BASE_URL = _env("TUTOR_BASE_URL", default="https://openrouter.ai/api/v1").rstrip("/")
+TUTOR_API_KEY = _env("TUTOR_API_KEY")
+TUTOR_BUDGET_USD = float(_env("TUTOR_BUDGET_USD", default="2.30"))   # then the free backup: one more call (up to 0.64) must still fit
 BUDGET_USD = float(_env("SIMHOURS_BUDGET_USD", "MODEL_BUDGET_USD", default="0") or 0)  # 0 = no limit set
 
 # stage -> [first choice, fallback]. Names are overridable per environment (MODEL_<STAGE>=a,b).
@@ -65,6 +69,7 @@ MODEL_NAMES = {  # logical name -> real model id; set per environment
     "small": _env("MODEL_SMALL", default="sonnet" if CLAUDE_CLI else "gemini-3.5-flash-lite"),
     "large": _env("MODEL_LARGE", default="opus" if CLAUDE_CLI else "gemini-3.8-flash"),
     "backup": _env("MODEL_BACKUP"),
+    "tutor": _env("MODEL_TUTOR", default="anthropic/claude-sonnet-5.5"),
 }
 
 
@@ -72,7 +77,23 @@ def provider(logical: str) -> tuple[str, str]:
     """(base_url, key) for a logical model: "backup" has its own provider, the rest share the main one."""
     if logical == "backup" and BACKUP_BASE_URL:
         return BACKUP_BASE_URL, BACKUP_API_KEY
+    if logical == "tutor":
+        return TUTOR_BASE_URL, TUTOR_API_KEY
     return BASE_URL, API_KEY
+
+
+def tutor_ready() -> bool:
+    return bool(TUTOR_API_KEY) and _tutor["usd"] < TUTOR_BUDGET_USD
+
+
+def is_usage_limit(text: str) -> bool:
+    """"Claude AI usage limit reached|...", "You've hit your session limit, resets 6:40pm"."""
+    return bool(re.search(r"(usage|session|weekly|hour|your) limit|limit reached|limit.{0,40}reset", text, re.I | re.S))
+
+
+def after_limit() -> list[str]:
+    """Who answers while the Claude subscription is at its limit: the tutors' key, then the free backup."""
+    return (["tutor"] if tutor_ready() else []) + (["backup"] if backup_ready() else [])
 
 
 def backup_ready() -> bool:
@@ -83,9 +104,13 @@ def backup_ready() -> bool:
 # overrides; "off" sends nothing. If a model refuses the field, the call is repeated once without it.
 BUSY_WAITS = (10, 30)   # 17 Dec rehearsal: gemini-3.8-flash answered 503 "high demand"; then the next model
 REASONING = {"analyse": "low", "plan": "low", "examine": "low", "evaluate": "low", "implement": "low"}  # medium: >420 s on 17 Dec
-PRICES = {"small": (0.30, 2.50), "large": (1.25, 10.00)}
+PRICES = {"small": (0.30, 2.50), "large": (1.25, 10.00), "tutor": (2.00, 10.00)}
 
 _spent = {"usd": 0.0}
+_tutor = {"usd": 0.0}
+_claude_limit = {"until": 0.0}
+LIMIT_PENALTY_S = 3600      # then the subscription is tried again: its answer "limit" comes within seconds
+TUTOR_MAX_TOKENS = 64000    # without it OpenRouter reserves the model's maximum, more than the key can pay
 
 
 class ModelUnavailable(Exception):
@@ -106,6 +131,8 @@ def routes(stage: str) -> list[str]:
     if not override and backup_ready():
         order.append("backup")
     now = time.time()
+    if CLAUDE_CLI and _claude_limit["until"] > now and after_limit():
+        return after_limit()
     ordered = sorted(order, key=lambda m: _slow_until.get(m, 0) > now)
     usable = [m for m in ordered if _quota_out.get(m, 0) <= now]
     return usable or ordered
@@ -127,16 +154,19 @@ async def chat(stage: str, system: str, user: str, run_id: str = "", ledger=None
         if BUDGET_USD and _spent["usd"] >= BUDGET_USD * 0.9:
             raise ModelUnavailable(f"budget nearly spent: ${_spent['usd']:.2f} of ${BUDGET_USD:.2f}")
         model = MODEL_NAMES.get(logical, logical)
-        if CLAUDE_CLI and transport is None and not (logical == "backup" and BACKUP_BASE_URL):
+        if CLAUDE_CLI and transport is None and logical != "tutor" and not (logical == "backup" and BACKUP_BASE_URL):
             t0 = time.time()
             try:
                 text, tin, tout, est = await _claude_cli(model, system, user, want_json, timeout)
             except Exception as exc:
                 if "Timeout" in type(exc).__name__:
                     _slow_until[logical] = time.time() + SLOW_PENALTY_S
-                if "limit" in str(exc).lower() and "reset" in str(exc).lower():
-                    # subscription usage limit: comes back only when the window resets
-                    _slow_until[logical] = _quota_out[logical] = time.time() + QUOTA_PENALTY_S
+                if is_usage_limit(str(exc)):   # one limit for every Claude model of the subscription
+                    _claude_limit["until"] = time.time() + LIMIT_PENALTY_S
+                    if after_limit():
+                        order[attempt + 1:] = after_limit()
+                    else:   # nobody else to ask: the other Claude model may have its own limit
+                        _slow_until[logical] = _quota_out[logical] = time.time() + QUOTA_PENALTY_S
                 last_problem = f"{model}: {type(exc).__name__}: {str(exc)[:200]}"
                 log.warning("model call failed (%s, %s): %s", stage, model, last_problem)
                 if ledger:
@@ -151,6 +181,8 @@ async def chat(stage: str, system: str, user: str, run_id: str = "", ledger=None
         base, key = provider(logical)
         body = {"model": model, "messages": [{"role": "system", "content": system},
                                              {"role": "user", "content": user}], "temperature": 0}
+        if logical == "tutor":
+            body["max_tokens"] = TUTOR_MAX_TOKENS
         if want_json:
             body["response_format"] = {"type": "json_object"}
         effort = os.environ.get(f"MODEL_REASONING_{stage.upper()}", REASONING.get(stage, "low"))
@@ -204,6 +236,8 @@ async def chat(stage: str, system: str, user: str, run_id: str = "", ledger=None
         if cost is None:
             cost, cost_source = (tin * price_in + tout * price_out) / 1_000_000, "estimate from PRICES"
         _spent["usd"] += float(cost)
+        if logical == "tutor":
+            _tutor["usd"] += float(cost)
         if ledger:
             ledger(run_id, "model-call", for_stage=stage, model=model, route=logical, seconds=round(time.time() - t0, 2),
                    tokens_in=tin, tokens_out=tout, usd=round(float(cost), 6), cost_source=cost_source,

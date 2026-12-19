@@ -22,10 +22,10 @@
    }
   },
   "ticket.created": {
-   "dicts": 95,
+   "dicts": 119,
    "fields": {
     "order_id": {
-     "n": 95,
+     "n": 119,
      "node": {
       "leaf": [
        "id text"
@@ -33,7 +33,7 @@
      }
     },
     "ticket_id": {
-     "n": 95,
+     "n": 119,
      "node": {
       "leaf": [
        "id text"
@@ -45,10 +45,10 @@
  },
  "reads": {
   "helpdesk_get_ticket": {
-   "dicts": 97,
+   "dicts": 122,
    "fields": {
     "merged_into": {
-     "n": 97,
+     "n": 122,
      "node": {
       "leaf": [
        "empty text"
@@ -56,7 +56,7 @@
      }
     },
     "replies": {
-     "n": 97,
+     "n": 122,
      "node": {
       "leaf": [
        "whole number"
@@ -64,7 +64,7 @@
      }
     },
     "text": {
-     "n": 97,
+     "n": 122,
      "node": {
       "leaf": [
        "words"
@@ -72,12 +72,12 @@
      }
     },
     "ticket": {
-     "n": 97,
+     "n": 122,
      "node": {
-      "dicts": 97,
+      "dicts": 122,
       "fields": {
        "channel": {
-        "n": 24,
+        "n": 26,
         "node": {
          "leaf": [
           "one word"
@@ -85,7 +85,7 @@
         }
        },
        "customer": {
-        "n": 97,
+        "n": 122,
         "node": {
          "leaf": [
           "id text",
@@ -94,7 +94,7 @@
         }
        },
        "id": {
-        "n": 24,
+        "n": 26,
         "node": {
          "leaf": [
           "id text"
@@ -102,7 +102,7 @@
         }
        },
        "kind": {
-        "n": 97,
+        "n": 122,
         "node": {
          "leaf": [
           "one word"
@@ -110,7 +110,7 @@
         }
        },
        "order_id": {
-        "n": 97,
+        "n": 122,
         "node": {
          "leaf": [
           "id text"
@@ -118,7 +118,7 @@
         }
        },
        "status": {
-        "n": 97,
+        "n": 122,
         "node": {
          "leaf": [
           "one word"
@@ -126,7 +126,7 @@
         }
        },
        "text": {
-        "n": 97,
+        "n": 122,
         "node": {
          "leaf": [
           "empty text",
@@ -138,7 +138,7 @@
      }
     },
     "ticket_id": {
-     "n": 97,
+     "n": 122,
      "node": {
       "leaf": [
        "id text"
@@ -148,10 +148,10 @@
    }
   },
   "helpdesk_search": {
-   "dicts": 190,
+   "dicts": 238,
    "fields": {
     "ticket_ids": {
-     "n": 190,
+     "n": 238,
      "node": {
       "each": {
        "leaf": [
@@ -163,15 +163,15 @@
    }
   },
   "kitchen_get_cutoffs": {
-   "dicts": 96,
+   "dicts": 120,
    "fields": {
     "cutoffs": {
-     "n": 96,
+     "n": 120,
      "node": {
-      "dicts": 96,
+      "dicts": 120,
       "fields": {
        "sat": {
-        "n": 96,
+        "n": 120,
         "node": {
          "leaf": [
           "weekday and time text like ddd HH:MM (lower case)"
@@ -179,7 +179,7 @@
         }
        },
        "thu": {
-        "n": 96,
+        "n": 120,
         "node": {
          "leaf": [
           "weekday and time text like ddd HH:MM (lower case)"
@@ -187,7 +187,7 @@
         }
        },
        "tue": {
-        "n": 96,
+        "n": 120,
         "node": {
          "leaf": [
           "weekday and time text like ddd HH:MM (lower case)"
@@ -198,7 +198,7 @@
      }
     },
     "tz": {
-     "n": 96,
+     "n": 120,
      "node": {
       "leaf": [
        "time zone name like Area/City"
@@ -208,15 +208,15 @@
    }
   },
   "orders_get": {
-   "dicts": 95,
+   "dicts": 119,
    "fields": {
     "order": {
-     "n": 95,
+     "n": 119,
      "node": {
-      "dicts": 95,
+      "dicts": 119,
       "fields": {
        "address": {
-        "n": 22,
+        "n": 24,
         "node": {
          "leaf": [
           "words"
@@ -224,7 +224,7 @@
         }
        },
        "customer": {
-        "n": 95,
+        "n": 119,
         "node": {
          "leaf": [
           "id text",
@@ -233,7 +233,7 @@
         }
        },
        "delivered_at": {
-        "n": 95,
+        "n": 119,
         "node": {
          "leaf": [
           "local time text YYYY-MM-DDTHH:MM"
@@ -241,7 +241,7 @@
         }
        },
        "final_sale": {
-        "n": 95,
+        "n": 119,
         "node": {
          "leaf": [
           "true or false"
@@ -249,7 +249,7 @@
         }
        },
        "gift_card": {
-        "n": 95,
+        "n": 119,
         "node": {
          "leaf": [
           "true or false"
@@ -257,7 +257,7 @@
         }
        },
        "id": {
-        "n": 22,
+        "n": 24,
         "node": {
          "leaf": [
           "id text"
@@ -265,10 +265,10 @@
         }
        },
        "lines": {
-        "n": 22,
+        "n": 24,
         "node": {
          "each": {
-          "dicts": 54,
+          "dicts": 58,
           "fields": {
            "allergens": {
             "n": 1,
@@ -281,7 +281,7 @@
             }
            },
            "item": {
-            "n": 54,
+            "n": 58,
             "node": {
              "leaf": [
               "one word",
@@ -290,7 +290,7 @@
             }
            },
            "kind": {
-            "n": 54,
+            "n": 58,
             "node": {
              "leaf": [
               "one word"
@@ -298,7 +298,7 @@
             }
            },
            "price": {
-            "n": 54,
+            "n": 58,
             "node": {
              "leaf": [
               "decimal text like 0.00"
@@ -306,7 +306,7 @@
             }
            },
            "qty": {
-            "n": 54,
+            "n": 58,
             "node": {
              "leaf": [
               "whole number"
@@ -318,7 +318,7 @@
         }
        },
        "total": {
-        "n": 95,
+        "n": 119,
         "node": {
          "leaf": [
           "whole number"
@@ -326,7 +326,7 @@
         }
        },
        "tz": {
-        "n": 95,
+        "n": 119,
         "node": {
          "leaf": [
           "time zone name like Area/City"
@@ -339,10 +339,10 @@
    }
   },
   "payments_get": {
-   "dicts": 95,
+   "dicts": 119,
    "fields": {
     "credited": {
-     "n": 95,
+     "n": 119,
      "node": {
       "leaf": [
        "whole number"
@@ -350,7 +350,7 @@
      }
     },
     "order_id": {
-     "n": 95,
+     "n": 119,
      "node": {
       "leaf": [
        "id text"
@@ -358,7 +358,7 @@
      }
     },
     "paid": {
-     "n": 95,
+     "n": 119,
      "node": {
       "leaf": [
        "whole number"
@@ -366,7 +366,7 @@
      }
     },
     "refunded": {
-     "n": 95,
+     "n": 119,
      "node": {
       "leaf": [
        "whole number"
@@ -374,7 +374,7 @@
      }
     },
     "remaining": {
-     "n": 95,
+     "n": 119,
      "node": {
       "leaf": [
        "whole number"

@@ -1,0 +1,78 @@
+"""Claude subscription at its limit: the build goes on with the tutors' key, then with the free backup."""
+import asyncio
+import json
+
+import pytest
+
+from harness import models
+
+LIMIT = "claude exit 1: You've hit your session limit · resets 6:40pm"
+
+
+@pytest.fixture
+def setup(monkeypatch):
+    sent, claude, real = [], [], models.httpx.AsyncClient
+    state = {"claude_error": LIMIT, "tutor_status": 200, "cost": 0.5}
+
+    async def cli(model, *a):
+        claude.append(model)
+        if state["claude_error"]:
+            raise RuntimeError(state["claude_error"])
+        return "claude", 1, 1, 0.0
+
+    def answer(request):
+        body = json.loads(request.content)
+        sent.append((str(request.url), request.headers["authorization"], body))
+        status = state["tutor_status"] if "tutor.test" in str(request.url) else 200
+        return models.httpx.Response(status, json={"choices": [{"message": {"content": body["model"]}}],
+                                                   "usage": {"prompt_tokens": 1, "completion_tokens": 1, "cost": state["cost"]}})
+    monkeypatch.setattr(models.httpx, "AsyncClient", lambda **k: real(transport=models.httpx.MockTransport(answer)))
+    monkeypatch.setattr(models, "_claude_cli", cli)
+    for k, v in {"CLAUDE_CLI": True, "TUTOR_BASE_URL": "https://tutor.test/v1", "TUTOR_API_KEY": "tutor-test-key", "TUTOR_BUDGET_USD": 1.0,
+                 "BACKUP_BASE_URL": "https://backup.test/v1", "BACKUP_API_KEY": "backup-test-key", "BUDGET_USD": 0,
+                 "MODEL_NAMES": {"small": "sonnet", "large": "sonnet", "backup": "glm", "tutor": "sonnet-on-openrouter"},
+                 "_claude_limit": {"until": 0.0}, "_tutor": {"usd": 0.0}, "_spent": {"usd": 0.0}, "_slow_until": {}, "_quota_out": {}}.items():
+        monkeypatch.setattr(models, k, v)
+    return state, sent, claude
+
+
+def ask(ledger=None):
+    return asyncio.run(models.chat("implement", "s", "u", run_id="r", ledger=ledger))
+
+
+def test_limit_switches_to_the_tutor_key_without_asking_claude_again(setup, caplog):
+    state, sent, claude = setup
+    notes = []
+    assert ask(lambda *a, **k: notes.append((a, k))) == "sonnet-on-openrouter"
+    assert ask(lambda *a, **k: notes.append((a, k))) == "sonnet-on-openrouter" and claude == ["sonnet"]
+    url, auth, body = sent[0]
+    assert url == "https://tutor.test/v1/chat/completions" and auth == "Bearer tutor-test-key" and body["max_tokens"] == 64000
+    assert "tutor-test-key" not in str(notes) + caplog.text          # the key is never written down
+    assert ask() == "glm" and models._tutor["usd"] == 1.0            # its budget is spent: free backup
+
+
+def test_claude_is_used_again_after_the_pause(setup):
+    state, sent, claude = setup
+    ask()
+    state["claude_error"], models._claude_limit["until"] = "", 0.0
+    assert ask() == "claude"
+
+
+def test_other_claude_errors_do_not_spend_the_tutor_key(setup):
+    state, sent, claude = setup
+    state["claude_error"] = "claude exit 1: connection reset"
+    assert ask() == "glm" and all("tutor.test" not in s[0] for s in sent)
+
+
+def test_tutor_refusal_or_missing_key_goes_to_the_free_backup(setup, monkeypatch):
+    state, sent, claude = setup
+    state["tutor_status"] = 402
+    assert ask() == "glm"
+    monkeypatch.setattr(models, "TUTOR_API_KEY", "")
+    assert ask() == "glm" and len([s for s in sent if "tutor.test" in s[0]]) == 1
+
+
+@pytest.mark.parametrize("text,limit", [(LIMIT, True), ("Claude AI usage limit reached|1797690000", True),
+                                        ("weekly limit reached", True), ("connection reset by peer", False), ("exit 1: overloaded", False)])
+def test_which_errors_are_the_usage_limit(text, limit):
+    assert models.is_usage_limit(text) == limit

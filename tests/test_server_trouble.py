@@ -16,6 +16,8 @@ BLANK = {"code": 0, "message": ""}
     ({"ok": False, "data": None, "error": BLANK, "grade": None}, False, True),
     ({"error": {"ok": False, "data": None, "error": BLANK}}, True, True),
     ({"ok": True, "data": {"status": "ok", "response": {"error": BLANK}}, "error": None}, False, True),
+    ({"error": {"ok": False, "data": None, "grade": None, "error": {"code": "internal",
+                "message": "the call failed; try again or ask an operator"}}}, True, True),
     ({"text": "Internal server error"}, False, True), ({"error": {"text": "Internal Server Error"}}, True, True),
     ({"ok": False, "error": {"code": "invalid_args", "message": ""}}, False, False),          # real refusals stay
     ({"ok": False, "error": {"code": "ticket_not_found", "message": "no such ticket"}}, False, False),

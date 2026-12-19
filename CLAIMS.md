@@ -25,6 +25,16 @@ Run `01a28e6b-b432-7140-b62a-7efb5b76accb`, order `larkspur-order-1`, started 16
 - So run 3 is not a first meeting with this client. For a client never served before, there are no learned formats and the old weakness remains.
 - We also looked at run 2's real tickets, and replayed its recorded answers offline through a practice build. No ticket text or expected answer was put into the harness.
 
+## Run 2's change order was switched on, but never confirmed to Sim Hours
+
+Version 1.1.0 went live at 17:05:11. `report_change_live` then got "the call failed; try again", and the harness stopped trying. Sim Hours scored the change 0.
+The harness now repeats that call (`is_server_trouble` in `harness/world.py`). Evidence: `evidence/larkspur-run-2/`.
+
+## Run 3 models
+
+Sonnet for every stage, through the Claude subscription. If that reaches its usage limit, the harness uses Sonnet through the tutors' OpenRouter key up to 2.30 USD,
+then the free GLM model (`harness/models.py`, tested in `tests/test_usage_limit.py`). The ledger of each run names the model of every call.
+
 ## Known gaps
 
 - A change order that is interrupted by a restart is not continued. Only new builds and live requests are.

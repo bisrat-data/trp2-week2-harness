@@ -68,7 +68,8 @@ class WorldDown(Exception):
     """A temporary failure (timeout, 502/503, dropped line): the same call may be tried again."""
 
 
-SERVER_TROUBLE = ("internal server error", "internal_error", "bad gateway", "gateway time", "service unavailable")
+SERVER_TROUBLE = ("internal server error", "internal_error", "bad gateway", "gateway time", "service unavailable",
+                  "the call failed; try again")   # code "internal", Larkspur run 2: report_change_live was not repeated
 
 
 def is_server_trouble(result, flagged: bool = False) -> bool:
