@@ -30,6 +30,14 @@ Run `01a28e6b-b432-7140-b62a-7efb5b76accb`, order `larkspur-order-1`, started 16
 Version 1.1.0 went live at 17:05:11. `report_change_live` then got "the call failed; try again", and the harness stopped trying. Sim Hours scored the change 0.
 The harness now repeats that call (`is_server_trouble` in `harness/world.py`). Evidence: `evidence/larkspur-run-2/`.
 
+## From run 2 into run 3: one general rule, one general question, calmer retries
+
+- While replaying run 2's records we saw a practice build refund one item twice, because the customer named it by kind and by name.
+  Every builder and examiner now gets a general rule: never pay more than the customer asked for, and count one item once (`harness/agent_build.py`).
+- The harness now also asks every person: "What do we do when a whole order never arrives?" (`CORE_QUESTIONS`). The answer must come from the client.
+- From 16:46 to the end of run 2 the client's system did not serve our calls. It began while we sent about one ticket every 12 seconds, so we think the cause was
+  on the Sim Hours side (not confirmed). Our own retries then made it worse: up to 82 calls open at once. Now at most 6 are open, and during an outage only one test call goes out at a time.
+
 ## Run 3 models
 
 Sonnet for every stage, through the Claude subscription. If that reaches its usage limit, the harness uses Sonnet through the tutors' OpenRouter key up to 2.30 USD,

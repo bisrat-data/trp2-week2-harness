@@ -30,7 +30,7 @@ log = logging.getLogger("live")
 DEPLOY_ROOT = os.path.join(os.environ.get("SIMHOURS_WORKDIR", "runs"), "deploy")
 _loaded: dict[tuple[str, str], object] = {}   # (product, version) -> imported refund_desk package
 _tool_names: dict[str, dict] = {}              # product -> {tool name: [argument names]} (asked once)
-RETRY_WAITS = (5, 10, 20, 30, 30, 60, 60, 120, 120, *(300,) * 10)   # about an hour; stops when the run ends
+RETRY_WAITS = (5, 10, 20, 30, *(45,) * 80)   # about an hour; stops when the run ends
 RESUME_HOURS = 6   # after a restart, only deliveries younger than this are picked up again
 
 

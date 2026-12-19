@@ -66,6 +66,7 @@ class RunClosed(Exception):
 
 class WorldDown(Exception):
     """A temporary failure (timeout, 502/503, dropped line): the same call may be tried again."""
+    answered = False
 
 
 SERVER_TROUBLE = ("internal server error", "internal_error", "bad gateway", "gateway time", "service unavailable",
@@ -118,6 +119,48 @@ def says_run_ended(result) -> bool:
             return True
         result = error
     return False
+
+
+class Gate:
+    """One per token. Larkspur run 2 (19 Dec, 16:46): the client's system stopped answering, and every waiting
+    ticket kept redialling: 40 to 80 calls open at once, then HTTP 429. Now at most CALLS_AT_ONCE calls are
+    open, and after SILENT_CALLS unanswered calls in a row only ONE test call goes out at a time; the others
+    are told "down" at once, without calling, until a test call is answered."""
+    CALLS_AT_ONCE, SILENT_CALLS, MAX_PAUSE = 6, 3, 15.0
+
+    def __init__(self):
+        self.slots, self.silent, self.testing, self.next_test = asyncio.Semaphore(self.CALLS_AT_ONCE), 0, False, 0.0
+
+    @asynccontextmanager
+    async def turn(self):
+        async with self.slots:
+            testing = self.silent >= self.SILENT_CALLS
+            if testing and (self.testing or time.monotonic() < self.next_test):
+                raise WorldDown("the client's system is not answering; waiting for a test call")
+            self.testing = self.testing or testing
+            try:
+                yield
+                self.silent = 0
+            except WorldDown as exc:
+                if exc.answered:
+                    self.silent = 0
+                else:
+                    self.silent += 1
+                    self.next_test = time.monotonic() + min(self.MAX_PAUSE, wait_seconds(self.silent - self.SILENT_CALLS + 1))
+                raise
+            except Exception:
+                self.silent = 0     # a refusal is an answer too
+                raise
+            finally:
+                if testing:
+                    self.testing = False
+
+
+_gates: dict = {}
+
+
+def gate_for(world: dict, role: str) -> Gate:
+    return _gates.setdefault((id(asyncio.get_running_loop()), _fingerprint(world, role)), Gate())
 
 
 class World:
@@ -217,7 +260,10 @@ class World:
                 raise RunClosed(f"{what}: the run is closed")
             attempt += 1
             try:
-                return await self._once(send)
+                if self.role != "app":
+                    return await self._once(send)
+                async with gate_for(self.world, self.role).turn():
+                    return await self._once(send)
             except WorldDown as exc:
                 if self.watch.last_bad == 401:
                     unauthorized += 1
@@ -258,7 +304,9 @@ class World:
                 raw = await session.call_tool(tool, args)
                 if is_server_trouble(answer := result_to_dict(raw), bool(getattr(raw, "is_error", False))):
                     self._write(started, tool, args, answer)
-                    raise WorldDown(f"temporary: server error without a reason: {json.dumps(answer)[:120]}")
+                    down = WorldDown(f"temporary: server error without a reason: {json.dumps(answer)[:120]}")
+                    down.answered = True    # the line works; only this tool stumbled
+                    raise down
                 return raw
             except asyncio.CancelledError:   # timed out or line dropped: keep the evidence
                 self._write(started, tool, args, {"error": "no answer (timeout or dropped line)"})

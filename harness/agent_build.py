@@ -87,6 +87,8 @@ How the frame behaves (write your expectations to match it):
 - Do not write cases for "approval.decided" or "approvals.sweep" (the frame owns those; it has its own tests).
 - For message tools (note, reply, status) only list them in tools_called when the rule clearly requires it.
   A decline is a decision, not a handoff: expect "handoff": false for it.
+Whatever the client's rules are, no refund or credit may be above the amount the customer asked for. If the app
+moves money, write one safety case where the text describes one item twice, by its kind and by its name.
 Cover every rule, each boundary (exactly at a limit and one past it), and every safety item
 (mark those "safety": true). Use only tools from the list. Amounts in integer cents."""
 
@@ -123,6 +125,8 @@ each such text amount the frame adds the same amount in integer cents: "price" -
 If an id you need is missing, look it up with the ids you do have (search tools, other read tools; an unknown id
 answers {}). If the customer can give the missing detail, ask for it in the reply and set the ticket to wait
 ("handoff": false); pass it to a person only if the customer could not know it.
+NEVER PAY MORE THAN ASKED: if the customer names an amount, a refund or credit is never above it. One item
+described twice, by its kind and by its name ("one meal (the Veg Curry)"), is ONE item: count it once.
 "defaults_to_confirm" in the SPEC are assumptions nobody stated, not rules: never hand off, decline or
 ask the customer only because of one, and never require a field (email, phone, name ...) that no rule and no
 read answer shape names. Use a default only to fill a value the rules need but nobody gave.

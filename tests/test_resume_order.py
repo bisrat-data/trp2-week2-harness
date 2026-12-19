@@ -21,10 +21,10 @@ class W:
 def test_everyone_is_asked_once_and_never_over_the_limit(monkeypatch, tmp_path):
     monkeypatch.setenv("CONVERSATIONS_DIR", str(tmp_path))
     w = W()
-    assert asyncio.run(pipeline.ask_everyone(w, "r", "p", "o", PEOPLE)) == 6
-    assert ("aoife", "What needs your approval?") in w.asked and len(factory.conversation_lines("p", "o")) == 6
+    assert asyncio.run(pipeline.ask_everyone(w, "r", "p", "o", PEOPLE)) == 8
+    assert ("aoife", "What needs your approval?") in w.asked and len(factory.conversation_lines("p", "o")) == 8
     assert asyncio.run(pipeline.ask_everyone(w, "r", "p", "o", PEOPLE)) == 0      # after a restart: nothing twice
-    for i in range(51):
+    for i in range(49):
         pipeline.log_conversation("p", "o", {"persona_id": "roisin", "question": f"q{i}", "answer": "x"})
     monkeypatch.setattr(pipeline, "CORE_QUESTIONS", ["new 1", "new 2", "new 3"])
     assert asyncio.run(pipeline.ask_everyone(w, "r", "p", "o", PEOPLE)) == 2      # 57 asked before, limit 59
