@@ -1,0 +1,2972 @@
+[
+ {
+  "request_id": "LR-1",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T07:10:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687179.414958,
+  "answered_at": 1797687196.9126105,
+  "result": "{\"request_id\": \"LR-1\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"ask: reply only (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LK-1",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T07:31:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687192.1733153,
+  "answered_at": 1797687198.4428682,
+  "result": "{\"request_id\": \"LK-1\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: the order shows no items (R2) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-2",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T07:31:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687192.1957145,
+  "answered_at": 1797687198.8672423,
+  "result": "{\"request_id\": \"LR-2\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: the order shows no items (R2) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LK-2",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T07:45:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687199.9928231,
+  "answered_at": 1797687205.4630744,
+  "result": "{\"request_id\": \"LK-2\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: the order shows no items (R3) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-3",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T07:52:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687203.819769,
+  "answered_at": 1797687207.883383,
+  "result": "{\"request_id\": \"LR-3\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the pause request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LM-1",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T08:00:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687210.2373123,
+  "answered_at": 1797687214.0328395,
+  "result": "{\"request_id\": \"LM-1\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"ask: reply only (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LK-3",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T08:00:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687210.7355256,
+  "answered_at": 1797687214.4710112,
+  "result": "{\"request_id\": \"LK-3\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: the order shows no items (R3) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LM-2",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T08:05:15Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687211.976871,
+  "answered_at": 1797687215.7384994,
+  "result": "{\"request_id\": \"LM-2\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: the order shows no items (R2) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LM-3",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T08:10:30Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687215.551564,
+  "answered_at": 1797687219.8764632,
+  "result": "{\"request_id\": \"LM-3\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the pause request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-4",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T08:13:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687216.6782806,
+  "answered_at": 1797687221.6718988,
+  "result": "{\"request_id\": \"LR-4\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LM-4",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T08:15:45Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687217.0950754,
+  "answered_at": 1797687222.4923244,
+  "result": "{\"request_id\": \"LM-4\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LM-5",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T08:21:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687220.1691499,
+  "answered_at": 1797687225.1777592,
+  "result": "{\"request_id\": \"LM-5\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the swap request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LM-6",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T08:26:15Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687222.9288437,
+  "answered_at": 1797687227.740404,
+  "result": "{\"request_id\": \"LM-6\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LK-4",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T08:30:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687225.0440938,
+  "answered_at": 1797687229.2670894,
+  "result": "{\"request_id\": \"LK-4\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: the order shows no items (R2) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LM-7",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T08:31:30Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687225.9555333,
+  "answered_at": 1797687229.9487038,
+  "result": "{\"request_id\": \"LM-7\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"ask: reply only (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-5",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T08:34:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687227.367811,
+  "answered_at": 1797687233.2012262,
+  "result": "{\"request_id\": \"LR-5\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the swap request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LM-8",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T08:36:45Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687228.93377,
+  "answered_at": 1797687235.031556,
+  "result": "{\"request_id\": \"LM-8\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: the order shows no items (R2) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LM-9",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T08:42:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687231.8047395,
+  "answered_at": 1797687236.155848,
+  "result": "{\"request_id\": \"LM-9\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the pause request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LM-10",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T08:47:15Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687234.7041674,
+  "answered_at": 1797687238.8235886,
+  "result": "{\"request_id\": \"LM-10\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LM-11",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T08:52:30Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687237.6513133,
+  "answered_at": 1797687241.0051405,
+  "result": "{\"request_id\": \"LM-11\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the swap request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-6",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T08:55:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687239.0546033,
+  "answered_at": 1797687242.780135,
+  "result": "{\"request_id\": \"LR-6\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LM-12",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T08:57:45Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687240.5387912,
+  "answered_at": 1797687246.1464891,
+  "result": "{\"request_id\": \"LM-12\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LK-5",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T09:00:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687241.955501,
+  "answered_at": 1797687247.2856665,
+  "result": "{\"request_id\": \"LK-5\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: the order shows no items (R2) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "packing-report-w11",
+  "kind": "schedule.packing_report",
+  "virtual_now": "2026-03-09T09:00:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687241.9753652,
+  "answered_at": 1797687245.0173783,
+  "result": "{\"request_id\": \"packing-report-w11\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"packing report filed for 2026-W10 (R9) done: kitchen_file_packing_report\"}"
+ },
+ {
+  "request_id": "LM-13",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T09:03:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687243.6697237,
+  "answered_at": 1797687248.3015199,
+  "result": "{\"request_id\": \"LM-13\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"ask: reply only (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LM-14",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T09:08:15Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687246.674884,
+  "answered_at": 1797687250.4338195,
+  "result": "{\"request_id\": \"LM-14\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: the order shows no items (R2) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LM-15",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T09:13:30Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687249.5282311,
+  "answered_at": 1797687254.3443856,
+  "result": "{\"request_id\": \"LM-15\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the pause request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-7",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T09:16:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687251.0041564,
+  "answered_at": 1797687254.9146981,
+  "result": "{\"request_id\": \"LR-7\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"ask: reply only (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LM-16",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T09:18:45Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687252.444643,
+  "answered_at": 1797687256.1603904,
+  "result": "{\"request_id\": \"LM-16\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LM-17",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T09:24:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687255.476266,
+  "answered_at": 1797687258.5291252,
+  "result": "{\"request_id\": \"LM-17\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the swap request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LM-18",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T09:29:15Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687258.373806,
+  "answered_at": 1797687261.790299,
+  "result": "{\"request_id\": \"LM-18\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LK-6",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T09:30:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687258.7874396,
+  "answered_at": 1797687263.0234015,
+  "result": "{\"request_id\": \"LK-6\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: the order shows no items (R2) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LM-19",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T09:34:30Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687261.2745671,
+  "answered_at": 1797687266.1232986,
+  "result": "{\"request_id\": \"LM-19\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"ask: reply only (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-8",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T09:37:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687262.8669038,
+  "answered_at": 1797687266.4381814,
+  "result": "{\"request_id\": \"LR-8\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: the order shows no items (R2) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LM-20",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T09:39:45Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687264.3320093,
+  "answered_at": 1797687268.4462733,
+  "result": "{\"request_id\": \"LM-20\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: the order shows no items (R2) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LM-21",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T09:45:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687267.230858,
+  "answered_at": 1797687270.4673526,
+  "result": "{\"request_id\": \"LM-21\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the pause request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LM-22",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T09:50:15Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687270.122664,
+  "answered_at": 1797687274.7148993,
+  "result": "{\"request_id\": \"LM-22\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LM-23",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T09:55:30Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687273.1331644,
+  "answered_at": 1797687276.8201594,
+  "result": "{\"request_id\": \"LM-23\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the swap request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-9",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T09:58:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687274.3695583,
+  "answered_at": 1797687278.483452,
+  "result": "{\"request_id\": \"LR-9\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the pause request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LK-7",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T10:00:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687275.5107527,
+  "answered_at": 1797687279.7433643,
+  "result": "{\"request_id\": \"LK-7\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: the request is not clear or no rule covers it () done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LM-24",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T10:00:45Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687275.9145577,
+  "answered_at": 1797687280.3819456,
+  "result": "{\"request_id\": \"LM-24\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LM-25",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T10:06:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687279.0281763,
+  "answered_at": 1797687283.131566,
+  "result": "{\"request_id\": \"LM-25\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"ask: reply only (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LM-26",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T10:11:15Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687281.9437141,
+  "answered_at": 1797687285.7674615,
+  "result": "{\"request_id\": \"LM-26\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: the order shows no items (R2) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LM-27",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T10:16:30Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687285.2444296,
+  "answered_at": 1797687289.091771,
+  "result": "{\"request_id\": \"LM-27\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the pause request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-10",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T10:19:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687286.2572024,
+  "answered_at": 1797687290.5737772,
+  "result": "{\"request_id\": \"LR-10\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LM-28",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T10:21:45Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687287.8588803,
+  "answered_at": 1797687291.9319515,
+  "result": "{\"request_id\": \"LM-28\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LM-29",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T10:27:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687290.861241,
+  "answered_at": 1797687294.4609141,
+  "result": "{\"request_id\": \"LM-29\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the swap request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LK-8",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T10:30:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687293.1545691,
+  "answered_at": 1797687317.0208318,
+  "result": "{\"request_id\": \"LK-8\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: the request is not clear or no rule covers it () done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-11",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T10:40:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687312.8487823,
+  "answered_at": 1797687325.4855363,
+  "result": "{\"request_id\": \"LR-11\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the swap request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LK-9",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T11:00:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687314.599205,
+  "answered_at": 1797687320.2286391,
+  "result": "{\"request_id\": \"LK-9\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: the request is not clear or no rule covers it () done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-12",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T11:01:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687314.9194412,
+  "answered_at": 1797687327.9856539,
+  "result": "{\"request_id\": \"LR-12\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-13",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T11:22:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687322.4447494,
+  "answered_at": 1797687330.4417884,
+  "result": "{\"request_id\": \"LR-13\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"ask: reply only (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LK-10",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T11:30:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687326.0323963,
+  "answered_at": 1797687330.2389367,
+  "result": "{\"request_id\": \"LK-10\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: the order shows no items (R2) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-14",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T11:43:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687333.2013636,
+  "answered_at": 1797687338.182052,
+  "result": "{\"request_id\": \"LR-14\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: the order shows no items (R2) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LK-11",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T12:00:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687342.6395366,
+  "answered_at": 1797687346.121193,
+  "result": "{\"request_id\": \"LK-11\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: the order shows no items (R2) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-15",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T12:04:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687345.2720094,
+  "answered_at": 1797687348.6824126,
+  "result": "{\"request_id\": \"LR-15\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the pause request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-16",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T12:25:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687356.5179853,
+  "answered_at": 1797687359.7367868,
+  "result": "{\"request_id\": \"LR-16\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LK-12",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T12:30:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687359.3253555,
+  "answered_at": 1797687364.8478055,
+  "result": "{\"request_id\": \"LK-12\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: the order shows no items (R2) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-17",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T12:46:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687368.3447485,
+  "answered_at": 1797687385.2184966,
+  "result": "{\"request_id\": \"LR-17\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the swap request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LK-13",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T13:00:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687376.1139019,
+  "answered_at": 1797687385.3693209,
+  "result": "{\"request_id\": \"LK-13\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: the order shows no items (R2) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-18",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T13:07:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687379.9542305,
+  "answered_at": 1797687386.2209594,
+  "result": "{\"request_id\": \"LR-18\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-19",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T13:28:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687391.6614988,
+  "answered_at": 1797687394.9970696,
+  "result": "{\"request_id\": \"LR-19\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"ask: reply only (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LK-14",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T13:30:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687394.172476,
+  "answered_at": 1797687397.4346793,
+  "result": "{\"request_id\": \"LK-14\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: the order shows no items (R2) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-20",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T13:49:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687403.3373537,
+  "answered_at": 1797687406.77135,
+  "result": "{\"request_id\": \"LR-20\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: the order shows no items (R2) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LK-15",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T14:00:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687409.377436,
+  "answered_at": 1797687413.4103677,
+  "result": "{\"request_id\": \"LK-15\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: the order shows no items (R2) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-21",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T14:10:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687414.9449663,
+  "answered_at": 1797687418.0629642,
+  "result": "{\"request_id\": \"LR-21\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the pause request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LK-16",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T14:12:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687416.0092459,
+  "answered_at": 1797687421.2367618,
+  "result": "{\"request_id\": \"LK-16\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: the order shows no items (R5, R11, R2) done: helpdesk_merge; helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-22",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T14:31:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687427.5907824,
+  "answered_at": 1797687430.7110302,
+  "result": "{\"request_id\": \"LR-22\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-23",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T14:52:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687438.3540423,
+  "answered_at": 1797687441.3995013,
+  "result": "{\"request_id\": \"LR-23\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the swap request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LK-17",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T15:00:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687442.752831,
+  "answered_at": 1797687445.6591425,
+  "result": "{\"request_id\": \"LK-17\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: the order shows no items (R3) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-24",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T15:13:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687450.0273619,
+  "answered_at": 1797687453.1273565,
+  "result": "{\"request_id\": \"LR-24\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-25",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T15:34:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687461.681463,
+  "answered_at": 1797687466.5064864,
+  "result": "{\"request_id\": \"LR-25\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"ask: reply only (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-26",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T15:55:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687473.4661577,
+  "answered_at": 1797687477.1376631,
+  "result": "{\"request_id\": \"LR-26\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: the order shows no items (R2) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LK-18",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T16:00:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687476.0782986,
+  "answered_at": 1797687479.2979696,
+  "result": "{\"request_id\": \"LK-18\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: the order shows no items (R2) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-27",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T16:16:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687485.0478134,
+  "answered_at": 1797687489.4228547,
+  "result": "{\"request_id\": \"LR-27\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the pause request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-28",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T16:37:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687496.726092,
+  "answered_at": 1797687499.8194783,
+  "result": "{\"request_id\": \"LR-28\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-29",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T16:58:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687508.3467622,
+  "answered_at": 1797687511.3045728,
+  "result": "{\"request_id\": \"LR-29\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the swap request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LK-19",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T17:00:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687509.4561284,
+  "answered_at": 1797687512.8922427,
+  "result": "{\"request_id\": \"LK-19\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: the request is not clear or no rule covers it () done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-30",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T17:19:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687520.079427,
+  "answered_at": 1797687523.2619305,
+  "result": "{\"request_id\": \"LR-30\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-31",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T17:40:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687531.751641,
+  "answered_at": 1797687535.168341,
+  "result": "{\"request_id\": \"LR-31\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"ask: reply only (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LK-20",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T18:01:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687544.691398,
+  "answered_at": 1797687549.573559,
+  "result": "{\"request_id\": \"LK-20\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: the order shows no items (R2) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-32",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T18:01:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687545.082413,
+  "answered_at": 1797687549.9966493,
+  "result": "{\"request_id\": \"LR-32\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: the order shows no items (R2) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-33",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T18:22:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687556.7807133,
+  "answered_at": 1797687559.8908317,
+  "result": "{\"request_id\": \"LR-33\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the pause request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-34",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T18:43:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687568.3351676,
+  "answered_at": 1797687571.4726598,
+  "result": "{\"request_id\": \"LR-34\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-35",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T19:04:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687579.9424443,
+  "answered_at": 1797687584.1147118,
+  "result": "{\"request_id\": \"LR-35\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the swap request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-36",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T19:25:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687591.636944,
+  "answered_at": 1797687594.8890042,
+  "result": "{\"request_id\": \"LR-36\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-37",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T19:46:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687604.9069002,
+  "answered_at": 1797687609.5898895,
+  "result": "{\"request_id\": \"LR-37\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"ask: reply only (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-38",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T20:07:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687615.2744193,
+  "answered_at": 1797687618.6646469,
+  "result": "{\"request_id\": \"LR-38\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: the order shows no items (R2) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-39",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T20:28:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687627.0966854,
+  "answered_at": 1797687630.957145,
+  "result": "{\"request_id\": \"LR-39\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the pause request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-40",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T20:49:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687638.643569,
+  "answered_at": 1797687642.637916,
+  "result": "{\"request_id\": \"LR-40\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LK-26",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T21:00:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687645.582821,
+  "answered_at": 1797687649.1348853,
+  "result": "{\"request_id\": \"LK-26\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: the order shows no items (R2) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-41",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T21:10:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687650.346789,
+  "answered_at": 1797687654.1641643,
+  "result": "{\"request_id\": \"LR-41\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the swap request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-42",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T21:31:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687662.3335733,
+  "answered_at": 1797687667.2709377,
+  "result": "{\"request_id\": \"LR-42\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-43",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T21:52:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687673.6309443,
+  "answered_at": 1797687677.3524375,
+  "result": "{\"request_id\": \"LR-43\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"ask: reply only (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LK-36",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T22:00:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687678.0150895,
+  "answered_at": 1797687681.2167258,
+  "result": "{\"request_id\": \"LK-36\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: the order shows no items (R3) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-44",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T22:13:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687685.3090162,
+  "answered_at": 1797687689.0989864,
+  "result": "{\"request_id\": \"LR-44\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: the order shows no items (R2) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-45",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T22:34:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687696.9765315,
+  "answered_at": 1797687701.9941885,
+  "result": "{\"request_id\": \"LR-45\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the pause request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-46",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T22:55:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687708.6980674,
+  "answered_at": 1797687713.1525805,
+  "result": "{\"request_id\": \"LR-46\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-47",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T23:16:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687720.3601549,
+  "answered_at": 1797687725.8044934,
+  "result": "{\"request_id\": \"LR-47\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the swap request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-48",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T23:37:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687732.0220954,
+  "answered_at": 1797687736.7384245,
+  "result": "{\"request_id\": \"LR-48\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-49",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-09T23:58:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687743.8424172,
+  "answered_at": 1797687747.586367,
+  "result": "{\"request_id\": \"LR-49\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"ask: reply only (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-50",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T00:19:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687755.355897,
+  "answered_at": 1797687758.7228756,
+  "result": "{\"request_id\": \"LR-50\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: the order shows no items (R2) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-51",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T00:40:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687767.0588746,
+  "answered_at": 1797687772.2508414,
+  "result": "{\"request_id\": \"LR-51\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the pause request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LK-27",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T01:00:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687778.3168252,
+  "answered_at": 1797687786.677203,
+  "result": "{\"request_id\": \"LK-27\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: the order shows no items (R2) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-52",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T01:01:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687778.7120976,
+  "answered_at": 1797687787.0804327,
+  "result": "{\"request_id\": \"LR-52\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-53",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T01:22:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687790.5343313,
+  "answered_at": 1797687797.0589132,
+  "result": "{\"request_id\": \"LR-53\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the swap request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-54",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T01:43:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687802.15705,
+  "answered_at": 1797687805.9742234,
+  "result": "{\"request_id\": \"LR-54\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-55",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T02:04:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687813.8105276,
+  "answered_at": 1797687818.196766,
+  "result": "{\"request_id\": \"LR-55\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"ask: reply only (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-56",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T02:25:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687825.529736,
+  "answered_at": 1797687836.8531945,
+  "result": "{\"request_id\": \"LR-56\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: the order shows no items (R2) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-57",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T02:46:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687837.6580513,
+  "answered_at": 1797687843.992099,
+  "result": "{\"request_id\": \"LR-57\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the pause request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-58",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T03:07:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687848.9830413,
+  "answered_at": 1797687853.6882782,
+  "result": "{\"request_id\": \"LR-58\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-59",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T03:28:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687860.6134987,
+  "answered_at": 1797687864.5623832,
+  "result": "{\"request_id\": \"LR-59\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the swap request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-60",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T03:49:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687872.2816944,
+  "answered_at": 1797687877.8739283,
+  "result": "{\"request_id\": \"LR-60\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-61",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T04:10:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687883.9447901,
+  "answered_at": 1797687887.4610093,
+  "result": "{\"request_id\": \"LR-61\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"ask: reply only (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-62",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T04:31:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687895.5914805,
+  "answered_at": 1797687899.6245766,
+  "result": "{\"request_id\": \"LR-62\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: the order shows no items (R2) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-63",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T04:52:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687908.5395002,
+  "answered_at": 1797687914.3598218,
+  "result": "{\"request_id\": \"LR-63\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the pause request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LK-28",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T05:00:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687912.210111,
+  "answered_at": 1797687918.239003,
+  "result": "{\"request_id\": \"LK-28\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: the order shows no items (R2) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-64",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T05:13:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687918.9985032,
+  "answered_at": 1797687923.806649,
+  "result": "{\"request_id\": \"LR-64\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-65",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T05:34:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687930.7062101,
+  "answered_at": 1797687934.621128,
+  "result": "{\"request_id\": \"LR-65\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the swap request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-66",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T05:55:00Z",
+  "served_by": "1.0.0",
+  "status": "handled",
+  "received_at": 1797687942.3667471,
+  "answered_at": 1797687946.4715347,
+  "result": "{\"request_id\": \"LR-66\", \"status\": \"handled\", \"served_by_version\": \"1.0.0\", \"summary\": \"to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "LR-67",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T06:16:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797687953.9943867,
+  "answered_at": 1797688103.7055893,
+  "result": "{\"request_id\": \"LR-67\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: orders_get: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LR-68",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T06:37:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797687970.6660447,
+  "answered_at": 1797688117.2641602,
+  "result": "{\"request_id\": \"LR-68\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: could not connect: ExceptionGroup\"}"
+ },
+ {
+  "request_id": "LR-69",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T06:58:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797687977.372003,
+  "answered_at": 1797688108.7763531,
+  "result": "{\"request_id\": \"LR-69\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LR-70",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T07:19:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797687989.0099432,
+  "answered_at": 1797688137.352672,
+  "result": "{\"request_id\": \"LR-70\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: server error without a reason (code 0)\"}"
+ },
+ {
+  "request_id": "LR-71",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T07:40:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688000.7152927,
+  "answered_at": 1797688102.8685973,
+  "result": "{\"request_id\": \"LR-71\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LR-72",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T08:01:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688012.9020593,
+  "answered_at": 1797688152.5117526,
+  "result": "{\"request_id\": \"LR-72\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LR-73",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T08:22:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688024.3492439,
+  "answered_at": 1797688151.744328,
+  "result": "{\"request_id\": \"LR-73\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LR-74",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T08:43:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688035.8215892,
+  "answered_at": 1797688137.8191886,
+  "result": "{\"request_id\": \"LR-74\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: server error without a reason (code 0)\"}"
+ },
+ {
+  "request_id": "LK-37",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T09:00:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688045.1957526,
+  "answered_at": 1797688192.3962593,
+  "result": "{\"request_id\": \"LK-37\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LR-75",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T09:04:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688047.3867867,
+  "answered_at": 1797688218.9174278,
+  "result": "{\"request_id\": \"LR-75\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LR-76",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T09:25:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688064.126069,
+  "answered_at": 1797688173.6453915,
+  "result": "{\"request_id\": \"LR-76\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LR-77",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T09:46:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688070.9132395,
+  "answered_at": 1797688177.7659183,
+  "result": "{\"request_id\": \"LR-77\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: server error without a reason (code 0)\"}"
+ },
+ {
+  "request_id": "LR-78",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T10:07:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688082.6860669,
+  "answered_at": 1797688206.6103077,
+  "result": "{\"request_id\": \"LR-78\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP ? Connection closed\"}"
+ },
+ {
+  "request_id": "LR-79",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T10:28:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688094.0997431,
+  "answered_at": 1797688216.2546015,
+  "result": "{\"request_id\": \"LR-79\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LR-80",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T10:49:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688105.7855365,
+  "answered_at": 1797688232.889177,
+  "result": "{\"request_id\": \"LR-80\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: could not connect: ExceptionGroup\"}"
+ },
+ {
+  "request_id": "LR-81",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T11:10:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688118.5783365,
+  "answered_at": 1797688233.361108,
+  "result": "{\"request_id\": \"LR-81\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 503 \"}"
+ },
+ {
+  "request_id": "LR-82",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T11:31:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688129.1407487,
+  "answered_at": 1797688270.8969033,
+  "result": "{\"request_id\": \"LR-82\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LR-83",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T11:52:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688140.8049572,
+  "answered_at": 1797688280.6245296,
+  "result": "{\"request_id\": \"LR-83\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: could not connect: ExceptionGroup\"}"
+ },
+ {
+  "request_id": "LR-84",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T12:13:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688152.9417536,
+  "answered_at": 1797688255.8758943,
+  "result": "{\"request_id\": \"LR-84\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LR-85",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T12:34:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688164.2027314,
+  "answered_at": 1797688315.8918374,
+  "result": "{\"request_id\": \"LR-85\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LR-86",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T12:55:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688175.8363996,
+  "answered_at": 1797688315.7703104,
+  "result": "{\"request_id\": \"LR-86\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LR-87",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T13:16:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688187.4773715,
+  "answered_at": 1797688315.2454555,
+  "result": "{\"request_id\": \"LR-87\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LR-88",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T13:37:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688199.1815705,
+  "answered_at": 1797688330.4800937,
+  "result": "{\"request_id\": \"LR-88\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LR-89",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T13:58:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688211.0557957,
+  "answered_at": 1797688316.018425,
+  "result": "{\"request_id\": \"LR-89\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LK-21",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T14:00:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688212.3379178,
+  "answered_at": 1797688345.891782,
+  "result": "{\"request_id\": \"LK-21\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: could not connect: ExceptionGroup\"}"
+ },
+ {
+  "request_id": "LR-90",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T14:19:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688222.5115063,
+  "answered_at": 1797688354.8718445,
+  "result": "{\"request_id\": \"LR-90\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: server error without a reason (code 0)\"}"
+ },
+ {
+  "request_id": "LR-91",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T14:40:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688245.1459687,
+  "answered_at": 1797688359.404883,
+  "result": "{\"request_id\": \"LR-91\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LK-22",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T15:00:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688246.5003254,
+  "answered_at": 1797688345.797517,
+  "result": "{\"request_id\": \"LK-22\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: could not connect: ExceptionGroup\"}"
+ },
+ {
+  "request_id": "LR-92",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T15:01:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688250.7446108,
+  "answered_at": 1797688387.3225636,
+  "result": "{\"request_id\": \"LR-92\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LR-93",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T15:22:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688304.1915712,
+  "answered_at": 1797688409.8122616,
+  "result": "{\"request_id\": \"LR-93\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: could not connect: ExceptionGroup\"}"
+ },
+ {
+  "request_id": "LR-94",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T15:43:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688307.9567337,
+  "answered_at": 1797688422.0096953,
+  "result": "{\"request_id\": \"LR-94\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 503 Server returned an error response\"}"
+ },
+ {
+  "request_id": "LK-23",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T16:00:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688308.853547,
+  "answered_at": 1797688438.2470896,
+  "result": "{\"request_id\": \"LK-23\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LR-95",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T16:04:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688308.8962748,
+  "answered_at": 1797688436.8683786,
+  "result": "{\"request_id\": \"LR-95\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 503 \"}"
+ },
+ {
+  "request_id": "LR-96",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T16:25:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688314.818796,
+  "answered_at": 1797688453.8532043,
+  "result": "{\"request_id\": \"LR-96\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LR-97",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T16:46:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688320.9146433,
+  "answered_at": 1797688443.4901817,
+  "result": "{\"request_id\": \"LR-97\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: server error without a reason (code 0)\"}"
+ },
+ {
+  "request_id": "LK-24",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T17:00:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688321.1313252,
+  "answered_at": 1797688453.5531847,
+  "result": "{\"request_id\": \"LK-24\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LR-101",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T18:10:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688359.3472812,
+  "answered_at": 1797688469.1496599,
+  "result": "{\"request_id\": \"LR-101\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LK-25",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T18:00:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688361.8181481,
+  "answered_at": 1797688475.796308,
+  "result": "{\"request_id\": \"LK-25\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LR-102",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T18:31:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688369.0000958,
+  "answered_at": 1797688489.5866442,
+  "result": "{\"request_id\": \"LR-102\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LR-98",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T17:07:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688373.9937673,
+  "answered_at": 1797688487.5159369,
+  "result": "{\"request_id\": \"LR-98\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LR-103",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T18:52:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688376.3059704,
+  "answered_at": 1797688450.800929,
+  "result": "{\"request_id\": \"LR-103\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 503 Server returned an error response\"}"
+ },
+ {
+  "request_id": "LR-104",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T19:13:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688400.2626183,
+  "answered_at": 1797688494.313698,
+  "result": "{\"request_id\": \"LR-104\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP ? Connection closed\"}"
+ },
+ {
+  "request_id": "LR-105",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T19:34:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688400.693022,
+  "answered_at": 1797688542.3787076,
+  "result": "{\"request_id\": \"LR-105\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 503 Server returned an error response\"}"
+ },
+ {
+  "request_id": "LR-106",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T19:55:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688410.357477,
+  "answered_at": 1797688547.3769186,
+  "result": "{\"request_id\": \"LR-106\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: could not connect: ExceptionGroup\"}"
+ },
+ {
+  "request_id": "LR-107",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T20:16:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688422.3286672,
+  "answered_at": 1797688528.5579524,
+  "result": "{\"request_id\": \"LR-107\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: could not connect: ExceptionGroup\"}"
+ },
+ {
+  "request_id": "LR-108",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T20:37:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688433.4893084,
+  "answered_at": 1797688545.9196136,
+  "result": "{\"request_id\": \"LR-108\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: could not connect: ExceptionGroup\"}"
+ },
+ {
+  "request_id": "LR-110",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T21:19:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688456.9466622,
+  "answered_at": 1797688568.40912,
+  "result": "{\"request_id\": \"LR-110\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LR-111",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T21:40:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688468.90328,
+  "answered_at": 1797688565.4153044,
+  "result": "{\"request_id\": \"LR-111\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: could not connect: ExceptionGroup\"}"
+ },
+ {
+  "request_id": "LR-109",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T20:58:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688475.632797,
+  "answered_at": 1797688577.819084,
+  "result": "{\"request_id\": \"LR-109\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: could not connect: ExceptionGroup\"}"
+ },
+ {
+  "request_id": "LR-112",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T22:01:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688480.8457167,
+  "answered_at": 1797688586.9905567,
+  "result": "{\"request_id\": \"LR-112\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LR-116",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T23:25:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688566.8686972,
+  "answered_at": 1797688681.3038254,
+  "result": "{\"request_id\": \"LR-116\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: could not connect: ExceptionGroup\"}"
+ },
+ {
+  "request_id": "LR-117",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-10T23:46:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688567.0625515,
+  "answered_at": 1797688681.6414504,
+  "result": "{\"request_id\": \"LR-117\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LR-118",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T00:07:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688567.400133,
+  "answered_at": 1797688683.1787934,
+  "result": "{\"request_id\": \"LR-118\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: could not connect: ExceptionGroup\"}"
+ },
+ {
+  "request_id": "LR-119",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T00:28:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688567.5033453,
+  "answered_at": 1797688681.2393234,
+  "result": "{\"request_id\": \"LR-119\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: could not connect: ExceptionGroup\"}"
+ },
+ {
+  "request_id": "LR-120",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T00:49:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688573.896359,
+  "answered_at": 1797688664.6333718,
+  "result": "{\"request_id\": \"LR-120\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: could not connect: ExceptionGroup\"}"
+ },
+ {
+  "request_id": "LR-121",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T01:10:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688587.6179993,
+  "answered_at": 1797688680.6523304,
+  "result": "{\"request_id\": \"LR-121\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: could not connect: ExceptionGroup\"}"
+ },
+ {
+  "request_id": "LR-122",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T01:31:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688598.1963823,
+  "answered_at": 1797688722.9273412,
+  "result": "{\"request_id\": \"LR-122\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 503 Server returned an error response\"}"
+ },
+ {
+  "request_id": "LR-123",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T01:52:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688610.2760098,
+  "answered_at": 1797688722.664493,
+  "result": "{\"request_id\": \"LR-123\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 503 Server returned an error response\"}"
+ },
+ {
+  "request_id": "LR-124",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T02:13:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688629.1090298,
+  "answered_at": 1797688751.5376797,
+  "result": "{\"request_id\": \"LR-124\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 503 \"}"
+ },
+ {
+  "request_id": "LR-125",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T02:34:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688633.0907683,
+  "answered_at": 1797688722.7941282,
+  "result": "{\"request_id\": \"LR-125\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 503 Server returned an error response\"}"
+ },
+ {
+  "request_id": "LR-126",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T02:55:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688688.4667192,
+  "answered_at": 1797688824.8106167,
+  "result": "{\"request_id\": \"LR-126\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: could not connect: ExceptionGroup\"}"
+ },
+ {
+  "request_id": "LK-30",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T03:00:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688689.6460245,
+  "answered_at": 1797688846.3488057,
+  "result": "{\"request_id\": \"LK-30\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 503 Server returned an error response\"}"
+ },
+ {
+  "request_id": "LR-127",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T03:16:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688689.690702,
+  "answered_at": 1797688843.2917187,
+  "result": "{\"request_id\": \"LR-127\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: server error without a reason (code 0)\"}"
+ },
+ {
+  "request_id": "LR-128",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T03:37:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688690.7914727,
+  "answered_at": 1797688823.565987,
+  "result": "{\"request_id\": \"LR-128\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: could not connect: ExceptionGroup\"}"
+ },
+ {
+  "request_id": "LR-135",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T06:04:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688811.3102732,
+  "answered_at": 1797688915.1555614,
+  "result": "{\"request_id\": \"LR-135\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP ? Connection closed\"}"
+ },
+ {
+  "request_id": "LR-136",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T06:25:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688813.549814,
+  "answered_at": 1797688950.7662077,
+  "result": "{\"request_id\": \"LR-136\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LR-137",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T06:46:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688813.5532432,
+  "answered_at": 1797688936.3411157,
+  "result": "{\"request_id\": \"LR-137\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LK-31",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T07:00:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688813.6628327,
+  "answered_at": 1797688940.6940565,
+  "result": "{\"request_id\": \"LK-31\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: server error without a reason (code 0)\"}"
+ },
+ {
+  "request_id": "LR-138",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T07:07:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688815.0070918,
+  "answered_at": 1797688922.7986035,
+  "result": "{\"request_id\": \"LR-138\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LR-139",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T07:28:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688821.6043103,
+  "answered_at": 1797688954.4283583,
+  "result": "{\"request_id\": \"LR-139\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP ? Connection closed\"}"
+ },
+ {
+  "request_id": "LR-140",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T07:49:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688821.6763003,
+  "answered_at": 1797688905.2456212,
+  "result": "{\"request_id\": \"LR-140\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 503 Server returned an error response\"}"
+ },
+ {
+  "request_id": "LR-141",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T08:10:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688824.7251236,
+  "answered_at": 1797688940.764302,
+  "result": "{\"request_id\": \"LR-141\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: server error without a reason (code 0)\"}"
+ },
+ {
+  "request_id": "LR-142",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T08:31:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688832.0814943,
+  "answered_at": 1797688951.1870418,
+  "result": "{\"request_id\": \"LR-142\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LR-143",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T08:52:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688843.0887313,
+  "answered_at": 1797688962.1517146,
+  "result": "{\"request_id\": \"LR-143\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: server error without a reason (code 0)\"}"
+ },
+ {
+  "request_id": "LR-144",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T09:13:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688854.3385963,
+  "answered_at": 1797688944.4798005,
+  "result": "{\"request_id\": \"LR-144\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: server error without a reason (code 0)\"}"
+ },
+ {
+  "request_id": "LR-145",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T09:34:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688866.8098946,
+  "answered_at": 1797688978.4245965,
+  "result": "{\"request_id\": \"LR-145\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: could not connect: ExceptionGroup\"}"
+ },
+ {
+  "request_id": "LR-146",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T09:55:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688877.830855,
+  "answered_at": 1797689001.1725764,
+  "result": "{\"request_id\": \"LR-146\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 503 Server returned an error response\"}"
+ },
+ {
+  "request_id": "LR-147",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T10:16:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688891.3149757,
+  "answered_at": 1797689001.1027288,
+  "result": "{\"request_id\": \"LR-147\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: could not connect: ExceptionGroup\"}"
+ },
+ {
+  "request_id": "LR-148",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T10:37:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688901.2058187,
+  "answered_at": 1797688990.9250345,
+  "result": "{\"request_id\": \"LR-148\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: server error without a reason (code 0)\"}"
+ },
+ {
+  "request_id": "LR-149",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T10:58:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688912.3295584,
+  "answered_at": 1797689027.225292,
+  "result": "{\"request_id\": \"LR-149\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: could not connect: ExceptionGroup\"}"
+ },
+ {
+  "request_id": "LK-32",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T11:00:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688913.2382019,
+  "answered_at": 1797689026.8970723,
+  "result": "{\"request_id\": \"LK-32\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 503 Server returned an error response\"}"
+ },
+ {
+  "request_id": "LR-150",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T11:19:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688924.4060543,
+  "answered_at": 1797689005.6056666,
+  "result": "{\"request_id\": \"LR-150\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: could not connect: ExceptionGroup\"}"
+ },
+ {
+  "request_id": "LR-151",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T11:40:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688935.6620007,
+  "answered_at": 1797689026.9974616,
+  "result": "{\"request_id\": \"LR-151\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 503 Server returned an error response\"}"
+ },
+ {
+  "request_id": "LR-152",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T12:01:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688947.1132839,
+  "answered_at": 1797689079.2189775,
+  "result": "{\"request_id\": \"LR-152\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LR-153",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T12:22:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688958.915323,
+  "answered_at": 1797689071.5317864,
+  "result": "{\"request_id\": \"LR-153\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 503 Server returned an error response\"}"
+ },
+ {
+  "request_id": "LR-154",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T12:43:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688970.9063957,
+  "answered_at": 1797689027.0928583,
+  "result": "{\"request_id\": \"LR-154\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 503 Server returned an error response\"}"
+ },
+ {
+  "request_id": "LR-155",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T13:04:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688982.697254,
+  "answered_at": 1797689104.3534193,
+  "result": "{\"request_id\": \"LR-155\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP ? Connection closed\"}"
+ },
+ {
+  "request_id": "LR-156",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T13:25:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797688994.2116115,
+  "answered_at": 1797689127.6350482,
+  "result": "{\"request_id\": \"LR-156\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 503 Server returned an error response\"}"
+ },
+ {
+  "request_id": "LR-157",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T13:46:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797689005.565113,
+  "answered_at": 1797689124.2762454,
+  "result": "{\"request_id\": \"LR-157\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: could not connect: ExceptionGroup\"}"
+ },
+ {
+  "request_id": "LR-158",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T14:07:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797689017.111392,
+  "answered_at": 1797689123.9126751,
+  "result": "{\"request_id\": \"LR-158\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: could not connect: ExceptionGroup\"}"
+ },
+ {
+  "request_id": "LR-159",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T14:28:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797689028.8318849,
+  "answered_at": 1797689168.174943,
+  "result": "{\"request_id\": \"LR-159\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LR-160",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T14:49:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797689040.5738044,
+  "answered_at": 1797689138.6778271,
+  "result": "{\"request_id\": \"LR-160\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 429 Server returned an error response\"}"
+ },
+ {
+  "request_id": "LW-1",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T15:00:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797689046.5863152,
+  "answered_at": 1797689150.2052567,
+  "result": "{\"request_id\": \"LW-1\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: server error without a reason (code 0)\"}"
+ },
+ {
+  "request_id": "LK-33",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T15:00:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797689046.6892433,
+  "answered_at": 1797689160.3385723,
+  "result": "{\"request_id\": \"LK-33\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP ? Connection closed\"}"
+ },
+ {
+  "request_id": "LW-2",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T15:05:15Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797689049.7230973,
+  "answered_at": 1797689150.9663386,
+  "result": "{\"request_id\": \"LW-2\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 429 Server returned an error response\"}"
+ },
+ {
+  "request_id": "LR-161",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T15:10:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797689052.222895,
+  "answered_at": 1797689134.277934,
+  "result": "{\"request_id\": \"LR-161\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: could not connect: ExceptionGroup\"}"
+ },
+ {
+  "request_id": "LW-3",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T15:10:30Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797689052.4540448,
+  "answered_at": 1797689203.60216,
+  "result": "{\"request_id\": \"LW-3\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 429 Server returned an error response\"}"
+ },
+ {
+  "request_id": "LW-4",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T15:15:45Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797689055.37923,
+  "answered_at": 1797689097.9285986,
+  "result": "{\"request_id\": \"LW-4\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 429 Server returned an error response\"}"
+ },
+ {
+  "request_id": "LW-5",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T15:21:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797689058.2690191,
+  "answered_at": 1797689099.7240734,
+  "result": "{\"request_id\": \"LW-5\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 429 Server returned an error response\"}"
+ },
+ {
+  "request_id": "LW-6",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T15:26:15Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797689061.2181628,
+  "answered_at": 1797689213.9475915,
+  "result": "{\"request_id\": \"LW-6\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 503 \"}"
+ },
+ {
+  "request_id": "LR-162",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T15:31:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797689063.909132,
+  "answered_at": 1797689138.3318133,
+  "result": "{\"request_id\": \"LR-162\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 429 Server returned an error response\"}"
+ },
+ {
+  "request_id": "LW-7",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T15:31:30Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797689064.18525,
+  "answered_at": 1797689128.7316318,
+  "result": "{\"request_id\": \"LW-7\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: could not connect: ExceptionGroup\"}"
+ },
+ {
+  "request_id": "LW-8",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T15:36:45Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797689067.059127,
+  "answered_at": 1797689184.2042127,
+  "result": "{\"request_id\": \"LW-8\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LR-163",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T15:52:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797689075.6046884,
+  "answered_at": 1797689174.4136257,
+  "result": "{\"request_id\": \"LR-163\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LR-164",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T16:13:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797689087.2363992,
+  "answered_at": 1797689139.3810642,
+  "result": "{\"request_id\": \"LR-164\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 429 Server returned an error response\"}"
+ },
+ {
+  "request_id": "LW-9",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T16:13:30Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797689088.0689347,
+  "answered_at": 1797689140.5769403,
+  "result": "{\"request_id\": \"LW-9\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 429 Server returned an error response\"}"
+ },
+ {
+  "request_id": "LW-10",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T16:18:45Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797689090.9934585,
+  "answered_at": 1797689169.6217508,
+  "result": "{\"request_id\": \"LW-10\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LW-11",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T16:24:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797689093.8308997,
+  "answered_at": 1797689183.1102629,
+  "result": "{\"request_id\": \"LW-11\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: could not connect: ExceptionGroup\"}"
+ },
+ {
+  "request_id": "LW-12",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T16:29:15Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797689096.945158,
+  "answered_at": 1797689237.5197573,
+  "result": "{\"request_id\": \"LW-12\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: server error without a reason (code 0)\"}"
+ },
+ {
+  "request_id": "LR-165",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T16:34:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797689098.9224412,
+  "answered_at": 1797689204.3519247,
+  "result": "{\"request_id\": \"LR-165\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: could not connect: ExceptionGroup\"}"
+ },
+ {
+  "request_id": "LW-13",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T16:34:30Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797689099.6614554,
+  "answered_at": 1797689216.9911103,
+  "result": "{\"request_id\": \"LW-13\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 429 Server returned an error response\"}"
+ },
+ {
+  "request_id": "LW-14",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T16:45:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797689106.4826982,
+  "answered_at": 1797689141.7226443,
+  "result": "{\"request_id\": \"LW-14\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 429 Server returned an error response\"}"
+ },
+ {
+  "request_id": "LW-15",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T16:45:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797689106.6064744,
+  "answered_at": 1797689167.8698819,
+  "result": "{\"request_id\": \"LW-15\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LW-16",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T16:50:15Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797689109.0605123,
+  "answered_at": 1797689217.384675,
+  "result": "{\"request_id\": \"LW-16\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 429 Server returned an error response\"}"
+ },
+ {
+  "request_id": "LR-166",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T16:55:00Z",
+  "served_by": "1.0.0",
+  "status": "deferred",
+  "received_at": 1797689111.1866984,
+  "answered_at": 1797689222.0652633,
+  "result": "{\"request_id\": \"LR-166\", \"status\": \"deferred\", \"served_by_version\": \"1.0.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LK-39",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T17:00:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689113.6804004,
+  "answered_at": 1797689157.63879,
+  "result": "{\"request_id\": \"LK-39\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 429 Server returned an error response\"}"
+ },
+ {
+  "request_id": "LR-167",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T17:16:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689122.5453348,
+  "answered_at": 1797689220.865466,
+  "result": "{\"request_id\": \"LR-167\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 429 Server returned an error response\"}"
+ },
+ {
+  "request_id": "LW-17",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T17:27:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689129.6225731,
+  "answered_at": 1797689175.7263885,
+  "result": "{\"request_id\": \"LW-17\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LW-18",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T17:27:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689132.4070008,
+  "answered_at": 1797689224.8325899,
+  "result": "{\"request_id\": \"LW-18\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LR-168",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T17:37:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689135.2140477,
+  "answered_at": 1797689178.00099,
+  "result": "{\"request_id\": \"LR-168\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LW-19",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T17:37:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689135.441834,
+  "answered_at": 1797689155.3882167,
+  "result": "{\"request_id\": \"LW-19\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 429 Server returned an error response\"}"
+ },
+ {
+  "request_id": "LW-20",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T17:37:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689138.955771,
+  "answered_at": 1797689207.8481154,
+  "result": "{\"request_id\": \"LW-20\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 429 Server returned an error response\"}"
+ },
+ {
+  "request_id": "LW-21",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T17:37:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689141.0981128,
+  "answered_at": 1797689251.2515938,
+  "result": "{\"request_id\": \"LW-21\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LW-22",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T17:37:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689142.1113148,
+  "answered_at": 1797689208.883078,
+  "result": "{\"request_id\": \"LW-22\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: could not connect: ExceptionGroup\"}"
+ },
+ {
+  "request_id": "LR-169",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T17:58:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689146.0097306,
+  "answered_at": 1797689250.986342,
+  "result": "{\"request_id\": \"LR-169\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LW-23",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T17:58:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689148.0276058,
+  "answered_at": 1797689191.9225829,
+  "result": "{\"request_id\": \"LW-23\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LW-24",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T17:58:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689150.59677,
+  "answered_at": 1797689232.7124891,
+  "result": "{\"request_id\": \"LW-24\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 429 Server returned an error response\"}"
+ },
+ {
+  "request_id": "LW-25",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T17:58:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689156.8704538,
+  "answered_at": 1797689295.1515727,
+  "result": "{\"request_id\": \"LW-25\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LR-170",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T18:19:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689157.7596262,
+  "answered_at": 1797689269.2626593,
+  "result": "{\"request_id\": \"LR-170\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: server error without a reason (code 0)\"}"
+ },
+ {
+  "request_id": "LR-171",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T18:40:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689169.3706589,
+  "answered_at": 1797689296.1607325,
+  "result": "{\"request_id\": \"LR-171\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LW-26",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T18:40:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689171.1240473,
+  "answered_at": 1797689289.3502755,
+  "result": "{\"request_id\": \"LW-26\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LW-27",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T18:40:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689173.9162636,
+  "answered_at": 1797689284.1514285,
+  "result": "{\"request_id\": \"LW-27\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 429 Server returned an error response\"}"
+ },
+ {
+  "request_id": "LW-28",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T18:40:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689179.7872622,
+  "answered_at": 1797689253.5482202,
+  "result": "{\"request_id\": \"LW-28\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LK-34",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T19:00:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689180.4978516,
+  "answered_at": 1797689280.1903608,
+  "result": "{\"request_id\": \"LK-34\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 429 Server returned an error response\"}"
+ },
+ {
+  "request_id": "LR-172",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T19:01:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689180.9684432,
+  "answered_at": 1797689277.177857,
+  "result": "{\"request_id\": \"LR-172\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: could not connect: ExceptionGroup\"}"
+ },
+ {
+  "request_id": "LW-29",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T19:01:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689182.6694999,
+  "answered_at": 1797689277.059861,
+  "result": "{\"request_id\": \"LW-29\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: could not connect: ExceptionGroup\"}"
+ },
+ {
+  "request_id": "LR-173",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T19:22:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689192.727769,
+  "answered_at": 1797689360.9864678,
+  "result": "{\"request_id\": \"LR-173\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LR-174",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T19:43:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689204.7899504,
+  "answered_at": 1797689252.4113839,
+  "result": "{\"request_id\": \"LR-174\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LR-175",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T20:04:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689216.4522128,
+  "answered_at": 1797689329.3484044,
+  "result": "{\"request_id\": \"LR-175\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LR-176",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T20:25:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689227.7828038,
+  "answered_at": 1797689331.162805,
+  "result": "{\"request_id\": \"LR-176\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LR-177",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T20:46:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689239.3722875,
+  "answered_at": 1797689386.3075852,
+  "result": "{\"request_id\": \"LR-177\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP ? Connection closed\"}"
+ },
+ {
+  "request_id": "LK-35",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T21:00:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689247.1760883,
+  "answered_at": 1797689370.1494827,
+  "result": "{\"request_id\": \"LK-35\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 429 Server returned an error response\"}"
+ },
+ {
+  "request_id": "LR-178",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T21:07:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689251.529785,
+  "answered_at": 1797689366.732244,
+  "result": "{\"request_id\": \"LR-178\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 429 Server returned an error response\"}"
+ },
+ {
+  "request_id": "LR-179",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T21:28:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689262.8783305,
+  "answered_at": 1797689309.5953388,
+  "result": "{\"request_id\": \"LR-179\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 503 Server returned an error response\"}"
+ },
+ {
+  "request_id": "LR-180",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T21:49:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689275.837966,
+  "answered_at": 1797689368.5141807,
+  "result": "{\"request_id\": \"LR-180\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: could not connect: ExceptionGroup\"}"
+ },
+ {
+  "request_id": "LR-181",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T22:10:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689287.6033442,
+  "answered_at": 1797689366.408896,
+  "result": "{\"request_id\": \"LR-181\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 429 Server returned an error response\"}"
+ },
+ {
+  "request_id": "LR-182",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T22:31:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689298.9479122,
+  "answered_at": 1797689370.7874534,
+  "result": "{\"request_id\": \"LR-182\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: could not connect: ExceptionGroup\"}"
+ },
+ {
+  "request_id": "LR-183",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T22:52:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689310.6554706,
+  "answered_at": 1797689389.952867,
+  "result": "{\"request_id\": \"LR-183\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: could not connect: ExceptionGroup\"}"
+ },
+ {
+  "request_id": "LK-40",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T23:00:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689315.0377336,
+  "answered_at": 1797689390.0645752,
+  "result": "{\"request_id\": \"LK-40\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: could not connect: ExceptionGroup\"}"
+ },
+ {
+  "request_id": "LR-184",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T23:13:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689322.2882788,
+  "answered_at": 1797689389.8540657,
+  "result": "{\"request_id\": \"LR-184\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 503 Server returned an error response\"}"
+ },
+ {
+  "request_id": "LR-185",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T23:34:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689333.9608781,
+  "answered_at": 1797689373.8778207,
+  "result": "{\"request_id\": \"LR-185\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 429 Server returned an error response\"}"
+ },
+ {
+  "request_id": "LR-186",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-11T23:55:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689346.058839,
+  "answered_at": 1797689422.0766673,
+  "result": "{\"request_id\": \"LR-186\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP ? Connection closed\"}"
+ },
+ {
+  "request_id": "LR-187",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-12T00:16:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689357.3537312,
+  "answered_at": 1797689396.1668935,
+  "result": "{\"request_id\": \"LR-187\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 429 Server returned an error response\"}"
+ },
+ {
+  "request_id": "LR-188",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-12T00:37:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689369.0042052,
+  "answered_at": 1797689399.8509061,
+  "result": "{\"request_id\": \"LR-188\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 429 Server returned an error response\"}"
+ },
+ {
+  "request_id": "LR-189",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-12T00:58:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689380.689589,
+  "answered_at": 1797689533.2213933,
+  "result": "{\"request_id\": \"LR-189\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LR-190",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-12T01:19:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689392.4153636,
+  "answered_at": 1797689410.972459,
+  "result": "{\"request_id\": \"LR-190\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 429 Server returned an error response\"}"
+ },
+ {
+  "request_id": "LR-191",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-12T01:40:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689405.8626099,
+  "answered_at": 1797689490.6876998,
+  "result": "{\"request_id\": \"LR-191\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LR-192",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-12T02:01:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689415.7274566,
+  "answered_at": 1797689446.2996821,
+  "result": "{\"request_id\": \"LR-192\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: could not connect: ExceptionGroup\"}"
+ },
+ {
+  "request_id": "LR-193",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-12T02:22:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689427.4009345,
+  "answered_at": 1797689445.98349,
+  "result": "{\"request_id\": \"LR-193\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 429 Server returned an error response\"}"
+ },
+ {
+  "request_id": "LR-194",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-12T02:43:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689439.1269243,
+  "answered_at": 1797689484.6353562,
+  "result": "{\"request_id\": \"LR-194\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 429 Server returned an error response\"}"
+ },
+ {
+  "request_id": "LR-195",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-12T03:04:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689450.742205,
+  "answered_at": 1797689581.143505,
+  "result": "{\"request_id\": \"LR-195\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LR-196",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-12T03:25:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689462.7557719,
+  "answered_at": 1797689550.7142196,
+  "result": "{\"request_id\": \"LR-196\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: could not connect: ExceptionGroup\"}"
+ },
+ {
+  "request_id": "LR-197",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-12T03:46:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689474.0925977,
+  "answered_at": 1797689518.41888,
+  "result": "{\"request_id\": \"LR-197\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "LR-198",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-12T04:07:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689485.7879822,
+  "answered_at": 1797689517.3010588,
+  "result": "{\"request_id\": \"LR-198\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: server error without a reason (code 0)\"}"
+ },
+ {
+  "request_id": "LR-199",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-12T04:28:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689497.6982107,
+  "answered_at": 1797689568.712363,
+  "result": "{\"request_id\": \"LR-199\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 429 Server returned an error response\"}"
+ },
+ {
+  "request_id": "LR-200",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-12T04:49:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689509.1228504,
+  "answered_at": 1797689575.1294415,
+  "result": "{\"request_id\": \"LR-200\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 429 Server returned an error response\"}"
+ },
+ {
+  "request_id": "again-LK-1",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-12T07:02:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689584.6320217,
+  "answered_at": 1797689659.5336497,
+  "result": "{\"request_id\": \"again-LK-1\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: could not connect: ExceptionGroup\"}"
+ },
+ {
+  "request_id": "again-LK-2",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-12T07:04:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689584.668586,
+  "answered_at": 1797689637.137193,
+  "result": "{\"request_id\": \"again-LK-2\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: could not connect: ExceptionGroup\"}"
+ },
+ {
+  "request_id": "again-LK-4",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-12T07:06:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689585.2223504,
+  "answered_at": 1797689661.8749716,
+  "result": "{\"request_id\": \"again-LK-4\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: could not connect: ExceptionGroup\"}"
+ },
+ {
+  "request_id": "again-LK-10",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-12T07:08:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689586.4244487,
+  "answered_at": 1797689663.1323764,
+  "result": "{\"request_id\": \"again-LK-10\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ },
+ {
+  "request_id": "again-LK-11",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-12T07:24:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689625.3468518,
+  "answered_at": 1797689671.2821803,
+  "result": "{\"request_id\": \"again-LK-11\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 429 Server returned an error response\"}"
+ },
+ {
+  "request_id": "again-LK-13",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-12T07:24:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689625.5666175,
+  "answered_at": 1797689636.4181833,
+  "result": "{\"request_id\": \"again-LK-13\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 429 Server returned an error response\"}"
+ },
+ {
+  "request_id": "again-LK-18",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-12T07:24:00Z",
+  "served_by": "1.1.0",
+  "status": "handled",
+  "received_at": 1797689626.861783,
+  "answered_at": 1797689626.8650625,
+  "result": "{\"request_id\": \"again-LK-18\", \"status\": \"handled\", \"served_by_version\": \"1.1.0\", \"summary\": \"already answered: to a person: the order shows no items (R2) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "again-LK-21",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-12T07:24:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689627.4585779,
+  "answered_at": 1797689688.4599254,
+  "result": "{\"request_id\": \"again-LK-21\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 429 Server returned an error response\"}"
+ },
+ {
+  "request_id": "again-LK-22",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-12T07:24:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689627.7988327,
+  "answered_at": 1797689675.609118,
+  "result": "{\"request_id\": \"again-LK-22\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: temporary: HTTP 429 Server returned an error response\"}"
+ },
+ {
+  "request_id": "again-LR-30",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-12T07:24:00Z",
+  "served_by": "1.1.0",
+  "status": "handled",
+  "received_at": 1797689636.8377774,
+  "answered_at": 1797689636.8414502,
+  "result": "{\"request_id\": \"again-LR-30\", \"status\": \"handled\", \"served_by_version\": \"1.1.0\", \"summary\": \"already answered: to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status\"}"
+ },
+ {
+  "request_id": "again-LR-77",
+  "kind": "ticket.created",
+  "virtual_now": "2026-03-12T07:24:00Z",
+  "served_by": "1.1.0",
+  "status": "deferred",
+  "received_at": 1797689637.7512302,
+  "answered_at": 1797689763.8597891,
+  "result": "{\"request_id\": \"again-LR-77\", \"status\": \"deferred\", \"served_by_version\": \"1.1.0\", \"summary\": \"service unavailable: helpdesk_get_ticket: WorldDown: timeout after 30 s\"}"
+ }
+]

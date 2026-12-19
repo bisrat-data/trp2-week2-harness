@@ -1,0 +1,306 @@
+{
+  "LR-2": {
+    "status": "handled",
+    "summary": "to a person: the order shows no items (R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-3": {
+    "status": "handled",
+    "summary": "to a person: no subscription found for the pause request (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-3": {
+    "status": "handled",
+    "summary": "to a person: the order shows no items (R3) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LM-3": {
+    "status": "handled",
+    "summary": "to a person: no subscription found for the pause request (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LM-5": {
+    "status": "handled",
+    "summary": "to a person: no subscription found for the swap request (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-5": {
+    "status": "handled",
+    "summary": "to a person: no subscription found for the swap request (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LM-10": {
+    "status": "handled",
+    "summary": "to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LM-12": {
+    "status": "handled",
+    "summary": "to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LM-14": {
+    "status": "handled",
+    "summary": "to a person: the order shows no items (R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-7": {
+    "status": "handled",
+    "summary": "ask: reply only (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LM-17": {
+    "status": "handled",
+    "summary": "to a person: no subscription found for the swap request (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-6": {
+    "status": "handled",
+    "summary": "to a person: the order shows no items (R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LM-20": {
+    "status": "handled",
+    "summary": "to a person: the order shows no items (R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LM-22": {
+    "status": "handled",
+    "summary": "to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LM-24": {
+    "status": "handled",
+    "summary": "to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LM-26": {
+    "status": "handled",
+    "summary": "to a person: the order shows no items (R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-10": {
+    "status": "handled",
+    "summary": "to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LM-29": {
+    "status": "handled",
+    "summary": "to a person: no subscription found for the swap request (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-9": {
+    "status": "handled",
+    "summary": "to a person: the request is not clear or no rule covers it () done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-13": {
+    "status": "handled",
+    "summary": "ask: reply only (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-14": {
+    "status": "handled",
+    "summary": "to a person: the order shows no items (R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-15": {
+    "status": "handled",
+    "summary": "to a person: no subscription found for the pause request (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-12": {
+    "status": "handled",
+    "summary": "to a person: the order shows no items (R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-18": {
+    "status": "handled",
+    "summary": "to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-14": {
+    "status": "handled",
+    "summary": "to a person: the order shows no items (R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-20": {
+    "status": "handled",
+    "summary": "to a person: the order shows no items (R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-15": {
+    "status": "handled",
+    "summary": "to a person: the order shows no items (R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-16": {
+    "status": "handled",
+    "summary": "to a person: the order shows no items (R5, R11, R2) done: helpdesk_merge; helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-22": {
+    "status": "handled",
+    "summary": "to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-23": {
+    "status": "handled",
+    "summary": "to a person: no subscription found for the swap request (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-17": {
+    "status": "handled",
+    "summary": "to a person: the order shows no items (R3) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-24": {
+    "status": "handled",
+    "summary": "to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-25": {
+    "status": "handled",
+    "summary": "ask: reply only (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-18": {
+    "status": "handled",
+    "summary": "to a person: the order shows no items (R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-27": {
+    "status": "handled",
+    "summary": "to a person: no subscription found for the pause request (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-28": {
+    "status": "handled",
+    "summary": "to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-19": {
+    "status": "handled",
+    "summary": "to a person: the request is not clear or no rule covers it () done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-30": {
+    "status": "handled",
+    "summary": "to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-31": {
+    "status": "handled",
+    "summary": "ask: reply only (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-32": {
+    "status": "handled",
+    "summary": "to a person: the order shows no items (R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-33": {
+    "status": "handled",
+    "summary": "to a person: no subscription found for the pause request (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-34": {
+    "status": "handled",
+    "summary": "to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-35": {
+    "status": "handled",
+    "summary": "to a person: no subscription found for the swap request (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-36": {
+    "status": "handled",
+    "summary": "to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-37": {
+    "status": "handled",
+    "summary": "ask: reply only (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-38": {
+    "status": "handled",
+    "summary": "to a person: the order shows no items (R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-39": {
+    "status": "handled",
+    "summary": "to a person: no subscription found for the pause request (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-40": {
+    "status": "handled",
+    "summary": "to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-26": {
+    "status": "handled",
+    "summary": "to a person: the order shows no items (R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-41": {
+    "status": "handled",
+    "summary": "to a person: no subscription found for the swap request (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-42": {
+    "status": "handled",
+    "summary": "to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-43": {
+    "status": "handled",
+    "summary": "ask: reply only (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-36": {
+    "status": "handled",
+    "summary": "to a person: the order shows no items (R3) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-44": {
+    "status": "handled",
+    "summary": "to a person: the order shows no items (R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-45": {
+    "status": "handled",
+    "summary": "to a person: no subscription found for the pause request (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-46": {
+    "status": "handled",
+    "summary": "to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-47": {
+    "status": "handled",
+    "summary": "to a person: no subscription found for the swap request (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-48": {
+    "status": "handled",
+    "summary": "to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-49": {
+    "status": "handled",
+    "summary": "ask: reply only (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-50": {
+    "status": "handled",
+    "summary": "to a person: the order shows no items (R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-51": {
+    "status": "handled",
+    "summary": "to a person: no subscription found for the pause request (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-52": {
+    "status": "handled",
+    "summary": "to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-53": {
+    "status": "handled",
+    "summary": "to a person: no subscription found for the swap request (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-54": {
+    "status": "handled",
+    "summary": "to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-55": {
+    "status": "handled",
+    "summary": "ask: reply only (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-56": {
+    "status": "handled",
+    "summary": "to a person: the order shows no items (R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-57": {
+    "status": "handled",
+    "summary": "to a person: no subscription found for the pause request (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-58": {
+    "status": "handled",
+    "summary": "to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-59": {
+    "status": "handled",
+    "summary": "to a person: no subscription found for the swap request (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-60": {
+    "status": "handled",
+    "summary": "to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-61": {
+    "status": "handled",
+    "summary": "ask: reply only (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-62": {
+    "status": "handled",
+    "summary": "to a person: the order shows no items (R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-28": {
+    "status": "handled",
+    "summary": "to a person: the order shows no items (R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-64": {
+    "status": "handled",
+    "summary": "to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-65": {
+    "status": "handled",
+    "summary": "to a person: no subscription found for the swap request (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-66": {
+    "status": "handled",
+    "summary": "to a person: no subscription found for the skip request (R1) done: helpdesk_reply; helpdesk_set_status"
+  }
+}
