@@ -15,7 +15,7 @@ case "${1:-}" in
           export MODEL_REASONING_IMPLEMENT=medium MODEL_REASONING_EXAMINE=medium ;;
   *) echo "Say which: claude or tutor"; exit 1 ;;
 esac
-export BUILD_MAX_ROUNDS=4
+export BUILD_MAX_ROUNDS=5
 # The key stops when it has spent 2.90 USD in total: ask OpenRouter what is already spent.
 export TUTOR_BUDGET_USD=$(python scripts/key_left.py 2.90)
 OUT=runs/relay-nohup-$(date +%Y-%m-%d-%H%M).out

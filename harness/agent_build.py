@@ -29,6 +29,7 @@ ROOT = os.path.dirname(HERE)
 FRAME_DIR = os.path.join(ROOT, "product_template", "desk")
 CASES_RUNNER = os.path.join(ROOT, "checks", "generic", "run_cases.py")
 PARTIAL_MIN = 0.65   # share of hidden cases a no-safety-failure version must pass to ship as "partial"
+KEY_ROUNDS = 3
 MAX_ROUNDS = int(os.environ.get("BUILD_MAX_ROUNDS", "3"))
 
 ANALYSE_SYSTEM = """You are the design engineer of a software contractor. From a client's brief, the
@@ -382,7 +383,9 @@ async def implement(run_id: str, spec: dict, tools: dict, feedback: str, round_n
             + (f"\n\nYOUR LAST VERSION (keep everything that works; change only what the failures need):\n{last_code}"
                if last_code and feedback else "")
             + (f"\n\nTHE INSPECTOR REPORTS THESE FAILURES FROM YOUR LAST VERSION (fix them):\n{feedback}" if feedback else ""))
-    code = await models.chat_patient("implement", IMPLEMENT_SYSTEM, user, run_id, factory.ledger, timeout=600)
+    # Run 5: the cheap rounds first; only if they all failed, the last rounds go to the subscription.
+    stage = "implement_last" if models.CLAUDE_LAST and round_no > KEY_ROUNDS else "implement"
+    code = await models.chat_patient(stage, IMPLEMENT_SYSTEM, user, run_id, factory.ledger, timeout=600)
     code = code_only(code)
     compile(code, "logic.py", "exec")  # a syntax error raises here and counts as a failed round
     factory.ledger(run_id, "agent-implement", round=round_no, lines=code.count("\n") + 1, seconds=round(time.time() - t0, 1))

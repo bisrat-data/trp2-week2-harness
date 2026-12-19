@@ -122,3 +122,9 @@ def test_run_5_order_key_then_free_backup_then_the_subscription(setup, monkeypat
     assert ask() == "glm" and claude == []
     monkeypatch.setattr(models, "BACKUP_API_KEY", "")
     assert ask() == "claude"
+
+
+def test_the_last_rounds_go_to_the_subscription(setup, monkeypatch):
+    monkeypatch.setattr(models, "TUTOR_FIRST", True)
+    monkeypatch.setattr(models, "CLAUDE_LAST", True)
+    assert models.routes("implement_last")[0] == "large" and models.routes("implement")[0] == "tutor"

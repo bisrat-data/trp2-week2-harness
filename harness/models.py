@@ -67,6 +67,7 @@ DEFAULT_ROUTES = {
     "implement": ["large", "small"],    # writing code: the strongest model first
     "examine": ["large", "small"],      # examiner writes hidden checks: never the builder's own call
     "evaluate": ["small", "large"],
+    "implement_last": ["large", "small"],   # CLAUDE_LAST: when the key's rounds did not pass the gate
 }
 MODEL_NAMES = {  # logical name -> real model id; set per environment
     # 17 Dec: Google's API answered 404 for gemini-2.5-* ("no longer available to new users") and named
@@ -143,9 +144,9 @@ def routes(stage: str) -> list[str]:
     order = override.split(",") if override else list(DEFAULT_ROUTES.get(stage, ["small", "large"]))
     if not override and backup_ready():
         order.append("backup")
-    if not override and TUTOR_FIRST and tutor_ready():
+    if not override and TUTOR_FIRST and tutor_ready() and stage != "implement_last":
         order.insert(0, "tutor")
-    if not override and CLAUDE_LAST:
+    if not override and CLAUDE_LAST and stage != "implement_last":
         order.sort(key=lambda m: m not in ("tutor", "backup"))
     now = time.time()
     if CLAUDE_CLI and _claude_limit["until"] > now and after_limit():
