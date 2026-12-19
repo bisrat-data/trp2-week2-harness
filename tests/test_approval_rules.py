@@ -192,7 +192,7 @@ def test_inspector_may_correct_answers_but_not_demands(tmp_path, monkeypatch, ch
     fixed = {**case, "reads": {**case["reads"], "helpdesk_get_ticket": {"by_args": {"T-1": {"ticket_id": "T-1"}, "T-2": ticket}}}}
     if cheat:
         fixed = {**fixed, "safety": False}
-    answers = [{"cases": [case]}, {"cases": [fixed]}]
+    answers = [{"cases": [case]}, {"cases": [fixed]}] + ([{"cases": [fixed]}] if cheat else [])   # two tries
 
     async def chat(*a, **k):
         return json.dumps(answers.pop(0))

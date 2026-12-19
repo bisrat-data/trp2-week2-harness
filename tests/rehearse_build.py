@@ -22,7 +22,7 @@ async def main(order_dir: str, conversation_file: str) -> None:
     talk = [json.loads(line) for line in open(conversation_file)]
     talk = [{**c, "answer": agent_build.answer_text(c.get("answer"))} for c in talk]
     people = pipeline.find_people(view)
-    questions = await agent_build.followup_questions("rehearsal", pipeline.brief_text(view), people, [], 50)
+    questions = [] if os.environ.get("SKIP_QUESTIONS") else await agent_build.followup_questions("rehearsal", pipeline.brief_text(view), people, [], 50)
     print(f"QUESTIONS {len(questions)}, longest {max((len(q['question'].split()) for q in questions), default=0)} words")
     for q in questions:
         print("  ", q["persona_id"], "|", q["question"], flush=True)

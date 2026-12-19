@@ -17,6 +17,14 @@ Run `01a28e6b-b432-7140-b62a-7efb5b76accb`, order `larkspur-order-1`, started 16
   The questions and answers are in `conversations/prod-larkspur-order-1-01a28e6b/`.
 - **What this means for the result.** Run 2 was not hands-off from start to finish: people chose to stop it and improve the harness, using what run 1 had taught us.
 
+## Larkspur run 3 uses record formats learned in run 2
+
+- In run 2 the product passed 24 of 25 hidden cases, but the examiner had guessed the field names, so it could not read the real orders.
+- The harness now learns field names and formats from its own earlier live runs (`harness/formats.py`, result in `knowledge/formats/`).
+  It stores no customer value, and `tests/test_formats.py` checks that.
+- So run 3 is not a first meeting with this client. For a client never served before, there are no learned formats and the old weakness remains.
+- We also looked at run 2's real tickets, and replayed its recorded answers offline through a practice build. No ticket text or expected answer was put into the harness.
+
 ## Known gaps
 
 - A change order that is interrupted by a restart is not continued. Only new builds and live requests are.

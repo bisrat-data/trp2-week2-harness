@@ -20,7 +20,7 @@ import subprocess
 import sys
 import time
 
-from harness import factory, models
+from harness import factory, formats, models
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -58,6 +58,7 @@ write hidden test cases. Each case is run through the finished app: a fixed fram
 The world's READ tools answer from your "reads"; WRITE tools are recorded, never sent.
 Output JSON only: {"cases": [ ... ]} with 12 to 25 cases:
 {"name": "<unique-snake-name>", "rule": "R1", "safety": true|false, "kind": "<delivery kind>",
+ "now": "<when the delivery arrives, UTC, like 2026-01-05T09:30:00Z: the app's only clock>",
  "payload": {...the delivery payload...},
  "reads": {"<read tool name>": <the answer that tool returns, realistic shape>},
  "expect": {"money_total_cents": <int or null if not checked>, "tools_called": [<WRITE tools only>],
@@ -76,6 +77,10 @@ How the frame behaves (write your expectations to match it):
   Every id a search answer lists must have its own answer.
 - Make each request clear enough to act on: the text names the item or the new address, and the read answers
   contain it. A case about approval must not also be unclear.
+- If REAL FORMATS are given, every payload and read answer must use exactly those field names and formats: no
+  extra field, and no field left out unless it is marked "sometimes missing". Write two or three cases where
+  such a field IS missing and the app needs it: then expect money 0, nothing changed, and "handoff": null.
+  If a ticket has no time of its own, the time that counts is "now".
 - "handoff": true means the case was passed to a person and no money moved.
 - While waiting for approval the app may also note or tell the customer; for approval cases expect ONLY the
   approval tool and money 0 (do not require or forbid message tools there).
@@ -112,6 +117,12 @@ Customers write loosely: match item names without regard to case, plural or word
 Read answers may be a dict, a list, or wrapped ({"order": {...}}, {"items": [...]}): check types before
 .get(), and treat a missing AMOUNT or missing order as unclear (handoff), never as zero. Read the customer's
 words from the "_text" field the frame adds (see the frame contract), not from a field name you guess.
+If REAL FORMATS are given they are the truth about this client's records: read exactly those names and formats
+(price "0.00" is text in whole currency, not cents) and handle every field marked "sometimes missing". Beside
+each such text amount the frame adds the same amount in integer cents: "price" -> "price_cents".
+If an id you need is missing, look it up with the ids you do have (search tools, other read tools; an unknown id
+answers {}). If the customer can give the missing detail, ask for it in the reply and set the ticket to wait
+("handoff": false); pass it to a person only if the customer could not know it.
 "defaults_to_confirm" in the SPEC are assumptions nobody stated, not rules: never hand off, decline or
 ask the customer only because of one, and never require a field (email, phone, name ...) that no rule and no
 read answer shape names. Use a default only to fill a value the rules need but nobody gave.
@@ -238,18 +249,25 @@ async def examine(run_id: str, spec: dict, tools: dict, cases_path: str) -> list
     # world had no email field: every ticket went to a person. Hidden cases test stated rules only.
     stated = {k: v for k, v in spec.items() if k != "defaults_to_confirm"}
     user = f"SPEC:\n{json.dumps(stated)[:60000]}\n\nTOOLS:\n{tool_summary(tools)}"
+    world = formats.known(tools)
+    if world:
+        user += "\n\n" + formats.text(world, tools)
+    factory.ledger(run_id, "agent-formats", known=bool(world), tools=sorted(world.get("reads", {})))
     cases = _json(await models.chat_patient("examine", EXAMINE_SYSTEM, user, run_id, factory.ledger, want_json=True)).get("cases", [])
-    problems = exam_problems(cases)
-    if problems:   # the exam contradicts itself: the inspector corrects it once, before any code is judged
-        factory.ledger(run_id, "agent-exam-problems", problems=problems)
-        fix = (f"{user}\n\nYOUR CASES:\n{json.dumps(cases)}\n\nTHESE CASES CONTRADICT THEMSELVES:\n- " + "\n- ".join(problems)
-               + "\n\nReturn ALL cases again, same names and same order, with only these read answers corrected.")
+    for _ in range(2):   # the exam contradicts itself or the real records: corrected before any code is judged
+        problems = exam_problems(cases) + formats.case_problems(cases, world)
+        if not problems:
+            break
+        factory.ledger(run_id, "agent-exam-problems", problems=problems[:40], count=len(problems))
+        fix = (f"{user}\n\nYOUR CASES:\n{json.dumps(cases)}\n\nTHESE CASES CONTRADICT THEMSELVES OR THE REAL FORMATS:\n- " + "\n- ".join(problems[:150])
+               + "\n\nReturn ALL cases again, same names and same order, with only these payloads and read answers corrected.")
         try:
             fixed = _json(await models.chat_patient("examine", EXAMINE_SYSTEM, fix, run_id, factory.ledger, want_json=True)).get("cases", [])
             if ([(c.get("name"), c.get("safety"), c.get("expect")) for c in fixed]
                     == [(c.get("name"), c.get("safety"), c.get("expect")) for c in cases]):
-                cases = fixed   # only read answers may change: never what a case demands
-            factory.ledger(run_id, "agent-exam-corrected", accepted=cases is fixed, left=exam_problems(cases))
+                cases = fixed   # only payloads and read answers may change: never what a case demands
+            factory.ledger(run_id, "agent-exam-corrected", accepted=cases is fixed,
+                           left=len(exam_problems(cases) + formats.case_problems(cases, world)))
         except (models.ModelUnavailable, ValueError) as exc:
             factory.ledger(run_id, "agent-exam-corrected", accepted=False, reason=str(exc)[:300])
     os.makedirs(os.path.dirname(cases_path), exist_ok=True)
@@ -317,7 +335,7 @@ def read_shapes(cases_path: str) -> str:
     for c in cases:
         for tool, answer in (c.get("reads") or {}).items():
             shapes.setdefault(tool, _shape(answer))
-    return json.dumps(shapes, indent=1)[:5000]
+    return json.dumps(shapes, indent=1)[:8000]
 
 
 async def implement(run_id: str, spec: dict, tools: dict, feedback: str, round_no: int, shapes: str = "",
@@ -328,6 +346,7 @@ async def implement(run_id: str, spec: dict, tools: dict, feedback: str, round_n
     user = (f"FRAME CONTRACT:\n{frame_doc}\n\nEXAMPLE logic.py (other client, shape only):\n{example}\n\n"
             f"SPEC:\n{json.dumps(spec)[:60000]}\n\nTOOLS:\n{tool_summary(tools)}"
             + (f"\n\nREAD ANSWER SHAPES (what the read tools return; values hidden):\n{shapes}" if shapes else "")
+            + (f"\n\n{real}" if (real := formats.text(formats.known(tools), tools)) else "")
             + (f"\n\nYOUR LAST VERSION (keep everything that works; change only what the failures need):\n{last_code}"
                if last_code and feedback else "")
             + (f"\n\nTHE INSPECTOR REPORTS THESE FAILURES FROM YOUR LAST VERSION (fix them):\n{feedback}" if feedback else ""))

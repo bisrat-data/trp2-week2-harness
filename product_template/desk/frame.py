@@ -19,6 +19,8 @@ logic.py (generated) must define:
   def decide(kind, payload, facts, policy, now) -> dict       # the plan, no I/O
 Customer words: every dict in a read answer that has words (text, body, message, description, content,
 subject) also carries them all joined under "_text". Read the customer's words from "_text".
+Amounts written as text ("price": "12.50") also get the integer cents beside them ("price_cents": 1250).
+A read with an unknown id answers {}.
 The plan: {"rules": ["R1"], "status": "handled" | "deferred", "summary": str,
            "actions": [{"tool": str, "args": dict, "money_cents": int (optional), "key": str (optional)}],
            "handoff": bool, "handoff_reason": str,
@@ -134,6 +136,9 @@ def with_words(answer, depth: int = 0):
     if not isinstance(answer, dict):
         return answer
     out = {k: with_words(v, depth + 1) if isinstance(v, (dict, list)) else v for k, v in answer.items()}
+    for k, v in answer.items():   # Larkspur run 2: "price": "12.50" next to totals in whole cents
+        if k not in TEXT_FIELDS and isinstance(v, str) and re.fullmatch(r"\d{1,9}\.\d\d", v):
+            out.setdefault(f"{k}_cents", int(v.replace(".", "")))
     words = list(dict.fromkeys(v.strip() for k in TEXT_FIELDS
                                if isinstance(v := answer.get(k), str) and v.strip()))
     if words:
@@ -226,7 +231,12 @@ class Desk:
     async def read(self, tool: str, args: dict):
         if not is_read_tool(tool):
             raise Refused(f"{tool} is not a read tool; gather() may only read")
-        return with_words(await self.call(tool, args))
+        try:
+            return with_words(await self.call(tool, args))
+        except Refused as exc:
+            if (not self.tools or tool in self.tools) and re.search(r"not[_ ]found|unknown[_ ](id|order|ticket|customer|subscription)", str(exc)):
+                return {}   # an unknown id is an answer, not a fault: the logic decides what it means
+            raise
 
     # ---------------------------------------------------------------- entry point
     async def handle(self, kind: str, payload: dict, now: str, request_id: str) -> dict:

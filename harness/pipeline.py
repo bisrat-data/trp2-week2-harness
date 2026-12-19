@@ -161,7 +161,7 @@ def open_repo(name: str, run_id: str, description: str, patience_s: int = 300):
 
 # Larkspur run 2 (19 Dec): the model asked Roisin about approvals but not Aoife, and Aoife's "300.00 or more
 # need my approval" was never heard. So every person is asked these, whatever the model thinks of.
-CORE_QUESTIONS = ["What needs your approval?", "Which cases should come to you?", "How should replies to customers be signed?"]
+CORE_QUESTIONS = ["What needs your approval?", "Which cases should come to you?", "What tone and template should replies to customers use?"]
 QUESTION_LIMIT = 59   # the world allows 60 per order
 
 
