@@ -84,8 +84,15 @@ def provider(logical: str) -> tuple[str, str]:
     return BASE_URL, API_KEY
 
 
+def tutor_tokens() -> int:
+    """The longest answer the tutors' budget can still pay, after 0.06 USD for the question itself. So one
+    call can never go past the budget; the budget is what was left when the relay started (start_relay.sh)."""
+    room = TUTOR_BUDGET_USD - _tutor["usd"] - 0.06
+    return max(0, min(TUTOR_MAX_TOKENS, int(room * 1_000_000 / PRICES["tutor"][1])))
+
+
 def tutor_ready() -> bool:
-    return bool(TUTOR_API_KEY) and _tutor["usd"] < TUTOR_BUDGET_USD
+    return bool(TUTOR_API_KEY) and tutor_tokens() >= TUTOR_MIN_TOKENS
 
 
 def is_usage_limit(text: str) -> bool:
@@ -112,6 +119,7 @@ _spent = {"usd": 0.0}
 _tutor = {"usd": 0.0}
 _claude_limit = {"until": 0.0}
 LIMIT_PENALTY_S = 3600      # then the subscription is tried again: its answer "limit" comes within seconds
+TUTOR_MIN_TOKENS = 25000    # less room than this would cut the product's code off in the middle
 TUTOR_MAX_TOKENS = 64000    # without it OpenRouter reserves the model's maximum, more than the key can pay
 
 
@@ -186,7 +194,7 @@ async def chat(stage: str, system: str, user: str, run_id: str = "", ledger=None
         body = {"model": model, "messages": [{"role": "system", "content": system},
                                              {"role": "user", "content": user}], "temperature": 0}
         if logical == "tutor":
-            body["max_tokens"] = TUTOR_MAX_TOKENS
+            body["max_tokens"] = tutor_tokens()
         if want_json:
             body["response_format"] = {"type": "json_object"}
         effort = os.environ.get(f"MODEL_REASONING_{stage.upper()}", REASONING.get(stage, "low"))
@@ -194,7 +202,7 @@ async def chat(stage: str, system: str, user: str, run_id: str = "", ledger=None
             effort = os.environ.get("MODEL_REASONING_BACKUP", "off")
         if effort != "off":
             body["reasoning_effort"] = effort
-        t0 = time.time()
+        t0, paid = time.time(), 0.0
         try:
             async with httpx.AsyncClient(timeout=timeout, transport=transport) as http:
                 r = await http.post(f"{base or 'http://model'}/chat/completions", json=body,
@@ -220,6 +228,18 @@ async def chat(stage: str, system: str, user: str, run_id: str = "", ledger=None
             if r.status_code != 200:
                 raise RuntimeError(f"HTTP {r.status_code}: {r.text[:200]}")
             data = r.json()
+            usage = data.get("usage") or {}
+            tin, tout = int(usage.get("prompt_tokens") or 0), int(usage.get("completion_tokens") or 0)
+            price_in, price_out = PRICES.get(logical, (0, 0))
+            cost, cost_source = usage.get("cost"), "gateway"
+            if cost is None:
+                cost, cost_source = (tin * price_in + tout * price_out) / 1_000_000, "estimate from PRICES"
+            paid = float(cost)      # an answer we cannot use is paid for too
+            _spent["usd"] += paid
+            if logical == "tutor":
+                _tutor["usd"] += paid
+            if data["choices"][0].get("finish_reason") == "length":   # DeepSeek practice, 19 Dec: half a file
+                raise RuntimeError(f"answer cut off after {tout} tokens")
             text = data["choices"][0]["message"]["content"] or ""
             if want_json:
                 text = repair_json(text)  # still unusable after repair -> counts as a failure -> next model
@@ -229,19 +249,9 @@ async def chat(stage: str, system: str, user: str, run_id: str = "", ledger=None
             last_problem = f"{model}: {type(exc).__name__}: {str(exc)[:200]}"
             log.warning("model call failed (%s, %s): %s", stage, model, last_problem)
             if ledger:
-                ledger(run_id, "model-fallback", for_stage=stage, model=model, reason=last_problem,
+                ledger(run_id, "model-fallback", for_stage=stage, model=model, reason=last_problem, usd=round(paid, 6),
                        next=order[attempt + 1] if attempt + 1 < len(order) else None)
             continue
-        usage = data.get("usage") or {}
-        tin, tout = int(usage.get("prompt_tokens") or 0), int(usage.get("completion_tokens") or 0)
-        price_in, price_out = PRICES.get(logical, (0, 0))
-        cost = usage.get("cost")
-        cost_source = "gateway"
-        if cost is None:
-            cost, cost_source = (tin * price_in + tout * price_out) / 1_000_000, "estimate from PRICES"
-        _spent["usd"] += float(cost)
-        if logical == "tutor":
-            _tutor["usd"] += float(cost)
         if ledger:
             ledger(run_id, "model-call", for_stage=stage, model=model, route=logical, seconds=round(time.time() - t0, 2),
                    tokens_in=tin, tokens_out=tout, usd=round(float(cost), 6), cost_source=cost_source,
