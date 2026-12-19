@@ -13,6 +13,7 @@ even if the sign turns while it is running. Its answer names that version (serve
 """
 
 import asyncio
+import glob
 import importlib.util
 import json
 import logging
@@ -22,13 +23,15 @@ import sys
 import time
 
 from harness import store
-from harness.world import open_world
+from harness.backoff import keep
+from harness.world import is_closed, open_world
 
 log = logging.getLogger("live")
 DEPLOY_ROOT = os.path.join(os.environ.get("SIMHOURS_WORKDIR", "runs"), "deploy")
 _loaded: dict[tuple[str, str], object] = {}   # (product, version) -> imported refund_desk package
 _tool_names: dict[str, dict] = {}              # product -> {tool name: [argument names]} (asked once)
-RETRY_WAITS = (5, 10, 20, 30, 30, 60, 60, 120, 120, 300)   # about 12 minutes in total
+RETRY_WAITS = (5, 10, 20, 30, 30, 60, 60, 120, 120, *(300,) * 10)   # about an hour; stops when the run ends
+RESUME_HOURS = 6   # after a restart, only deliveries younger than this are picked up again
 
 
 def product_dir(product_id: str) -> str:
@@ -149,12 +152,66 @@ async def serve(product_id: str, request_id: str, kind: str, virtual_now: str, p
     if not world:
         return {"request_id": request_id, "status": "rejected", "served_by_version": version,
                 "summary": "no world credentials for this product"}
-    answer = await run_on_version(product_id, version, world, request_id, kind, virtual_now, payload)
-    if answer.get("retry_later"):
-        asyncio.get_running_loop().create_task(
-            retry_later(product_id, version, world, request_id, kind, virtual_now, payload))
+    if is_closed(world):
+        return {"request_id": request_id, "status": "rejected", "served_by_version": version,
+                "summary": "the run has ended"}
+    note_open(product_id, version, request_id, kind, virtual_now, payload)
+    try:
+        answer = await run_on_version(product_id, version, world, request_id, kind, virtual_now, payload)
+    except Exception as exc:   # e.g. no connection at all: before 19 Dec nobody finished such a delivery
+        log.exception("delivery %s could not run; it will be tried again", request_id)
+        answer = {"status": "deferred", "retry_later": True, "summary": f"service unavailable: {type(exc).__name__}"}
+    if answer.get("retry_later") and kind != "approvals.sweep":   # the sweep comes back by itself
+        keep(retry_later(product_id, version, world, request_id, kind, virtual_now, payload))
+    else:
+        note_done(product_id, request_id)
     return {"request_id": request_id, "status": answer["status"], "served_by_version": version,
             "summary": answer.get("summary", "")[:500]}
+
+
+# ---------- deliveries in hand (a note on disk per unfinished delivery, so a restart can finish it) ----------
+def _open_note(product_id: str, request_id: str) -> str:
+    return os.path.join(product_dir(product_id), "data", "open",
+                        "".join(c if c.isalnum() or c in "-_" else "_" for c in request_id) + ".json")
+
+
+def note_open(product_id, version, request_id, kind, virtual_now, payload) -> None:
+    if kind == "approvals.sweep":   # runs again every 30 s by itself
+        return
+    path = _open_note(product_id, request_id)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path + ".tmp", "w") as f:
+        json.dump({"at": time.time(), "product_id": product_id, "version": version, "request_id": request_id,
+                   "kind": kind, "virtual_now": virtual_now, "payload": payload}, f)
+    os.replace(path + ".tmp", path)
+
+
+def note_done(product_id: str, request_id: str) -> None:
+    try:
+        os.remove(_open_note(product_id, request_id))
+    except FileNotFoundError:
+        pass
+
+
+def resume_open_deliveries() -> int:
+    """After a harness restart: finish every recent delivery that was still in hand. Safe to repeat:
+    the desk remembers finished subjects and writes already sent, and money calls carry fixed keys."""
+    count = 0
+    for path in sorted(glob.glob(os.path.join(DEPLOY_ROOT, "*", "data", "open", "*.json"))):
+        try:
+            with open(path) as f:
+                n = json.load(f)
+            if time.time() - n["at"] > RESUME_HOURS * 3600:
+                continue
+            world = world_for(n["product_id"])
+            if not world:
+                continue
+            keep(retry_later(n["product_id"], n["version"], world, n["request_id"], n["kind"],
+                             n["virtual_now"], n["payload"]))
+            count += 1
+        except (OSError, ValueError, KeyError) as exc:
+            log.warning("cannot resume %s: %s", path, exc)
+    return count
 
 
 def desk_policy(mold_path: str) -> dict:
@@ -170,7 +227,7 @@ async def run_on_version(product_id, version, world, request_id, kind, virtual_n
     async with open_world(world, order_id, "app") as w:
         if product_id not in _tool_names:
             _tool_names[product_id] = {t.name: ((t.input_schema or {}).get("properties") or {})
-                                       for t in (await w.session.list_tools()).tools}
+                                       for t in await w.list_tools()}
         if loaded[0] == "desk":
             _, frame_module, logic_module, mold_path = loaded
             desk = frame_module.Desk(w.call, _tool_names[product_id], logic_module, desk_policy(mold_path), data_dir)
@@ -185,6 +242,10 @@ async def retry_later(product_id, version, world, request_id, kind, virtual_now,
     """A delivery deferred by an outage is finished here, on the SAME version that accepted it."""
     for wait in RETRY_WAITS:
         await asyncio.sleep(wait)
+        if is_closed(world):
+            log.warning("RETRY %s stopped: the run has ended", request_id)
+            note_done(product_id, request_id)
+            return
         try:
             answer = await run_on_version(product_id, version, world, request_id, kind, virtual_now, payload)
         except Exception as exc:
@@ -192,5 +253,6 @@ async def retry_later(product_id, version, world, request_id, kind, virtual_now,
             continue
         if not answer.get("retry_later"):
             log.info("RETRY %s finished on %s: %s", request_id, version, answer.get("summary"))
+            note_done(product_id, request_id)
             return
     log.error("RETRY %s gave up after %d tries", request_id, len(RETRY_WAITS))

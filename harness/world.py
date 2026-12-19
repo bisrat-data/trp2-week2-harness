@@ -9,6 +9,8 @@ Every call is written to runs/<order_id>/world-calls.jsonl with tokens hidden, a
 tool list for each token is saved on first contact, because tools/list is the official schema.
 """
 
+import asyncio
+import hashlib
 import json
 import logging
 import os
@@ -18,6 +20,9 @@ from contextlib import asynccontextmanager
 import httpx2 as httpx
 from mcp import ClientSession
 from mcp.client.streamable_http import streamable_http_client
+from mcp.shared.exceptions import MCPError
+
+from harness.backoff import HttpWatch, wait_seconds
 
 log = logging.getLogger("world")
 
@@ -50,41 +55,190 @@ def result_to_dict(result) -> dict:
     return data if isinstance(data, dict) else {"result": data}
 
 
-class World:
-    """One open conversation with the world under one token ("factory" or "app")."""
+CALL_SECONDS = 30      # tutor tip 19 Dec; our slowest real call so far took 25.1 s (Halden run 3)
+FACTORY_TRIES = 7      # waits of about 1+2+4+8+16+30 s between tries: rides out about a minute of 502s
+_closed: set[str] = set()   # fingerprints of tokens whose run is over (never the token itself)
 
-    def __init__(self, session: ClientSession, order_id: str, role: str):
-        self.session, self.order_id, self.role = session, order_id, role
+
+class RunClosed(Exception):
+    """The run has ended or its token is no longer accepted: stop calling."""
+
+
+class WorldDown(Exception):
+    """A temporary failure (timeout, 502/503, dropped line): the same call may be tried again."""
+
+
+def _fingerprint(world: dict, role: str) -> str:
+    return hashlib.sha256(str(world.get(f"{role}_token", "")).encode()).hexdigest()
+
+
+def is_closed(world: dict, role: str = "app") -> bool:
+    return _fingerprint(world, role) in _closed
+
+
+def says_run_ended(result) -> bool:
+    """Real answer (16 Dec): {"ok": false, "error": {"code": "run_ended", "message": "the run has ended"}}.
+    Only the error part is read, so a customer's words can never close a run."""
+    while isinstance(result, dict):
+        error = result.get("error")
+        if isinstance(error, dict) and error.get("code") in ("run_ended", "run_closed", "token_expired", "unauthorized"):
+            return True
+        result = error
+    return False
+
+
+class World:
+    """One open conversation with the world under one token ("factory" or "app").
+
+    The phone line lives in its own background task. Before (until 19 Dec) the whole build ran inside
+    the line's "async with", so ONE dropped connection cancelled the whole order. Now a dropped line
+    only fails the call in progress, and the next try dials again."""
+
+    def __init__(self, world: dict, order_id: str, role: str):
+        self.world, self.order_id, self.role = world, order_id, role
         self.folder = run_folder(order_id)
+        self.watch = HttpWatch()
+        self._session: ClientSession | None = None
+        self._line: asyncio.Task | None = None
+        self._hang_up: asyncio.Event | None = None
+        self._dialing = asyncio.Lock()
+
+    # ---------------------------------------------------------------- the line
+    async def _hold_line(self, ready: asyncio.Future, hang_up: asyncio.Event) -> None:
+        headers = {"Authorization": f"Bearer {self.world.get(f'{self.role}_token', '')}"}
+        try:
+            async with httpx.AsyncClient(headers=headers, timeout=httpx.Timeout(CALL_SECONDS),
+                                         event_hooks=self.watch.hooks()) as http:
+                async with streamable_http_client(self.world["mcp_url"], http_client=http) as (read, write, *_):
+                    async with ClientSession(read, write) as session:
+                        await session.initialize()
+                        if not ready.done():
+                            ready.set_result(session)
+                        await hang_up.wait()
+        except Exception as exc:
+            if ready.done():
+                log.warning("world line (%s) dropped: %s", self.role, type(exc).__name__)
+            else:
+                ready.set_exception(WorldDown(f"could not connect: {type(exc).__name__}"))
+
+    async def _connected(self) -> ClientSession:
+        async with self._dialing:
+            if self._session is not None and self._line is not None and not self._line.done():
+                return self._session
+            ready = asyncio.get_running_loop().create_future()
+            self._hang_up = asyncio.Event()
+            self._line = asyncio.create_task(self._hold_line(ready, self._hang_up))
+            try:
+                self._session = await asyncio.wait_for(ready, CALL_SECONDS)
+            except BaseException:
+                await self.close()
+                raise
+            return self._session
+
+    async def close(self) -> None:
+        line, self._line, self._session = self._line, None, None
+        if line is None or line.done():
+            return
+        self._hang_up.set()
+        await asyncio.wait({line}, timeout=3)   # saying goodbye must not hold up the work
+        if not line.done():
+            line.cancel()
+            await asyncio.wait({line}, timeout=3)
+
+    # ---------------------------------------------------------------- one request, or several tries
+    async def _once(self, send):
+        await self.watch.respect_retry_after()
+        self.watch.last_bad = 0
+        try:
+            session = await self._connected()
+            line = self._line
+            job = asyncio.ensure_future(send(session))
+            # Also stop waiting as soon as the line itself drops, not only after 30 s.
+            try:
+                await asyncio.wait({job, line}, timeout=CALL_SECONDS, return_when=asyncio.FIRST_COMPLETED)
+                if job.done():
+                    return job.result()
+                raise WorldDown("connection dropped" if line.done() else f"timeout after {CALL_SECONDS} s")
+            finally:
+                job.cancel()
+        except MCPError as exc:
+            bad = self.watch.last_bad
+            if bad in (401, 408, 429) or bad >= 500 or "Session terminated" in str(exc) or "closed" in str(exc).lower():
+                if bad not in (401, 429):
+                    await self.close()
+                raise WorldDown(f"temporary: HTTP {bad or '?'} {exc}") from exc
+            raise   # a real refusal (for example wrong arguments): trying again will not help
+        except asyncio.TimeoutError as exc:
+            raise WorldDown(f"timeout after {CALL_SECONDS} s") from exc
+
+    async def request(self, what: str, send, tries: int | None = None):
+        """The factory token tries again here. For the app token the product's desk has its own retry
+        (and after that the delivery is deferred and finished later), so here it is one try."""
+        tries = tries or (FACTORY_TRIES if self.role == "factory" else 1)
+        unauthorized, attempt = 0, 0
+        while True:
+            if is_closed(self.world, self.role):
+                raise RunClosed(f"{what}: the run is closed")
+            attempt += 1
+            try:
+                return await self._once(send)
+            except WorldDown as exc:
+                if self.watch.last_bad == 401:
+                    unauthorized += 1
+                    if unauthorized >= 2:   # two in a row: not a hiccup
+                        _closed.add(_fingerprint(self.world, self.role))
+                        log.warning("world %s: token refused (401) twice; no more calls with it", self.role)
+                        raise RunClosed(f"{what}: token no longer accepted") from exc
+                elif attempt >= tries:
+                    raise
+                wait = wait_seconds(attempt)
+                log.warning("world %s %s failed (%s); try %d in %.1f s", self.role, what, exc, attempt + 1, wait)
+                await asyncio.sleep(wait)
+
+    async def list_tools(self) -> list:
+        return (await self.request("tools/list", lambda s: s.list_tools())).tools
 
     async def save_tool_list(self) -> list[dict]:
-        tools = await self.session.list_tools()
         listing = [{"name": t.name, "description": t.description, "input_schema": t.input_schema}
-                   for t in tools.tools]
+                   for t in await self.list_tools()]
         with open(os.path.join(self.folder, f"tools-{self.role}.json"), "w") as f:
             json.dump(listing, f, indent=2)
         log.info("world tools (%s): %s", self.role, [t["name"] for t in listing])
         return listing
 
-    async def call(self, tool: str, args: dict | None = None) -> dict:
-        started = time.time()
-        result = result_to_dict(await self.session.call_tool(tool, args or {}))
+    def _write(self, started: float, tool: str, args: dict, result: dict) -> None:
         record = {"at": started, "seconds": round(time.time() - started, 3), "role": self.role,
-                  "tool": tool, "args": args or {}, "result": result}
+                  "tool": tool, "args": args, "result": result}
         with open(os.path.join(self.folder, "world-calls.jsonl"), "a") as f:
             f.write(json.dumps(record) + "\n")
+
+    async def call(self, tool: str, args: dict | None = None) -> dict:
+        args, started = args or {}, time.time()
+
+        async def send(session):
+            nonlocal started
+            started = time.time()
+            try:
+                return await session.call_tool(tool, args)
+            except asyncio.CancelledError:   # timed out or line dropped: keep the evidence
+                self._write(started, tool, args, {"error": "no answer (timeout or dropped line)"})
+                raise
+
+        result = result_to_dict(await self.request(tool, send))
+        self._write(started, tool, args, result)
         log.info("world %s %s -> %s", self.role, tool,
                  f"ERROR {json.dumps(result)[:300]}" if is_error(result) else "ok")
+        if says_run_ended(result):
+            _closed.add(_fingerprint(self.world, self.role))
+            log.warning("world %s: the run has ended; no more calls with this token", self.role)
         return result
 
 
 @asynccontextmanager
 async def open_world(world: dict, order_id: str, role: str = "factory"):
     """Usage: async with open_world(order["world"], order_id, "factory") as w: await w.call("view")"""
-    token = world.get(f"{role}_token", "")
-    headers = {"Authorization": f"Bearer {token}"}
-    async with httpx.AsyncClient(headers=headers, timeout=httpx.Timeout(60.0)) as http:
-        async with streamable_http_client(world["mcp_url"], http_client=http) as (read, write, *_):
-            async with ClientSession(read, write) as session:
-                await session.initialize()
-                yield World(session, order_id, role)
+    w = World(world, order_id, role)
+    try:
+        yield w
+    finally:
+        await w.close()

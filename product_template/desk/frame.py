@@ -334,10 +334,16 @@ class Desk:
         except FileExistsError:
             return {"status": "handled", "summary": f"approval {approval_id} is being carried out already"}
         word = str(data.get("decision") or data.get("status") or "").lower()
-        if word.startswith("approv"):
-            answer = await self.carry_out(entry["subject"], {**entry["plan"], "approved": True})
-        else:
-            answer = await self.to_person(entry["subject"], {}, f"approval {approval_id} {word or 'not approved'}")
+        try:
+            if word.startswith("approv"):
+                answer = await self.carry_out(entry["subject"], {**entry["plan"], "approved": True})
+            else:
+                answer = await self.to_person(entry["subject"], {}, f"approval {approval_id} {word or 'not approved'}")
+        except ServiceDown as exc:
+            # Give the claim back, or an outage here would lose an approved payment for good. Trying
+            # again cannot pay twice: every write has a fixed key and finished writes are remembered.
+            os.remove(claim)
+            return {"status": "deferred", "retry_later": True, "summary": f"service unavailable: {str(exc)[:150]}"}
         entry["done"] = True
         pending[approval_id] = entry
         self._save("pending-approvals.json", pending)

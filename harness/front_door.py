@@ -25,6 +25,7 @@ from starlette.requests import Request
 from starlette.responses import JSONResponse
 
 from harness import store
+from harness.backoff import keep
 
 log = logging.getLogger("front_door")
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -100,7 +101,7 @@ async def submit_order(
     saved, is_new = store.add_order_once(order, pid)
     if is_new:
         log.info("ORDER %s (%s) for %s accepted as %s (key %s)", order_id, kind, client_name, pid, saved["order_id"])
-        asyncio.get_running_loop().create_task(work_on_order(saved["order_id"]))
+        keep(work_on_order(saved["order_id"]))
     else:
         log.info("ORDER %s repeated: same order, nothing new started", order_id)
     # Same order_id -> exactly the same answer (contract check "idempotent": a different message

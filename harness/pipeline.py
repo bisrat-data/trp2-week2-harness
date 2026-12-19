@@ -16,6 +16,7 @@ import subprocess
 import time
 
 from harness import agent_build, factory, live, models, store
+from harness.backoff import keep
 from harness.github_app import GitHubApp
 from harness.world import is_error, open_world, run_folder
 
@@ -233,7 +234,7 @@ async def build_new_product(order_id: str, order: dict, product_id: str, world: 
                 await asyncio.to_thread(repo.push)
             except Exception as exc:
                 repo_problem = f"push delayed: {str(exc)[:200]}"
-                asyncio.get_running_loop().create_task(push_later(repo, run_id, order_id))
+                keep(push_later(repo, run_id, order_id))
         factory.ledger(run_id, "commit", order_id=order_id, repo=repo_url, commit=sha, problem=repo_problem)
 
         # ---- deploy + switch, then report ----
@@ -308,7 +309,6 @@ async def apply_change(order_id: str, order: dict, product_id: str, world: dict)
 
         store.update_order(order_id, state="testing", stage="gate")
         verdict = await asyncio.to_thread(factory.gate, work, version, run_id)
-        verdict["total"] = verdict["passed"]
         factory.ledger(run_id, "gate", order_id=order_id, version=version, verdict=verdict["verdict"],
                        passed=verdict["passed"], failed=verdict["failed"], evidence=verdict["file"])
         if verdict["verdict"] != "pass":
@@ -481,7 +481,7 @@ async def build_with_agents(w, order_id, order, product_id, run_id, view, people
             await asyncio.to_thread(repo.push)
         except Exception as exc:
             repo_problem = f"push delayed: {str(exc)[:200]}"
-            asyncio.get_running_loop().create_task(push_later(repo, run_id, order_id))
+            keep(push_later(repo, run_id, order_id))
     factory.ledger(run_id, "commit", order_id=order_id, repo=repo_url, commit=sha, problem=repo_problem)
 
     await asyncio.to_thread(factory.deploy_and_switch, product_id, "1.0.0", work)

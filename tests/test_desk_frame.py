@@ -186,3 +186,22 @@ def test_customer_words_found_whatever_the_field_name(tmp_path):
     d = frame.Desk(w, TOOLS, BodyReader(), POLICY, str(tmp_path))
     out = run(d.handle("ticket.created", {"ticket_id": "T9", "order_id": "O1"}, "now", "r9"))
     assert "unused, please refund" in out["summary"]
+
+
+def test_outage_while_carrying_out_an_approval_does_not_lose_the_payment(tmp_path):
+    w = World(paid=40000)
+    d = desk(w, tmp_path)
+    assert run(d.handle("ticket.created", {"ticket_id": "T1", "order_id": "O1"}, "now", "r1"))["status"] == "deferred"
+    good_call, d._call = d._call, None
+
+    async def payments_down(tool, args):
+        if tool == "payments_refund":
+            return {"ok": False, "error": {"code": "503", "message": "service unavailable"}}
+        return await good_call(tool, args)
+    d._call = payments_down
+    first = run(d.handle("approval.decided", {"approval_id": "ap_1", "decision": "approved"}, "", "w1"))
+    assert first.get("retry_later") and w.money() == []
+    d._call = good_call
+    run(d.handle("approval.decided", {"approval_id": "ap_1", "decision": "approved"}, "", "w1"))
+    run(d.handle("approval.decided", {"approval_id": "ap_1", "decision": "approved"}, "", "w2"))
+    assert len(w.money()) == 1   # paid after the outage, and only once

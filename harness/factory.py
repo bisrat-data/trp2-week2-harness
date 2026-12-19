@@ -273,6 +273,7 @@ def gate(product_dir: str, version: str, run_id: str) -> dict:
     out = os.path.join(WORKDIR, "gates", f"{run_id or 'no-run'}-{version}.json")
     verdict = run_gate(product_dir, version, out)
     verdict["file"] = out
+    verdict["total"] = verdict["passed"] + verdict["failed"]
     return verdict
 
 

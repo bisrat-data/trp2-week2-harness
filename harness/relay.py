@@ -20,8 +20,10 @@ from datetime import datetime
 import httpx2 as httpx
 from mcp import ClientSession
 from mcp.client.streamable_http import streamable_http_client
+from mcp.shared.exceptions import MCPError
 
 from harness import front_door
+from harness.backoff import HttpWatch, finish_background, wait_seconds
 from harness.front_door import redact
 
 log = logging.getLogger("relay")
@@ -157,16 +159,17 @@ REPLY_TRY_SECONDS = 60
 
 async def send_reply(session: ClientSession, message_id: str, reply: dict):
     deadline = asyncio.get_running_loop().time() + REPLY_TRY_SECONDS
-    last = None
+    last, failures = None, 0
     while asyncio.get_running_loop().time() < deadline:
         use = _current["session"] or session
         try:
             return await asyncio.wait_for(use.call_tool("endpoint_reply", {"message_id": message_id, **reply}),
                                           timeout=CALL_TIMEOUT)
         except Exception as exc:
-            last = exc
+            last, failures = exc, failures + 1
             log.warning("reply %s failed (%s); retrying on the newest connection", message_id, type(exc).__name__)
-            await asyncio.sleep(1)
+            await asyncio.sleep(wait_seconds(failures))
+            await _watch.respect_retry_after()
     raise RuntimeError(f"could not reply to {message_id}: {last}")
 
 
@@ -224,10 +227,13 @@ async def approvals_sweeper() -> None:
     Halden run 2: 5 approvals were requested and none was paid, because no approval.decided letter
     ever reached the desk. This does not depend on the webhook arriving."""
     from harness import live
+    from harness.world import is_closed
     while True:
         await asyncio.sleep(SWEEP_SECONDS)
         try:
             product_id = live.newest_product()
+            if product_id and is_closed(live.world_for(product_id) or {}):
+                continue   # the run has ended: nothing more to ask
             if product_id and live.has_waiting_approvals(product_id):
                 answer = await live.serve(product_id, f"sweep-{int(time.time())}", "approvals.sweep", "", {})
                 log.info("SWEEP %s: %s", product_id, answer.get("summary", "")[:300])
@@ -237,19 +243,46 @@ async def approvals_sweeper() -> None:
 
 CALL_TIMEOUT = 20      # one poll asks Sim Hours to wait 1 s; 20 s without an answer means the line is dead
 STALE_SECONDS = 45     # no successful poll by ANY clerk for this long -> drop the connection and dial again
-_health = {"last_ok": time.monotonic(), "polls": 0}
+_health = {"last_ok": time.monotonic(), "polls": 0, "polls_total": 0}
+_watch = HttpWatch()      # HTTP statuses and Retry-After of the relay
+LINE_DEAD_SECONDS = 10    # a poll timed out AND no clerk had an answer for this long -> dial again now
+KEY_REFUSED_LIMIT = 5     # only 401s, at least this many and for at least KEY_REFUSED_SECONDS
+KEY_REFUSED_SECONDS = 120 # -> the relay key is really not accepted: stop polling
+
+
+class KeyRefused(Exception):
+    pass
 
 
 async def poll_forever(session: ClientSession, clerk: int) -> None:
     """One clerk: ask for the next letter, hand it to a background worker, ask again at once.
-    A poll that hangs (a silently dead connection, for example after the laptop idled) raises after
-    CALL_TIMEOUT, which makes main() reconnect instead of waiting forever."""
+    A 502/503 answer: this clerk waits 1, 2, 4 ... 30 s and asks again on the same connection.
+    A poll that hangs while the other clerks are silent too means a dead line (for example after the
+    laptop idled): raise, which makes main() reconnect instead of waiting forever."""
     await asyncio.sleep(clerk * 0.3)  # stagger the clerks so their polls do not all line up
+    failures = 0
     while True:
-        got = as_dict(await asyncio.wait_for(
-            session.call_tool("endpoint_inbox_next", {"wait_s": WAIT_SECONDS}), timeout=CALL_TIMEOUT))
+        await _watch.respect_retry_after()
+        try:
+            got = as_dict(await asyncio.wait_for(
+                session.call_tool("endpoint_inbox_next", {"wait_s": WAIT_SECONDS}), timeout=CALL_TIMEOUT))
+        except (asyncio.TimeoutError, MCPError) as exc:
+            if _watch.refused(KEY_REFUSED_LIMIT, KEY_REFUSED_SECONDS):
+                raise KeyRefused from exc
+            if isinstance(exc, MCPError) and _watch.last_bad < 429:
+                raise   # not a busy server (for example "session terminated"): a new connection is needed
+            if isinstance(exc, asyncio.TimeoutError) and time.monotonic() - _health["last_ok"] > LINE_DEAD_SECONDS:
+                raise
+            failures += 1
+            wait = wait_seconds(failures)
+            log.warning("clerk %d: poll failed (%s, last HTTP error %s); next poll in %.1f s", clerk,
+                        type(exc).__name__, _watch.last_bad or "none", wait)
+            await asyncio.sleep(wait)
+            continue
+        failures = 0
         _health["last_ok"] = time.monotonic()
         _health["polls"] += 1
+        _health["polls_total"] += 1
         item = got.get("item")
         if not item:
             await asyncio.sleep(IDLE_PAUSE)
@@ -308,30 +341,68 @@ async def diagnose() -> None:
 
 async def run_all() -> None:
     """The post-office loop and the approvals sweeper run side by side; the sweeper survives reconnects."""
-    await asyncio.gather(main(), approvals_sweeper())
+    from harness import live
+    resumed = live.resume_open_deliveries()
+    if resumed:
+        log.info("RESUME: finishing %d deliveries that were in hand before the restart", resumed)
+    sweeper = asyncio.create_task(approvals_sweeper())
+    try:
+        await main()   # returns only when the relay key is refused
+    finally:
+        sweeper.cancel()
+    await finish_background()   # polling stopped, but work already accepted is still finished
+
+
+def is_key_refused(exc: BaseException) -> bool:
+    if isinstance(exc, BaseExceptionGroup):
+        return any(is_key_refused(e) for e in exc.exceptions)
+    return isinstance(exc, KeyRefused)
+
+
+def short_cause(exc: BaseException) -> str:
+    """The real reason inside nested exception groups, in one line (the full traceback was 40 lines)."""
+    while isinstance(exc, BaseExceptionGroup):
+        exc = exc.exceptions[0]
+    return f"{type(exc).__name__}: {str(exc)[:200]}"
 
 
 async def main() -> None:
     if not RELAY_KEY:
         raise SystemExit("SIMHOURS_RELAY_KEY is not set (use read -rsp, then export).")
     headers = {"Authorization": f"Bearer {RELAY_KEY}"}
-    while True:  # reconnect forever if the network drops
+    failures = 0
+    while True:  # reconnect if the network drops, waiting longer after each failure in a row
+        await _watch.respect_retry_after()
+        polls_before = _health["polls_total"]
         try:
-            async with httpx.AsyncClient(headers=headers, timeout=httpx.Timeout(60.0)) as http:
+            async with httpx.AsyncClient(headers=headers, timeout=httpx.Timeout(60.0),
+                                         event_hooks=_watch.hooks()) as http:
                 async with streamable_http_client(RELAY_URL, http_client=http) as (read, write, *_):
                     async with ClientSession(read, write) as session:
-                        await session.initialize()  # ONE session, reused for every letter
+                        await asyncio.wait_for(session.initialize(), 30)  # ONE session, reused for every letter
                         _current["session"] = session
                         _health["last_ok"] = time.monotonic()
                         log.info("connected to relay %s", RELAY_URL)
                         # Several clerks collect post at once (the guide allows up to 4 polls), so a
                         # burst of letters is not served one slow round trip at a time. Contract check
                         # lesson: describe must answer within 5 s even when it is 5th in the queue.
-                        await asyncio.gather(watchdog(), *(poll_forever(session, n) for n in range(POLLERS)))
-        except Exception:
+                        # TaskGroup, not gather: when one fails, the others stop too (with gather the old
+                        # clerks and watchdogs kept running next to the new ones after a reconnect).
+                        async with asyncio.TaskGroup() as group:
+                            group.create_task(watchdog())
+                            for n in range(POLLERS):
+                                group.create_task(poll_forever(session, n))
+        except Exception as exc:
             _current["session"] = None
-            log.exception("relay connection lost; reconnecting in 1 s (to see the raw answer: python -m harness.relay --check)")
-            await asyncio.sleep(1)
+            if is_key_refused(exc) or _watch.refused(KEY_REFUSED_LIMIT, KEY_REFUSED_SECONDS):
+                log.error("the relay refused our key %d times in a row (401): polling stopped. Check the "
+                          "endpoint in Sim Hours, then start the relay again.", _watch.unauthorized)
+                return
+            failures = 1 if _health["polls_total"] > polls_before else failures + 1
+            wait = wait_seconds(failures)
+            log.error("relay connection lost (%s); reconnecting in %.1f s (to see the raw answer: "
+                      "python -m harness.relay --check)", short_cause(exc), wait)
+            await asyncio.sleep(wait)
 
 
 if __name__ == "__main__":
