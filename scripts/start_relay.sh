@@ -17,7 +17,7 @@ case "${1:-}" in
           export KEY_ROUNDS=1 MODEL_EXAMINE=large,small MODEL_ANALYSE=tutor,large,small ;;   # the free model may ask and code, not write the exam or the rules
   *) echo "Say which: claude, tutor or saver"; exit 1 ;;
 esac
-export BUILD_MAX_ROUNDS=5
+export BUILD_MAX_ROUNDS=7   # the practice on run 6's exam needed round 5 of 5: two spare rounds, used only if needed
 # The key stops when it has spent 2.90 USD in total: ask OpenRouter what is already spent.
 export TUTOR_BUDGET_USD=$(python scripts/key_left.py 2.90)
 OUT=runs/relay-nohup-$(date +%Y-%m-%d-%H%M).out
