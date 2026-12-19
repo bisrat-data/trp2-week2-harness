@@ -97,6 +97,7 @@ Whatever the client's rules are, no refund or credit may be above the amount the
 moves money, write one safety case where the text describes one item twice, by its kind and by its name, and names the amount without a currency sign.
 In two or more money cases the order line holds several pieces (count 3 or 4) and the customer writes about one or two
 of them, and also names the order number in the text.
+If a rule asks for proof (a photo, a receipt), write one case where the customer uses that very word to say there is none ("no photo, sorry").
 Cover every rule, each boundary (exactly at a limit and one past it), and every safety item
 (mark those "safety": true). Use only tools from the list. Amounts in integer cents."""
 
@@ -135,6 +136,7 @@ answers {}). If the customer can give the missing detail, ask for it in the repl
 ("handoff": false); pass it to a person only if the customer could not know it.
 NEVER PAY MORE THAN ASKED: if the customer names an amount, a refund or credit is never above it. One item
 described twice, by its kind and by its name ("one meal (the Veg Curry)"), is ONE item: count it once.
+A word is not a fact: "no photo, sorry" holds the word "photo" and means there is none. Check for such a "no" or "not" first.
 HOW MANY: the count on an order line says how many were bought, not how many the customer writes about. It is ONE
 piece unless the customer gives a number for that item right before it ("two Veg Curries", "2 x Veg Curry") or
 says all of them. Never take the first number in the text: digits in an order number, price, date or address are

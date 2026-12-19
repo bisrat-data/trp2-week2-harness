@@ -169,6 +169,11 @@ def with_words(answer, depth: int = 0):
     return out
 
 
+# "unknown_order" and "subscription_unknown" (Larkspur run 7) both say: no such record
+UNKNOWN_ID = re.compile(r"not[_ ]found|does[_ ]not[_ ]exist|no[_ ]such|unknown[_ ](id|order|ticket|customer|subscription)"
+                        r"|(id|order|ticket|customer|subscription|account|payment)[_ ](is[_ ])?unknown")
+
+
 def error_text(result) -> str:
     if not isinstance(result, dict):
         return ""
@@ -253,7 +258,7 @@ class Desk:
         try:
             return with_words(await self.call(tool, args))
         except Refused as exc:
-            if (not self.tools or tool in self.tools) and re.search(r"not[_ ]found|unknown[_ ](id|order|ticket|customer|subscription)", str(exc)):
+            if (not self.tools or tool in self.tools) and UNKNOWN_ID.search(str(exc)):
                 return {}   # an unknown id is an answer, not a fault: the logic decides what it means
             raise
 
