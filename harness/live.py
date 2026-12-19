@@ -13,6 +13,7 @@ even if the sign turns while it is running. Its answer names that version (serve
 """
 
 import asyncio
+import copy
 import glob
 import importlib.util
 import json
@@ -31,6 +32,8 @@ DEPLOY_ROOT = os.path.join(os.environ.get("SIMHOURS_WORKDIR", "runs"), "deploy")
 _loaded: dict[tuple[str, str], object] = {}   # (product, version) -> imported refund_desk package
 _tool_names: dict[str, dict] = {}              # product -> {tool name: [argument names]} (asked once)
 RETRY_WAITS = (5, 10, 20, 30, *(45,) * 80)   # about an hour; stops when the run ends
+READS_KEPT_SECONDS = 600   # how long a retry may use what the same request already read
+_reads: dict[tuple[str, str], dict] = {}       # (product, request) -> {(tool, arguments): (time, answer)}
 RESUME_HOURS = 6   # after a restart, only deliveries younger than this are picked up again
 
 
@@ -187,6 +190,7 @@ def note_open(product_id, version, request_id, kind, virtual_now, payload) -> No
 
 
 def note_done(product_id: str, request_id: str) -> None:
+    _reads.pop((product_id, request_id), None)
     try:
         os.remove(_open_note(product_id, request_id))
     except FileNotFoundError:
@@ -220,6 +224,26 @@ def desk_policy(mold_path: str) -> dict:
     return {k: (v["value"] if isinstance(v, dict) and "value" in v else v) for k, v in mold.get("policy", {}).items()}
 
 
+def keeps_reads(product_id: str, request_id: str, call, is_read_tool, error_text):
+    """Larkspur run 3: the client's system answered slowly (7 to 14 s a call) and a ticket needs 5 to 7 calls. One
+    timeout made the retry read everything again: 233 good answers, 9 finished tickets. Now a retry of the
+    same request goes on from what it already knows. Money is always read fresh, and no write is ever kept."""
+    kept = _reads.setdefault((product_id, request_id), {})
+
+    async def with_memory(tool: str, args: dict):
+        service = tool.split("__")[-1].split(".")[-1].split("_")[0]
+        if not is_read_tool(tool) or service.startswith(("pay", "bill", "refund")):
+            return await call(tool, args)
+        key = (tool, json.dumps(args, sort_keys=True, default=str))
+        if key in kept and time.time() - kept[key][0] < READS_KEPT_SECONDS:
+            return copy.deepcopy(kept[key][1])
+        answer = await call(tool, args)
+        if not error_text(answer):
+            kept[key] = (time.time(), copy.deepcopy(answer))
+        return answer
+    return with_memory
+
+
 async def run_on_version(product_id, version, world, request_id, kind, virtual_now, payload) -> dict:
     loaded = load_version(product_id, version)
     data_dir = os.path.join(product_dir(product_id), "data")
@@ -230,7 +254,8 @@ async def run_on_version(product_id, version, world, request_id, kind, virtual_n
                                        for t in await w.list_tools()}
         if loaded[0] == "desk":
             _, frame_module, logic_module, mold_path = loaded
-            desk = frame_module.Desk(w.call, _tool_names[product_id], logic_module, desk_policy(mold_path), data_dir)
+            call = keeps_reads(product_id, request_id, w.call, frame_module.is_read_tool, frame_module.error_text)
+            desk = frame_module.Desk(call, _tool_names[product_id], logic_module, desk_policy(mold_path), data_dir)
         else:
             app_module, mold_module, mold_path = loaded
             desk = app_module.RefundDesk(w.call, _tool_names[product_id],

@@ -21,6 +21,7 @@ Customer words: every dict in a read answer that has words (text, body, message,
 subject) also carries them all joined under "_text". Read the customer's words from "_text".
 Amounts written as text ("price": "12.50") also get the integer cents beside them ("price_cents": 1250).
 A read with an unknown id answers {}.
+A plan that pays more than the customer asked for is not carried out: the frame passes it to a person.
 The plan: {"rules": ["R1"], "status": "handled" | "deferred", "summary": str,
            "actions": [{"tool": str, "args": dict, "money_cents": int (optional), "key": str (optional)}],
            "handoff": bool, "handoff_reason": str,
@@ -37,7 +38,7 @@ import time
 
 log = logging.getLogger("desk")
 
-RETRY_DELAYS = (0.5, 1, 2, 4)
+RETRY_DELAYS = (2, 4, 8)   # tutors, 19 Dec: growing waits; the first try is immediate
 READ_VERBS = {"get", "list", "find", "search", "read", "view", "query", "lookup", "fetch", "check", "count", "customer"}
 TEMPORARY = ("503", "unavailable", "timeout", "temporar", "try again", "rate_limit", "429")
 
@@ -110,6 +111,24 @@ def has_value_starting(value, prefix: str, key: str = "") -> bool:
     if isinstance(value, (list, tuple)):
         return any(has_value_starting(v, prefix, key) for v in value)
     return isinstance(value, str) and key not in TEXT_FIELDS and key != "_text" and value.startswith(prefix)
+
+
+AMOUNT = re.compile(r"(?:(\d{1,3})\s*[x×*]\s*)?(?:(?P<sign>[€$£]|\beur|\busd|\bgbp)\s*)?(?P<whole>\d{1,3}(?:,\d{3})+|\d{1,7})"
+                    r"(?:[.,](?P<cents>\d{2}))?(?![\d.,]*\d)(?P<after>\s*(?:€|euros?\b|eur\b|dollars?\b|pounds?\b))?", re.I)
+
+
+def asked_cents(words: str) -> int | None:
+    """All amounts the customer names, added up ("2 x 9.50" counts as 19.00), or None: no amount named, or a
+    price "each" whose number of pieces we cannot know. It can only LOWER what is paid, never raise it."""
+    if re.search(r"\b(each|apiece|per)\b", words, re.I):
+        return None
+    total, found = 0, False
+    for m in AMOUNT.finditer(words):
+        if not (m["cents"] or m["sign"] or m["after"]) or (m.start() and words[m.start() - 1] in "-/:#" ):
+            continue   # a bare whole number is a quantity, a date or part of an order number
+        total += int(m[1] or 1) * (int(m["whole"].replace(",", "")) * 100 + int(m["cents"] or 0))
+        found = True
+    return total if found else None
 
 
 def unwrap(result):
@@ -252,15 +271,19 @@ class Desk:
         if subject in done:
             return {**done[subject], "summary": f"already answered: {done[subject]['summary']}"[:500]}
         seen = [copy.deepcopy(payload)]   # what the world said, kept apart from the generated code
+        words = []                        # what the customer wrote
 
         async def read(tool: str, args: dict):
             answer = await self.read(tool, args)
             seen.append(copy.deepcopy(answer))
+            if re.search(r"ticket|message|conversation", tool) and isinstance(answer, dict):
+                words.append(next((v["_text"] for v in (answer, *answer.values()) if isinstance(v, dict) and v.get("_text")), ""))
             return answer
         try:
             facts = await self.logic.gather(kind, payload, read, self.policy)
             plan = self.logic.decide(kind, payload, facts, self.policy, now) or {}
             self._record({"subject": subject, "kind": kind, "payload": payload, "facts": facts, "plan": plan})
+            self.not_more_than_asked(plan, " ; ".join(dict.fromkeys(w for w in words if w)))
             answer = await self.carry_out(subject, plan, seen=seen, payload=payload)
         except ServiceDown as exc:
             return {"status": "deferred", "retry_later": True, "summary": f"service unavailable: {str(exc)[:150]}"}
@@ -295,6 +318,13 @@ class Desk:
             actions.append({"tool": tool, "args": args, "money_cents": money or None, "key": a.get("key"),
                             "when": a.get("when") or "after"})
         return actions
+
+    def not_more_than_asked(self, plan: dict, words: str) -> None:
+        """Larkspur run 3: "One meal (the ...) was missing" was counted as two items and paid twice, although the
+        customer had named the amount. Whatever the generated code thinks: never above the amount asked for."""
+        asked, money = asked_cents(words), sum(a["money_cents"] or 0 for a in self.guard(plan))
+        if asked is not None and money > asked:
+            raise Refused(f"the plan pays {money} cents but the customer asked for {asked}")
 
     def approval_rules(self) -> list[dict]:
         """policy["approval_rules"]: [{"id", "applies_to": "money" | "changes", "limit": <name of a policy

@@ -72,7 +72,41 @@ def test_tutor_refusal_or_missing_key_goes_to_the_free_backup(setup, monkeypatch
     assert ask() == "glm" and len([s for s in sent if "tutor.test" in s[0]]) == 1
 
 
+def test_tutor_key_first_then_claude_then_the_free_backup(setup, monkeypatch):
+    state, sent, claude = setup
+    monkeypatch.setattr(models, "TUTOR_FIRST", True)
+    state["claude_error"] = ""
+    assert ask() == "sonnet-on-openrouter" and claude == []
+    state["tutor_status"] = 402                                      # key refused: Claude answers
+    assert ask() == "claude"
+    state["claude_error"] = LIMIT                                    # both gone: free backup, no second try of the key
+    before = len([s for s in sent if "tutor.test" in s[0]])
+    assert ask() == "glm" and len([s for s in sent if "tutor.test" in s[0]]) == before + 1
+    state.update(tutor_status=200, claude_error="")
+    models._claude_limit["until"], models._tutor["usd"] = 0.0, 1.0   # budget spent: Claude answers
+    assert ask() == "claude"
+
+
 @pytest.mark.parametrize("text,limit", [(LIMIT, True), ("Claude AI usage limit reached|1797690000", True),
-                                        ("weekly limit reached", True), ("connection reset by peer", False), ("exit 1: overloaded", False)])
+                                        ("weekly limit reached", True), ("You are out of extra usage", True), ("connection reset by peer", False), ("exit 1: overloaded", False)])
 def test_which_errors_are_the_usage_limit(text, limit):
     assert models.is_usage_limit(text) == limit
+
+
+def test_the_key_never_passes_its_budget_and_a_cut_off_answer_is_paid_but_not_used(setup, monkeypatch):
+    state, sent, claude = setup
+    monkeypatch.setattr(models, "TUTOR_FIRST", True)
+    state.update(claude_error="", cost=0.3)
+    while ask() != "claude":
+        assert models._tutor["usd"] <= 1.0
+    for n, (_, _, body) in enumerate(sent):   # before each call: spent + longest answer + question stay within 1.00
+        assert 0.3 * n + body["max_tokens"] * 10 / 1_000_000 + 0.06 <= 1.0 + 1e-9
+    assert 1 <= len(sent) <= 3
+
+    rows = []
+    models._tutor["usd"] = 0.0
+    real = models.httpx.Response
+    monkeypatch.setattr(models.httpx, "Response", lambda status, json: real(status, json={
+        **json, "choices": [{**json["choices"][0], "finish_reason": "length"}]}))
+    assert ask(lambda run, stage, **k: rows.append((stage, k))) == "claude"
+    assert models._tutor["usd"] == 0.3 and rows[0][0] == "model-fallback" and rows[0][1]["usd"] == 0.3
