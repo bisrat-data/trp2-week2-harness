@@ -18,7 +18,7 @@ import time
 from harness import agent_build, factory, live, models, store
 from harness.backoff import keep
 from harness.github_app import GitHubApp
-from harness.world import is_error, open_world, run_folder
+from harness.world import WorldDown, is_error, open_world, run_folder
 
 log = logging.getLogger("pipeline")
 
@@ -415,7 +415,11 @@ async def discover_more(w, run_id, product_id, order_id, view, people, budget: i
     questions = await agent_build.followup_questions(run_id, brief_text(view), people, conversation, budget)
     asked = 0
     for q in questions:
-        answer = await w.call("ask_person", {"persona_id": q["persona_id"], "question": str(q["question"])[:500]})
+        try:
+            answer = await w.call("ask_person", {"persona_id": q["persona_id"], "question": str(q["question"])[:500]})
+        except WorldDown as exc:   # one question without an answer must not end the whole build
+            factory.ledger(run_id, "question-failed", persona_id=q["persona_id"], reason=str(exc)[:200])
+            continue
         asked += 1
         log_conversation(product_id, order_id, {"at": time.time(), "persona_id": q["persona_id"],
                                                 "question": q["question"], "answer": answer,

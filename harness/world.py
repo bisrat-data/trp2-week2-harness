@@ -56,7 +56,7 @@ def result_to_dict(result) -> dict:
 
 
 CALL_SECONDS = 30      # tutor tip 19 Dec; our slowest real call so far took 25.1 s (Halden run 3)
-FACTORY_TRIES = 7      # waits of about 1+2+4+8+16+30 s between tries: rides out about a minute of 502s
+FACTORY_TRIES = 25     # waits of 1, 2, 4, 8, 16, 30, 30 ... s: rides out about ten minutes of trouble
 _closed: set[str] = set()   # fingerprints of tokens whose run is over (never the token itself)
 
 
@@ -66,6 +66,38 @@ class RunClosed(Exception):
 
 class WorldDown(Exception):
     """A temporary failure (timeout, 502/503, dropped line): the same call may be tried again."""
+
+
+SERVER_TROUBLE = ("internal server error", "internal_error", "bad gateway", "gateway time", "service unavailable")
+
+
+def is_server_trouble(result, flagged: bool = False) -> bool:
+    """An error that says nothing ({"code": 0, "message": ""}) or "Internal server error", with no HTTP
+    status (other students' runs, 19 Dec): the server stumbled. It is NOT "ticket not found", so the same
+    call must be tried again. A real refusal always names its reason ("invalid_args", "exceeds_remaining")."""
+    if not isinstance(result, dict):
+        return False
+    if set(result) <= {"code", "message"} and "code" in result:      # the bare error, without a wrapper
+        return not str(result.get("message") or "").strip() and result["code"] in (0, "0", None, "")
+    if set(result) == {"text"}:
+        return str(result["text"]).strip().lower().startswith(SERVER_TROUBLE)
+    data = result.get("data") if isinstance(result.get("data"), dict) else {}
+    inner = data.get("response") if isinstance(data.get("response"), dict) else {}
+    errors = [d["error"] for d in (result, data, inner) if d.get("error") is not None]
+    if not errors:
+        return flagged and not data
+    for e in errors:
+        while isinstance(e, dict) and e.get("error"):
+            e = e["error"]
+        if isinstance(e, dict):
+            said = [v for k, v in e.items() if k not in ("code", "ok", "data", "grade", "error") and v not in (None, "", {}, [])]
+            if not said and e.get("code") in (0, "0", None, "", -32603):
+                return True
+        elif not str(e).strip():
+            return True
+        if any(w in json.dumps(e).lower() for w in SERVER_TROUBLE):
+            return True
+    return False
 
 
 def _fingerprint(world: dict, role: str) -> str:
@@ -167,6 +199,9 @@ class World:
                 if bad not in (401, 429):
                     await self.close()
                 raise WorldDown(f"temporary: HTTP {bad or '?'} {exc}") from exc
+            code = getattr(getattr(exc, "error", None), "code", None)
+            if not str(exc).strip() or code in (0, -32603) or str(exc).strip().lower().startswith(SERVER_TROUBLE):
+                raise WorldDown(f"temporary: server error without a reason (code {code})") from exc
             raise   # a real refusal (for example wrong arguments): trying again will not help
         except asyncio.TimeoutError as exc:
             raise WorldDown(f"timeout after {CALL_SECONDS} s") from exc
@@ -219,7 +254,11 @@ class World:
             nonlocal started
             started = time.time()
             try:
-                return await session.call_tool(tool, args)
+                raw = await session.call_tool(tool, args)
+                if is_server_trouble(answer := result_to_dict(raw), bool(getattr(raw, "is_error", False))):
+                    self._write(started, tool, args, answer)
+                    raise WorldDown(f"temporary: server error without a reason: {json.dumps(answer)[:120]}")
+                return raw
             except asyncio.CancelledError:   # timed out or line dropped: keep the evidence
                 self._write(started, tool, args, {"error": "no answer (timeout or dropped line)"})
                 raise

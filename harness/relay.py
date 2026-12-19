@@ -25,6 +25,7 @@ from mcp.shared.exceptions import MCPError
 from harness import front_door
 from harness.backoff import HttpWatch, finish_background, wait_seconds
 from harness.front_door import redact
+from harness.world import is_server_trouble
 
 log = logging.getLogger("relay")
 
@@ -128,6 +129,9 @@ async def handle(session: ClientSession, item: dict) -> None:
                 name, args = find_call(item)
                 log.info("CALL tool=%s ids=%s", name,
                          {k: args.get(k) for k in ("order_id", "request_id", "product_id", "kind") if k in args})
+                deadline = item.get("deadline_ms")
+                if isinstance(deadline, (int, float)) and deadline > 1e12:   # real letters: epoch milliseconds
+                    front_door.answer_by.set(deadline / 1000 - REPLY_MARGIN_SECONDS)
                 reply = {"output": await run_tool(name, args)}
         except Exception as exc:  # report, never crash the post-office loop
             log.exception("letter %s failed", message_id)
@@ -155,21 +159,36 @@ async def _ack(session: ClientSession, message_id: str) -> None:
 # must then go out on the NEW connection, not be lost with the old one. _current holds the latest.
 _current: dict = {"session": None}
 REPLY_TRY_SECONDS = 60
+REPLY_MARGIN_SECONDS = 18   # the answer is ready this long before the deadline: room for two or three tries
+REPLY_CALL_SECONDS = 8      # one try; replies took up to 6.1 s on 19 Dec
+REPLY_MAX_WAIT = 3          # replies have a deadline, so they do not wait up to 30 s between tries
+_unsent: set = set()        # letters whose answer is ready but not delivered yet
 
 
 async def send_reply(session: ClientSession, message_id: str, reply: dict):
     deadline = asyncio.get_running_loop().time() + REPLY_TRY_SECONDS
     last, failures = None, 0
-    while asyncio.get_running_loop().time() < deadline:
-        use = _current["session"] or session
-        try:
-            return await asyncio.wait_for(use.call_tool("endpoint_reply", {"message_id": message_id, **reply}),
-                                          timeout=CALL_TIMEOUT)
-        except Exception as exc:
-            last, failures = exc, failures + 1
-            log.warning("reply %s failed (%s); retrying on the newest connection", message_id, type(exc).__name__)
-            await asyncio.sleep(wait_seconds(failures))
-            await _watch.respect_retry_after()
+    _unsent.add(message_id)
+    try:
+        while asyncio.get_running_loop().time() < deadline:
+            use = _current["session"]
+            if use is None:   # reconnecting: the old line is dead, wait for the new one
+                last = last or "no connection"
+                await asyncio.sleep(0.2)
+                continue
+            try:
+                answer = await asyncio.wait_for(use.call_tool("endpoint_reply", {"message_id": message_id, **reply}),
+                                                timeout=REPLY_CALL_SECONDS)
+                if is_server_trouble(as_dict(answer), bool(getattr(answer, "is_error", False))):
+                    raise RuntimeError("server error without a reason")
+                return answer
+            except Exception as exc:
+                last, failures = exc, failures + 1
+                log.warning("reply %s failed (%s); retrying on the newest connection", message_id, type(exc).__name__)
+                await asyncio.sleep(min(REPLY_MAX_WAIT, wait_seconds(failures)))
+                await _watch.respect_retry_after()
+    finally:
+        _unsent.discard(message_id)
     raise RuntimeError(f"could not reply to {message_id}: {last}")
 
 
@@ -264,8 +283,14 @@ async def poll_forever(session: ClientSession, clerk: int) -> None:
     while True:
         await _watch.respect_retry_after()
         try:
-            got = as_dict(await asyncio.wait_for(
-                session.call_tool("endpoint_inbox_next", {"wait_s": WAIT_SECONDS}), timeout=CALL_TIMEOUT))
+            raw = await asyncio.wait_for(
+                session.call_tool("endpoint_inbox_next", {"wait_s": WAIT_SECONDS}), timeout=CALL_TIMEOUT)
+            got = as_dict(raw)
+            if is_server_trouble(got, bool(getattr(raw, "is_error", False))):
+                failures += 1
+                log.warning("clerk %d: poll answered with an empty server error; waiting", clerk)
+                await asyncio.sleep(wait_seconds(failures))
+                continue
         except (asyncio.TimeoutError, MCPError) as exc:
             if _watch.refused(KEY_REFUSED_LIMIT, KEY_REFUSED_SECONDS):
                 raise KeyRefused from exc
@@ -399,7 +424,7 @@ async def main() -> None:
                           "endpoint in Sim Hours, then start the relay again.", _watch.unauthorized)
                 return
             failures = 1 if _health["polls_total"] > polls_before else failures + 1
-            wait = wait_seconds(failures)
+            wait = min(wait_seconds(failures), REPLY_MAX_WAIT if _unsent else 30)
             log.error("relay connection lost (%s); reconnecting in %.1f s (to see the raw answer: "
                       "python -m harness.relay --check)", short_cause(exc), wait)
             await asyncio.sleep(wait)

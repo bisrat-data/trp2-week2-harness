@@ -7,6 +7,7 @@ This first version answers only `describe`. The other three tools
 Run:  python -m harness.front_door      (listens on $PORT, default 8000)
 """
 
+import contextvars
 import hashlib
 import hmac
 import json
@@ -152,6 +153,9 @@ def order_status(order_id: str) -> dict:
 
 
 DELIVERY_DEADLINE_SECONDS = 45  # contract allows 60 s; we answer by 45 s whatever happens
+# The relay sets this per letter: the moment (time.time()) by which we must have answered. A letter can be
+# old already when we pick it up (after a reconnect), so counting 45 s from pick-up is not enough.
+answer_by: contextvars.ContextVar = contextvars.ContextVar("answer_by", default=None)
 _delivery_locks: dict[tuple[str, str], asyncio.Lock] = {}
 _running: dict[tuple[str, str], asyncio.Task] = {}
 
@@ -189,11 +193,14 @@ async def deliver(request_id: str, product_id: str = "", kind: str = "", virtual
                     log.error("DELIVERY %s failed: %r", request_id, t.exception())
             task.add_done_callback(finished)
         try:
-            return await asyncio.wait_for(asyncio.shield(task), timeout=DELIVERY_DEADLINE_SECONDS)
+            limit = DELIVERY_DEADLINE_SECONDS
+            if answer_by.get() is not None:
+                limit = max(0.05, min(limit, answer_by.get() - time.time()))
+            return await asyncio.wait_for(asyncio.shield(task), timeout=limit)
         except asyncio.TimeoutError:
             from harness import live
-            log.warning("DELIVERY %s still working at %d s: answering deferred, work continues", request_id,
-                        DELIVERY_DEADLINE_SECONDS)
+            log.warning("DELIVERY %s still working after %.0f s: answering deferred, work continues", request_id,
+                        time.time() - received_at)
             return {"request_id": request_id, "status": "deferred",
                     "served_by_version": live.live_version(product_id) or "",
                     "summary": "The world is answering slowly; this request is still being carried out "
