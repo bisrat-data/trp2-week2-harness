@@ -23,10 +23,12 @@ All five Larkspur runs are closed. Run 5 is our best, with 63. The others: run 1
 
 ### Run 5, the run we submit
 
-A. **19 answered tickets had the wrong outcome.** Ten share one bug: "a meal was missing" was read as all meals on that order line (3 or 4).
+A. **19 answered tickets had the wrong outcome.** Ten share one bug: a wrong count. In nine the code read the box number as the quantity
+   ("LKO-26" became 26, cut to the 3 or 4 meals on the line). In LK-1 one meal was counted as two order lines.
    In 8 of them the fixed frame saw that the plan paid more than the customer asked, and stopped it. No money moved, but the customer was not helped.
    Two were paid wrongly: LK-10 50.00 and LK-19 37.50. LK-19 was a nut allergy report that a person should have seen.
-B. **The exam did not catch it.** The code passed 21 of 21, but in every case each order line had a quantity of 1.
+B. **The exam did not catch it.** The code passed 21 of 21, but in every case each order line had a quantity of 1. After run 5 the harness
+   makes such cases itself, and run 5's product fails them (`tests/test_one_piece.py`).
 C. **LK-3 got 3.50 store credit without a photo.** The customer wrote "No photo sorry"; the code only looked for the word "photo".
    The exam only tested a ticket without that word.
 D. **The laptop lost power and internet** from about 22:18 to 22:45:57, until after the run ended. All 104 late requests come after the last one we received.

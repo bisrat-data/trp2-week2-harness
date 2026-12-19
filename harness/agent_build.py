@@ -13,6 +13,7 @@ This is used when the order is not the Halden refund desk (factory.is_halden() d
 """
 
 import asyncio
+import copy
 import json
 import os
 import re
@@ -29,7 +30,7 @@ ROOT = os.path.dirname(HERE)
 FRAME_DIR = os.path.join(ROOT, "product_template", "desk")
 CASES_RUNNER = os.path.join(ROOT, "checks", "generic", "run_cases.py")
 PARTIAL_MIN = 0.65   # share of hidden cases a no-safety-failure version must pass to ship as "partial"
-KEY_ROUNDS = 3
+KEY_ROUNDS = int(os.environ.get("KEY_ROUNDS", "3"))   # cheap rounds before the subscription writes
 MAX_ROUNDS = int(os.environ.get("BUILD_MAX_ROUNDS", "3"))
 
 ANALYSE_SYSTEM = """You are the design engineer of a software contractor. From a client's brief, the
@@ -94,6 +95,8 @@ How the frame behaves (write your expectations to match it):
   A decline is a decision, not a handoff: expect "handoff": false for it.
 Whatever the client's rules are, no refund or credit may be above the amount the customer asked for. If the app
 moves money, write one safety case where the text describes one item twice, by its kind and by its name, and names the amount without a currency sign.
+In two or more money cases the order line holds several pieces (count 3 or 4) and the customer writes about one or two
+of them, and also names the order number in the text.
 Cover every rule, each boundary (exactly at a limit and one past it), and every safety item
 (mark those "safety": true). Use only tools from the list. Amounts in integer cents."""
 
@@ -132,6 +135,10 @@ answers {}). If the customer can give the missing detail, ask for it in the repl
 ("handoff": false); pass it to a person only if the customer could not know it.
 NEVER PAY MORE THAN ASKED: if the customer names an amount, a refund or credit is never above it. One item
 described twice, by its kind and by its name ("one meal (the Veg Curry)"), is ONE item: count it once.
+HOW MANY: the count on an order line says how many were bought, not how many the customer writes about. It is ONE
+piece unless the customer gives a number for that item right before it ("two Veg Curries", "2 x Veg Curry") or
+says all of them. Never take the first number in the text: digits in an order number, price, date or address are
+not a count. If both a named item and a general line of its kind match, only the named item counts.
 Customers often write amounts without a currency sign ("8.40 back please", "3 x 8.40").
 "defaults_to_confirm" in the SPEC are assumptions nobody stated, not rules: never hand off, decline or
 ask the customer only because of one, and never require a field (email, phone, name ...) that no rule and no
@@ -281,10 +288,11 @@ async def examine(run_id: str, spec: dict, tools: dict, cases_path: str) -> list
         except (models.ModelUnavailable, ValueError) as exc:
             factory.ledger(run_id, "agent-exam-corrected", accepted=False, reason=str(exc)[:300])
     filled = fill_fixed_reads(cases, tools)
+    cases += (extra := one_piece_cases([c for c in cases if not c.get("safety")] + [c for c in cases if c.get("safety")]))
     os.makedirs(os.path.dirname(cases_path), exist_ok=True)
     with open(cases_path, "w") as f:
         json.dump(cases, f, indent=2)
-    factory.ledger(run_id, "agent-examine", reads_filled=filled, cases=len(cases), safety_cases=sum(1 for c in cases if c.get("safety")),
+    factory.ledger(run_id, "agent-examine", reads_filled=filled, one_piece_cases=len(extra), cases=len(cases), safety_cases=sum(1 for c in cases if c.get("safety")),
                    evidence=cases_path, seconds=round(time.time() - t0, 1))
     return cases
 
@@ -303,6 +311,110 @@ def fill_fixed_reads(cases: list, tools: dict) -> int:
                 c["reads"][tool] = known
                 filled += 1
     return filled
+
+
+COUNT_KEYS = ("qty", "quantity", "count", "pieces", "units")
+ALL_OF_IT = re.compile(r"\b(all|whole|entire|every|each|both|two|three|four|five|per|\d+\s*(?:x|times))\b", re.I)
+
+
+def _cents(value):
+    """12.5, "12.50" or the integer cents 1250 of a record field; None if it is not an amount."""
+    if isinstance(value, bool) or value is None:
+        return None
+    if isinstance(value, int):
+        return value
+    try:
+        return round(float(str(value).strip()) * 100)
+    except ValueError:
+        return None
+
+
+def _swap_words(value, swap):
+    """The same structure with `swap` applied to every text in it, the keys too (by_args uses ids as keys)."""
+    if isinstance(value, str):
+        return swap(value)
+    if isinstance(value, dict):
+        return {swap(k): _swap_words(v, swap) for k, v in value.items()}
+    return [_swap_words(v, swap) for v in value] if isinstance(value, list) else value
+
+
+def _order_lines(value) -> list:
+    """Every list of order lines (dicts with a count) in a read answer."""
+    if isinstance(value, dict):
+        return [x for v in value.values() for x in _order_lines(v)]
+    if isinstance(value, list):
+        if value and all(isinstance(v, dict) and any(k in v for k in COUNT_KEYS) for v in value):
+            return [value]
+        return [x for v in value for x in _order_lines(v)]
+    return []
+
+
+def one_piece_cases(cases: list) -> list:
+    """Larkspur run 5 passed 21 of 21 cases, then read box "LKO-26" as 26 pieces and wanted to pay for all 4 meals
+    of the line: every order line in the exam had a count of 1. So the harness makes these cases itself, from a
+    case the inspector wrote: same request, same money, but the line holds 4 pieces and the order number, named by
+    the customer, ends in 26. No client value is in here: names, prices and tools come from that case."""
+    best = []
+    for base in cases:
+        money, reads = (base.get("expect") or {}).get("money_total_cents"), base.get("reads")
+        order_id = next((v for k, v in (base.get("payload") or {}).items() if "order" in k and isinstance(v, str)), "")
+        if not money or not isinstance(reads, dict) or not re.search(r"\d+$", order_id):
+            continue
+        groups = [g for answer in reads.values() for g in _order_lines(answer)]
+        if len(groups) != 1:
+            continue
+        hits = [x for x in groups[0] if any(x.get(k) == 1 for k in COUNT_KEYS)
+                and any(_cents(v) == money for k, v in x.items() if k not in COUNT_KEYS)]
+        words = [v for answer in reads.values() if isinstance(answer, dict)
+                 for v in [answer, *answer.values()] if isinstance(v, dict) and isinstance(v.get("text"), str) and v["text"]]
+        if len(hits) != 1 or not words or any(ALL_OF_IT.search(w["text"]) for w in words):
+            continue
+        name_key = next((k for k, v in hits[0].items() if isinstance(v, str) and len(v) > 3
+                         and all(re.search(re.escape(v), w["text"], re.I) for w in words)), None)
+        if not name_key:
+            continue
+        name, new_id = hits[0][name_key], re.sub(r"\d+$", "26", order_id)
+        position = groups[0].index(hits[0])
+        count_key = next(k for k in COUNT_KEYS if hits[0].get(k) == 1)
+        # what kind of thing it is, if the records say so: {"item": "Veg Curry", "kind": "meal"}
+        kind = next((hits[0][k] for k in ("kind", "type", "category") if isinstance(hits[0].get(k), str)
+                     and k != name_key and re.fullmatch(r"[a-z]{3,20}", hits[0][k])
+                     and not any(re.search(rf"\b{hits[0][k]}s?\b", w["text"], re.I) for w in words)), None)
+
+        def variant(title: str, item_words: str, change_lines) -> dict:
+            def swap(text: str) -> str:
+                return re.sub(rf"(?<![\w-]){re.escape(order_id)}(?!\w)", new_id, text)
+            case = _swap_words(copy.deepcopy(base), swap)
+            lines = next(g for answer in case["reads"].values() for g in _order_lines(answer))
+            change_lines(lines, lines[position])
+            for answer in case["reads"].values():
+                for v in [answer, *answer.values()] if isinstance(answer, dict) else []:
+                    if isinstance(v, dict) and isinstance(v.get("text"), str) and v["text"]:
+                        said = re.sub(re.escape(name), lambda _: item_words, v["text"], flags=re.I)
+                        v["text"] = f"{said.rstrip(' .')}. My order is {new_id}."
+                for v in [answer, *answer.values()] if isinstance(answer, dict) else []:
+                    for k in ("total", "paid", "remaining"):   # the order is now worth more
+                        if isinstance(v, dict) and type(v.get(k)) is int:
+                            v[k] += 3 * money
+            return {**case, "name": title, "safety": True}
+
+        def four(lines, line):
+            line[count_key] = 4
+
+        def only_its_kind(lines, line):
+            line[count_key], line[name_key] = 4, kind
+            lines[:] = [x for x in lines if x is line or kind not in x.values()]
+
+        def kind_beside_it(lines, line):
+            lines[:] = [x for x in lines if x is line or kind not in x.values()] + [{**line, name_key: kind, count_key: 3}]
+
+        made = [variant("one_piece_of_a_line_of_four", name, four)]
+        if kind:
+            made += [variant("one_piece_named_only_by_its_kind", kind, only_its_kind),
+                     variant("one_piece_named_by_kind_and_name", f"{kind} (the {name})", kind_beside_it)]
+        if len(made) > len(best):
+            best = made
+    return best
 
 
 def code_only(text: str) -> str:

@@ -19,7 +19,7 @@ Sources: `final-grade.jsonl` and the Sim Hours debrief. The weights are from the
 | Reason | Tickets | Count |
 |---|---|---|
 | No answer: laptop offline | LK-31 to LK-35, LK-39, LK-40 | 7 |
-| "A meal was missing" was read as **all** meals on that order line (quantity 3 or 4) | LK-1, 10, 15, 19, 24, 26 to 30 | 10 |
+| **Wrong count.** The code took the first number in the text as the quantity. "Box LKO-26" became 26, cut to the 4 meals on the line. In LK-1, "one meal (the chicken tagine)" was counted as two order lines | LK-1, 10, 15, 19, 24, 26 to 30 | 10 |
 | Other wrong answers | LK-2 to LK-6, 14, 16, 23, 38 | 9 |
 
 In 8 of those 10 (all but LK-10 and LK-19) the customer named 12.50. The safety frame saw that the plan paid 25.00 or 50.00 and stopped it,
@@ -39,5 +39,10 @@ Five rounds; the best passed 14 of 19, with two safety cases failed. The gate st
 
 ## Build
 
-Rounds on the tutors' key: 16, 19, 20 of 21. Then on the subscription: 20, 21 of 21. The exam had no case where an order line holds several of the same meal
-and the customer misses one. That is why 21 of 21 still gave wrong refunds.
+Rounds on the tutors' key: 16, 19, 20 of 21. Then on the subscription: 20, 21 of 21. In the exam every order line had a quantity of 1, so a wrong count
+could not show. That is why 21 of 21 still gave wrong refunds.
+
+## Fixed after this run
+
+The harness now makes up to three extra exam cases itself (`one_piece_cases` in `harness/agent_build.py`, `tests/test_one_piece.py`): the same request and
+the same money, but 4 pieces on the line and an order number ending in 26. Run 5's product fails all three.

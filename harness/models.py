@@ -95,8 +95,9 @@ def tutor_tokens() -> int:
     return max(0, min(TUTOR_MAX_TOKENS, int(room * 1_000_000 / PRICES["tutor"][1])))
 
 
-def tutor_ready() -> bool:
-    return bool(TUTOR_API_KEY) and tutor_tokens() >= TUTOR_MIN_TOKENS
+def tutor_ready(stage: str = "implement") -> bool:
+    """Is enough left for this stage? Questions and rules are short answers, so the last cents still pay for them."""
+    return bool(TUTOR_API_KEY) and tutor_tokens() >= TUTOR_MIN_SHORT.get(stage, TUTOR_MIN_TOKENS)
 
 
 def is_usage_limit(text: str) -> bool:
@@ -124,6 +125,8 @@ _tutor = {"usd": 0.0}
 _claude_limit = {"until": 0.0}
 LIMIT_PENALTY_S = 3600      # then the subscription is tried again: its answer "limit" comes within seconds
 TUTOR_MIN_TOKENS = 25000    # less room than this would cut the product's code off in the middle
+TUTOR_MIN_SHORT = {"plan": 6000, "analyse": 6000}   # runs 4 and 5 used at most 2,407 tokens for one
+BACKUP_TIMEOUT_S = 180      # the free model may not hold up a live build
 TUTOR_MAX_TOKENS = 64000    # without it OpenRouter reserves the model's maximum, more than the key can pay
 
 
@@ -142,9 +145,10 @@ def routes(stage: str) -> list[str]:
     (17 Dec rehearsal: gemini-3.8-flash timed out 3 rounds in a row, 7 min each, before the fallback)."""
     override = os.environ.get(f"MODEL_{stage.upper()}")
     order = override.split(",") if override else list(DEFAULT_ROUTES.get(stage, ["small", "large"]))
+    order = [m for m in order if m != "tutor" or tutor_ready(stage)]
     if not override and backup_ready():
         order.append("backup")
-    if not override and TUTOR_FIRST and tutor_ready() and stage != "implement_last":
+    if not override and TUTOR_FIRST and tutor_ready(stage) and stage != "implement_last":
         order.insert(0, "tutor")
     if not override and CLAUDE_LAST and stage != "implement_last":
         order.sort(key=lambda m: m not in ("tutor", "backup"))
@@ -210,7 +214,7 @@ async def chat(stage: str, system: str, user: str, run_id: str = "", ledger=None
             body["reasoning_effort"] = effort
         t0, paid = time.time(), 0.0
         try:
-            longest = min(timeout, TUTOR_TIMEOUT_S) if logical == "tutor" else timeout
+            longest = min(timeout, {"tutor": TUTOR_TIMEOUT_S, "backup": BACKUP_TIMEOUT_S}.get(logical, timeout))
             async with asyncio.timeout(longest), httpx.AsyncClient(timeout=timeout, transport=transport) as http:
                 r = await http.post(f"{base or 'http://model'}/chat/completions", json=body,
                                     headers={"Authorization": f"Bearer {key}"})
@@ -232,6 +236,8 @@ async def chat(stage: str, system: str, user: str, run_id: str = "", ledger=None
                 # Skip this model for QUOTA_PENALTY_S instead of wasting 40 s per call on it.
                 _slow_until[logical] = time.time() + QUOTA_PENALTY_S
                 _quota_out[logical] = time.time() + QUOTA_PENALTY_S
+            if logical == "backup" and r.status_code in (429, 503):   # still busy after the waits: not on every call
+                _slow_until[logical] = time.time() + SLOW_PENALTY_S
             if r.status_code != 200:
                 raise RuntimeError(f"HTTP {r.status_code}: {r.text[:200]}")
             data = r.json()

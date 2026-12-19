@@ -152,3 +152,16 @@ def test_quota_exhausted_model_is_skipped(monkeypatch):
     seen.clear()
     asyncio.run(models.chat("implement", "s", "u", transport=t))
     assert seen == [models.MODEL_NAMES["small"]]   # large skipped while its quota is out
+
+
+def test_the_last_cents_of_the_key_pay_for_short_answers_only(monkeypatch):
+    monkeypatch.setattr(models, "TUTOR_API_KEY", "k")
+    monkeypatch.setattr(models, "TUTOR_FIRST", True)
+    monkeypatch.setattr(models, "TUTOR_BUDGET_USD", 0.1467)
+    monkeypatch.setitem(models._tutor, "usd", 0.0)
+    monkeypatch.setitem(models._claude_limit, "until", 0.0)
+    monkeypatch.setenv("MODEL_ANALYSE", "tutor,large")
+    assert models.routes("plan")[0] == "tutor" and models.routes("analyse") == ["tutor", "large"]
+    assert "tutor" not in models.routes("implement")
+    monkeypatch.setitem(models._tutor, "usd", 0.05)
+    assert models.routes("analyse") == ["large"]

@@ -13,7 +13,9 @@ case "${1:-}" in
   claude) export TUTOR_FIRST=0 MODEL_TUTOR=anthropic/claude-sonnet-5.5 ;;
   tutor)  export TUTOR_FIRST=1 CLAUDE_LAST=1 MODEL_TUTOR=anthropic/claude-sonnet-5.5
           export MODEL_REASONING_IMPLEMENT=medium MODEL_REASONING_EXAMINE=medium ;;
-  *) echo "Say which: claude or tutor"; exit 1 ;;
+  saver)  export TUTOR_FIRST=1 CLAUDE_LAST=1 MODEL_TUTOR=anthropic/claude-sonnet-5.5   # run 6: the key is almost empty
+          export KEY_ROUNDS=1 MODEL_EXAMINE=large,small MODEL_ANALYSE=tutor,large,small ;;   # the free model may ask and code, not write the exam or the rules
+  *) echo "Say which: claude, tutor or saver"; exit 1 ;;
 esac
 export BUILD_MAX_ROUNDS=5
 # The key stops when it has spent 2.90 USD in total: ask OpenRouter what is already spent.
