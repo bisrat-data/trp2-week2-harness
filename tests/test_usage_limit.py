@@ -88,6 +88,6 @@ def test_tutor_key_first_then_claude_then_the_free_backup(setup, monkeypatch):
 
 
 @pytest.mark.parametrize("text,limit", [(LIMIT, True), ("Claude AI usage limit reached|1797690000", True),
-                                        ("weekly limit reached", True), ("connection reset by peer", False), ("exit 1: overloaded", False)])
+                                        ("weekly limit reached", True), ("You are out of extra usage", True), ("connection reset by peer", False), ("exit 1: overloaded", False)])
 def test_which_errors_are_the_usage_limit(text, limit):
     assert models.is_usage_limit(text) == limit

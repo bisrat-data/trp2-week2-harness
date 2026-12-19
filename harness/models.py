@@ -89,8 +89,8 @@ def tutor_ready() -> bool:
 
 
 def is_usage_limit(text: str) -> bool:
-    """"Claude AI usage limit reached|...", "You've hit your session limit, resets 6:40pm"."""
-    return bool(re.search(r"(usage|session|weekly|hour|your) limit|limit reached|limit.{0,40}reset", text, re.I | re.S))
+    """Any Claude error that speaks of a limit or of usage: we have never seen the real wording, so be generous."""
+    return bool(re.search(r"limit|usage", text, re.I))
 
 
 def after_limit() -> list[str]:
