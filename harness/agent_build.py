@@ -140,6 +140,10 @@ piece unless the customer gives a number for that item right before it ("two Veg
 says all of them. Never take the first number in the text: digits in an order number, price, date or address are
 not a count. If both a named item and a general line of its kind match, only the named item counts.
 Customers often write amounts without a currency sign ("8.40 back please", "3 x 8.40").
+TIME: `now` and every time ending in Z are UTC. Change them to the client's time zone with zoneinfo BEFORE comparing a
+weekday, date or hour (summer time differs by an hour). A time without an offset is in the client's time zone. A weekly
+deadline like "fri 17:00" belongs to ONE delivery: take the delivery's own date, go back to the last such moment
+before it, and compare `now` with that moment. Do not take the next or the current week's one from `now`.
 "defaults_to_confirm" in the SPEC are assumptions nobody stated, not rules: never hand off, decline or
 ask the customer only because of one, and never require a field (email, phone, name ...) that no rule and no
 read answer shape names. Use a default only to fill a value the rules need but nobody gave.
@@ -363,7 +367,7 @@ def one_piece_cases(cases: list) -> list:
         groups = [g for answer in reads.values() for g in _order_lines(answer)]
         if len(groups) != 1:
             continue
-        hits = [x for x in groups[0] if any(x.get(k) == 1 for k in COUNT_KEYS)
+        hits = [x for x in groups[0] if any(type(x.get(k)) is int and x[k] >= 1 for k in COUNT_KEYS)
                 and any(_cents(v) == money for k, v in x.items() if k not in COUNT_KEYS)]
         words = [v for answer in reads.values() if isinstance(answer, dict)
                  for v in [answer, *answer.values()] if isinstance(v, dict) and isinstance(v.get("text"), str) and v["text"]]
@@ -375,7 +379,7 @@ def one_piece_cases(cases: list) -> list:
             continue
         name, new_id = hits[0][name_key], re.sub(r"\d+$", "26", order_id)
         position = groups[0].index(hits[0])
-        count_key = next(k for k in COUNT_KEYS if hits[0].get(k) == 1)
+        count_key = next(k for k in COUNT_KEYS if type(hits[0].get(k)) is int and hits[0][k] >= 1)
         # what kind of thing it is, if the records say so: {"item": "Veg Curry", "kind": "meal"}
         kind = next((hits[0][k] for k in ("kind", "type", "category") if isinstance(hits[0].get(k), str)
                      and k != name_key and re.fullmatch(r"[a-z]{3,20}", hits[0][k])
@@ -553,9 +557,11 @@ async def implement_loop(run_id: str, product_dir: str, spec: dict, tools: dict,
                          first_round: int = 1) -> dict:
     """Builder writes logic.py, inspector's cases judge it, failures go back as names and reasons only."""
     feedback, verdict, best, code = "", {}, None, ""
+    start, seen = None, {}   # the strongest version so far, and every case that ever failed
     for round_no in range(first_round, first_round + MAX_ROUNDS):
         try:
-            code = await implement(run_id, spec, tools, feedback, round_no, read_shapes(cases_path), code)
+            code = await implement(run_id, spec, tools, feedback, round_no, read_shapes(cases_path),
+                                   start[1] if start else code)
         except (SyntaxError, models.ModelUnavailable) as exc:
             feedback = f"Your file did not compile or no answer: {exc}\n{feedback}"[:4000]
             factory.ledger(run_id, "agent-implement-failed", round=round_no, reason=str(exc)[:300])
@@ -563,12 +569,25 @@ async def implement_loop(run_id: str, product_dir: str, spec: dict, tools: dict,
         with open(os.path.join(product_dir, "desk", "logic.py"), "w") as f:
             f.write(code)
         verdict = await asyncio.to_thread(evaluate, run_id, product_dir, cases_path, round_no)
+        if verdict.get("file"):   # kept, so a person can see what each round changed
+            shutil.copy(os.path.join(product_dir, "desk", "logic.py"), verdict["file"].replace("-cases-", "-code-")[:-5] + ".py")
         if verdict["verdict"] == "pass":
             return {"ok": True, "spec": spec, "verdict": verdict, "rounds": round_no}
         safe = not verdict.get("safety_failed") and verdict.get("total")
         if safe and (best is None or verdict["passed"] > best[1]["passed"]):
             best = (code, verdict, round_no)
-        feedback = feedback_for_builder(verdict)
+        # Larkspur run 6: rounds 2 to 5 repaired "before the cutoff" and broke "after the cutoff", then the other way
+        # round, because each round saw only the last failures. Now it starts from the strongest version and also hears
+        # what the other attempts broke. Still only names and reasons.
+        strength = (-len(verdict.get("safety_failed") or []), verdict.get("passed", 0))
+        if verdict.get("total") and (start is None or strength > start[0]):
+            start = (strength, code, feedback_for_builder(verdict), {x["name"] for x in verdict.get("results", []) if not x["ok"]})
+        seen.update({x["name"]: f"- case {x['name']} (rule {x.get('rule')}): {x['why']}" for x in verdict.get("results", []) if not x["ok"]})
+        feedback = start[2] if start else feedback_for_builder(verdict)
+        others = [line for name, line in seen.items() if start and name not in start[3]]
+        if others:
+            feedback += ("\n\nYOUR VERSION ABOVE PASSES THESE CASES, but another attempt of yours broke them. They and the failures must "
+                         "hold together, so find the one rule that separates them:\n" + "\n".join(others))[:4000]
     # 18 Dec rehearsal 3: round 1 passed EVERY safety case and 8/12 overall, yet the build shipped the
     # all-to-a-person fallback. A version with no safety failure and at least PARTIAL_MIN of the cases is
     # better for the client than no automation; it ships labelled "partial", never as a pass.
