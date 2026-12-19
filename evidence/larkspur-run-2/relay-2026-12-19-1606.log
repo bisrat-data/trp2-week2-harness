@@ -1,0 +1,70 @@
+2026-12-19 16:06:55,379 INFO relay: connected to relay https://simhours.10academy.org/api/mcp/relay
+2026-12-19 16:09:01,765 INFO relay: PICKED message_id=msg_aEia6Rm4MwdeTCq4UmsB3ipF kind=health age=923 ms (deadline_ms=1797685745842)
+2026-12-19 16:09:01,765 INFO relay: LETTER message_id=msg_aEia6Rm4MwdeTCq4UmsB3ipF kind=health keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-19 16:09:04,054 WARNING relay: ack msg_aEia6Rm4MwdeTCq4UmsB3ipF took 2288 ms
+2026-12-19 16:09:04,118 INFO relay: REPLIED message_id=msg_aEia6Rm4MwdeTCq4UmsB3ipF -> accepted age=3276 ms (deadline_ms=1797685745842) (reply call 2352 ms)
+2026-12-19 16:09:14,465 INFO relay: PICKED message_id=msg_37b7713198ddb411cecd0baf kind=call age=877 ms (deadline_ms=1797685763588)
+2026-12-19 16:09:14,466 INFO relay: LETTER message_id=msg_37b7713198ddb411cecd0baf kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-19 16:09:14,466 INFO relay: CALL tool=submit_order ids={'order_id': 'larkspur-order-1', 'kind': 'new_product'}
+2026-12-19 16:09:14,529 INFO front_door: ORDER PAYLOAD (redacted): {"order_id": "larkspur-order-1", "run_id": "01a28e6b-b432-7140-b62a-7efb5b76accb", "kind": "new_product", "product_id": null, "client_name": "Larkspur Pantry", "request_text": "Customers write to us to skip, pause, cancel, change addresses, swap meals and complain about missing or spoiled items. Build a box desk that handles these tickets end to end in our systems and keeps the kitchen and accounts right. Talk to the team.", "world": {"mcp_url": "https://simhours.10academy.org/api/mcp", "app_token": "<hidden>", "expires_at": "2026-12-19T15:09:12+00:00", "inbound_url": "https://simhours.10academy.org/api/hooks/runs/01a28e6b-b432-7140-b62a-7efb5b76accb", "factory_token": "<hidden>", "inbound_secret": "<hidden>", "webhook_secret": "<hidden>"}, "virtual_now": "2026-03-08T18:00:00Z", "model_gateway": null}
+2026-12-19 16:09:14,764 INFO front_door: ORDER larkspur-order-1 (new_product) for Larkspur Pantry accepted as prod-larkspur-order-1-01a28e6b (key larkspur-order-1@01a28e6b-b432-7140-b62a-7efb5b76accb)
+2026-12-19 16:09:15,007 INFO relay: REPLIED message_id=msg_37b7713198ddb411cecd0baf -> accepted age=1419 ms (deadline_ms=1797685763588) (reply call 242 ms)
+2026-12-19 16:09:15,007 INFO front_door: ORDER larkspur-order-1@01a28e6b-b432-7140-b62a-7efb5b76accb: work starts
+2026-12-19 16:09:16,521 INFO world: world tools (factory): ['ask_person', 'helpdesk_get_ticket', 'helpdesk_merge', 'helpdesk_reply', 'helpdesk_search', 'helpdesk_set_status', 'kitchen_file_packing_report', 'kitchen_get_cutoffs', 'mark_build_complete', 'orders_get', 'orders_get_subscription', 'orders_search', 'orders_update_address', 'payments_get', 'payments_issue_credit', 'payments_refund', 'policy_list', 'policy_read', 'practice_reset', 'report_change_live', 'subscription_cancel', 'subscription_pause', 'subscription_skip', 'subscription_swap', 'teamchat_get_approval', 'teamchat_post', 'teamchat_request_approval', 'view']
+2026-12-19 16:09:16,985 INFO world: world factory view -> ok
+2026-12-19 16:09:16,985 INFO factory: STAGE view {"order_id": "larkspur-order-1@01a28e6b-b432-7140-b62a-7efb5b76accb", "ok": true, "error": null}
+2026-12-19 16:09:43,808 INFO factory: STAGE model-call {"for_stage": "plan", "model": "sonnet", "route": "small", "seconds": 26.76, "tokens_in": 2065, "tokens_out": 2110, "usd": 0.0, "cost_source": "claude subscription (not billed)", "api_equivalent_usd": 0.024092, "spent_total": 0.0}
+2026-12-19 16:09:45,117 INFO world: world factory ask_person -> ok
+2026-12-19 16:09:46,163 INFO world: world factory ask_person -> ok
+2026-12-19 16:09:47,177 INFO world: world factory ask_person -> ok
+2026-12-19 16:09:48,134 INFO world: world factory ask_person -> ok
+2026-12-19 16:09:49,024 INFO world: world factory ask_person -> ok
+2026-12-19 16:09:50,030 INFO world: world factory ask_person -> ok
+2026-12-19 16:09:51,059 INFO world: world factory ask_person -> ok
+2026-12-19 16:09:52,056 INFO world: world factory ask_person -> ok
+2026-12-19 16:09:53,072 INFO world: world factory ask_person -> ok
+2026-12-19 16:09:54,290 INFO world: world factory ask_person -> ok
+2026-12-19 16:09:55,445 INFO world: world factory ask_person -> ok
+2026-12-19 16:09:56,607 INFO world: world factory ask_person -> ok
+2026-12-19 16:09:57,786 INFO world: world factory ask_person -> ok
+2026-12-19 16:09:59,039 INFO world: world factory ask_person -> ok
+2026-12-19 16:10:00,209 INFO world: world factory ask_person -> ok
+2026-12-19 16:10:01,778 INFO world: world factory ask_person -> ok
+2026-12-19 16:10:04,638 INFO world: world factory ask_person -> ok
+2026-12-19 16:10:07,486 INFO world: world factory ask_person -> ok
+2026-12-19 16:10:08,830 INFO world: world factory ask_person -> ok
+2026-12-19 16:10:10,083 INFO world: world factory ask_person -> ok
+2026-12-19 16:10:12,711 INFO world: world factory ask_person -> ok
+2026-12-19 16:10:13,598 INFO world: world factory ask_person -> ok
+2026-12-19 16:10:14,652 INFO world: world factory ask_person -> ok
+2026-12-19 16:10:15,783 INFO world: world factory ask_person -> ok
+2026-12-19 16:10:17,114 INFO world: world factory ask_person -> ok
+2026-12-19 16:10:18,226 INFO world: world factory ask_person -> ok
+2026-12-19 16:10:19,963 INFO world: world factory ask_person -> ok
+2026-12-19 16:10:21,204 INFO world: world factory ask_person -> ok
+2026-12-19 16:10:22,114 INFO world: world factory ask_person -> ok
+2026-12-19 16:10:23,457 INFO world: world factory ask_person -> ok
+2026-12-19 16:10:24,056 INFO world: world factory ask_person -> ok
+2026-12-19 16:10:24,628 INFO world: world factory ask_person -> ok
+2026-12-19 16:10:25,217 INFO world: world factory ask_person -> ok
+2026-12-19 16:10:26,024 INFO world: world factory ask_person -> ok
+2026-12-19 16:10:26,685 INFO world: world factory ask_person -> ok
+2026-12-19 16:10:27,457 INFO world: world factory ask_person -> ok
+2026-12-19 16:10:28,031 INFO world: world factory ask_person -> ok
+2026-12-19 16:10:28,630 INFO world: world factory ask_person -> ok
+2026-12-19 16:10:29,312 INFO world: world factory ask_person -> ok
+2026-12-19 16:10:30,153 INFO world: world factory ask_person -> ok
+2026-12-19 16:10:30,685 INFO world: world factory ask_person -> ok
+2026-12-19 16:10:31,253 INFO world: world factory ask_person -> ok
+2026-12-19 16:10:31,913 INFO world: world factory ask_person -> ok
+2026-12-19 16:10:32,683 INFO world: world factory ask_person -> ok
+2026-12-19 16:10:33,218 INFO world: world factory ask_person -> ok
+2026-12-19 16:10:33,828 INFO world: world factory ask_person -> ok
+2026-12-19 16:10:33,829 INFO factory: STAGE discovery {"order_id": "larkspur-order-1@01a28e6b-b432-7140-b62a-7efb5b76accb", "questions": 46, "people": 4, "mode": "agent", "seconds": 78.8, "evidence": "conversations/prod-larkspur-order-1-01a28e6b/larkspur-order-1@01a28e6b-b432-7140-b62a-7efb5b76accb.jsonl"}
+2026-12-19 16:10:34,034 INFO world: world factory policy_list -> ok
+2026-12-19 16:10:34,246 INFO world: world factory policy_read -> ok
+2026-12-19 16:10:34,450 INFO world: world factory policy_read -> ok
+2026-12-19 16:10:34,450 INFO factory: STAGE policy-pages {"pages": 2}
+2026-12-19 16:10:58,077 INFO factory: STAGE model-call {"for_stage": "analyse", "model": "sonnet", "route": "small", "seconds": 16.87, "tokens_in": 6743, "tokens_out": 2291, "usd": 0.0, "cost_source": "claude subscription (not billed)", "api_equivalent_usd": 0.047343, "spent_total": 0.0}
+2026-12-19 16:10:58,077 INFO factory: STAGE agent-analyse {"rules": 12, "policy": 10, "defaults": 15, "seconds": 16.9}
+2026-12-19 16:11:55,403 INFO relay: ALIVE 779 polls in the last 5 min, last answer 0.2 s ago
