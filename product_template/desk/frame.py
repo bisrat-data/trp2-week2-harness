@@ -38,7 +38,7 @@ import time
 
 log = logging.getLogger("desk")
 
-RETRY_DELAYS = (0.5, 1, 2, 4)
+RETRY_DELAYS = (2, 4, 8)   # tutors, 19 Dec: growing waits; the first try is immediate
 READ_VERBS = {"get", "list", "find", "search", "read", "view", "query", "lookup", "fetch", "check", "count", "customer"}
 TEMPORARY = ("503", "unavailable", "timeout", "temporar", "try again", "rate_limit", "429")
 
