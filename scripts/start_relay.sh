@@ -12,10 +12,12 @@ export CLAUDE_BIN=$(ls -d ~/.vscode-server/extensions/anthropic.claude-code-*-li
 case "${1:-}" in
   claude) export TUTOR_FIRST=0 MODEL_TUTOR=anthropic/claude-sonnet-5.5 ;;
   tutor)  export TUTOR_FIRST=1 MODEL_TUTOR=anthropic/claude-sonnet-5.5
-          # Stop when the key has spent 2.90 USD in total: ask OpenRouter what is already spent.
-          export TUTOR_BUDGET_USD=$(python scripts/key_left.py 2.90) ;;
+          ;;
   *) echo "Say which: claude or tutor"; exit 1 ;;
 esac
+export BUILD_MAX_ROUNDS=4
+# The key stops when it has spent 2.90 USD in total: ask OpenRouter what is already spent.
+export TUTOR_BUDGET_USD=$(python scripts/key_left.py 2.90)
 OUT=runs/relay-nohup-$(date +%Y-%m-%d-%H%M).out
 setsid nohup python -m harness.relay > "$OUT" 2>&1 < /dev/null &
 echo "Started ($1 first; budget for the key now: ${TUTOR_BUDGET_USD:-2.30} USD). Log: $OUT"

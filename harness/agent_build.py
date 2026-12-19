@@ -15,12 +15,14 @@ This is used when the order is not the Halden refund desk (factory.is_halden() d
 import asyncio
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
 import time
 
 from harness import factory, formats, models
+from product_template.desk.frame import is_read_tool
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -75,6 +77,8 @@ How the frame behaves (write your expectations to match it):
   "reads": {"helpdesk_get_ticket": {"by_args": {"T-1": {...earlier ticket...}, "T-2": {...this ticket...}}}}.
   A duplicate case needs BOTH tickets in full, with different text, times and status (the first one earlier).
   Every id a search answer lists must have its own answer.
+- Give every case ALL the read answers the rules need (also the cutoffs, the order, the subscription): a read tool you
+  leave out answers {}, and then the app may rightly say "unclear".
 - Make each request clear enough to act on: the text names the item or the new address, and the read answers
   contain it. A case about approval must not also be unclear.
 - If REAL FORMATS are given, every payload and read answer must use exactly those field names and formats: no
@@ -275,12 +279,35 @@ async def examine(run_id: str, spec: dict, tools: dict, cases_path: str) -> list
                            left=len(exam_problems(cases) + formats.case_problems(cases, world)))
         except (models.ModelUnavailable, ValueError) as exc:
             factory.ledger(run_id, "agent-exam-corrected", accepted=False, reason=str(exc)[:300])
+    filled = fill_fixed_reads(cases, tools)
     os.makedirs(os.path.dirname(cases_path), exist_ok=True)
     with open(cases_path, "w") as f:
         json.dump(cases, f, indent=2)
-    factory.ledger(run_id, "agent-examine", cases=len(cases), safety_cases=sum(1 for c in cases if c.get("safety")),
+    factory.ledger(run_id, "agent-examine", reads_filled=filled, cases=len(cases), safety_cases=sum(1 for c in cases if c.get("safety")),
                    evidence=cases_path, seconds=round(time.time() - t0, 1))
     return cases
+
+
+def fill_fixed_reads(cases: list, tools: dict) -> int:
+    """Larkspur run 4: the office address case had no kitchen cutoffs, so right code said "unclear" and failed a
+    safety case three times. A read tool without arguments (kitchen_get_cutoffs) always gives the same answer, so a
+    case that left it out gets the answer from the other cases. What a case demands is never changed."""
+    filled = 0
+    for tool, props in (tools or {}).items():
+        if props or not is_read_tool(tool):
+            continue
+        known = next((c["reads"][tool] for c in cases if isinstance(c.get("reads"), dict) and c["reads"].get(tool)), None)
+        for c in cases if known else []:
+            if isinstance(c.get("reads"), dict) and tool not in c["reads"]:
+                c["reads"][tool] = known
+                filled += 1
+    return filled
+
+
+def code_only(text: str) -> str:
+    """The Python file out of an answer, also when the model wrote a sentence before or after it (run 4, round 3)."""
+    blocks = re.findall(r"```(?:python|py)?[ \t]*\n(.*?)\n```", text, re.S)
+    return max(blocks, key=len).strip() if blocks else models._strip_fence(text)
 
 
 def exam_problems(cases: list) -> list[str]:
@@ -356,7 +383,7 @@ async def implement(run_id: str, spec: dict, tools: dict, feedback: str, round_n
                if last_code and feedback else "")
             + (f"\n\nTHE INSPECTOR REPORTS THESE FAILURES FROM YOUR LAST VERSION (fix them):\n{feedback}" if feedback else ""))
     code = await models.chat_patient("implement", IMPLEMENT_SYSTEM, user, run_id, factory.ledger, timeout=600)
-    code = models._strip_fence(code)
+    code = code_only(code)
     compile(code, "logic.py", "exec")  # a syntax error raises here and counts as a failed round
     factory.ledger(run_id, "agent-implement", round=round_no, lines=code.count("\n") + 1, seconds=round(time.time() - t0, 1))
     return code
@@ -415,7 +442,7 @@ async def implement_loop(run_id: str, product_dir: str, spec: dict, tools: dict,
         try:
             code = await implement(run_id, spec, tools, feedback, round_no, read_shapes(cases_path), code)
         except (SyntaxError, models.ModelUnavailable) as exc:
-            feedback = f"Your file did not compile or no answer: {exc}"
+            feedback = f"Your file did not compile or no answer: {exc}\n{feedback}"[:4000]
             factory.ledger(run_id, "agent-implement-failed", round=round_no, reason=str(exc)[:300])
             continue
         with open(os.path.join(product_dir, "desk", "logic.py"), "w") as f:
