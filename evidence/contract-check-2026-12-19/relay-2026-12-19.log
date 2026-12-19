@@ -1,0 +1,70 @@
+2026-12-19 15:31:14,753 INFO relay: ALIVE 779 polls in the last 5 min, last answer 1.4 s ago
+2026-12-19 15:32:29,566 INFO relay: PICKED message_id=msg_gqzEAw7-XURYXVbFfhVkpu1L kind=health age=915 ms (deadline_ms=1797683553651)
+2026-12-19 15:32:29,567 INFO relay: LETTER message_id=msg_gqzEAw7-XURYXVbFfhVkpu1L kind=health keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-19 15:32:30,415 INFO relay: REPLIED message_id=msg_gqzEAw7-XURYXVbFfhVkpu1L -> accepted age=1764 ms (deadline_ms=1797683553651) (reply call 848 ms)
+2026-12-19 15:33:28,622 INFO relay: PICKED message_id=msg_614e1869a13fda70f0497da8 kind=call age=1110 ms (deadline_ms=1797683617512)
+2026-12-19 15:33:28,622 INFO relay: LETTER message_id=msg_614e1869a13fda70f0497da8 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-19 15:33:28,623 INFO relay: CALL tool=submit_order ids={'order_id': 'check-order-1', 'kind': 'new_product'}
+2026-12-19 15:33:28,680 INFO front_door: ORDER PAYLOAD (redacted): {"order_id": "check-order-1", "run_id": "01a28e4a-6772-74dd-801b-b65da81cf92c", "kind": "new_product", "product_id": null, "client_name": "Contract check shop", "request_text": "Build an app that refunds what each ticket asks for and tells the customer.", "world": {"mcp_url": "https://simhours.10academy.org/api/mcp", "app_token": "<hidden>", "expires_at": "2026-12-19T14:32:50+00:00", "inbound_url": "https://simhours.10academy.org/api/hooks/runs/01a28e4a-6772-74dd-801b-b65da81cf92c", "factory_token": "<hidden>", "inbound_secret": "<hidden>", "webhook_secret": "<hidden>"}, "virtual_now": "2026-01-05T09:00:00Z", "model_gateway": null}
+2026-12-19 15:33:29,124 INFO front_door: ORDER check-order-1 (new_product) for Contract check shop accepted as prod-check-order-1-01a28e4a (key check-order-1@01a28e4a-6772-74dd-801b-b65da81cf92c)
+2026-12-19 15:33:35,266 INFO relay: REPLIED message_id=msg_614e1869a13fda70f0497da8 -> accepted age=7754 ms (deadline_ms=1797683617512) (reply call 6142 ms)
+2026-12-19 15:33:35,273 WARNING relay: ack msg_614e1869a13fda70f0497da8 took 6148 ms
+2026-12-19 15:33:37,027 INFO world: world tools (factory): ['ask_person', 'helpdesk_get_ticket', 'helpdesk_merge', 'helpdesk_reply', 'helpdesk_search', 'helpdesk_set_status', 'mark_build_complete', 'payments_get', 'payments_issue_credit', 'payments_refund', 'practice_reset', 'report_change_live', 'teamchat_get_approval', 'teamchat_post', 'teamchat_request_approval', 'view']
+2026-12-19 15:33:37,454 INFO world: world factory view -> ok
+2026-12-19 15:33:37,454 INFO factory: STAGE view {"order_id": "check-order-1@01a28e4a-6772-74dd-801b-b65da81cf92c", "ok": true, "error": null}
+2026-12-19 15:33:38,961 INFO world: world factory ask_person -> ok
+2026-12-19 15:33:40,034 INFO world: world factory ask_person -> ok
+2026-12-19 15:33:40,035 INFO factory: STAGE discovery {"order_id": "check-order-1@01a28e4a-6772-74dd-801b-b65da81cf92c", "questions": 2, "people": 1, "mode": "template", "seconds": 7.1, "evidence": "conversations/prod-check-order-1-01a28e4a/check-order-1@01a28e4a-6772-74dd-801b-b65da81cf92c.jsonl"}
+2026-12-19 15:33:52,637 INFO factory: STAGE mold {"order_id": "check-order-1@01a28e4a-6772-74dd-801b-b65da81cf92c", "issue": 1, "unconfirmed": ["refund_window_days", "late_window_days", "defect_cover_days", "label_fee_cents", "incomplete_deduction_pct", "approval_limit_cents", "handoff_returns_over", "handoff_returns_days", "late_credit_bonus_pct", "approval_channel", "signature", "timezone"]}
+2026-12-19 15:34:13,935 INFO factory: STAGE gate {"order_id": "check-order-1@01a28e4a-6772-74dd-801b-b65da81cf92c", "version": "1.0.0", "verdict": "pass", "passed": 43, "failed": 0, "evidence": "/home/bisrat/trp2-week2-harness/runs/gates/01a28e4a-6772-74dd-801b-b65da81cf92c-1.0.0.json"}
+2026-12-19 15:34:26,874 INFO factory: STAGE commit {"order_id": "check-order-1@01a28e4a-6772-74dd-801b-b65da81cf92c", "repo": "https://github.com/bisrat-trp2-products/contract-check-shop-refund-desk-01a28e4a", "commit": "861e1aad368b4e01477474d05a6486b7cc196d27", "problem": ""}
+2026-12-19 15:34:27,253 INFO live: LIVE prod-check-order-1-01a28e4a: None -> 1.0.0
+2026-12-19 15:34:27,998 INFO world: world factory mark_build_complete -> ok
+2026-12-19 15:34:27,998 INFO factory: STAGE release {"order_id": "check-order-1@01a28e4a-6772-74dd-801b-b65da81cf92c", "version": "1.0.0", "answer": {"ok": true, "data": {"order_id": "check-order-1", "product_id": "prod-check-order-1-01a28e4a", "version": "1.0.0", "seq": 11, "repeat": false}, "error": null, "grade": null}, "seconds_total": 55.1}
+2026-12-19 15:34:49,093 INFO relay: PICKED message_id=msg_bdd685f7e1809e7d13efb53c kind=call age=978 ms (deadline_ms=1797683748115)
+2026-12-19 15:34:49,093 INFO relay: LETTER message_id=msg_bdd685f7e1809e7d13efb53c kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-19 15:34:49,093 INFO relay: CALL tool=deliver ids={'request_id': 'CK-1', 'product_id': 'prod-check-order-1-01a28e4a', 'kind': 'ticket.created'}
+2026-12-19 15:34:49,278 INFO relay: PICKED message_id=msg_05e2f9d887083810237f5d91 kind=call age=1034 ms (deadline_ms=1797683748244)
+2026-12-19 15:34:49,278 INFO relay: LETTER message_id=msg_05e2f9d887083810237f5d91 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-19 15:34:49,279 INFO relay: CALL tool=deliver ids={'request_id': 'CK-1', 'product_id': 'prod-check-order-1-01a28e4a', 'kind': 'ticket.created'}
+2026-12-19 15:34:50,948 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-19 15:34:51,187 INFO world: world app payments_get -> ok
+2026-12-19 15:34:51,187 INFO refund_desk: helpdesk_customer_returns: this world has no such tool; skipped
+2026-12-19 15:34:51,197 INFO refund_desk: helpdesk_note: this world has no such tool; skipped
+2026-12-19 15:34:51,466 INFO world: world app helpdesk_reply -> ok
+2026-12-19 15:34:51,684 INFO world: world app helpdesk_set_status -> ok
+2026-12-19 15:34:51,906 INFO front_door: DELIVERY CK-1 finished after 2.7 s
+2026-12-19 15:34:51,911 INFO front_door: DELIVERY CK-1 repeated: returning first answer
+2026-12-19 15:34:52,092 INFO relay: REPLIED message_id=msg_bdd685f7e1809e7d13efb53c -> accepted age=3977 ms (deadline_ms=1797683748115) (reply call 184 ms)
+2026-12-19 15:34:52,219 INFO relay: REPLIED message_id=msg_05e2f9d887083810237f5d91 -> accepted age=3975 ms (deadline_ms=1797683748244) (reply call 307 ms)
+2026-12-19 15:34:52,613 INFO relay: PICKED message_id=msg_70d00039f823d0b051c2a43b kind=call age=924 ms (deadline_ms=1797683701689)
+2026-12-19 15:34:52,614 INFO relay: LETTER message_id=msg_70d00039f823d0b051c2a43b kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-19 15:34:52,614 INFO relay: CALL tool=submit_order ids={'order_id': 'check-change-1', 'product_id': 'prod-check-order-1-01a28e4a', 'kind': 'change'}
+2026-12-19 15:34:52,687 INFO front_door: ORDER PAYLOAD (redacted): {"order_id": "check-change-1", "run_id": "01a28e4a-6772-74dd-801b-b65da81cf92c", "kind": "change", "product_id": "prod-check-order-1-01a28e4a", "client_name": "Contract check shop", "request_text": "From now on, post every refund in #approvals too.", "world": {"mcp_url": "https://simhours.10academy.org/api/mcp", "app_token": "<hidden>", "expires_at": "2026-12-19T14:32:50+00:00", "inbound_url": "https://simhours.10academy.org/api/hooks/runs/01a28e4a-6772-74dd-801b-b65da81cf92c", "factory_token": "<hidden>", "inbound_secret": "<hidden>", "webhook_secret": "<hidden>"}, "virtual_now": "2026-01-05T09:02:30Z", "model_gateway": null}
+2026-12-19 15:34:52,828 INFO front_door: ORDER check-change-1 (change) for Contract check shop accepted as prod-check-order-1-01a28e4a (key check-change-1@01a28e4a-6772-74dd-801b-b65da81cf92c)
+2026-12-19 15:34:52,959 INFO factory: STAGE change-read {"order_id": "check-change-1@01a28e4a-6772-74dd-801b-b65da81cf92c", "edits": {"refund_notify_channel": "approvals"}, "unread": []}
+2026-12-19 15:34:53,774 INFO relay: REPLIED message_id=msg_70d00039f823d0b051c2a43b -> accepted age=2085 ms (deadline_ms=1797683701689) (reply call 946 ms)
+2026-12-19 15:34:57,234 INFO factory: STAGE gate {"order_id": "check-change-1@01a28e4a-6772-74dd-801b-b65da81cf92c", "version": "1.1.0", "verdict": "pass", "passed": 43, "failed": 0, "evidence": "/home/bisrat/trp2-week2-harness/runs/gates/01a28e4a-6772-74dd-801b-b65da81cf92c-1.1.0.json"}
+2026-12-19 15:35:00,002 INFO relay: PICKED message_id=msg_d0939143cf410a3c493aa413 kind=call age=1522 ms (deadline_ms=1797683758480)
+2026-12-19 15:35:00,002 INFO relay: LETTER message_id=msg_d0939143cf410a3c493aa413 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-19 15:35:00,003 INFO relay: CALL tool=deliver ids={'request_id': 'CK-2', 'product_id': 'prod-check-order-1-01a28e4a', 'kind': 'ticket.created'}
+2026-12-19 15:35:00,872 INFO live: LIVE prod-check-order-1-01a28e4a: 1.0.0 -> 1.1.0
+2026-12-19 15:35:00,873 INFO factory: STAGE switch {"order_id": "check-change-1@01a28e4a-6772-74dd-801b-b65da81cf92c", "before": "1.0.0", "after": "1.1.0", "commit": "7b24e0be31030eb7de58e23e26bf89ac5af06593"}
+2026-12-19 15:35:03,308 INFO world: world app helpdesk_get_ticket -> ok
+2026-12-19 15:35:03,498 INFO world: world factory report_change_live -> ok
+2026-12-19 15:35:03,508 INFO factory: STAGE change-live {"order_id": "check-change-1@01a28e4a-6772-74dd-801b-b65da81cf92c", "version": "1.1.0", "answer": {"ok": true, "data": {"order_id": "check-change-1", "version": "1.1.0", "seq": 33}, "error": null, "grade": null}}
+2026-12-19 15:35:03,834 INFO world: world app payments_get -> ok
+2026-12-19 15:35:03,835 INFO refund_desk: helpdesk_customer_returns: this world has no such tool; skipped
+2026-12-19 15:35:03,836 INFO refund_desk: helpdesk_note: this world has no such tool; skipped
+2026-12-19 15:35:04,200 INFO world: world app helpdesk_reply -> ok
+2026-12-19 15:35:04,694 INFO world: world app helpdesk_set_status -> ok
+2026-12-19 15:35:05,112 INFO front_door: DELIVERY CK-2 finished after 5.1 s
+2026-12-19 15:35:05,314 INFO relay: REPLIED message_id=msg_d0939143cf410a3c493aa413 -> accepted age=6834 ms (deadline_ms=1797683758480) (reply call 202 ms)
+2026-12-19 15:35:06,993 INFO relay: PICKED message_id=msg_baddfb58fa8cf012aeeda773 kind=call age=1006 ms (deadline_ms=1797683765987)
+2026-12-19 15:35:06,993 INFO relay: LETTER message_id=msg_baddfb58fa8cf012aeeda773 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-19 15:35:06,994 INFO relay: CALL tool=deliver ids={'request_id': 'schedule-1', 'product_id': 'prod-check-order-1-01a28e4a', 'kind': 'schedule.daily_summary'}
+2026-12-19 15:35:07,745 INFO front_door: DELIVERY schedule-1 finished after 0.8 s
+2026-12-19 15:35:07,785 INFO factory: STAGE change-pushed {"order_id": "check-change-1@01a28e4a-6772-74dd-801b-b65da81cf92c", "commit": "7b24e0be31030eb7de58e23e26bf89ac5af06593", "problem": ""}
+2026-12-19 15:35:09,585 WARNING relay: ack msg_baddfb58fa8cf012aeeda773 took 2591 ms
+2026-12-19 15:35:09,955 INFO relay: REPLIED message_id=msg_baddfb58fa8cf012aeeda773 -> accepted age=3968 ms (deadline_ms=1797683765987) (reply call 2208 ms)
+2026-12-19 15:36:20,123 INFO relay: ALIVE 700 polls in the last 5 min, last answer 0.2 s ago

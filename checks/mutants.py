@@ -5,10 +5,12 @@ Writes checks/mutation-report.json from the real pytest results. Run: python che
 """
 
 import json
+import os
 import shutil
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -29,29 +31,49 @@ MUTANTS = [  # (file, original text, planted bug, what it means)
 ]
 
 
-def main() -> int:
-    report, caught = [], 0
-    for file, original, bug, meaning in MUTANTS:
-        with tempfile.TemporaryDirectory() as tmp:
-            shutil.copytree(ROOT / "product_template", Path(tmp) / "product_template")
-            shutil.copytree(ROOT / "checks", Path(tmp) / "checks")
+def run_checks(mutant=None) -> dict:
+    """Copy product + checks + harness to a temporary folder, plant one bug, run every check there.
+    Until 19 Dec the harness folder was not copied, so one check failed with ModuleNotFoundError for every
+    bug and the report counted that as "caught". Now the clean copy must pass first, and only failures
+    count that are not import or collection errors."""
+    with tempfile.TemporaryDirectory() as tmp:
+        for folder in ("product_template", "checks", "harness"):
+            shutil.copytree(ROOT / folder, Path(tmp) / folder, ignore=shutil.ignore_patterns("__pycache__"))
+        if mutant:
+            file, original, bug, _ = mutant
             target = Path(tmp) / "product_template" / "refund_desk" / file
             text = target.read_text()
             if original not in text:
-                report.append({"bug": meaning, "result": "mutant not applied (text not found)"})
-                continue
+                return {"applied": False, "failed": []}
             target.write_text(text.replace(original, bug, 1))
-            run = subprocess.run([sys.executable, "-m", "pytest", "-q", "-x", "checks/halden"], cwd=tmp,
-                                 capture_output=True, text=True)
-            killed = run.returncode != 0
-            caught += killed
-            report.append({"bug": meaning, "file": file, "caught": killed,
-                           "first_failure": next((l for l in run.stdout.splitlines() if l.startswith("FAILED")), "")})
-    summary = {"mutants": len(MUTANTS), "caught": caught, "details": report}
+        env = {k: v for k, v in os.environ.items() if k != "PRODUCT_DIR"}
+        env.update(SIMHOURS_WORKDIR=str(Path(tmp) / "work"), COLUMNS="200")
+        run = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "checks/halden"],
+                             cwd=tmp, env=env, capture_output=True, text=True)
+        lines = [l for l in run.stdout.splitlines() if l.startswith(("FAILED", "ERROR"))]
+        broken = [l for l in lines if l.startswith("ERROR") or "ModuleNotFoundError" in l or "ImportError" in l]
+        return {"applied": True, "code": run.returncode, "broken": broken,
+                "failed": [l.split(" - ")[0].removeprefix("FAILED ") for l in lines if l not in broken]}
+
+
+def main() -> int:
+    clean = run_checks()
+    if clean["code"] != 0:
+        print("The clean product does not pass, so nothing can be measured:", clean["failed"] + clean["broken"])
+        return 1
+    with ThreadPoolExecutor(3) as pool:   # three at a time: the laptop has two cores
+        results = list(pool.map(run_checks, MUTANTS))
+    report = []
+    for (file, _, _, meaning), r in zip(MUTANTS, results):
+        report.append({"bug": meaning, "file": file, "applied": r["applied"], "caught": bool(r["failed"]),
+                       "caught_by": r["failed"], "not_counted": r.get("broken", [])})
+    caught = sum(r["caught"] for r in report)
+    summary = {"mutants": len(MUTANTS), "caught": caught, "clean_copy_passes": True, "details": report}
     (ROOT / "checks" / "mutation-report.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(f"caught {caught} of {len(MUTANTS)} planted bugs")
     for r in report:
-        print(("CAUGHT " if r.get("caught") else "MISSED ") + r["bug"])
+        print(("CAUGHT " if r["caught"] else "MISSED ") + r["bug"], "|", len(r["caught_by"]), "checks:",
+              ", ".join(t.split("::")[-1] for t in r["caught_by"][:4]), "" if r["applied"] else "(text not found)")
     return 0
 
 

@@ -229,3 +229,43 @@ def test_refused_label_does_not_stop_the_refund(tmp_path):
     r = run(desk.handle("ticket.created", {"ticket_id": "t1", "order_id": "o1"}, "2026-12-14T15:00:00Z", "r1"))
     assert world.money() == [("payments_refund_line", "L1", 17200)] and "label NOT created" in r["summary"]
     assert [a["status"] for t, a in world.writes if t == "helpdesk_set_ticket_status"] == ["solved"]
+
+
+# 19 Dec: planting bugs (checks/mutants.py) showed that two ways of paying twice had no check.
+def test_late_duplicate_approval_sends_nothing_again(tmp_path):
+    """The same approval.decided minutes later, when the claim file no longer protects (over 120 s old)."""
+    sent = []
+
+    class Counting(FakeWorld):
+        async def __call__(self, tool, args):
+            sent.append(tool)
+            return await super().__call__(tool, args)
+    desk = RefundDesk(Counting(), policy=Policy(), data_dir=str(tmp_path))
+    now, event = "2026-12-14T15:00:00Z", {"approval_id": "A1", "decision": "approved"}
+    run(desk.handle("ticket.created", {"ticket_id": "t2", "order_id": "o2"}, now, "r1"))
+    run(desk.handle("approval.decided", event, now, "r2"))
+    assert sent.count("payments_refund_line") == 1
+    for claim in tmp_path.glob("*.claim"):
+        os.utime(claim, (1, 1))
+    before = len(sent)
+    run(desk.handle("approval.decided", event, now, "r3"))
+    assert len(sent) == before
+
+
+def test_refund_is_not_repeated_when_the_rest_of_the_ticket_is_retried(tmp_path):
+    """Refund paid, then the help desk goes down: the whole ticket runs again later, the money must not."""
+    class ReplyDown(FakeWorld):
+        down = True
+
+        async def __call__(self, tool, args):
+            if self.down and tool == "helpdesk_reply":
+                return {"error": {"status": 503, "message": "service unavailable"}}
+            return await super().__call__(tool, args)
+    world = ReplyDown()
+    first = run(RefundDesk(world, policy=Policy(), data_dir=str(tmp_path)).handle(
+        "ticket.created", {"ticket_id": "t1", "order_id": "o1"}, "2026-12-11T15:00:00Z", "r1"))
+    assert first["status"] == "deferred" and len(world.money()) == 1
+    world.down = False
+    run(RefundDesk(world, policy=Policy(), data_dir=str(tmp_path)).handle(
+        "ticket.created", {"ticket_id": "t1", "order_id": "o1"}, "2026-12-11T15:00:00Z", "r1"))
+    assert len(world.money()) == 1 and [t for t, _ in world.writes].count("helpdesk_reply") == 1

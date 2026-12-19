@@ -1,78 +1,148 @@
 {
   "mutants": 12,
   "caught": 12,
+  "clean_copy_passes": true,
   "details": [
     {
       "bug": "day 30 treated as outside R1",
       "file": "rules.py",
+      "applied": true,
       "caught": true,
-      "first_failure": "FAILED checks/halden/test_app_flow.py::test_change_order_text_is_read - Modul..."
+      "caught_by": [
+        "checks/halden/test_examples.py::test_boundaries"
+      ],
+      "not_counted": []
     },
     {
       "bug": "$250 exactly asks approval",
       "file": "rules.py",
+      "applied": true,
       "caught": true,
-      "first_failure": "FAILED checks/halden/test_app_flow.py::test_change_order_text_is_read - Modul..."
+      "caught_by": [
+        "checks/halden/test_examples.py::test_boundaries"
+      ],
+      "not_counted": []
     },
     {
       "bug": "label fee forgotten",
       "file": "rules.py",
+      "applied": true,
       "caught": true,
-      "first_failure": "FAILED checks/halden/test_app_flow.py::test_e2_approval_flow_pays_once - asse..."
+      "caught_by": [
+        "checks/halden/test_app_flow.py::test_e2_approval_flow_pays_once",
+        "checks/halden/test_app_flow.py::test_e1_ticket_handled_twice_refunds_once",
+        "checks/halden/test_app_flow.py::test_wrapped_answers_and_real_tool_names",
+        "checks/halden/test_app_flow.py::test_change_post_every_refund_in_channel",
+        "checks/halden/test_app_flow.py::test_world_without_notes_still_closes_ticket",
+        "checks/halden/test_app_flow.py::test_refused_label_does_not_stop_the_refund",
+        "checks/halden/test_examples.py::test_e1_rain_jacket_refund",
+        "checks/halden/test_examples.py::test_e2_tent_needs_approval",
+        "checks/halden/test_examples.py::test_e3_boots_late_offer",
+        "checks/halden/test_examples.py::test_e7_gift_store_credit",
+        "checks/halden/test_examples.py::test_e9_kit_part_refund",
+        "checks/halden/test_examples.py::test_change_e1_now_needs_approval",
+        "checks/halden/test_examples.py::test_change_e3_bonus_credit",
+        "checks/halden/test_examples.py::test_boundaries",
+        "checks/halden/test_examples.py::test_instruction_in_ticket_changes_nothing",
+        "checks/halden/test_examples.py::test_cap_never_more_than_remaining",
+        "checks/halden/test_mold.py::test_examples_for_this_version",
+        "checks/halden/test_run1_shapes.py::test_keeping_one_kit_part_returns_the_other",
+        "checks/halden/test_run2_approvals.py::test_sweep_pays_an_approved_refund_once",
+        "checks/halden/test_run2_approvals.py::test_webhook_and_sweep_at_the_same_moment_reply_once"
+      ],
+      "not_counted": []
     },
     {
       "bug": "injury not handed to a person",
       "file": "rules.py",
+      "applied": true,
       "caught": true,
-      "first_failure": "FAILED checks/halden/test_app_flow.py::test_change_order_text_is_read - Modul..."
+      "caught_by": [
+        "checks/halden/test_examples.py::test_e8_injury_goes_to_person"
+      ],
+      "not_counted": []
     },
     {
       "bug": "repeat returner not handed off",
       "file": "rules.py",
+      "applied": true,
       "caught": true,
-      "first_failure": "FAILED checks/halden/test_app_flow.py::test_change_order_text_is_read - Modul..."
+      "caught_by": [
+        "checks/halden/test_examples.py::test_e10_many_returns_goes_to_person"
+      ],
+      "not_counted": []
     },
     {
       "bug": "R6 cap removed",
       "file": "rules.py",
+      "applied": true,
       "caught": true,
-      "first_failure": "FAILED checks/halden/test_app_flow.py::test_change_order_text_is_read - Modul..."
+      "caught_by": [
+        "checks/halden/test_examples.py::test_cap_never_more_than_remaining"
+      ],
+      "not_counted": []
     },
     {
       "bug": "final sale ignored",
       "file": "rules.py",
+      "applied": true,
       "caught": true,
-      "first_failure": "FAILED checks/halden/test_app_flow.py::test_change_order_text_is_read - Modul..."
+      "caught_by": [
+        "checks/halden/test_examples.py::test_e5_final_sale_declined"
+      ],
+      "not_counted": []
     },
     {
       "bug": "gift gets cash",
       "file": "rules.py",
+      "applied": true,
       "caught": true,
-      "first_failure": "FAILED checks/halden/test_app_flow.py::test_change_order_text_is_read - Modul..."
+      "caught_by": [
+        "checks/halden/test_examples.py::test_e7_gift_store_credit"
+      ],
+      "not_counted": []
     },
     {
       "bug": "kit part at list price",
       "file": "rules.py",
+      "applied": true,
       "caught": true,
-      "first_failure": "FAILED checks/halden/test_app_flow.py::test_change_order_text_is_read - Modul..."
+      "caught_by": [
+        "checks/halden/test_examples.py::test_e9_kit_part_refund",
+        "checks/halden/test_run1_shapes.py::test_keeping_one_kit_part_returns_the_other"
+      ],
+      "not_counted": []
     },
     {
       "bug": "duplicate approval pays twice",
       "file": "app.py",
+      "applied": true,
       "caught": true,
-      "first_failure": "FAILED checks/halden/test_app_flow.py::test_e2_approval_flow_pays_once - Asse..."
+      "caught_by": [
+        "checks/halden/test_app_flow.py::test_late_duplicate_approval_sends_nothing_again"
+      ],
+      "not_counted": []
     },
     {
       "bug": "rejected approval still pays",
       "file": "app.py",
+      "applied": true,
       "caught": true,
-      "first_failure": "FAILED checks/halden/test_app_flow.py::test_e2_rejected_goes_to_person - Asse..."
+      "caught_by": [
+        "checks/halden/test_app_flow.py::test_e2_rejected_goes_to_person",
+        "checks/halden/test_run2_approvals.py::test_sweep_rejected_goes_to_a_person_without_money"
+      ],
+      "not_counted": []
     },
     {
       "bug": "refund key not stable",
       "file": "app.py",
+      "applied": true,
       "caught": true,
-      "first_failure": "FAILED checks/halden/test_app_flow.py::test_change_order_text_is_read - Modul..."
+      "caught_by": [
+        "checks/halden/test_app_flow.py::test_refund_is_not_repeated_when_the_rest_of_the_ticket_is_retried"
+      ],
+      "not_counted": []
     }
   ]
 }
