@@ -51,7 +51,7 @@ repeat it (now it does).
 |---|---|---|---|---|---|---|---|---|---|
 | Larkspur run 1 | 6 | 39467 | 107649 | 0.00 | 2.36 | - | 2.36 | - | - |
 | Larkspur run 2 | 12 | 168653 | 270737 | 0.00 | 3.40 | 3.12 | 6.51 | 297 | 0.0219 |
-| Larkspur run 3 | 4 | 77855 | 35413 | 0.00 | 0.67 | - | 0.67 | 174 | 0.0038 |
+| Larkspur run 3 | 4 | 77855 | 35413 | 0.00 | 0.67 | - | 0.67 | 176 | 0.0038 |
 
 Live requests use no model, so one more delivery costs nothing extra. "Per delivery" is the build divided by the deliveries of that run.
 
@@ -68,7 +68,7 @@ Live requests use no model, so one more delivery costs nothing extra. "Per deliv
 | Halden run 4 | 44 | 1.0.0: 23, 1.1.0: 21 | 37 | 7 | 0 | 27.6 |
 | Contract check 5 | 3 | 1.0.0: 2, 1.1.0: 1 | 2 | 0 | 1 | 4.7 |
 | Larkspur run 2 | 297 | 1.0.0: 235, 1.1.0: 62 | 122 | 175 | 0 | 4.1 |
-| Larkspur run 3 | 174 | 1.0.0: 174 | 9 | 165 | 0 | 7.6 |
+| Larkspur run 3 | 176 | 1.0.0: 176 | 9 | 167 | 0 | 7.6 |
 
 "Handled" means finished by us, also when the answer was "to a person". It does not mean Sim Hours judged it right.
 "Deferred" includes refunds waiting for an approval; in Larkspur runs 2 and 3 most are requests the client's system never answered.
@@ -125,5 +125,6 @@ Practice builds (not scored; the Opus ones use saved Larkspur interviews, a Deep
 | Halden runs 1 to 4 | 59, 79, 83, 88 | `evidence/halden-submitted-final-run4.png` |
 | Contract check 5 (19 Dec) | 89 | `evidence/contract-check-2026-12-19/` |
 | Larkspur run 2 | 61 | `evidence/larkspur-run-2/` (the `grade` field of the last calls) |
+| Larkspur run 3 | 48 | `evidence/larkspur-run-3/` (the same field) |
 
-Larkspur run 1 has no score here, because we saved no file that shows it. Larkspur run 3 is not closed yet.
+Larkspur run 1 has no score here, because we saved no file that shows it.

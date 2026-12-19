@@ -4,5 +4,6 @@
 | Halden runs 1 to 4 | 59, 79, 83, 88 | `evidence/halden-submitted-final-run4.png` |
 | Contract check 5 (19 Dec) | 89 | `evidence/contract-check-2026-12-19/` |
 | Larkspur run 2 | 61 | `evidence/larkspur-run-2/` (the `grade` field of the last calls) |
+| Larkspur run 3 | 48 | `evidence/larkspur-run-3/` (the same field) |
 
-Larkspur run 1 has no score here, because we saved no file that shows it. Larkspur run 3 is not closed yet.
+Larkspur run 1 has no score here, because we saved no file that shows it.

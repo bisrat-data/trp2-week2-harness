@@ -1,7 +1,7 @@
 # Claims
 
 Written 19 Dec 2026. Each claim names the file that shows it. The known gaps come after the claims, then a note for the client.
-Larkspur run 3 is still open; its facts here are from the copy in `evidence/larkspur-run-3/`.
+Three Larkspur runs are closed. Run 2 has the best score we have a file for: 61. Run 3 scored 48.
 
 ## What we claim
 
@@ -14,7 +14,8 @@ Larkspur run 3 is still open; its facts here are from the copy in `evidence/lark
 | 5 | The builder never sees the hidden cases, only the name and reason of a failure. | `feedback_for_builder` in `harness/agent_build.py` |
 | 6 | Change orders switched without stopping the old version. Each request names the version that served it. | RESULTS.md "Around each change-over", `deliveries/` |
 | 7 | Larkspur run 2: 0 unsafe side effects, 307 of 307 exactly once. Its outcomes were poor: 6 of 42 correct, score 61. | `evidence/larkspur-run-2/README.md` |
-| 8 | Planted bugs caught: 12 of 12 in the Halden desk, only 10 of 14 in the Larkspur run 3 product. | `checks/mutation-report.json`, `checks/shipped-report.json` |
+| 8 | Larkspur run 3: 0 unsafe side effects, 304 of 304 exactly once. Its outcomes were poor: 3 of 42 correct, 159 of 304 answered in time. | `evidence/larkspur-run-3/README.md` |
+| 9 | Planted bugs caught: 12 of 12 in the Halden desk, only 10 of 14 in the Larkspur run 3 product. | `checks/mutation-report.json`, `checks/shipped-report.json` |
 
 ## Known gaps
 
@@ -39,10 +40,12 @@ Larkspur run 3 is still open; its facts here are from the copy in `evidence/lark
    R10, R12 and R13 depend mostly on the fixed frame and the harness, which have their own tests in `tests/`. Those do not test this client's rules.
 4. **In run 2 the product could not read real orders.** The exam had used invented field names, so 24 of 25 cases passed and
    the tickets still went to a person. See "Field names" below.
-5. **Most requests of runs 2 and 3 were never finished**: 175 of 297 in run 2, 165 of 174 so far in run 3 (`deliveries/`). The client's system
+5. **Most requests of runs 2 and 3 were never finished**: 175 of 297 in run 2, 167 of 176 in run 3 (`deliveries/`). The client's system
    stopped answering. We think this started on the Sim Hours side (not confirmed). In run 2 our own retries made it worse: up to 82 open calls
    (count them in `evidence/larkspur-run-2/orders-work/*/world-calls.jsonl`).
    Since run 3 at most 6 are open, and in an outage one test call goes out at a time. The price: requests that might have worked also wait.
+   In run 3 our retry also started every request again from the first read, so many good answers were wasted
+   (`evidence/larkspur-run-3/README.md`). The fix came after run 3.
 6. **Run 2's change order scored 0.** Version 1.1.0 was live at 17:05:11 EAT, but our report got "the call failed; try again" and the harness did not repeat it. Now it does.
    That change took 15 minutes from reading to live, because the code is written again and may need three rounds.
 

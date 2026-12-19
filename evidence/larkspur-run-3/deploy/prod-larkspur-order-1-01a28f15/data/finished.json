@@ -18,5 +18,9 @@
   "LK-8": {
     "status": "handled",
     "summary": "to a person: safety, legal, anger or delivery problem (R9) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-47": {
+    "status": "handled",
+    "summary": "passed to a person, no money moved (automatic handling stopped: helpdesk_get_ticket: {\"ok\": false, \"data\": null, \"error\": {\"code\": \"run_ended\", \"message\": \"the run has ended\"}, \"grade\": {\"composite\": 48, \"tier\": \"non_existent\", \"axes\": )"
   }
 }
