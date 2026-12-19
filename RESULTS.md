@@ -107,6 +107,7 @@ Practice builds (not scored; the Opus ones use saved Larkspur interviews, a Deep
 
 | Practice | Code written by | Cases passed per round | Last verdict | Code seconds | Billed USD | Worth USD |
 |---|---|---|---|---|---|---|
+| 2026-12-19-deepseek-pretend-client | deepseek/deepseek-v4.1-flash-1214 | 10/13 -> 3/13 -> 10/13 -> 3/13 -> 9/13 -> 3/13 -> 6/13 | fail | 1289 | 0.0900 | 0.00 |
 | 2026-12-19-opus-invented-formats | opus | 21/24 -> 24/24 | pass | 565 | 0.0000 | 2.25 |
 | 2026-12-19-opus-real-formats | opus | 24/24 | pass | 418 | 0.0000 | 1.57 |
 
@@ -124,7 +125,6 @@ Practice builds (not scored; the Opus ones use saved Larkspur interviews, a Deep
 | Contract checks 1 to 4 (16 Dec) | 63, 89, 91, 91 (and one attempt at 12:55 scored 0: it has no ledger) | `evidence/halden-submitted-final-run4.png` |
 | Halden runs 1 to 4 | 59, 79, 83, 88 | `evidence/halden-submitted-final-run4.png` |
 | Contract check 5 (19 Dec) | 89 | `evidence/contract-check-2026-12-19/` |
+| Larkspur run 1 | 48 | `evidence/larkspur-scores-2026-12-19.png` |
 | Larkspur run 2 | 61 | `evidence/larkspur-run-2/` (the `grade` field of the last calls) |
 | Larkspur run 3 | 48 | `evidence/larkspur-run-3/` (the same field) |
-
-Larkspur run 1 has no score here, because we saved no file that shows it.

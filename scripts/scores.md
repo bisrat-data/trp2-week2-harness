@@ -3,7 +3,6 @@
 | Contract checks 1 to 4 (16 Dec) | 63, 89, 91, 91 (and one attempt at 12:55 scored 0: it has no ledger) | `evidence/halden-submitted-final-run4.png` |
 | Halden runs 1 to 4 | 59, 79, 83, 88 | `evidence/halden-submitted-final-run4.png` |
 | Contract check 5 (19 Dec) | 89 | `evidence/contract-check-2026-12-19/` |
+| Larkspur run 1 | 48 | `evidence/larkspur-scores-2026-12-19.png` |
 | Larkspur run 2 | 61 | `evidence/larkspur-run-2/` (the `grade` field of the last calls) |
 | Larkspur run 3 | 48 | `evidence/larkspur-run-3/` (the same field) |
-
-Larkspur run 1 has no score here, because we saved no file that shows it.

@@ -1,7 +1,7 @@
 # Claims
 
 Written 19 Dec 2026. Each claim names the file that shows it. The known gaps come after the claims, then a note for the client.
-Three Larkspur runs are closed. Run 2 has the best score we have a file for: 61. Run 3 scored 48.
+Three Larkspur runs are closed. Run 2 has the best score: 61. Runs 1 and 3 scored 48.
 
 ## What we claim
 
@@ -51,7 +51,7 @@ Three Larkspur runs are closed. Run 2 has the best score we have a file for: 61.
 
 ### Records with holes
 
-7. **Run 1 received no customer requests**, and we saved no file with its score, so RESULTS.md gives none.
+7. **Run 1 received no customer requests**, so it shows only the interview and the build. Its score was 48.
 8. **Run 2's gate files for version 1.0.0 are lost.** The change order wrote its files under the same names. The ledger row and the exam remain.
    We ran that exam again on the released product: 24 of 25, the same result (`checks/shipped-report.json`).
 9. **Costs are not bills.** Claude ran on a subscription. "Worth" in RESULTS.md is what the Claude program says the API would have cost.
