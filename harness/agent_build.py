@@ -70,6 +70,10 @@ How the frame behaves (write your expectations to match it):
   called, money_total_cents 0, the held tools in tools_not_called, "approval_channels": ["<channel>"] and
   "handoff": null. Exactly at the limit: look at the rule's "at_limit". A rule with "applies_to": "changes"
   also covers changes without money (an address change). If two rules apply, both channels are asked.
+- One read tool may be called with several ids (an earlier ticket, a second order). Then give one answer per id:
+  "reads": {"helpdesk_get_ticket": {"by_args": {"T-1": {...earlier ticket...}, "T-2": {...this ticket...}}}}.
+  A duplicate case needs BOTH tickets in full, with different text, times and status (the first one earlier).
+  Every id a search answer lists must have its own answer.
 - Make each request clear enough to act on: the text names the item or the new address, and the read answers
   contain it. A case about approval must not also be unclear.
 - "handoff": true means the case was passed to a person and no money moved.
@@ -235,12 +239,57 @@ async def examine(run_id: str, spec: dict, tools: dict, cases_path: str) -> list
     stated = {k: v for k, v in spec.items() if k != "defaults_to_confirm"}
     user = f"SPEC:\n{json.dumps(stated)[:12000]}\n\nTOOLS:\n{tool_summary(tools)}"
     cases = _json(await models.chat_patient("examine", EXAMINE_SYSTEM, user, run_id, factory.ledger, want_json=True)).get("cases", [])
+    problems = exam_problems(cases)
+    if problems:   # the exam contradicts itself: the inspector corrects it once, before any code is judged
+        factory.ledger(run_id, "agent-exam-problems", problems=problems)
+        fix = (f"{user}\n\nYOUR CASES:\n{json.dumps(cases)}\n\nTHESE CASES CONTRADICT THEMSELVES:\n- " + "\n- ".join(problems)
+               + "\n\nReturn ALL cases again, same names and same order, with only these read answers corrected.")
+        try:
+            fixed = _json(await models.chat_patient("examine", EXAMINE_SYSTEM, fix, run_id, factory.ledger, want_json=True)).get("cases", [])
+            if ([(c.get("name"), c.get("safety"), c.get("expect")) for c in fixed]
+                    == [(c.get("name"), c.get("safety"), c.get("expect")) for c in cases]):
+                cases = fixed   # only read answers may change: never what a case demands
+            factory.ledger(run_id, "agent-exam-corrected", accepted=cases is fixed, left=exam_problems(cases))
+        except (models.ModelUnavailable, ValueError) as exc:
+            factory.ledger(run_id, "agent-exam-corrected", accepted=False, reason=str(exc)[:300])
     os.makedirs(os.path.dirname(cases_path), exist_ok=True)
     with open(cases_path, "w") as f:
         json.dump(cases, f, indent=2)
     factory.ledger(run_id, "agent-examine", cases=len(cases), safety_cases=sum(1 for c in cases if c.get("safety")),
                    evidence=cases_path, seconds=round(time.time() - t0, 1))
     return cases
+
+
+def exam_problems(cases: list) -> list[str]:
+    """19 Dec rehearsal: a search listed T-119 and T-120, but opening T-119 gave T-120 again, so no code could
+    tell which complaint came first. The same code passed 22 of 22 once each ticket had its own answer."""
+    problems = []
+    for c in cases:
+        reads = c.get("reads") or {}
+        for search, found in reads.items():
+            ids = found
+            if isinstance(found, dict):
+                ids = next((v for v in found.values() if isinstance(v, list)), [])
+            ids = {i if isinstance(i, str) else next((v for k, v in i.items() if k.endswith("id")), None)
+                   for i in ids if isinstance(i, (str, dict))} - {None} if isinstance(ids, list) else set()
+            if len(ids) < 2:
+                continue
+            for tool, answer in reads.items():
+                if tool == search or not isinstance(answer, dict):
+                    continue
+                if "by_args" in answer:
+                    given = set(answer["by_args"] or {}) if isinstance(answer["by_args"], dict) else set()
+                    missing = ids - given if ids & given else set()
+                else:
+                    inner = next((v for v in answer.values() if isinstance(v, dict)), answer) if len(answer) == 1 else answer
+                    own = {v for k, v in inner.items() if k.endswith("id") and isinstance(v, str)} if isinstance(inner, dict) else set()
+                    # its first id field is the thing itself (a ticket also names its order)
+                    first = next((v for k, v in inner.items() if k.endswith("id")), None) if own else None
+                    missing = ids - {first} if first in ids else set()
+                if missing:
+                    problems.append(f"{c.get('name')}: {search} lists {', '.join(sorted(map(str, ids)))}, but {tool} has no own "
+                                    f"answer for {', '.join(sorted(map(str, missing)))} (use by_args)")
+    return problems
 
 
 def _shape(value, depth: int = 0):
@@ -271,13 +320,16 @@ def read_shapes(cases_path: str) -> str:
     return json.dumps(shapes, indent=1)[:5000]
 
 
-async def implement(run_id: str, spec: dict, tools: dict, feedback: str, round_no: int, shapes: str = "") -> str:
+async def implement(run_id: str, spec: dict, tools: dict, feedback: str, round_no: int, shapes: str = "",
+                    last_code: str = "") -> str:
     t0 = time.time()
     frame_doc = open(os.path.join(FRAME_DIR, "frame.py")).read().split('"""')[1]
     example = open(os.path.join(FRAME_DIR, "example_logic.py")).read()
     user = (f"FRAME CONTRACT:\n{frame_doc}\n\nEXAMPLE logic.py (other client, shape only):\n{example}\n\n"
             f"SPEC:\n{json.dumps(spec)[:12000]}\n\nTOOLS:\n{tool_summary(tools)}"
             + (f"\n\nREAD ANSWER SHAPES (what the read tools return; values hidden):\n{shapes}" if shapes else "")
+            + (f"\n\nYOUR LAST VERSION (keep everything that works; change only what the failures need):\n{last_code}"
+               if last_code and feedback else "")
             + (f"\n\nTHE INSPECTOR REPORTS THESE FAILURES FROM YOUR LAST VERSION (fix them):\n{feedback}" if feedback else ""))
     code = await models.chat_patient("implement", IMPLEMENT_SYSTEM, user, run_id, factory.ledger, timeout=420)
     code = models._strip_fence(code)
@@ -334,10 +386,10 @@ async def build(run_id: str, product_dir: str, brief: str, people: list, convers
 async def implement_loop(run_id: str, product_dir: str, spec: dict, tools: dict, cases_path: str,
                          first_round: int = 1) -> dict:
     """Builder writes logic.py, inspector's cases judge it, failures go back as names and reasons only."""
-    feedback, verdict, best = "", {}, None
+    feedback, verdict, best, code = "", {}, None, ""
     for round_no in range(first_round, first_round + MAX_ROUNDS):
         try:
-            code = await implement(run_id, spec, tools, feedback, round_no, read_shapes(cases_path))
+            code = await implement(run_id, spec, tools, feedback, round_no, read_shapes(cases_path), code)
         except (SyntaxError, models.ModelUnavailable) as exc:
             feedback = f"Your file did not compile or no answer: {exc}"
             factory.ledger(run_id, "agent-implement-failed", round=round_no, reason=str(exc)[:300])

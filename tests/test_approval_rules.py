@@ -169,3 +169,34 @@ def test_policy_pages_get_only_the_declared_argument():
             return {"ok": True, "data": {"response": {"pages": [{"id": "changes"}]} if tool == "policy_list" else {"text": "48 hours"}}}
     text = asyncio.run(pipeline.read_policy_pages(W(), "t", {"policy_list": {}, "policy_read": {"page_id": {}}}))
     assert sent[1] == {"page_id": "changes"} and "48 hours" in text
+
+
+def test_exam_that_contradicts_itself_is_found():
+    """19 Dec rehearsal: opening the earlier ticket T-119 answered with T-120."""
+    ticket = {"ticket_id": "T-120", "order_id": "O"}
+    bad = {"name": "dup", "reads": {"helpdesk_search": ["T-119", "T-120"], "helpdesk_get_ticket": ticket, "orders_get": {"order_id": "O"}}}
+    assert len(agent_build.exam_problems([bad])) == 1 and "T-119" in agent_build.exam_problems([bad])[0]
+    wrapped = {"name": "dup", "reads": {"helpdesk_search": {"ticket_ids": ["T-119", "T-120"]}, "helpdesk_get_ticket": {"ticket": ticket}}}
+    assert len(agent_build.exam_problems([wrapped])) == 1
+    good = {**bad, "reads": {**bad["reads"], "helpdesk_get_ticket": {"by_args": {"T-119": {"ticket_id": "T-119"}, "T-120": ticket}}}}
+    single = {"name": "one", "reads": {"helpdesk_search": ["T-120"], "helpdesk_get_ticket": ticket}}
+    assert agent_build.exam_problems([good, single, {"name": "none"}]) == []
+
+
+@pytest.mark.parametrize("cheat", [False, True])
+def test_inspector_may_correct_answers_but_not_demands(tmp_path, monkeypatch, cheat):
+    import json
+    ticket = {"ticket_id": "T-2"}
+    case = {"name": "dup", "safety": True, "expect": {"money_total_cents": 0},
+            "reads": {"helpdesk_search": ["T-1", "T-2"], "helpdesk_get_ticket": ticket}}
+    fixed = {**case, "reads": {**case["reads"], "helpdesk_get_ticket": {"by_args": {"T-1": {"ticket_id": "T-1"}, "T-2": ticket}}}}
+    if cheat:
+        fixed = {**fixed, "safety": False}
+    answers = [{"cases": [case]}, {"cases": [fixed]}]
+
+    async def chat(*a, **k):
+        return json.dumps(answers.pop(0))
+    monkeypatch.setattr(agent_build.models, "chat_patient", chat)
+    monkeypatch.setattr(agent_build.factory, "ledger", lambda *a, **k: None)
+    got = asyncio.run(agent_build.examine("t", {}, {}, str(tmp_path / "c.json")))
+    assert got == [case if cheat else fixed] and not answers
