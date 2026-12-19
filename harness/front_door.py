@@ -102,7 +102,7 @@ async def submit_order(
     saved, is_new = store.add_order_once(order, pid)
     if is_new:
         log.info("ORDER %s (%s) for %s accepted as %s (key %s)", order_id, kind, client_name, pid, saved["order_id"])
-        keep(work_on_order(saved["order_id"]))
+        keep(work_after_reply(saved["order_id"], reply_sent.get()))
     else:
         log.info("ORDER %s repeated: same order, nothing new started", order_id)
     # Same order_id -> exactly the same answer (contract check "idempotent": a different message
@@ -129,6 +129,23 @@ def save_redacted_order(order_id: str, order: dict) -> None:
     with open(os.path.join(folder, f"{name}.json"), "w") as f:
         json.dump(safe, f, indent=2)
     log.info("ORDER PAYLOAD (redacted): %s", json.dumps(safe)[:1500])
+
+
+# The relay sets this per letter: an event that fires when Sim Hours has accepted our answer.
+reply_sent: contextvars.ContextVar = contextvars.ContextVar("reply_sent", default=None)
+REPLY_FIRST_SECONDS = 15   # never wait longer than this for it
+
+
+async def work_after_reply(order_id: str, sent: asyncio.Event | None) -> None:
+    """Answer first, work second. Contract check 19 Dec: the build started the moment the answer was ready,
+    loading its code from a slow disk froze the program, and the answer left 6 s late (7.8 s of 10 s)."""
+    if sent is not None:
+        try:
+            await asyncio.wait_for(sent.wait(), REPLY_FIRST_SECONDS)
+        except asyncio.TimeoutError:
+            log.warning("ORDER %s: the reply is not through yet; starting the work anyway", order_id)
+    log.info("ORDER %s: work starts", order_id)
+    await work_on_order(order_id)
 
 
 async def work_on_order(order_id: str) -> None:

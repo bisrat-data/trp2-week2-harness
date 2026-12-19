@@ -107,6 +107,8 @@ async def handle(session: ClientSession, item: dict) -> None:
     # Sign for the letter (unsigned letters are offered again after 30 s) WHILE we work on it, not
     # before: on 16 Dec 12:50 one ack took 4.4 s and the health answer missed its 5 s deadline.
     ack = asyncio.create_task(_ack(session, message_id))
+    sent = asyncio.Event()
+    front_door.reply_sent.set(sent)
     log.info("LETTER message_id=%s kind=%s keys=%s", message_id, kind, sorted(item.keys()))
     if message_id in _replies:
         reply = _replies[message_id]
@@ -138,7 +140,10 @@ async def handle(session: ClientSession, item: dict) -> None:
             reply = {"error": {"code": type(exc).__name__, "message": str(exc)[:500]}}
         _replies[message_id] = reply
     started = time.monotonic()
-    answer = await send_reply(session, message_id, reply)
+    try:
+        answer = await send_reply(session, message_id, reply)
+    finally:
+        sent.set()   # an order's background work waits for this
     log.info("REPLIED message_id=%s -> %s age=%s (reply call %.0f ms)", message_id, as_dict(answer).get("status"),
              age_ms(item), (time.monotonic() - started) * 1000)
     await ack
@@ -366,7 +371,7 @@ async def diagnose() -> None:
 
 async def run_all() -> None:
     """The post-office loop and the approvals sweeper run side by side; the sweeper survives reconnects."""
-    from harness import live
+    from harness import live, pipeline  # noqa: F401  load the build code now, not while an order waits
     resumed = live.resume_open_deliveries()
     if resumed:
         log.info("RESUME: finishing %d deliveries that were in hand before the restart", resumed)

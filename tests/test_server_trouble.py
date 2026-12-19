@@ -86,3 +86,35 @@ def test_old_letter_is_answered_before_its_deadline_and_finished_after(monkeypat
         await asyncio.sleep(1)
         assert saved["T"]["status"] == "handled"                      # the work itself was finished
     asyncio.run(run())
+
+
+@pytest.mark.parametrize("kind", ["new_product", "change"])
+def test_order_is_answered_before_any_work_starts(monkeypatch, kind):
+    """Even work that freezes the whole program for a moment must not delay the answer."""
+    events = []
+
+    async def freezing_work(order_id):
+        events.append("work")
+        time.sleep(0.5)
+    monkeypatch.setattr(front_door, "work_on_order", freezing_work)
+    monkeypatch.setattr(front_door, "save_redacted_order", lambda *a: None)
+    monkeypatch.setattr(store, "add_order_once", lambda o, p: ({"order_id": "k", "product_id": p}, True))
+    monkeypatch.setattr(relay, "_replies", {})
+
+    class Session:
+        async def call_tool(self, name, args):
+            await asyncio.sleep(0.2)                  # the network
+            if name == "endpoint_reply":
+                events.append("reply accepted")
+            return type("R", (), {"structured_content": {"status": "accepted"}, "is_error": False, "content": []})()
+
+    async def run():
+        session = Session()
+        monkeypatch.setitem(relay._current, "session", session)
+        started = time.monotonic()
+        await relay.handle(session, {"message_id": kind, "kind": "call", "tool": "submit_order",
+                                     "args": {"order_id": "o", "run_id": "r", "kind": kind, "product_id": "p"}})
+        assert time.monotonic() - started < 2
+        await asyncio.sleep(0.1)
+        assert events == ["reply accepted", "work"]
+    asyncio.run(run())
