@@ -375,6 +375,7 @@ async def run_all() -> None:
     resumed = live.resume_open_deliveries()
     if resumed:
         log.info("RESUME: finishing %d deliveries that were in hand before the restart", resumed)
+    pipeline.resume_orders()
     sweeper = asyncio.create_task(approvals_sweeper())
     try:
         await main()   # returns only when the relay key is refused

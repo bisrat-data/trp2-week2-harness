@@ -159,6 +159,46 @@ def open_repo(name: str, run_id: str, description: str, patience_s: int = 300):
             time.sleep(15)
 
 
+# Larkspur run 2 (19 Dec): the model asked Roisin about approvals but not Aoife, and Aoife's "300.00 or more
+# need my approval" was never heard. So every person is asked these, whatever the model thinks of.
+CORE_QUESTIONS = ["What needs your approval?", "Which cases should come to you?", "How should replies to customers be signed?"]
+QUESTION_LIMIT = 59   # the world allows 60 per order
+
+
+async def ask_everyone(w, run_id: str, product_id: str, order_id: str, people: list[dict]) -> int:
+    """Ask each person the core questions, except those already asked (after a restart)."""
+    before = factory.conversation_lines(product_id, order_id)
+    done, asked = {(c.get("persona_id"), c.get("question")) for c in before}, 0
+    for question in CORE_QUESTIONS:
+        for person in people:
+            pid = person.get("id") or person.get("persona_id")
+            if (pid, question) in done or len(before) + asked >= QUESTION_LIMIT:
+                continue
+            try:
+                answer = await w.call("ask_person", {"persona_id": pid, "question": question})
+            except WorldDown as exc:
+                factory.ledger(run_id, "question-failed", persona_id=pid, reason=str(exc)[:200])
+                continue
+            asked += 1
+            log_conversation(product_id, order_id, {"at": time.time(), "persona_id": pid, "role": person.get("role"),
+                                                    "question": question, "answer": answer, "why": "core question for every person"})
+    return asked
+
+
+def resume_orders(max_age_hours: float = 6) -> list[str]:
+    """After a harness restart: continue the newest build that was not finished. Answers already given are
+    kept (conversations/), only the rest is done again. Change orders are not continued (see CLAIMS.md)."""
+    found = []
+    for order_id, kind, state, updated_at in store.newest_orders(1):
+        if (kind != "change" and state in ("queued", "discovering", "building", "testing", "deploying")
+                and time.time() - updated_at < max_age_hours * 3600):
+            log.warning("RESUME order %s (was %s)", order_id, state)
+            factory.ledger((store.get_order(order_id) or {}).get("run_id") or "", "resume", order_id=order_id, was=state)
+            keep(work_on_order(order_id))
+            found.append(order_id)
+    return found
+
+
 async def build_new_product(order_id: str, order: dict, product_id: str, world: dict) -> None:
     run_id = order.get("run_id") or ""
     t0 = time.time()
@@ -178,10 +218,14 @@ async def build_new_product(order_id: str, order: dict, product_id: str, world: 
             json.dump(view, f, indent=2)
         people = find_people(view)
         mode = build_mode(view)
-        asked = await discover(w, product_id, order_id, people, generic=(mode == "agent"))
+        earlier = len(factory.conversation_lines(product_id, order_id)) if mode == "agent" else 0
+        asked = 0 if earlier else await discover(w, product_id, order_id, people, generic=(mode == "agent"))
         if mode == "agent":
+            asked += await ask_everyone(w, run_id, product_id, order_id, people)
+        if mode == "agent" and not earlier:
             asked += await discover_more(w, run_id, product_id, order_id, view, people, budget=MAX_QUESTIONS_AGENT - asked)
-        factory.ledger(run_id, "discovery", order_id=order_id, questions=asked, people=len(people), mode=mode,
+        factory.ledger(run_id, "discovery", order_id=order_id, questions=asked, questions_before_restart=earlier,
+                       people=len(people), mode=mode,
                        seconds=round(time.time() - t0, 1), evidence=f"conversations/{product_id}/{order_id}.jsonl")
         if mode == "agent":
             await build_with_agents(w, order_id, order, product_id, run_id, view, people, listing, t0)

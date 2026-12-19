@@ -19,8 +19,9 @@ had been accepted, counted from the moment Sim Hours sent it.
 Build: order picked up 15:33:28, gate 43 of 43 passed, 1.0.0 live 15:34:27. Change: 1.1.0 live 15:35:00,
 about 8 s after the change order was picked up. Product commits: `861e1aa` (1.0.0), `7b24e0b` (1.1.0).
 
-Weak point seen here: submit_order took 7.8 s of the 10 s allowed. 6.1 s of that was the reply call to
-Sim Hours itself; our own work took about 0.5 s.
+Weak point seen here: submit_order took 7.8 s of the 10 s allowed. We first blamed the reply call to
+Sim Hours for 6.1 s of it. That was wrong: most likely our own program was busy loading the build code. Since commit 2640cde
+the answer goes out before any work starts.
 
 Files: `ledger/` (every stage), `gates/` (check results), `orders-work/` (every call to the client's world),
 `relay-2026-12-19.log` (every letter). Tokens and secrets are hidden by the harness when it writes these files.

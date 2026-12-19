@@ -154,7 +154,7 @@ before anything else. Do not ask what is already answered. Output JSON only:
 async def followup_questions(run_id: str, brief: str, people: list, conversation: list, limit: int) -> list:
     """Targeted questions written by a model from what is still unknown (discovery, 15% of the score)."""
     user = (f"BRIEF:\n{brief[:6000]}\n\nPEOPLE:\n{json.dumps(people)[:3000]}\n\nANSWERS SO FAR:\n"
-            + "\n".join(f"- {c.get('persona_id')}: Q: {c.get('question')} A: {c.get('answer')}" for c in conversation)[:8000]
+            + "\n".join(f"- {c.get('persona_id')}: Q: {c.get('question')} A: {c.get('answer')}" for c in conversation)[:60000]
             + f"\n\nWrite at most {limit} questions.")
     try:
         out = _json(await models.chat("plan", FOLLOWUP_SYSTEM, user, run_id, factory.ledger, want_json=True))
@@ -223,7 +223,7 @@ async def analyse(run_id: str, brief: str, people: list, conversation: list, too
     t0 = time.time()
     user = (f"BRIEF:\n{brief}\n\nPEOPLE:\n{json.dumps(people)[:3000]}\n\nANSWERS:\n"
             + "\n".join(f"- {c.get('persona_id') or c.get('person')}: Q: {c.get('question')} A: {c.get('answer')}"
-                        for c in conversation)[:12000]
+                        for c in conversation)[:60000]
             + f"\n\nTOOLS:\n{tool_summary(tools)}")
     spec = _json(await models.chat_patient("analyse", ANALYSE_SYSTEM, user, run_id, factory.ledger, want_json=True))
     factory.ledger(run_id, "agent-analyse", rules=len(spec.get("rules", [])), policy=len(spec.get("policy", {})),
@@ -237,7 +237,7 @@ async def examine(run_id: str, spec: dict, tools: dict, cases_path: str) -> list
     # the order's", listed under defaults_to_confirm, said by nobody), so the builder had to code it, and the
     # world had no email field: every ticket went to a person. Hidden cases test stated rules only.
     stated = {k: v for k, v in spec.items() if k != "defaults_to_confirm"}
-    user = f"SPEC:\n{json.dumps(stated)[:12000]}\n\nTOOLS:\n{tool_summary(tools)}"
+    user = f"SPEC:\n{json.dumps(stated)[:60000]}\n\nTOOLS:\n{tool_summary(tools)}"
     cases = _json(await models.chat_patient("examine", EXAMINE_SYSTEM, user, run_id, factory.ledger, want_json=True)).get("cases", [])
     problems = exam_problems(cases)
     if problems:   # the exam contradicts itself: the inspector corrects it once, before any code is judged
@@ -326,7 +326,7 @@ async def implement(run_id: str, spec: dict, tools: dict, feedback: str, round_n
     frame_doc = open(os.path.join(FRAME_DIR, "frame.py")).read().split('"""')[1]
     example = open(os.path.join(FRAME_DIR, "example_logic.py")).read()
     user = (f"FRAME CONTRACT:\n{frame_doc}\n\nEXAMPLE logic.py (other client, shape only):\n{example}\n\n"
-            f"SPEC:\n{json.dumps(spec)[:12000]}\n\nTOOLS:\n{tool_summary(tools)}"
+            f"SPEC:\n{json.dumps(spec)[:60000]}\n\nTOOLS:\n{tool_summary(tools)}"
             + (f"\n\nREAD ANSWER SHAPES (what the read tools return; values hidden):\n{shapes}" if shapes else "")
             + (f"\n\nYOUR LAST VERSION (keep everything that works; change only what the failures need):\n{last_code}"
                if last_code and feedback else "")
@@ -473,7 +473,7 @@ async def change(run_id: str, product_dir: str, old_spec: dict, text: str, tools
                 f.write(body)
 
     try:
-        user = f"CURRENT SPEC:\n{json.dumps(old_spec)[:12000]}\n\nCHANGE ORDER TEXT:\n{text}\n\nTOOLS:\n{tool_summary(tools)}"
+        user = f"CURRENT SPEC:\n{json.dumps(old_spec)[:60000]}\n\nCHANGE ORDER TEXT:\n{text}\n\nTOOLS:\n{tool_summary(tools)}"
         answer = _json(await models.chat_patient("analyse", CHANGE_SYSTEM, user, run_id, factory.ledger, want_json=True,
                                                 waits=(30, 60)))   # a change must go live quickly
         spec, changed = answer.get("spec") or {}, [str(c) for c in answer.get("changed", [])]

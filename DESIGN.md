@@ -74,7 +74,7 @@ Every release commit is made by the bot and names its issue and its run.
 
 ## Where this stops holding
 
-- A restart during a **build** does not continue that build. Only live requests are picked up again.
+- A restart during a **change order** does not continue it. New builds and live requests are picked up again.
 - The hidden cases come from the same spec as the code. If the interview missed a rule, both miss it.
 - The inspector and the builder are separate calls but the same model, so they can share a blind spot.
 - The inspector invents what the client's systems answer. If the real answers look different, code that passed can

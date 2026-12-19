@@ -111,6 +111,12 @@ def update_order(order_id: str, **fields) -> None:
         _conn.commit()
 
 
+def newest_orders(count: int) -> list[tuple]:
+    """(storage key, kind, state, updated_at), newest first."""
+    return _conn.execute("SELECT order_id, kind, state, updated_at FROM orders ORDER BY created_at DESC LIMIT ?",
+                         (count,)).fetchall()
+
+
 def get_order_payload(order_id: str) -> dict | None:
     row = _conn.execute("SELECT payload FROM orders WHERE order_id=?", (resolve(order_id),)).fetchone()
     return json.loads(row[0]) if row else None
