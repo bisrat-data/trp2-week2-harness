@@ -118,7 +118,9 @@ def check():
             if strange:
                 problems.append(f"{name}: deliveries served by a version without a release: {strange}")
         spent = [x for x in L if x["stage"] == "model-call"]
-        if spent and abs(sum(x["usd"] for x in spent) - spent[-1]["spent_total"]) > 0.001 and not any(x["stage"] == "resume" for x in L):
+        # the counter starts at 0 again when the relay was restarted (run 6): add up the top of each stretch
+        tops = [x["spent_total"] for x, after in zip(spent, spent[1:] + [None]) if after is None or after["spent_total"] < x["spent_total"]]
+        if spent and abs(sum(x["usd"] for x in spent) - sum(tops)) > 0.001 and not any(x["stage"] == "resume" for x in L):
             problems.append(f"{name}: model calls do not add up to spent_total")
     return problems
 

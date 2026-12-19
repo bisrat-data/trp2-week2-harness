@@ -26,6 +26,7 @@ says the call would have cost on the paid API.
 | Larkspur run 4 | 86 | 13 | 108 | 130 | 271 |
 | Halden, started by mistake | - | - | - | - | - |
 | Larkspur run 5 | 660 | 11 | 93 | 548 | 996 |
+| Larkspur run 6 | 218 | 11 | 245 | 1962 | 644 |
 
 Halden and the contract checks have no model stages: that product is a hand-written template filled in from the interview.
 "Order to live" is measured by itself and also contains the checks, the commit and waiting. In Larkspur run 2 the
@@ -58,6 +59,7 @@ repeat it (now it does).
 | Larkspur run 3 | 4 | 77855 | 35413 | 0.00 | 0.67 | - | 0.67 | 176 | 0.0038 |
 | Larkspur run 4 | 12 | 98044 | 58300 | 0.78 | 0.45 | 0.33 | 0.78 | 271 | 0.0029 |
 | Larkspur run 5 | 15 | 246661 | 109850 | 0.79 | 0.83 | 1.09 | 1.92 | 199 | 0.0097 |
+| Larkspur run 6 | 15 | 255074 | 152435 | 0.05 | 1.11 | 1.39 | 2.49 | 171 | 0.0146 |
 
 Live requests use no model, so one more delivery costs nothing extra. "Per delivery" is the build divided by the deliveries of that run.
 
@@ -77,6 +79,7 @@ Live requests use no model, so one more delivery costs nothing extra. "Per deliv
 | Larkspur run 3 | 176 | 1.0.0: 176 | 9 | 167 | 0 | 7.6 |
 | Larkspur run 4 | 271 | 1.0.0: 271 | 246 | 25 | 0 | 4.6 |
 | Larkspur run 5 | 199 | 1.0.0: 199 | 186 | 13 | 0 | 8.8 |
+| Larkspur run 6 | 171 | 1.0.0: 171 | 171 | 0 | 0 | 2.3 |
 
 "Handled" means finished by us, also when the answer was "to a person". It does not mean Sim Hours judged it right.
 "Deferred" includes refunds waiting for an approval; in Larkspur runs 2 and 3 most are requests the client's system never answered.
@@ -128,6 +131,7 @@ Practice builds (not scored; the Opus ones use saved Larkspur interviews, a Deep
 | 2026-12-19-run4-interview-key-high-effort-stopped | - | - | - | 0 | 0.2329 | 0.23 |
 | 2026-12-19-run4-interview-key-medium-effort-stopped | anthropic/claude-sonnet-5.5 | 11/17 -> 13/17 | fail | 69 | 0.3823 | 0.38 |
 | 2026-12-19-run4-interview-subscription | sonnet | 20/21 | pass | 97 | 0.0000 | 1.02 |
+| 2026-12-20-run6-exam-subscription | sonnet | 18/23 -> 19/23 -> 22/23 -> 22/23 -> 23/23 | pass | 394 | 0.0000 | 0.93 |
 
 ## Are the checks strong enough?
 
@@ -147,7 +151,9 @@ Practice builds (not scored; the Opus ones use saved Larkspur interviews, a Deep
 | Larkspur run 2 | 61 | `evidence/larkspur-run-2/` (the `grade` field of the last calls) |
 | Larkspur run 3 | 48 | `evidence/larkspur-run-3/` (the same field) |
 | Larkspur run 4 | 61 | `evidence/larkspur-scores-2026-12-19-final.png` |
-| Larkspur run 5 | **63** | `evidence/larkspur-run-5/final-grade.jsonl` |
+| Larkspur run 5 | 63 | `evidence/larkspur-run-5/final-grade.jsonl` |
+| Larkspur run 6 | **67** | `evidence/larkspur-run-6/final-grade.jsonl` |
 
-Run 4 shipped the safe fallback: every ticket went to a person. Its 61 shows that this is safe, not that the product was good.
+Runs 4 and 6 shipped the safe fallback: every ticket went to a person. Their 61 and 67 show that this is safe, not that the product was good.
+We ended run 6 early: 172 requests were scored, 304 in run 5 (`evidence/larkspur-run-6/README.md`).
 A Halden run started by mistake at 21:30 scored 2 (`evidence/larkspur-scores-2026-12-19-final.png`).

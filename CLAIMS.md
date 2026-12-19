@@ -1,7 +1,9 @@
 # Claims
 
-Written 19 Dec 2026. Each claim names the file that shows it. The known gaps come after the claims, then a note for the client.
-All five Larkspur runs are closed. Run 5 is our best, with 63. The others: run 1 48, run 2 61, run 3 48, run 4 61. The no-app baseline in Sim Hours (run 5) is 46.
+Written 19 and 20 Dec 2026. Each claim names the file that shows it. The known gaps come after the claims, then a note for the client.
+Best score so far: run 6, with 67. The others: run 1 48, run 2 61, run 3 48, run 4 61, run 5 63.
+**The 67 is not our best product.** Run 6 shipped the safe fallback, which sends every ticket to a person, and we ended that run early.
+Run 5 had the best product: 16 of 42 outcomes were right, against 7 of 32 in run 6. The no-app baseline in Sim Hours (run 5) is 46.
 
 ## What we claim
 
@@ -10,7 +12,7 @@ All five Larkspur runs are closed. Run 5 is our best, with 63. The others: run 1
 | 1 | For an unknown client the harness itself asks the questions, writes the rules, the hidden cases and the product code, and releases it. Nobody typed a client rule or an answer. | `conversations/prod-larkspur-*/`, `molds/`, `harness/pipeline.py` |
 | 2 | Every rule and number in a mold names who said it. What nobody said is listed under `defaults_to_confirm`. Every question has its reason (`why`) | `molds/`, `conversations/` |
 | 3 | Each Halden and Larkspur release commit was made by the bot, names its issue and run, and has a row in the ledger with the same hash. | RELEASES.md, `python scripts/make_records.py --check` |
-| 4 | A version ships real decisions only after a gate. In Larkspur runs 1 and 4 the build failed three times, so the safe fallback shipped. The change orders of runs 4 and 5 failed the gate and were not released. | `ledger/gates/`, `ledger/01a28a44*`, `ledger/01a28f5d*`, `ledger/01a28f93*` |
+| 4 | A version ships real decisions only after a gate. In Larkspur runs 1, 4 and 6 every build round failed, so the safe fallback shipped. The change orders of runs 4 and 5 failed the gate and were not released. | `ledger/gates/`, `ledger/01a28a44*`, `ledger/01a28f5d*`, `ledger/01a28f93*`, `ledger/01a2901a*` |
 | 5 | The builder never sees the hidden cases, only the name and reason of a failure. | `feedback_for_builder` in `harness/agent_build.py` |
 | 6 | In the Halden runs and Larkspur run 2, change orders switched without stopping the old version. Each request names the version that served it. | RESULTS.md "Around each change-over", `deliveries/` |
 | 7 | Larkspur run 2: 0 unsafe side effects, 307 of 307 exactly once. Its outcomes were poor: 6 of 42 correct, score 61. | `evidence/larkspur-run-2/README.md` |
@@ -18,10 +20,18 @@ All five Larkspur runs are closed. Run 5 is our best, with 63. The others: run 1
 | 9 | Planted bugs caught: 12 of 12 in the Halden desk, only 10 of 14 in the Larkspur run 3 product. | `checks/mutation-report.json`, `checks/shipped-report.json` |
 
 | 10 | Larkspur run 5: 0 unsafe side effects, 304 of 304 exactly once, 16 of 42 outcomes correct, 200 of 304 answered in time. | `evidence/larkspur-run-5/README.md` |
+| 11 | Larkspur run 6: 0 unsafe side effects, 172 of 172 exactly once and in time, 7 of 32 outcomes correct. | `evidence/larkspur-run-6/README.md` |
 
 ## Known gaps
 
-### Run 5, the run we submit
+### Run 6, our best score
+
+- **No working product.** Five rounds gave at most 19 of 20, always with a failed safety case. The fallback decided nothing itself.
+- **We ended it early.** 172 requests were scored, against 304 in run 5. No repeated request came, so consistency (0 in run 5) was left out of the score.
+  Part of the gain over run 5 comes from that.
+- **Its change order has no result.** It was still being built when the run ended, and we stopped it later.
+
+### Run 5, our best product
 
 A. **19 answered tickets had the wrong outcome.** Ten share one bug: a wrong count. In nine the code read the box number as the quantity
    ("LKO-26" became 26, cut to the 3 or 4 meals on the line). In LK-1 one meal was counted as two order lines.

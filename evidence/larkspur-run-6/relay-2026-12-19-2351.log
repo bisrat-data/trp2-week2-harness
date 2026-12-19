@@ -1,0 +1,1086 @@
+2026-12-19 23:51:11,859 INFO relay: connected to relay https://simhours.10academy.org/api/mcp/relay
+2026-12-19 23:56:11,885 INFO relay: ALIVE 759 polls in the last 5 min, last answer 0.7 s ago
+2026-12-19 23:59:51,178 INFO relay: PICKED message_id=msg__S3MfE0ewPqBX4kLruBf3fVa kind=health age=2967 ms (deadline_ms=1797713993211)
+2026-12-19 23:59:51,178 INFO relay: LETTER message_id=msg__S3MfE0ewPqBX4kLruBf3fVa kind=health keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-19 23:59:51,661 INFO relay: REPLIED message_id=msg__S3MfE0ewPqBX4kLruBf3fVa -> accepted age=3450 ms (deadline_ms=1797713993211) (reply call 483 ms)
+2026-12-20 00:00:14,507 INFO relay: PICKED message_id=msg_b8966a30ec98228032f9ccc4 kind=call age=1486 ms (deadline_ms=1797714023021)
+2026-12-20 00:00:14,507 INFO relay: LETTER message_id=msg_b8966a30ec98228032f9ccc4 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:00:14,507 INFO relay: CALL tool=submit_order ids={'order_id': 'larkspur-order-1', 'kind': 'new_product'}
+2026-12-20 00:00:14,547 INFO front_door: ORDER PAYLOAD (redacted): {"order_id": "larkspur-order-1", "run_id": "01a2901a-c116-7362-b404-3f73be36e774", "kind": "new_product", "product_id": null, "client_name": "Larkspur Pantry", "request_text": "Customers write to us to skip, pause, cancel, change addresses, swap meals and complain about missing or spoiled items. Build a box desk that handles these tickets end to end in our systems and keeps the kitchen and accounts right. Talk to the team.", "world": {"mcp_url": "https://simhours.10academy.org/api/mcp", "app_token": "<hidden>", "expires_at": "2026-12-19T23:00:02+00:00", "inbound_url": "https://simhours.10academy.org/api/hooks/runs/01a2901a-c116-7362-b404-3f73be36e774", "factory_token": "<hidden>", "inbound_secret": "<hidden>", "webhook_secret": "<hidden>"}, "virtual_now": "2026-03-08T18:00:00Z", "model_gateway": null}
+2026-12-20 00:00:14,777 INFO front_door: ORDER larkspur-order-1 (new_product) for Larkspur Pantry accepted as prod-larkspur-order-1-01a2901a (key larkspur-order-1@01a2901a-c116-7362-b404-3f73be36e774)
+2026-12-20 00:00:15,332 INFO relay: REPLIED message_id=msg_b8966a30ec98228032f9ccc4 -> accepted age=2311 ms (deadline_ms=1797714023021) (reply call 555 ms)
+2026-12-20 00:00:15,333 INFO front_door: ORDER larkspur-order-1@01a2901a-c116-7362-b404-3f73be36e774: work starts
+2026-12-20 00:00:18,203 INFO world: world tools (factory): ['ask_person', 'helpdesk_get_ticket', 'helpdesk_merge', 'helpdesk_reply', 'helpdesk_search', 'helpdesk_set_status', 'kitchen_file_packing_report', 'kitchen_get_cutoffs', 'mark_build_complete', 'orders_get', 'orders_get_subscription', 'orders_search', 'orders_update_address', 'payments_get', 'payments_issue_credit', 'payments_refund', 'policy_list', 'policy_read', 'practice_reset', 'report_change_live', 'subscription_cancel', 'subscription_pause', 'subscription_skip', 'subscription_swap', 'teamchat_get_approval', 'teamchat_post', 'teamchat_request_approval', 'view']
+2026-12-20 00:00:18,422 WARNING relay: ack msg_b8966a30ec98228032f9ccc4 took 3644 ms
+2026-12-20 00:00:18,676 INFO world: world factory view -> ok
+2026-12-20 00:00:18,676 INFO factory: STAGE view {"order_id": "larkspur-order-1@01a2901a-c116-7362-b404-3f73be36e774", "ok": true, "error": null}
+2026-12-20 00:00:43,005 INFO world: world factory ask_person -> ok
+2026-12-20 00:01:11,912 INFO relay: ALIVE 711 polls in the last 5 min, last answer 0.8 s ago
+2026-12-20 00:01:13,090 WARNING world: world factory ask_person failed (timeout after 30 s); try 2 in 1.1 s
+2026-12-20 00:01:13,097 WARNING world: world line (factory) dropped: ExceptionGroup
+2026-12-20 00:01:39,495 INFO world: world factory ask_person -> ok
+2026-12-20 00:01:42,109 INFO world: world factory ask_person -> ok
+2026-12-20 00:01:45,158 INFO world: world factory ask_person -> ok
+2026-12-20 00:01:47,260 INFO world: world factory ask_person -> ok
+2026-12-20 00:01:48,611 INFO world: world factory ask_person -> ok
+2026-12-20 00:01:49,962 INFO world: world factory ask_person -> ok
+2026-12-20 00:01:51,390 INFO world: world factory ask_person -> ok
+2026-12-20 00:01:52,795 INFO world: world factory ask_person -> ok
+2026-12-20 00:01:55,980 INFO world: world factory ask_person -> ok
+2026-12-20 00:01:58,407 INFO world: world factory ask_person -> ok
+2026-12-20 00:01:59,442 INFO world: world factory ask_person -> ok
+2026-12-20 00:02:00,557 INFO world: world factory ask_person -> ok
+2026-12-20 00:02:02,644 INFO world: world factory ask_person -> ok
+2026-12-20 00:02:04,967 INFO world: world factory ask_person -> ok
+2026-12-20 00:02:06,607 INFO world: world factory ask_person -> ok
+2026-12-20 00:02:17,492 INFO factory: STAGE model-call {"for_stage": "plan", "model": "anthropic/claude-sonnet-5.5", "route": "tutor", "seconds": 10.88, "tokens_in": 2591, "tokens_out": 1473, "usd": 0.019912, "cost_source": "gateway", "spent_total": 0.0199}
+2026-12-20 00:02:43,247 INFO world: world factory ask_person -> ok
+2026-12-20 00:02:46,536 INFO world: world factory ask_person -> ok
+2026-12-20 00:02:49,680 INFO world: world factory ask_person -> ok
+2026-12-20 00:02:52,667 INFO world: world factory ask_person -> ok
+2026-12-20 00:02:55,296 INFO world: world factory ask_person -> ok
+2026-12-20 00:02:57,357 INFO world: world factory ask_person -> ok
+2026-12-20 00:03:00,603 INFO world: world factory ask_person -> ok
+2026-12-20 00:03:09,071 INFO world: world factory ask_person -> ok
+2026-12-20 00:03:12,643 INFO world: world factory ask_person -> ok
+2026-12-20 00:03:15,298 INFO world: world factory ask_person -> ok
+2026-12-20 00:03:17,789 INFO world: world factory ask_person -> ok
+2026-12-20 00:03:19,441 INFO world: world factory ask_person -> ok
+2026-12-20 00:03:22,283 INFO world: world factory ask_person -> ok
+2026-12-20 00:03:23,940 INFO world: world factory ask_person -> ok
+2026-12-20 00:03:25,382 INFO world: world factory ask_person -> ok
+2026-12-20 00:03:27,312 INFO world: world factory ask_person -> ok
+2026-12-20 00:03:28,957 INFO world: world factory ask_person -> ok
+2026-12-20 00:03:30,662 INFO world: world factory ask_person -> ok
+2026-12-20 00:03:35,135 INFO world: world factory ask_person -> ok
+2026-12-20 00:03:36,729 INFO world: world factory ask_person -> ok
+2026-12-20 00:03:38,116 INFO world: world factory ask_person -> ok
+2026-12-20 00:03:39,665 INFO world: world factory ask_person -> ok
+2026-12-20 00:03:41,015 INFO world: world factory ask_person -> ok
+2026-12-20 00:03:43,155 INFO world: world factory ask_person -> ok
+2026-12-20 00:03:45,079 INFO world: world factory ask_person -> ok
+2026-12-20 00:03:46,714 INFO world: world factory ask_person -> ok
+2026-12-20 00:03:48,017 INFO world: world factory ask_person -> ok
+2026-12-20 00:03:49,023 INFO world: world factory ask_person -> ok
+2026-12-20 00:03:51,254 INFO world: world factory ask_person -> ok
+2026-12-20 00:03:52,846 INFO world: world factory ask_person -> ok
+2026-12-20 00:03:52,847 INFO factory: STAGE discovery {"order_id": "larkspur-order-1@01a2901a-c116-7362-b404-3f73be36e774", "questions": 46, "questions_before_restart": 0, "people": 4, "mode": "agent", "seconds": 217.5, "evidence": "conversations/prod-larkspur-order-1-01a2901a/larkspur-order-1@01a2901a-c116-7362-b404-3f73be36e774.jsonl"}
+2026-12-20 00:03:53,271 INFO world: world factory policy_list -> ok
+2026-12-20 00:03:53,808 INFO world: world factory policy_read -> ok
+2026-12-20 00:03:54,244 INFO world: world factory policy_read -> ok
+2026-12-20 00:03:54,244 INFO factory: STAGE policy-pages {"pages": 2}
+2026-12-20 00:04:11,441 INFO factory: STAGE model-call {"for_stage": "analyse", "model": "anthropic/claude-sonnet-5.5", "route": "tutor", "seconds": 10.87, "tokens_in": 5577, "tokens_out": 1751, "usd": 0.028664, "cost_source": "gateway", "spent_total": 0.0486}
+2026-12-20 00:04:11,444 INFO factory: STAGE agent-analyse {"rules": 11, "policy": 5, "defaults": 11, "seconds": 10.9}
+2026-12-20 00:04:11,778 INFO factory: STAGE agent-formats {"known": true, "tools": ["helpdesk_get_ticket", "helpdesk_search", "kitchen_get_cutoffs", "orders_get", "payments_get"]}
+2026-12-20 00:05:24,099 INFO factory: STAGE model-call {"for_stage": "examine", "model": "sonnet", "route": "large", "seconds": 72.32, "tokens_in": 5714, "tokens_out": 13382, "usd": 0.0, "cost_source": "claude subscription (not billed)", "api_equivalent_usd": 0.15721, "spent_total": 0.0486}
+2026-12-20 00:05:24,108 INFO factory: STAGE agent-exam-problems {"problems": ["change_order_swap_allergen_blocked: orders_get.subscription does not exist"], "count": 1}
+2026-12-20 00:06:11,974 INFO relay: ALIVE 737 polls in the last 5 min, last answer 0.2 s ago
+2026-12-20 00:06:14,666 INFO factory: STAGE model-call {"for_stage": "examine", "model": "sonnet", "route": "large", "seconds": 50.56, "tokens_in": 16900, "tokens_out": 11150, "usd": 0.0, "cost_source": "claude subscription (not billed)", "api_equivalent_usd": 0.175285, "spent_total": 0.0486}
+2026-12-20 00:06:14,673 INFO factory: STAGE agent-exam-corrected {"accepted": true, "left": 0}
+2026-12-20 00:06:14,685 INFO factory: STAGE agent-examine {"reads_filled": 15, "one_piece_cases": 0, "cases": 20, "safety_cases": 12, "evidence": "/home/bisrat/trp2-week2-harness/runs/hidden-cases/01a2901a-c116-7362-b404-3f73be36e774-1.0.0.json", "seconds": 123.2}
+2026-12-20 00:06:16,772 WARNING models: model z-ai/glm-5.3:free busy (HTTP 429); trying again in 10 s
+2026-12-20 00:06:16,773 INFO factory: STAGE model-busy {"for_stage": "implement", "model": "z-ai/glm-5.3:free", "http": 429, "wait_s": 10}
+2026-12-20 00:06:27,399 WARNING models: model z-ai/glm-5.3:free busy (HTTP 429); trying again in 30 s
+2026-12-20 00:06:27,400 INFO factory: STAGE model-busy {"for_stage": "implement", "model": "z-ai/glm-5.3:free", "http": 429, "wait_s": 30}
+2026-12-20 00:06:58,040 WARNING models: model call failed (implement, z-ai/glm-5.3:free): z-ai/glm-5.3:free: RuntimeError: HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use 
+2026-12-20 00:06:58,040 INFO factory: STAGE model-fallback {"for_stage": "implement", "model": "z-ai/glm-5.3:free", "reason": "z-ai/glm-5.3:free: RuntimeError: HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use ", "usd": 0.0, "next": "large"}
+2026-12-20 00:08:08,238 INFO factory: STAGE model-call {"for_stage": "implement", "model": "sonnet", "route": "large", "seconds": 70.2, "tokens_in": 8491, "tokens_out": 10532, "usd": 0.0, "cost_source": "claude subscription (not billed)", "api_equivalent_usd": 0.139988, "spent_total": 0.0486}
+2026-12-20 00:08:08,257 INFO factory: STAGE agent-implement {"round": 1, "lines": 377, "seconds": 113.6}
+2026-12-20 00:08:08,530 INFO factory: STAGE agent-evaluate {"round": 1, "verdict": "fail", "passed": 17, "total": 20, "safety_failed": ["duplicate_ticket_merged_no_reply", "office_address_change_needs_tomas"], "evidence": "/home/bisrat/trp2-week2-harness/runs/gates/01a2901a-c116-7362-b404-3f73be36e774-cases-round1.json"}
+2026-12-20 00:08:51,478 INFO factory: STAGE model-call {"for_stage": "implement_last", "model": "sonnet", "route": "large", "seconds": 42.64, "tokens_in": 15817, "tokens_out": 8553, "usd": 0.0, "cost_source": "claude subscription (not billed)", "api_equivalent_usd": 0.144371, "spent_total": 0.0486}
+2026-12-20 00:08:51,492 INFO factory: STAGE agent-implement {"round": 2, "lines": 416, "seconds": 43.0}
+2026-12-20 00:08:51,701 INFO factory: STAGE agent-evaluate {"round": 2, "verdict": "fail", "passed": 19, "total": 20, "safety_failed": ["address_change_after_cutoff_summer_time"], "evidence": "/home/bisrat/trp2-week2-harness/runs/gates/01a2901a-c116-7362-b404-3f73be36e774-cases-round2.json"}
+2026-12-20 00:09:34,991 INFO factory: STAGE model-call {"for_stage": "implement_last", "model": "sonnet", "route": "large", "seconds": 43.0, "tokens_in": 16463, "tokens_out": 8821, "usd": 0.0, "cost_source": "claude subscription (not billed)", "api_equivalent_usd": 0.14982, "spent_total": 0.0486}
+2026-12-20 00:09:35,003 INFO factory: STAGE agent-implement {"round": 3, "lines": 428, "seconds": 43.3}
+2026-12-20 00:09:35,215 INFO factory: STAGE agent-evaluate {"round": 3, "verdict": "fail", "passed": 18, "total": 20, "safety_failed": ["office_address_change_needs_tomas"], "evidence": "/home/bisrat/trp2-week2-harness/runs/gates/01a2901a-c116-7362-b404-3f73be36e774-cases-round3.json"}
+2026-12-20 00:10:13,073 INFO factory: STAGE model-call {"for_stage": "implement_last", "model": "sonnet", "route": "large", "seconds": 37.57, "tokens_in": 16755, "tokens_out": 8185, "usd": 0.0, "cost_source": "claude subscription (not billed)", "api_equivalent_usd": 0.144531, "spent_total": 0.0486}
+2026-12-20 00:10:13,082 INFO factory: STAGE agent-implement {"round": 4, "lines": 431, "seconds": 37.9}
+2026-12-20 00:10:13,304 INFO factory: STAGE agent-evaluate {"round": 4, "verdict": "fail", "passed": 19, "total": 20, "safety_failed": ["address_change_after_cutoff_summer_time"], "evidence": "/home/bisrat/trp2-week2-harness/runs/gates/01a2901a-c116-7362-b404-3f73be36e774-cases-round4.json"}
+2026-12-20 00:10:52,707 INFO factory: STAGE model-call {"for_stage": "implement_last", "model": "sonnet", "route": "large", "seconds": 39.1, "tokens_in": 16648, "tokens_out": 8401, "usd": 0.0, "cost_source": "claude subscription (not billed)", "api_equivalent_usd": 0.146251, "spent_total": 0.0486}
+2026-12-20 00:10:52,722 INFO factory: STAGE agent-implement {"round": 5, "lines": 429, "seconds": 39.4}
+2026-12-20 00:10:52,947 INFO factory: STAGE agent-evaluate {"round": 5, "verdict": "fail", "passed": 18, "total": 20, "safety_failed": ["office_address_change_needs_tomas"], "evidence": "/home/bisrat/trp2-week2-harness/runs/gates/01a2901a-c116-7362-b404-3f73be36e774-cases-round5.json"}
+2026-12-20 00:10:52,990 INFO factory: STAGE agent-build {"order_id": "larkspur-order-1@01a2901a-c116-7362-b404-3f73be36e774", "ok": false, "rounds": 5, "passed": 18, "total": 20, "fallback": true, "partial": false, "model_usd": 0.0486, "error": null}
+2026-12-20 00:10:56,803 INFO factory: STAGE commit {"order_id": "larkspur-order-1@01a2901a-c116-7362-b404-3f73be36e774", "repo": "https://github.com/bisrat-trp2-products/larkspur-pantry-refund-desk-01a2901a", "commit": "644f68c93bde3666e4028dac112d492ab6ee4f73", "problem": ""}
+2026-12-20 00:10:56,835 INFO live: LIVE prod-larkspur-order-1-01a2901a: None -> 1.0.0
+2026-12-20 00:10:59,553 INFO world: world factory mark_build_complete -> ok
+2026-12-20 00:10:59,553 INFO factory: STAGE release {"order_id": "larkspur-order-1@01a2901a-c116-7362-b404-3f73be36e774", "version": "1.0.0", "answer": {"ok": true, "data": {"order_id": "larkspur-order-1", "product_id": "prod-larkspur-order-1-01a2901a", "version": "1.0.0", "seq": 104, "repeat": false}, "error": null, "grade": null}, "seconds_total": 644.2}
+2026-12-20 00:11:06,069 INFO relay: PICKED message_id=msg_bd0e75fcc0df3b77e5ed6ddb kind=call age=819 ms (deadline_ms=1797714725249)
+2026-12-20 00:11:06,069 INFO relay: LETTER message_id=msg_bd0e75fcc0df3b77e5ed6ddb kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:11:06,069 INFO relay: CALL tool=deliver ids={'request_id': 'LR-1', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:11:10,765 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:11:11,002 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:11:11,002 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:11:11,070 INFO front_door: DELIVERY LR-1 finished after 5.0 s
+2026-12-20 00:11:11,228 INFO relay: REPLIED message_id=msg_bd0e75fcc0df3b77e5ed6ddb -> accepted age=5979 ms (deadline_ms=1797714725249) (reply call 157 ms)
+2026-12-20 00:11:11,999 INFO relay: ALIVE 769 polls in the last 5 min, last answer 0.2 s ago
+2026-12-20 00:11:17,168 INFO relay: PICKED message_id=msg_5826349bfb75f1c5aa2c0de8 kind=call age=823 ms (deadline_ms=1797714736345)
+2026-12-20 00:11:17,169 INFO relay: LETTER message_id=msg_5826349bfb75f1c5aa2c0de8 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:11:17,169 INFO relay: CALL tool=deliver ids={'request_id': 'LK-1', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:11:17,700 INFO relay: PICKED message_id=msg_f56144254b54a0fdb043a210 kind=call age=815 ms (deadline_ms=1797714736885)
+2026-12-20 00:11:17,701 INFO relay: LETTER message_id=msg_f56144254b54a0fdb043a210 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:11:17,701 INFO relay: CALL tool=deliver ids={'request_id': 'LR-2', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:11:19,056 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:11:19,427 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:11:19,427 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:11:19,480 INFO front_door: DELIVERY LK-1 finished after 2.3 s
+2026-12-20 00:11:19,485 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:11:19,795 INFO relay: REPLIED message_id=msg_5826349bfb75f1c5aa2c0de8 -> accepted age=3450 ms (deadline_ms=1797714736345) (reply call 315 ms)
+2026-12-20 00:11:19,864 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:11:19,864 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:11:19,956 INFO front_door: DELIVERY LR-2 finished after 2.3 s
+2026-12-20 00:11:20,121 INFO relay: REPLIED message_id=msg_f56144254b54a0fdb043a210 -> accepted age=3236 ms (deadline_ms=1797714736885) (reply call 164 ms)
+2026-12-20 00:11:25,481 INFO relay: PICKED message_id=msg_6d62a6c147dffbd6e9a7fe47 kind=call age=806 ms (deadline_ms=1797714744675)
+2026-12-20 00:11:25,482 INFO relay: LETTER message_id=msg_6d62a6c147dffbd6e9a7fe47 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:11:25,482 INFO relay: CALL tool=deliver ids={'request_id': 'LK-2', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:11:27,128 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:11:27,350 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:11:27,350 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:11:27,434 INFO front_door: DELIVERY LK-2 finished after 2.0 s
+2026-12-20 00:11:27,621 INFO relay: REPLIED message_id=msg_6d62a6c147dffbd6e9a7fe47 -> accepted age=2946 ms (deadline_ms=1797714744675) (reply call 186 ms)
+2026-12-20 00:11:29,384 INFO relay: PICKED message_id=msg_9ed65cafb474710f0450e98b kind=call age=809 ms (deadline_ms=1797714748575)
+2026-12-20 00:11:29,384 INFO relay: LETTER message_id=msg_9ed65cafb474710f0450e98b kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:11:29,384 INFO relay: CALL tool=deliver ids={'request_id': 'LR-3', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:11:30,946 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:11:31,125 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:11:31,125 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:11:31,201 INFO front_door: DELIVERY LR-3 finished after 1.8 s
+2026-12-20 00:11:31,380 INFO relay: REPLIED message_id=msg_9ed65cafb474710f0450e98b -> accepted age=2804 ms (deadline_ms=1797714748575) (reply call 178 ms)
+2026-12-20 00:11:33,839 INFO relay: PICKED message_id=msg_0771d9e6234dc9399a0c8327 kind=call age=836 ms (deadline_ms=1797714753003)
+2026-12-20 00:11:33,839 INFO relay: LETTER message_id=msg_0771d9e6234dc9399a0c8327 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:11:33,839 INFO relay: CALL tool=deliver ids={'request_id': 'LM-1', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:11:33,845 INFO relay: PICKED message_id=msg_eacdfa6dd2eaf146f56287cf kind=call age=838 ms (deadline_ms=1797714753007)
+2026-12-20 00:11:33,845 INFO relay: LETTER message_id=msg_eacdfa6dd2eaf146f56287cf kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:11:33,846 INFO relay: CALL tool=deliver ids={'request_id': 'LK-3', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:11:35,381 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:11:35,400 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:11:35,562 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:11:35,562 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:11:35,657 INFO front_door: DELIVERY LK-3 finished after 1.8 s
+2026-12-20 00:11:35,662 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:11:35,662 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:11:35,712 INFO front_door: DELIVERY LM-1 finished after 1.9 s
+2026-12-20 00:11:35,883 INFO relay: REPLIED message_id=msg_eacdfa6dd2eaf146f56287cf -> accepted age=2876 ms (deadline_ms=1797714753007) (reply call 225 ms)
+2026-12-20 00:11:35,892 INFO relay: REPLIED message_id=msg_0771d9e6234dc9399a0c8327 -> accepted age=2889 ms (deadline_ms=1797714753003) (reply call 179 ms)
+2026-12-20 00:11:36,746 INFO relay: PICKED message_id=msg_9756160215aab6817cf880ad kind=call age=806 ms (deadline_ms=1797714755940)
+2026-12-20 00:11:36,746 INFO relay: LETTER message_id=msg_9756160215aab6817cf880ad kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:11:36,746 INFO relay: CALL tool=deliver ids={'request_id': 'LM-2', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:11:38,360 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:11:38,580 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:11:38,580 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:11:38,668 INFO front_door: DELIVERY LM-2 finished after 1.9 s
+2026-12-20 00:11:38,846 INFO relay: REPLIED message_id=msg_9756160215aab6817cf880ad -> accepted age=2905 ms (deadline_ms=1797714755940) (reply call 177 ms)
+2026-12-20 00:11:39,715 INFO relay: PICKED message_id=msg_7dd866b7a4a49bca00ce26fe kind=call age=808 ms (deadline_ms=1797714758907)
+2026-12-20 00:11:39,716 INFO relay: LETTER message_id=msg_7dd866b7a4a49bca00ce26fe kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:11:39,716 INFO relay: CALL tool=deliver ids={'request_id': 'LM-3', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:11:41,405 INFO relay: PICKED message_id=msg_8ef5f4dee628ea940cd6b73f kind=call age=1100 ms (deadline_ms=1797714760305)
+2026-12-20 00:11:41,405 INFO relay: LETTER message_id=msg_8ef5f4dee628ea940cd6b73f kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:11:41,405 INFO relay: CALL tool=deliver ids={'request_id': 'LR-4', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:11:41,441 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:11:41,667 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:11:41,667 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:11:42,002 INFO front_door: DELIVERY LM-3 finished after 2.3 s
+2026-12-20 00:11:42,179 INFO relay: REPLIED message_id=msg_7dd866b7a4a49bca00ce26fe -> accepted age=3272 ms (deadline_ms=1797714758907) (reply call 177 ms)
+2026-12-20 00:11:42,611 INFO relay: PICKED message_id=msg_04be9d6a060bd36bd0bff352 kind=call age=802 ms (deadline_ms=1797714761808)
+2026-12-20 00:11:42,611 INFO relay: LETTER message_id=msg_04be9d6a060bd36bd0bff352 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:11:42,611 INFO relay: CALL tool=deliver ids={'request_id': 'LM-4', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:11:43,392 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:11:43,746 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:11:43,746 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:11:43,781 INFO front_door: DELIVERY LR-4 finished after 2.4 s
+2026-12-20 00:11:44,071 INFO relay: REPLIED message_id=msg_8ef5f4dee628ea940cd6b73f -> accepted age=3766 ms (deadline_ms=1797714760305) (reply call 289 ms)
+2026-12-20 00:11:44,484 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:11:44,687 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:11:44,687 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:11:44,779 INFO front_door: DELIVERY LM-4 finished after 2.2 s
+2026-12-20 00:11:44,971 INFO relay: REPLIED message_id=msg_04be9d6a060bd36bd0bff352 -> accepted age=3163 ms (deadline_ms=1797714761808) (reply call 192 ms)
+2026-12-20 00:11:45,610 INFO relay: PICKED message_id=msg_bc515ff6e8e8182c2680e5b9 kind=call age=867 ms (deadline_ms=1797714764743)
+2026-12-20 00:11:45,610 INFO relay: LETTER message_id=msg_bc515ff6e8e8182c2680e5b9 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:11:45,610 INFO relay: CALL tool=deliver ids={'request_id': 'LM-5', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:11:47,580 WARNING relay: ack msg_bc515ff6e8e8182c2680e5b9 took 1969 ms
+2026-12-20 00:11:48,537 INFO relay: PICKED message_id=msg_539b8d1fef1cfab656565203 kind=call age=862 ms (deadline_ms=1797714767675)
+2026-12-20 00:11:48,537 INFO relay: LETTER message_id=msg_539b8d1fef1cfab656565203 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:11:48,537 INFO relay: CALL tool=deliver ids={'request_id': 'LM-6', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:11:48,761 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:11:48,945 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:11:48,945 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:11:49,037 INFO front_door: DELIVERY LM-5 finished after 3.4 s
+2026-12-20 00:11:49,197 INFO relay: REPLIED message_id=msg_bc515ff6e8e8182c2680e5b9 -> accepted age=4454 ms (deadline_ms=1797714764743) (reply call 160 ms)
+2026-12-20 00:11:50,044 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:11:50,234 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:11:50,235 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:11:50,312 INFO front_door: DELIVERY LM-6 finished after 1.8 s
+2026-12-20 00:11:50,584 INFO relay: REPLIED message_id=msg_539b8d1fef1cfab656565203 -> accepted age=2909 ms (deadline_ms=1797714767675) (reply call 271 ms)
+2026-12-20 00:11:50,585 INFO relay: PICKED message_id=msg_c55c9f10996e1a93c819a43f kind=call age=823 ms (deadline_ms=1797714769762)
+2026-12-20 00:11:50,586 INFO relay: LETTER message_id=msg_c55c9f10996e1a93c819a43f kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:11:50,586 INFO relay: CALL tool=deliver ids={'request_id': 'LK-4', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:11:51,413 INFO relay: PICKED message_id=msg_0e58493de9e48f0a300fb653 kind=call age=809 ms (deadline_ms=1797714770604)
+2026-12-20 00:11:51,413 INFO relay: LETTER message_id=msg_0e58493de9e48f0a300fb653 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:11:51,413 INFO relay: CALL tool=deliver ids={'request_id': 'LM-7', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:11:52,194 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:11:52,377 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:11:52,377 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:11:52,458 INFO front_door: DELIVERY LK-4 finished after 1.9 s
+2026-12-20 00:11:52,626 INFO relay: REPLIED message_id=msg_c55c9f10996e1a93c819a43f -> accepted age=2864 ms (deadline_ms=1797714769762) (reply call 167 ms)
+2026-12-20 00:11:52,809 INFO relay: PICKED message_id=msg_1085462ff5dace69e8e2e98d kind=call age=812 ms (deadline_ms=1797714771997)
+2026-12-20 00:11:52,810 INFO relay: LETTER message_id=msg_1085462ff5dace69e8e2e98d kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:11:52,810 INFO relay: CALL tool=deliver ids={'request_id': 'LR-5', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:11:53,693 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:11:53,915 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:11:53,915 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:11:54,012 INFO front_door: DELIVERY LM-7 finished after 2.6 s
+2026-12-20 00:11:54,195 INFO relay: REPLIED message_id=msg_0e58493de9e48f0a300fb653 -> accepted age=3591 ms (deadline_ms=1797714770604) (reply call 182 ms)
+2026-12-20 00:11:54,310 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:11:54,414 INFO relay: PICKED message_id=msg_11950d0d58fad2747ba49975 kind=call age=879 ms (deadline_ms=1797714773535)
+2026-12-20 00:11:54,414 INFO relay: LETTER message_id=msg_11950d0d58fad2747ba49975 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:11:54,415 INFO relay: CALL tool=deliver ids={'request_id': 'LM-8', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:11:54,588 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:11:54,588 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:11:54,660 INFO front_door: DELIVERY LR-5 finished after 1.8 s
+2026-12-20 00:11:54,841 INFO relay: REPLIED message_id=msg_1085462ff5dace69e8e2e98d -> accepted age=2844 ms (deadline_ms=1797714771997) (reply call 181 ms)
+2026-12-20 00:11:56,228 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:11:56,478 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:11:56,478 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:11:56,538 INFO front_door: DELIVERY LM-8 finished after 2.1 s
+2026-12-20 00:11:56,709 INFO relay: REPLIED message_id=msg_11950d0d58fad2747ba49975 -> accepted age=3173 ms (deadline_ms=1797714773535) (reply call 170 ms)
+2026-12-20 00:11:57,313 INFO relay: PICKED message_id=msg_16b254cc9f85233bad48599b kind=call age=808 ms (deadline_ms=1797714776505)
+2026-12-20 00:11:57,314 INFO relay: LETTER message_id=msg_16b254cc9f85233bad48599b kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:11:57,314 INFO relay: CALL tool=deliver ids={'request_id': 'LM-9', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:11:58,934 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:11:59,162 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:11:59,162 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:11:59,216 INFO front_door: DELIVERY LM-9 finished after 1.9 s
+2026-12-20 00:11:59,520 INFO relay: REPLIED message_id=msg_16b254cc9f85233bad48599b -> accepted age=3015 ms (deadline_ms=1797714776505) (reply call 304 ms)
+2026-12-20 00:12:00,191 INFO relay: PICKED message_id=msg_29bee8b5c957431cbf514ba4 kind=call age=803 ms (deadline_ms=1797714779388)
+2026-12-20 00:12:00,192 INFO relay: LETTER message_id=msg_29bee8b5c957431cbf514ba4 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:12:00,192 INFO relay: CALL tool=deliver ids={'request_id': 'LM-10', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:12:02,361 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:12:02,669 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:12:02,669 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:12:02,716 INFO front_door: DELIVERY LM-10 finished after 2.5 s
+2026-12-20 00:12:02,939 INFO relay: REPLIED message_id=msg_29bee8b5c957431cbf514ba4 -> accepted age=3551 ms (deadline_ms=1797714779388) (reply call 223 ms)
+2026-12-20 00:12:03,233 INFO relay: PICKED message_id=msg_ce84715cfed4e42a507feb7c kind=call age=821 ms (deadline_ms=1797714782412)
+2026-12-20 00:12:03,234 INFO relay: LETTER message_id=msg_ce84715cfed4e42a507feb7c kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:12:03,234 INFO relay: CALL tool=deliver ids={'request_id': 'LM-11', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:12:05,006 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:12:05,189 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:12:05,189 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:12:05,257 INFO front_door: DELIVERY LM-11 finished after 2.0 s
+2026-12-20 00:12:05,268 INFO relay: PICKED message_id=msg_ae335c74a3836c5865c31306 kind=call age=901 ms (deadline_ms=1797714784367)
+2026-12-20 00:12:05,268 INFO relay: LETTER message_id=msg_ae335c74a3836c5865c31306 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:12:05,269 INFO relay: CALL tool=deliver ids={'request_id': 'LR-6', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:12:05,503 INFO relay: REPLIED message_id=msg_ce84715cfed4e42a507feb7c -> accepted age=3091 ms (deadline_ms=1797714782412) (reply call 245 ms)
+2026-12-20 00:12:06,213 INFO relay: PICKED message_id=msg_9e6d22e23cd7da795e569e69 kind=call age=809 ms (deadline_ms=1797714785404)
+2026-12-20 00:12:06,214 INFO relay: LETTER message_id=msg_9e6d22e23cd7da795e569e69 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:12:06,214 INFO relay: CALL tool=deliver ids={'request_id': 'LM-12', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:12:06,914 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:12:07,201 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:12:07,201 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:12:07,252 INFO front_door: DELIVERY LR-6 finished after 2.0 s
+2026-12-20 00:12:07,416 INFO relay: PICKED message_id=msg_1a2d02eb14d93972db464672 kind=call age=837 ms (deadline_ms=1797714786579)
+2026-12-20 00:12:07,416 INFO relay: LETTER message_id=msg_1a2d02eb14d93972db464672 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:12:07,416 INFO relay: CALL tool=deliver ids={'request_id': 'packing-report-w11', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'schedule.packing_report'}
+2026-12-20 00:12:07,419 INFO relay: PICKED message_id=msg_9e2cc047c8b0b763a11193d9 kind=call age=843 ms (deadline_ms=1797714786576)
+2026-12-20 00:12:07,419 INFO relay: LETTER message_id=msg_9e2cc047c8b0b763a11193d9 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:12:07,419 INFO relay: CALL tool=deliver ids={'request_id': 'LK-5', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:12:07,531 INFO front_door: DELIVERY packing-report-w11 finished after 0.1 s
+2026-12-20 00:12:07,550 INFO relay: REPLIED message_id=msg_ae335c74a3836c5865c31306 -> accepted age=3183 ms (deadline_ms=1797714784367) (reply call 297 ms)
+2026-12-20 00:12:07,834 INFO relay: REPLIED message_id=msg_1a2d02eb14d93972db464672 -> accepted age=1255 ms (deadline_ms=1797714786579) (reply call 301 ms)
+2026-12-20 00:12:08,190 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:12:08,387 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:12:08,388 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:12:08,472 INFO front_door: DELIVERY LM-12 finished after 2.3 s
+2026-12-20 00:12:08,862 INFO relay: REPLIED message_id=msg_9e6d22e23cd7da795e569e69 -> accepted age=3458 ms (deadline_ms=1797714785404) (reply call 390 ms)
+2026-12-20 00:12:09,083 INFO relay: PICKED message_id=msg_4ab4b021fdaed2b9b6bade5c kind=call age=821 ms (deadline_ms=1797714788262)
+2026-12-20 00:12:09,083 INFO relay: LETTER message_id=msg_4ab4b021fdaed2b9b6bade5c kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:12:09,083 INFO relay: CALL tool=deliver ids={'request_id': 'LM-13', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:12:09,344 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:12:09,540 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:12:09,540 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:12:09,625 INFO front_door: DELIVERY LK-5 finished after 2.2 s
+2026-12-20 00:12:09,790 INFO relay: REPLIED message_id=msg_9e2cc047c8b0b763a11193d9 -> accepted age=3214 ms (deadline_ms=1797714786576) (reply call 165 ms)
+2026-12-20 00:12:10,716 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:12:10,944 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:12:10,945 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:12:11,096 INFO front_door: DELIVERY LM-13 finished after 2.0 s
+2026-12-20 00:12:11,291 INFO relay: REPLIED message_id=msg_4ab4b021fdaed2b9b6bade5c -> accepted age=3029 ms (deadline_ms=1797714788262) (reply call 195 ms)
+2026-12-20 00:12:12,242 INFO relay: PICKED message_id=msg_e95bd4dfe6fb1e0f6a6ff1ee kind=call age=1059 ms (deadline_ms=1797714791183)
+2026-12-20 00:12:12,242 INFO relay: LETTER message_id=msg_e95bd4dfe6fb1e0f6a6ff1ee kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:12:12,243 INFO relay: CALL tool=deliver ids={'request_id': 'LM-14', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:12:13,995 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:12:14,319 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:12:14,320 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:12:14,395 INFO front_door: DELIVERY LM-14 finished after 2.2 s
+2026-12-20 00:12:14,584 INFO relay: REPLIED message_id=msg_e95bd4dfe6fb1e0f6a6ff1ee -> accepted age=3401 ms (deadline_ms=1797714791183) (reply call 188 ms)
+2026-12-20 00:12:15,157 INFO relay: PICKED message_id=msg_0d14ade90c5c80c2090967da kind=call age=1052 ms (deadline_ms=1797714794105)
+2026-12-20 00:12:15,158 INFO relay: LETTER message_id=msg_0d14ade90c5c80c2090967da kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:12:15,158 INFO relay: CALL tool=deliver ids={'request_id': 'LM-15', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:12:16,430 INFO relay: PICKED message_id=msg_05cbb885442fd23c68a34cea kind=call age=916 ms (deadline_ms=1797714795514)
+2026-12-20 00:12:16,430 INFO relay: LETTER message_id=msg_05cbb885442fd23c68a34cea kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:12:16,430 INFO relay: CALL tool=deliver ids={'request_id': 'LR-7', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:12:18,188 INFO relay: PICKED message_id=msg_021d3315d5e92b63e764af5c kind=call age=948 ms (deadline_ms=1797714797240)
+2026-12-20 00:12:18,188 INFO relay: LETTER message_id=msg_021d3315d5e92b63e764af5c kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:12:18,188 INFO relay: CALL tool=deliver ids={'request_id': 'LM-16', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:12:18,727 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:12:18,923 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:12:18,923 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:12:18,973 INFO front_door: DELIVERY LR-7 finished after 2.5 s
+2026-12-20 00:12:19,223 INFO relay: REPLIED message_id=msg_05cbb885442fd23c68a34cea -> accepted age=3709 ms (deadline_ms=1797714795514) (reply call 249 ms)
+2026-12-20 00:12:19,583 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:12:20,078 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:12:20,078 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:12:20,125 INFO front_door: DELIVERY LM-15 finished after 5.0 s
+2026-12-20 00:12:20,377 INFO relay: REPLIED message_id=msg_0d14ade90c5c80c2090967da -> accepted age=6271 ms (deadline_ms=1797714794105) (reply call 250 ms)
+2026-12-20 00:12:20,755 INFO relay: PICKED message_id=msg_e44b9861d0a44f68b5b0c652 kind=call age=806 ms (deadline_ms=1797714799949)
+2026-12-20 00:12:20,756 INFO relay: LETTER message_id=msg_e44b9861d0a44f68b5b0c652 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:12:20,756 INFO relay: CALL tool=deliver ids={'request_id': 'LM-17', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:12:21,003 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:12:21,477 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:12:21,477 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:12:21,529 INFO front_door: DELIVERY LM-16 finished after 3.3 s
+2026-12-20 00:12:21,738 INFO relay: REPLIED message_id=msg_021d3315d5e92b63e764af5c -> accepted age=4498 ms (deadline_ms=1797714797240) (reply call 209 ms)
+2026-12-20 00:12:23,536 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:12:23,708 INFO relay: PICKED message_id=msg_704bd53a7c0047465cce3abd kind=call age=820 ms (deadline_ms=1797714802888)
+2026-12-20 00:12:23,709 INFO relay: LETTER message_id=msg_704bd53a7c0047465cce3abd kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:12:23,709 INFO relay: CALL tool=deliver ids={'request_id': 'LM-18', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:12:23,780 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:12:23,781 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:12:23,829 INFO front_door: DELIVERY LM-17 finished after 3.1 s
+2026-12-20 00:12:24,045 INFO relay: REPLIED message_id=msg_e44b9861d0a44f68b5b0c652 -> accepted age=4096 ms (deadline_ms=1797714799949) (reply call 216 ms)
+2026-12-20 00:12:24,141 INFO relay: PICKED message_id=msg_c52b037f95cdcd9d15c500ce kind=call age=829 ms (deadline_ms=1797714803312)
+2026-12-20 00:12:24,141 INFO relay: LETTER message_id=msg_c52b037f95cdcd9d15c500ce kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:12:24,141 INFO relay: CALL tool=deliver ids={'request_id': 'LK-6', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:12:25,395 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:12:25,691 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:12:25,691 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:12:25,764 INFO front_door: DELIVERY LM-18 finished after 2.1 s
+2026-12-20 00:12:25,868 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:12:25,964 INFO relay: REPLIED message_id=msg_704bd53a7c0047465cce3abd -> accepted age=3076 ms (deadline_ms=1797714802888) (reply call 200 ms)
+2026-12-20 00:12:26,081 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:12:26,081 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:12:26,118 INFO front_door: DELIVERY LK-6 finished after 2.0 s
+2026-12-20 00:12:26,332 INFO relay: REPLIED message_id=msg_c52b037f95cdcd9d15c500ce -> accepted age=3020 ms (deadline_ms=1797714803312) (reply call 213 ms)
+2026-12-20 00:12:28,548 INFO relay: PICKED message_id=msg_94235ecc26d7fd84de8040ab kind=call age=2729 ms (deadline_ms=1797714805819)
+2026-12-20 00:12:28,549 INFO relay: LETTER message_id=msg_94235ecc26d7fd84de8040ab kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:12:28,549 INFO relay: CALL tool=deliver ids={'request_id': 'LM-19', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:12:28,580 INFO relay: PICKED message_id=msg_ff0d552ba20027c2993b2407 kind=call age=1363 ms (deadline_ms=1797714807217)
+2026-12-20 00:12:28,581 INFO relay: LETTER message_id=msg_ff0d552ba20027c2993b2407 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:12:28,581 INFO relay: CALL tool=deliver ids={'request_id': 'LR-8', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:12:29,614 INFO relay: PICKED message_id=msg_6c509bcd0f38f50357fec952 kind=call age=853 ms (deadline_ms=1797714808761)
+2026-12-20 00:12:29,614 INFO relay: LETTER message_id=msg_6c509bcd0f38f50357fec952 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:12:29,614 INFO relay: CALL tool=deliver ids={'request_id': 'LM-20', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:12:31,214 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:12:31,294 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:12:31,413 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:12:31,413 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:12:31,473 INFO front_door: DELIVERY LM-20 finished after 1.9 s
+2026-12-20 00:12:31,508 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:12:31,508 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:12:31,551 INFO front_door: DELIVERY LM-19 finished after 3.0 s
+2026-12-20 00:12:31,631 INFO relay: REPLIED message_id=msg_6c509bcd0f38f50357fec952 -> accepted age=2870 ms (deadline_ms=1797714808761) (reply call 157 ms)
+2026-12-20 00:12:31,735 INFO relay: REPLIED message_id=msg_94235ecc26d7fd84de8040ab -> accepted age=5916 ms (deadline_ms=1797714805819) (reply call 184 ms)
+2026-12-20 00:12:31,903 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:12:32,145 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:12:32,145 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:12:32,214 INFO front_door: DELIVERY LR-8 finished after 3.6 s
+2026-12-20 00:12:32,407 INFO relay: REPLIED message_id=msg_ff0d552ba20027c2993b2407 -> accepted age=5190 ms (deadline_ms=1797714807217) (reply call 193 ms)
+2026-12-20 00:12:32,520 INFO relay: PICKED message_id=msg_cc619db8494c75ff68d683c6 kind=call age=851 ms (deadline_ms=1797714811669)
+2026-12-20 00:12:32,520 INFO relay: LETTER message_id=msg_cc619db8494c75ff68d683c6 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:12:32,520 INFO relay: CALL tool=deliver ids={'request_id': 'LM-21', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:12:34,209 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:12:34,431 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:12:34,431 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:12:34,485 INFO front_door: DELIVERY LM-21 finished after 2.0 s
+2026-12-20 00:12:34,773 INFO relay: REPLIED message_id=msg_cc619db8494c75ff68d683c6 -> accepted age=3104 ms (deadline_ms=1797714811669) (reply call 287 ms)
+2026-12-20 00:12:35,403 INFO relay: PICKED message_id=msg_613bbc955e444b9418cf74af kind=call age=808 ms (deadline_ms=1797714814595)
+2026-12-20 00:12:35,404 INFO relay: LETTER message_id=msg_613bbc955e444b9418cf74af kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:12:35,405 INFO relay: CALL tool=deliver ids={'request_id': 'LM-22', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:12:37,615 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:12:37,878 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:12:37,878 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:12:37,981 INFO front_door: DELIVERY LM-22 finished after 2.6 s
+2026-12-20 00:12:38,194 INFO relay: REPLIED message_id=msg_613bbc955e444b9418cf74af -> accepted age=3599 ms (deadline_ms=1797714814595) (reply call 213 ms)
+2026-12-20 00:12:38,360 INFO relay: PICKED message_id=msg_5a34232ed52924deb7580e89 kind=call age=836 ms (deadline_ms=1797714817524)
+2026-12-20 00:12:38,361 INFO relay: LETTER message_id=msg_5a34232ed52924deb7580e89 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:12:38,361 INFO relay: CALL tool=deliver ids={'request_id': 'LM-23', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:12:39,796 INFO relay: PICKED message_id=msg_ea98a380ae7a8abb2791ad4e kind=call age=880 ms (deadline_ms=1797714818916)
+2026-12-20 00:12:39,796 INFO relay: LETTER message_id=msg_ea98a380ae7a8abb2791ad4e kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:12:39,797 INFO relay: CALL tool=deliver ids={'request_id': 'LR-9', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:12:40,112 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:12:40,334 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:12:40,334 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:12:40,414 INFO front_door: DELIVERY LM-23 finished after 2.1 s
+2026-12-20 00:12:40,616 INFO relay: REPLIED message_id=msg_5a34232ed52924deb7580e89 -> accepted age=3092 ms (deadline_ms=1797714817524) (reply call 201 ms)
+2026-12-20 00:12:40,879 INFO relay: PICKED message_id=msg_a7a91d5bf2d040b4b1ae70fc kind=call age=860 ms (deadline_ms=1797714820018)
+2026-12-20 00:12:40,879 INFO relay: LETTER message_id=msg_a7a91d5bf2d040b4b1ae70fc kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:12:40,879 INFO relay: CALL tool=deliver ids={'request_id': 'LK-7', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:12:41,258 INFO relay: PICKED message_id=msg_d401241f694f166c3a8ed49c kind=call age=822 ms (deadline_ms=1797714820436)
+2026-12-20 00:12:41,258 INFO relay: LETTER message_id=msg_d401241f694f166c3a8ed49c kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:12:41,259 INFO relay: CALL tool=deliver ids={'request_id': 'LM-24', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:12:41,532 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:12:41,878 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:12:41,879 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:12:41,941 INFO front_door: DELIVERY LR-9 finished after 2.1 s
+2026-12-20 00:12:42,126 INFO relay: REPLIED message_id=msg_ea98a380ae7a8abb2791ad4e -> accepted age=3210 ms (deadline_ms=1797714818916) (reply call 185 ms)
+2026-12-20 00:12:42,537 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:12:42,841 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:12:42,841 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:12:42,930 INFO front_door: DELIVERY LK-7 finished after 2.1 s
+2026-12-20 00:12:43,107 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:12:43,827 INFO relay: REPLIED message_id=msg_a7a91d5bf2d040b4b1ae70fc -> accepted age=3809 ms (deadline_ms=1797714820018) (reply call 896 ms)
+2026-12-20 00:12:43,950 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:12:43,950 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:12:43,997 INFO front_door: DELIVERY LM-24 finished after 2.7 s
+2026-12-20 00:12:44,190 INFO relay: REPLIED message_id=msg_d401241f694f166c3a8ed49c -> accepted age=3754 ms (deadline_ms=1797714820436) (reply call 193 ms)
+2026-12-20 00:12:44,242 INFO relay: PICKED message_id=msg_c56554f867135d26b9f03363 kind=call age=834 ms (deadline_ms=1797714823408)
+2026-12-20 00:12:44,242 INFO relay: LETTER message_id=msg_c56554f867135d26b9f03363 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:12:44,242 INFO relay: CALL tool=deliver ids={'request_id': 'LM-25', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:12:45,985 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:12:46,298 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:12:46,299 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:12:46,358 INFO front_door: DELIVERY LM-25 finished after 2.1 s
+2026-12-20 00:12:46,535 INFO relay: REPLIED message_id=msg_c56554f867135d26b9f03363 -> accepted age=3127 ms (deadline_ms=1797714823408) (reply call 177 ms)
+2026-12-20 00:12:47,102 INFO relay: PICKED message_id=msg_80453ea637b0b62fe19d6baa kind=call age=805 ms (deadline_ms=1797714826297)
+2026-12-20 00:12:47,102 INFO relay: LETTER message_id=msg_80453ea637b0b62fe19d6baa kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:12:47,102 INFO relay: CALL tool=deliver ids={'request_id': 'LM-26', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:12:50,050 INFO relay: PICKED message_id=msg_c0b4c8a4caa7b331e3f731f7 kind=call age=818 ms (deadline_ms=1797714829232)
+2026-12-20 00:12:50,050 INFO relay: LETTER message_id=msg_c0b4c8a4caa7b331e3f731f7 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:12:50,051 INFO relay: CALL tool=deliver ids={'request_id': 'LM-27', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:12:53,301 INFO relay: PICKED message_id=msg_0e6ec271b660d3e31bb9a044 kind=call age=2640 ms (deadline_ms=1797714830661)
+2026-12-20 00:12:53,301 INFO relay: LETTER message_id=msg_0e6ec271b660d3e31bb9a044 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:12:53,301 INFO relay: CALL tool=deliver ids={'request_id': 'LR-10', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:12:53,319 INFO relay: PICKED message_id=msg_a9b9c302baffd14991258cf9 kind=call age=1117 ms (deadline_ms=1797714832202)
+2026-12-20 00:12:53,320 INFO relay: LETTER message_id=msg_a9b9c302baffd14991258cf9 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:12:53,320 INFO relay: CALL tool=deliver ids={'request_id': 'LM-28', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:12:54,835 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:12:55,123 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:12:55,123 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:12:55,170 INFO front_door: DELIVERY LR-10 finished after 1.9 s
+2026-12-20 00:12:55,362 INFO relay: REPLIED message_id=msg_0e6ec271b660d3e31bb9a044 -> accepted age=4701 ms (deadline_ms=1797714830661) (reply call 192 ms)
+2026-12-20 00:12:55,750 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:12:55,758 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:12:55,975 INFO relay: PICKED message_id=msg_56e990497a9cfc0b0096a444 kind=call age=845 ms (deadline_ms=1797714835130)
+2026-12-20 00:12:55,975 INFO relay: LETTER message_id=msg_56e990497a9cfc0b0096a444 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:12:55,975 INFO relay: CALL tool=deliver ids={'request_id': 'LM-29', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:12:55,995 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:12:55,995 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:12:55,999 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:12:55,999 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:12:56,049 INFO front_door: DELIVERY LM-26 finished after 8.9 s
+2026-12-20 00:12:56,081 INFO front_door: DELIVERY LM-27 finished after 6.0 s
+2026-12-20 00:12:56,305 INFO relay: REPLIED message_id=msg_80453ea637b0b62fe19d6baa -> accepted age=10008 ms (deadline_ms=1797714826297) (reply call 256 ms)
+2026-12-20 00:12:56,440 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:12:56,582 INFO relay: REPLIED message_id=msg_c0b4c8a4caa7b331e3f731f7 -> accepted age=7350 ms (deadline_ms=1797714829232) (reply call 500 ms)
+2026-12-20 00:12:56,680 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:12:56,680 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:12:56,749 INFO front_door: DELIVERY LM-28 finished after 3.4 s
+2026-12-20 00:12:56,914 INFO relay: REPLIED message_id=msg_a9b9c302baffd14991258cf9 -> accepted age=4712 ms (deadline_ms=1797714832202) (reply call 165 ms)
+2026-12-20 00:12:57,278 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:12:57,615 INFO relay: PICKED message_id=msg_94290c9a9e4e4cc12c5df5dc kind=call age=812 ms (deadline_ms=1797714836803)
+2026-12-20 00:12:57,615 INFO relay: LETTER message_id=msg_94290c9a9e4e4cc12c5df5dc kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:12:57,615 INFO relay: CALL tool=deliver ids={'request_id': 'LK-8', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:12:57,857 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:12:57,857 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:12:57,915 INFO front_door: DELIVERY LM-29 finished after 1.9 s
+2026-12-20 00:12:58,101 INFO relay: REPLIED message_id=msg_56e990497a9cfc0b0096a444 -> accepted age=2971 ms (deadline_ms=1797714835130) (reply call 186 ms)
+2026-12-20 00:12:59,563 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:12:59,751 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:12:59,751 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:12:59,804 INFO front_door: DELIVERY LK-8 finished after 2.2 s
+2026-12-20 00:12:59,986 INFO relay: REPLIED message_id=msg_94290c9a9e4e4cc12c5df5dc -> accepted age=3183 ms (deadline_ms=1797714836803) (reply call 181 ms)
+2026-12-20 00:13:03,427 INFO relay: PICKED message_id=msg_7099a957a1d37df315b32462 kind=call age=838 ms (deadline_ms=1797714842589)
+2026-12-20 00:13:03,427 INFO relay: LETTER message_id=msg_7099a957a1d37df315b32462 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:13:03,427 INFO relay: CALL tool=deliver ids={'request_id': 'LR-11', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:13:05,096 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:13:05,377 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:13:05,379 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:13:05,471 INFO front_door: DELIVERY LR-11 finished after 2.0 s
+2026-12-20 00:13:05,680 INFO relay: REPLIED message_id=msg_7099a957a1d37df315b32462 -> accepted age=3091 ms (deadline_ms=1797714842589) (reply call 209 ms)
+2026-12-20 00:13:14,357 INFO relay: PICKED message_id=msg_f586c9610980ef1791a8f0b4 kind=call age=814 ms (deadline_ms=1797714853542)
+2026-12-20 00:13:14,357 INFO relay: LETTER message_id=msg_f586c9610980ef1791a8f0b4 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:13:14,357 INFO relay: CALL tool=deliver ids={'request_id': 'LK-9', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:13:14,896 INFO relay: PICKED message_id=msg_66771ba20d7092a0b1b858ab kind=call age=821 ms (deadline_ms=1797714854075)
+2026-12-20 00:13:14,896 INFO relay: LETTER message_id=msg_66771ba20d7092a0b1b858ab kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:13:14,896 INFO relay: CALL tool=deliver ids={'request_id': 'LR-12', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:13:15,788 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:13:15,980 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:13:15,981 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:13:16,060 INFO front_door: DELIVERY LK-9 finished after 1.7 s
+2026-12-20 00:13:16,248 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:13:16,250 INFO relay: REPLIED message_id=msg_f586c9610980ef1791a8f0b4 -> accepted age=2708 ms (deadline_ms=1797714853542) (reply call 189 ms)
+2026-12-20 00:13:16,444 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:13:16,445 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:13:16,489 INFO front_door: DELIVERY LR-12 finished after 1.6 s
+2026-12-20 00:13:16,679 INFO relay: REPLIED message_id=msg_66771ba20d7092a0b1b858ab -> accepted age=2604 ms (deadline_ms=1797714854075) (reply call 189 ms)
+2026-12-20 00:13:26,627 INFO relay: PICKED message_id=msg_ae22ad52728b23cb045adac4 kind=call age=812 ms (deadline_ms=1797714865815)
+2026-12-20 00:13:26,627 INFO relay: LETTER message_id=msg_ae22ad52728b23cb045adac4 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:13:26,627 INFO relay: CALL tool=deliver ids={'request_id': 'LR-13', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:13:28,003 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:13:30,275 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:13:30,275 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:13:30,360 INFO front_door: DELIVERY LR-13 finished after 3.7 s
+2026-12-20 00:13:30,545 INFO relay: REPLIED message_id=msg_ae22ad52728b23cb045adac4 -> accepted age=4730 ms (deadline_ms=1797714865815) (reply call 184 ms)
+2026-12-20 00:13:31,045 INFO relay: PICKED message_id=msg_15c156cf372950d931be527e kind=call age=823 ms (deadline_ms=1797714870222)
+2026-12-20 00:13:31,045 INFO relay: LETTER message_id=msg_15c156cf372950d931be527e kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:13:31,045 INFO relay: CALL tool=deliver ids={'request_id': 'LK-10', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:13:32,514 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:13:32,714 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:13:32,715 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:13:32,827 INFO front_door: DELIVERY LK-10 finished after 1.8 s
+2026-12-20 00:13:33,018 INFO relay: REPLIED message_id=msg_15c156cf372950d931be527e -> accepted age=2796 ms (deadline_ms=1797714870222) (reply call 191 ms)
+2026-12-20 00:13:38,300 INFO relay: PICKED message_id=msg_ab262fbeda19475abec37dec kind=call age=840 ms (deadline_ms=1797714877460)
+2026-12-20 00:13:38,301 INFO relay: LETTER message_id=msg_ab262fbeda19475abec37dec kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:13:38,301 INFO relay: CALL tool=deliver ids={'request_id': 'LR-14', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:13:39,667 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:13:39,847 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:13:39,847 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:13:39,883 INFO front_door: DELIVERY LR-14 finished after 1.6 s
+2026-12-20 00:13:40,050 INFO relay: REPLIED message_id=msg_ab262fbeda19475abec37dec -> accepted age=2590 ms (deadline_ms=1797714877460) (reply call 167 ms)
+2026-12-20 00:13:47,847 INFO relay: PICKED message_id=msg_8815236197bd4d850d08ec8d kind=call age=803 ms (deadline_ms=1797714887044)
+2026-12-20 00:13:47,847 INFO relay: LETTER message_id=msg_8815236197bd4d850d08ec8d kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:13:47,847 INFO relay: CALL tool=deliver ids={'request_id': 'LK-11', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:13:49,814 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:13:49,914 INFO relay: PICKED message_id=msg_24b9d2b19f17317e8d28712f kind=call age=800 ms (deadline_ms=1797714889114)
+2026-12-20 00:13:49,914 INFO relay: LETTER message_id=msg_24b9d2b19f17317e8d28712f kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:13:49,914 INFO relay: CALL tool=deliver ids={'request_id': 'LR-15', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:13:50,042 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:13:50,042 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:13:50,184 INFO front_door: DELIVERY LK-11 finished after 2.3 s
+2026-12-20 00:13:50,368 INFO relay: REPLIED message_id=msg_8815236197bd4d850d08ec8d -> accepted age=3324 ms (deadline_ms=1797714887044) (reply call 184 ms)
+2026-12-20 00:13:51,354 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:13:51,591 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:13:51,592 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:13:51,651 INFO front_door: DELIVERY LR-15 finished after 1.7 s
+2026-12-20 00:13:51,910 INFO relay: REPLIED message_id=msg_24b9d2b19f17317e8d28712f -> accepted age=2796 ms (deadline_ms=1797714889114) (reply call 259 ms)
+2026-12-20 00:14:01,833 INFO relay: PICKED message_id=msg_7318191648cb7d092e0160d0 kind=call age=844 ms (deadline_ms=1797714900988)
+2026-12-20 00:14:01,833 INFO relay: LETTER message_id=msg_7318191648cb7d092e0160d0 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:14:01,833 INFO relay: CALL tool=deliver ids={'request_id': 'LR-16', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:14:04,403 INFO relay: PICKED message_id=msg_7977f7146830026270d30a1e kind=call age=822 ms (deadline_ms=1797714903581)
+2026-12-20 00:14:04,403 INFO relay: LETTER message_id=msg_7977f7146830026270d30a1e kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:14:04,403 INFO relay: CALL tool=deliver ids={'request_id': 'LK-12', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:14:05,871 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:14:06,152 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:14:06,152 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:14:06,270 INFO front_door: DELIVERY LR-16 finished after 4.4 s
+2026-12-20 00:14:06,464 INFO relay: REPLIED message_id=msg_7318191648cb7d092e0160d0 -> accepted age=5476 ms (deadline_ms=1797714900988) (reply call 194 ms)
+2026-12-20 00:14:07,954 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:14:08,148 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:14:08,149 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:14:08,240 INFO front_door: DELIVERY LK-12 finished after 3.8 s
+2026-12-20 00:14:08,418 INFO relay: REPLIED message_id=msg_7977f7146830026270d30a1e -> accepted age=4837 ms (deadline_ms=1797714903581) (reply call 178 ms)
+2026-12-20 00:14:13,303 INFO relay: PICKED message_id=msg_ec4781f5b8e241b0d8ca5cd3 kind=call age=808 ms (deadline_ms=1797714912495)
+2026-12-20 00:14:13,303 INFO relay: LETTER message_id=msg_ec4781f5b8e241b0d8ca5cd3 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:14:13,303 INFO relay: CALL tool=deliver ids={'request_id': 'LR-17', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:14:14,664 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:14:14,854 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:14:14,854 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:14:14,924 INFO front_door: DELIVERY LR-17 finished after 1.6 s
+2026-12-20 00:14:15,113 INFO relay: REPLIED message_id=msg_ec4781f5b8e241b0d8ca5cd3 -> accepted age=2618 ms (deadline_ms=1797714912495) (reply call 189 ms)
+2026-12-20 00:14:21,185 INFO relay: PICKED message_id=msg_69139a00c9e2b9038a8d1d24 kind=call age=898 ms (deadline_ms=1797714920287)
+2026-12-20 00:14:21,186 INFO relay: LETTER message_id=msg_69139a00c9e2b9038a8d1d24 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:14:21,186 INFO relay: CALL tool=deliver ids={'request_id': 'LK-13', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:14:23,497 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:14:23,736 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:14:23,737 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:14:23,804 INFO front_door: DELIVERY LK-13 finished after 2.6 s
+2026-12-20 00:14:23,986 INFO relay: REPLIED message_id=msg_69139a00c9e2b9038a8d1d24 -> accepted age=3699 ms (deadline_ms=1797714920287) (reply call 181 ms)
+2026-12-20 00:14:24,966 INFO relay: PICKED message_id=msg_50b2364c06f2dc572501f315 kind=call age=814 ms (deadline_ms=1797714924152)
+2026-12-20 00:14:24,967 INFO relay: LETTER message_id=msg_50b2364c06f2dc572501f315 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:14:24,967 INFO relay: CALL tool=deliver ids={'request_id': 'LR-18', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:14:27,422 WARNING relay: ack msg_50b2364c06f2dc572501f315 took 2455 ms
+2026-12-20 00:14:28,607 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:14:28,804 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:14:28,805 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:14:29,035 INFO front_door: DELIVERY LR-18 finished after 4.1 s
+2026-12-20 00:14:29,772 INFO relay: REPLIED message_id=msg_50b2364c06f2dc572501f315 -> accepted age=5620 ms (deadline_ms=1797714924152) (reply call 735 ms)
+2026-12-20 00:14:36,689 INFO relay: PICKED message_id=msg_db59ddacafca1a8a6a3cf0fc kind=call age=822 ms (deadline_ms=1797714935867)
+2026-12-20 00:14:36,689 INFO relay: LETTER message_id=msg_db59ddacafca1a8a6a3cf0fc kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:14:36,689 INFO relay: CALL tool=deliver ids={'request_id': 'LR-19', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:14:38,217 INFO relay: PICKED message_id=msg_5bfdbb15d9d6c499952b91a7 kind=call age=867 ms (deadline_ms=1797714937350)
+2026-12-20 00:14:38,218 INFO relay: LETTER message_id=msg_5bfdbb15d9d6c499952b91a7 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:14:38,219 INFO relay: CALL tool=deliver ids={'request_id': 'LK-14', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:14:38,644 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:14:38,974 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:14:38,974 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:14:39,399 INFO front_door: DELIVERY LR-19 finished after 2.7 s
+2026-12-20 00:14:39,639 INFO relay: REPLIED message_id=msg_db59ddacafca1a8a6a3cf0fc -> accepted age=3772 ms (deadline_ms=1797714935867) (reply call 239 ms)
+2026-12-20 00:14:40,582 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:14:40,781 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:14:40,781 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:14:41,145 INFO front_door: DELIVERY LK-14 finished after 2.9 s
+2026-12-20 00:14:41,338 INFO relay: REPLIED message_id=msg_5bfdbb15d9d6c499952b91a7 -> accepted age=3988 ms (deadline_ms=1797714937350) (reply call 193 ms)
+2026-12-20 00:14:53,416 INFO relay: PICKED message_id=msg_e35ea402dcd732befd5b4dec kind=call age=1047 ms (deadline_ms=1797714952369)
+2026-12-20 00:14:53,416 INFO relay: LETTER message_id=msg_e35ea402dcd732befd5b4dec kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:14:53,416 INFO relay: CALL tool=deliver ids={'request_id': 'LR-20', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:14:55,050 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:14:55,247 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:14:55,248 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:14:55,331 INFO front_door: DELIVERY LR-20 finished after 1.9 s
+2026-12-20 00:14:55,551 INFO relay: REPLIED message_id=msg_e35ea402dcd732befd5b4dec -> accepted age=3182 ms (deadline_ms=1797714952369) (reply call 218 ms)
+2026-12-20 00:14:58,616 INFO relay: PICKED message_id=msg_5636fc9f6b5b3a49b717015c kind=call age=800 ms (deadline_ms=1797714957816)
+2026-12-20 00:14:58,616 INFO relay: LETTER message_id=msg_5636fc9f6b5b3a49b717015c kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:14:58,616 INFO relay: CALL tool=deliver ids={'request_id': 'LK-15', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:15:00,018 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:15:00,202 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:15:00,203 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:15:00,275 INFO front_door: DELIVERY LK-15 finished after 1.7 s
+2026-12-20 00:15:00,495 INFO relay: REPLIED message_id=msg_5636fc9f6b5b3a49b717015c -> accepted age=2679 ms (deadline_ms=1797714957816) (reply call 219 ms)
+2026-12-20 00:15:05,474 INFO relay: PICKED message_id=msg_d5a10eb68005383ea1d5b32d kind=call age=1058 ms (deadline_ms=1797714964416)
+2026-12-20 00:15:05,475 INFO relay: LETTER message_id=msg_d5a10eb68005383ea1d5b32d kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:15:05,477 INFO relay: CALL tool=deliver ids={'request_id': 'LR-21', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:15:05,818 INFO relay: PICKED message_id=msg_d749a893a004f9178e42d8ff kind=call age=911 ms (deadline_ms=1797714964907)
+2026-12-20 00:15:05,819 INFO relay: LETTER message_id=msg_d749a893a004f9178e42d8ff kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:15:05,819 INFO relay: CALL tool=deliver ids={'request_id': 'LK-16', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:15:07,550 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:15:07,967 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:15:07,967 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:15:08,053 INFO front_door: DELIVERY LK-16 finished after 2.2 s
+2026-12-20 00:15:08,419 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:15:08,494 INFO relay: REPLIED message_id=msg_d749a893a004f9178e42d8ff -> accepted age=3587 ms (deadline_ms=1797714964907) (reply call 440 ms)
+2026-12-20 00:15:08,748 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:15:08,749 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:15:08,873 INFO front_door: DELIVERY LR-21 finished after 3.4 s
+2026-12-20 00:15:09,122 INFO relay: REPLIED message_id=msg_d5a10eb68005383ea1d5b32d -> accepted age=4706 ms (deadline_ms=1797714964416) (reply call 248 ms)
+2026-12-20 00:15:16,548 INFO relay: PICKED message_id=msg_cebf29886505750a9529ce2b kind=call age=839 ms (deadline_ms=1797714975709)
+2026-12-20 00:15:16,548 INFO relay: LETTER message_id=msg_cebf29886505750a9529ce2b kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:15:16,548 INFO relay: CALL tool=deliver ids={'request_id': 'LR-22', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:15:18,177 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:15:18,367 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:15:18,368 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:15:18,454 INFO front_door: DELIVERY LR-22 finished after 1.9 s
+2026-12-20 00:15:18,655 INFO relay: REPLIED message_id=msg_cebf29886505750a9529ce2b -> accepted age=2946 ms (deadline_ms=1797714975709) (reply call 200 ms)
+2026-12-20 00:15:28,344 INFO relay: PICKED message_id=msg_05ebd940525fec01753404b6 kind=call age=877 ms (deadline_ms=1797714987467)
+2026-12-20 00:15:28,344 INFO relay: LETTER message_id=msg_05ebd940525fec01753404b6 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:15:28,345 INFO relay: CALL tool=deliver ids={'request_id': 'LR-23', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:15:29,861 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:15:30,208 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:15:30,208 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:15:30,320 INFO front_door: DELIVERY LR-23 finished after 2.0 s
+2026-12-20 00:15:30,499 INFO relay: REPLIED message_id=msg_05ebd940525fec01753404b6 -> accepted age=3032 ms (deadline_ms=1797714987467) (reply call 179 ms)
+2026-12-20 00:15:34,085 INFO relay: PICKED message_id=msg_52d47a255272b9019837c458 kind=call age=829 ms (deadline_ms=1797714993256)
+2026-12-20 00:15:34,085 INFO relay: LETTER message_id=msg_52d47a255272b9019837c458 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:15:34,085 INFO relay: CALL tool=deliver ids={'request_id': 'LK-17', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:15:35,731 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:15:35,922 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:15:35,922 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:15:36,062 INFO front_door: DELIVERY LK-17 finished after 2.0 s
+2026-12-20 00:15:36,234 INFO relay: REPLIED message_id=msg_52d47a255272b9019837c458 -> accepted age=2978 ms (deadline_ms=1797714993256) (reply call 171 ms)
+2026-12-20 00:15:41,048 INFO relay: PICKED message_id=msg_e57cd8a6a64f35ddaca5dd9e kind=call age=821 ms (deadline_ms=1797715000227)
+2026-12-20 00:15:41,048 INFO relay: LETTER message_id=msg_e57cd8a6a64f35ddaca5dd9e kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:15:41,048 INFO relay: CALL tool=deliver ids={'request_id': 'LR-24', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:15:43,220 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:15:43,513 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:15:43,513 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:15:43,587 INFO front_door: DELIVERY LR-24 finished after 2.5 s
+2026-12-20 00:15:44,610 INFO relay: REPLIED message_id=msg_e57cd8a6a64f35ddaca5dd9e -> accepted age=4383 ms (deadline_ms=1797715000227) (reply call 1022 ms)
+2026-12-20 00:15:52,697 INFO relay: PICKED message_id=msg_7c5f55768b05b7cebd51b1de kind=call age=803 ms (deadline_ms=1797715011894)
+2026-12-20 00:15:52,698 INFO relay: LETTER message_id=msg_7c5f55768b05b7cebd51b1de kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:15:52,698 INFO relay: CALL tool=deliver ids={'request_id': 'LR-25', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:15:56,119 WARNING relay: ack msg_7c5f55768b05b7cebd51b1de took 3420 ms
+2026-12-20 00:15:57,702 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:15:57,888 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:15:57,888 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:15:58,110 INFO front_door: DELIVERY LR-25 finished after 5.4 s
+2026-12-20 00:15:58,279 INFO relay: REPLIED message_id=msg_7c5f55768b05b7cebd51b1de -> accepted age=6385 ms (deadline_ms=1797715011894) (reply call 168 ms)
+2026-12-20 00:16:05,408 INFO relay: PICKED message_id=msg_5ec352032238982ee0e4da7d kind=call age=1657 ms (deadline_ms=1797715023751)
+2026-12-20 00:16:05,408 INFO relay: LETTER message_id=msg_5ec352032238982ee0e4da7d kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:16:05,409 INFO relay: CALL tool=deliver ids={'request_id': 'LR-26', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:16:07,087 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:16:07,235 INFO relay: PICKED message_id=msg_e03c0246ee9b49ef6efc58e6 kind=call age=812 ms (deadline_ms=1797715026423)
+2026-12-20 00:16:07,235 INFO relay: LETTER message_id=msg_e03c0246ee9b49ef6efc58e6 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:16:07,236 INFO relay: CALL tool=deliver ids={'request_id': 'LK-18', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:16:07,372 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:16:07,372 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:16:07,490 INFO front_door: DELIVERY LR-26 finished after 2.1 s
+2026-12-20 00:16:07,674 INFO relay: REPLIED message_id=msg_5ec352032238982ee0e4da7d -> accepted age=3923 ms (deadline_ms=1797715023751) (reply call 184 ms)
+2026-12-20 00:16:08,905 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:16:09,125 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:16:09,126 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:16:09,189 INFO front_door: DELIVERY LK-18 finished after 2.0 s
+2026-12-20 00:16:09,390 INFO relay: REPLIED message_id=msg_e03c0246ee9b49ef6efc58e6 -> accepted age=2967 ms (deadline_ms=1797715026423) (reply call 201 ms)
+2026-12-20 00:16:12,026 INFO relay: ALIVE 786 polls in the last 5 min, last answer 0.6 s ago
+2026-12-20 00:16:16,129 INFO relay: PICKED message_id=msg_a8622bf0a3db803ac93238c9 kind=call age=801 ms (deadline_ms=1797715035328)
+2026-12-20 00:16:16,130 INFO relay: LETTER message_id=msg_a8622bf0a3db803ac93238c9 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:16:16,131 INFO relay: CALL tool=deliver ids={'request_id': 'LR-27', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:16:18,166 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:16:18,354 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:16:18,355 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:16:18,455 INFO front_door: DELIVERY LR-27 finished after 2.3 s
+2026-12-20 00:16:18,618 INFO relay: REPLIED message_id=msg_a8622bf0a3db803ac93238c9 -> accepted age=3290 ms (deadline_ms=1797715035328) (reply call 162 ms)
+2026-12-20 00:16:28,770 INFO relay: PICKED message_id=msg_68743b8bfa8802292e9ccbcf kind=call age=1749 ms (deadline_ms=1797715047021)
+2026-12-20 00:16:28,770 INFO relay: LETTER message_id=msg_68743b8bfa8802292e9ccbcf kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:16:28,771 INFO relay: CALL tool=deliver ids={'request_id': 'LR-28', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:16:30,437 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:16:30,615 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:16:30,615 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:16:30,678 INFO front_door: DELIVERY LR-28 finished after 1.9 s
+2026-12-20 00:16:31,735 INFO relay: REPLIED message_id=msg_68743b8bfa8802292e9ccbcf -> accepted age=4714 ms (deadline_ms=1797715047021) (reply call 1056 ms)
+2026-12-20 00:16:32,481 WARNING relay: ack msg_68743b8bfa8802292e9ccbcf took 3710 ms
+2026-12-20 00:16:39,492 INFO relay: PICKED message_id=msg_8c68afd3293706afa8162144 kind=call age=801 ms (deadline_ms=1797715058691)
+2026-12-20 00:16:39,492 INFO relay: LETTER message_id=msg_8c68afd3293706afa8162144 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:16:39,492 INFO relay: CALL tool=deliver ids={'request_id': 'LR-29', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:16:40,567 INFO relay: PICKED message_id=msg_c5818f32a091c7ea0f32c3e5 kind=call age=808 ms (deadline_ms=1797715059759)
+2026-12-20 00:16:40,567 INFO relay: LETTER message_id=msg_c5818f32a091c7ea0f32c3e5 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:16:40,567 INFO relay: CALL tool=deliver ids={'request_id': 'LK-19', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:16:41,817 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:16:42,021 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:16:42,022 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:16:42,143 INFO front_door: DELIVERY LR-29 finished after 2.7 s
+2026-12-20 00:16:42,755 INFO relay: REPLIED message_id=msg_8c68afd3293706afa8162144 -> accepted age=4064 ms (deadline_ms=1797715058691) (reply call 609 ms)
+2026-12-20 00:16:47,895 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:16:48,097 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:16:48,098 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:16:48,156 INFO front_door: DELIVERY LK-19 finished after 7.6 s
+2026-12-20 00:16:48,329 INFO relay: REPLIED message_id=msg_c5818f32a091c7ea0f32c3e5 -> accepted age=8570 ms (deadline_ms=1797715059759) (reply call 172 ms)
+2026-12-20 00:16:51,213 INFO relay: PICKED message_id=msg_447ff865d8251d28ec89cc45 kind=call age=853 ms (deadline_ms=1797715070360)
+2026-12-20 00:16:51,213 INFO relay: LETTER message_id=msg_447ff865d8251d28ec89cc45 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:16:51,213 INFO relay: CALL tool=deliver ids={'request_id': 'LR-30', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:16:52,872 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:16:53,719 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:16:53,720 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:16:53,778 INFO front_door: DELIVERY LR-30 finished after 2.6 s
+2026-12-20 00:16:54,001 INFO relay: REPLIED message_id=msg_447ff865d8251d28ec89cc45 -> accepted age=3640 ms (deadline_ms=1797715070360) (reply call 221 ms)
+2026-12-20 00:17:03,975 INFO relay: PICKED message_id=msg_5ae8480f954c0b44d06d301d kind=call age=1249 ms (deadline_ms=1797715082726)
+2026-12-20 00:17:03,975 INFO relay: LETTER message_id=msg_5ae8480f954c0b44d06d301d kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:17:03,975 INFO relay: CALL tool=deliver ids={'request_id': 'LR-31', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:17:06,793 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:17:08,020 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:17:08,020 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:17:08,082 INFO front_door: DELIVERY LR-31 finished after 4.1 s
+2026-12-20 00:17:08,773 INFO relay: REPLIED message_id=msg_5ae8480f954c0b44d06d301d -> accepted age=6047 ms (deadline_ms=1797715082726) (reply call 691 ms)
+2026-12-20 00:17:14,624 INFO relay: PICKED message_id=msg_ea96869502de85d4c0cc925d kind=call age=1310 ms (deadline_ms=1797715093314)
+2026-12-20 00:17:14,624 INFO relay: LETTER message_id=msg_ea96869502de85d4c0cc925d kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:17:14,624 INFO relay: CALL tool=deliver ids={'request_id': 'LK-20', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:17:14,660 INFO relay: PICKED message_id=msg_6e7b444c5a4e63b6dc6ebc0b kind=call age=911 ms (deadline_ms=1797715093749)
+2026-12-20 00:17:14,661 INFO relay: LETTER message_id=msg_6e7b444c5a4e63b6dc6ebc0b kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:17:14,661 INFO relay: CALL tool=deliver ids={'request_id': 'LR-32', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:17:16,528 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:17:16,759 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:17:16,759 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:17:16,813 INFO front_door: DELIVERY LK-20 finished after 2.2 s
+2026-12-20 00:17:17,008 INFO relay: REPLIED message_id=msg_ea96869502de85d4c0cc925d -> accepted age=3694 ms (deadline_ms=1797715093314) (reply call 194 ms)
+2026-12-20 00:17:17,897 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:17:18,673 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:17:18,674 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:17:18,746 INFO front_door: DELIVERY LR-32 finished after 4.1 s
+2026-12-20 00:17:18,918 INFO relay: REPLIED message_id=msg_6e7b444c5a4e63b6dc6ebc0b -> accepted age=5169 ms (deadline_ms=1797715093749) (reply call 171 ms)
+2026-12-20 00:17:26,260 INFO relay: PICKED message_id=msg_18b6deb591ccfe0f97b0a091 kind=call age=799 ms (deadline_ms=1797715105461)
+2026-12-20 00:17:26,260 INFO relay: LETTER message_id=msg_18b6deb591ccfe0f97b0a091 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:17:26,260 INFO relay: CALL tool=deliver ids={'request_id': 'LR-33', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:17:27,938 WARNING relay: ack msg_18b6deb591ccfe0f97b0a091 took 1678 ms
+2026-12-20 00:17:28,057 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:17:28,242 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:17:28,243 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:17:28,658 INFO front_door: DELIVERY LR-33 finished after 2.4 s
+2026-12-20 00:17:28,849 INFO relay: REPLIED message_id=msg_18b6deb591ccfe0f97b0a091 -> accepted age=3388 ms (deadline_ms=1797715105461) (reply call 191 ms)
+2026-12-20 00:17:37,943 INFO relay: PICKED message_id=msg_4d64930d84cb96476d14f63c kind=call age=807 ms (deadline_ms=1797715117135)
+2026-12-20 00:17:37,943 INFO relay: LETTER message_id=msg_4d64930d84cb96476d14f63c kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:17:37,944 INFO relay: CALL tool=deliver ids={'request_id': 'LR-34', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:17:42,053 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:17:42,235 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:17:42,235 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:17:42,403 INFO front_door: DELIVERY LR-34 finished after 4.5 s
+2026-12-20 00:17:43,113 INFO relay: REPLIED message_id=msg_4d64930d84cb96476d14f63c -> accepted age=5978 ms (deadline_ms=1797715117135) (reply call 710 ms)
+2026-12-20 00:17:49,635 INFO relay: PICKED message_id=msg_2c4ee1aef9fe4ee12c0888ff kind=call age=810 ms (deadline_ms=1797715128825)
+2026-12-20 00:17:49,635 INFO relay: LETTER message_id=msg_2c4ee1aef9fe4ee12c0888ff kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:17:49,635 INFO relay: CALL tool=deliver ids={'request_id': 'LR-35', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:17:52,508 WARNING relay: ack msg_2c4ee1aef9fe4ee12c0888ff took 2872 ms
+2026-12-20 00:17:53,717 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:17:53,953 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:17:53,953 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:17:54,015 INFO front_door: DELIVERY LR-35 finished after 4.4 s
+2026-12-20 00:17:54,177 INFO relay: REPLIED message_id=msg_2c4ee1aef9fe4ee12c0888ff -> accepted age=5352 ms (deadline_ms=1797715128825) (reply call 162 ms)
+2026-12-20 00:18:01,404 INFO relay: PICKED message_id=msg_466cc2d5498ceab559132dce kind=call age=847 ms (deadline_ms=1797715140557)
+2026-12-20 00:18:01,405 INFO relay: LETTER message_id=msg_466cc2d5498ceab559132dce kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:18:01,405 INFO relay: CALL tool=deliver ids={'request_id': 'LR-36', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:18:05,129 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:18:05,358 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:18:05,358 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:18:05,448 INFO front_door: DELIVERY LR-36 finished after 4.0 s
+2026-12-20 00:18:05,687 INFO relay: REPLIED message_id=msg_466cc2d5498ceab559132dce -> accepted age=5130 ms (deadline_ms=1797715140557) (reply call 238 ms)
+2026-12-20 00:18:12,967 INFO relay: PICKED message_id=msg_a841a5de5e194116ea1b7012 kind=call age=800 ms (deadline_ms=1797715152167)
+2026-12-20 00:18:12,967 INFO relay: LETTER message_id=msg_a841a5de5e194116ea1b7012 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:18:12,968 INFO relay: CALL tool=deliver ids={'request_id': 'LR-37', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:18:14,762 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:18:14,987 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:18:14,988 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:18:15,194 INFO front_door: DELIVERY LR-37 finished after 2.2 s
+2026-12-20 00:18:15,369 INFO relay: REPLIED message_id=msg_a841a5de5e194116ea1b7012 -> accepted age=3202 ms (deadline_ms=1797715152167) (reply call 175 ms)
+2026-12-20 00:18:24,638 INFO relay: PICKED message_id=msg_44eb153ab85741683677b7fd kind=call age=800 ms (deadline_ms=1797715163838)
+2026-12-20 00:18:24,638 INFO relay: LETTER message_id=msg_44eb153ab85741683677b7fd kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:18:24,638 INFO relay: CALL tool=deliver ids={'request_id': 'LR-38', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:18:26,902 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:18:27,095 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:18:27,095 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:18:27,240 INFO front_door: DELIVERY LR-38 finished after 2.6 s
+2026-12-20 00:18:27,418 INFO relay: REPLIED message_id=msg_44eb153ab85741683677b7fd -> accepted age=3580 ms (deadline_ms=1797715163838) (reply call 177 ms)
+2026-12-20 00:18:36,387 INFO relay: PICKED message_id=msg_d495cecffbaddd5c11639260 kind=call age=824 ms (deadline_ms=1797715175563)
+2026-12-20 00:18:36,388 INFO relay: LETTER message_id=msg_d495cecffbaddd5c11639260 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:18:36,388 INFO relay: CALL tool=deliver ids={'request_id': 'LR-39', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:18:38,071 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:18:38,349 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:18:38,350 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:18:38,494 INFO front_door: DELIVERY LR-39 finished after 2.1 s
+2026-12-20 00:18:39,064 INFO relay: REPLIED message_id=msg_d495cecffbaddd5c11639260 -> accepted age=3501 ms (deadline_ms=1797715175563) (reply call 569 ms)
+2026-12-20 00:18:47,997 INFO relay: PICKED message_id=msg_16ecb9c807f0627c4b48aa9f kind=call age=804 ms (deadline_ms=1797715187193)
+2026-12-20 00:18:47,998 INFO relay: LETTER message_id=msg_16ecb9c807f0627c4b48aa9f kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:18:47,998 INFO relay: CALL tool=deliver ids={'request_id': 'LR-40', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:18:50,542 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:18:51,142 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:18:51,142 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:18:51,503 INFO front_door: DELIVERY LR-40 finished after 3.5 s
+2026-12-20 00:18:51,678 INFO relay: REPLIED message_id=msg_16ecb9c807f0627c4b48aa9f -> accepted age=4485 ms (deadline_ms=1797715187193) (reply call 174 ms)
+2026-12-20 00:18:54,174 INFO relay: PICKED message_id=msg_30044ee7c72b881a8304c528 kind=call age=860 ms (deadline_ms=1797715193314)
+2026-12-20 00:18:54,174 INFO relay: LETTER message_id=msg_30044ee7c72b881a8304c528 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:18:54,174 INFO relay: CALL tool=deliver ids={'request_id': 'LK-26', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:19:00,059 INFO relay: PICKED message_id=msg_b92d2e902740eb025364f4d7 kind=call age=1206 ms (deadline_ms=1797715198853)
+2026-12-20 00:19:00,059 INFO relay: LETTER message_id=msg_b92d2e902740eb025364f4d7 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:19:00,059 INFO relay: CALL tool=deliver ids={'request_id': 'LR-41', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:19:00,373 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:19:00,627 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:19:00,627 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:19:01,082 INFO front_door: DELIVERY LK-26 finished after 6.9 s
+2026-12-20 00:19:02,244 INFO relay: REPLIED message_id=msg_30044ee7c72b881a8304c528 -> accepted age=8930 ms (deadline_ms=1797715193314) (reply call 1161 ms)
+2026-12-20 00:19:05,521 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:19:05,702 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:19:05,703 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:19:05,911 INFO front_door: DELIVERY LR-41 finished after 5.9 s
+2026-12-20 00:19:06,092 INFO relay: REPLIED message_id=msg_b92d2e902740eb025364f4d7 -> accepted age=7239 ms (deadline_ms=1797715198853) (reply call 180 ms)
+2026-12-20 00:19:11,349 INFO relay: PICKED message_id=msg_04487fbeb5aa3c00973cda92 kind=call age=800 ms (deadline_ms=1797715210549)
+2026-12-20 00:19:11,349 INFO relay: LETTER message_id=msg_04487fbeb5aa3c00973cda92 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:19:11,349 INFO relay: CALL tool=deliver ids={'request_id': 'LR-42', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:19:12,756 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:19:12,931 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:19:12,931 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:19:13,029 INFO front_door: DELIVERY LR-42 finished after 1.7 s
+2026-12-20 00:19:13,226 INFO relay: REPLIED message_id=msg_04487fbeb5aa3c00973cda92 -> accepted age=2677 ms (deadline_ms=1797715210549) (reply call 196 ms)
+2026-12-20 00:19:23,062 INFO relay: PICKED message_id=msg_64b22b3e985866165f433c66 kind=call age=829 ms (deadline_ms=1797715222233)
+2026-12-20 00:19:23,063 INFO relay: LETTER message_id=msg_64b22b3e985866165f433c66 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:19:23,063 INFO relay: CALL tool=deliver ids={'request_id': 'LR-43', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:19:24,449 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:19:24,689 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:19:24,689 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:19:24,774 INFO front_door: DELIVERY LR-43 finished after 1.7 s
+2026-12-20 00:19:24,951 INFO relay: REPLIED message_id=msg_64b22b3e985866165f433c66 -> accepted age=2718 ms (deadline_ms=1797715222233) (reply call 177 ms)
+2026-12-20 00:19:27,455 INFO relay: PICKED message_id=msg_6da23cf19ff56f147df8c277 kind=call age=806 ms (deadline_ms=1797715226649)
+2026-12-20 00:19:27,455 INFO relay: LETTER message_id=msg_6da23cf19ff56f147df8c277 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:19:27,455 INFO relay: CALL tool=deliver ids={'request_id': 'LK-36', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:19:28,786 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:19:28,950 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:19:28,950 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:19:29,069 INFO front_door: DELIVERY LK-36 finished after 1.6 s
+2026-12-20 00:19:29,229 INFO relay: REPLIED message_id=msg_6da23cf19ff56f147df8c277 -> accepted age=2580 ms (deadline_ms=1797715226649) (reply call 160 ms)
+2026-12-20 00:19:34,695 INFO relay: PICKED message_id=msg_a59a0324f471d6c6c120a31c kind=call age=804 ms (deadline_ms=1797715233891)
+2026-12-20 00:19:34,695 INFO relay: LETTER message_id=msg_a59a0324f471d6c6c120a31c kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:19:34,695 INFO relay: CALL tool=deliver ids={'request_id': 'LR-44', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:19:37,510 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:19:37,722 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:19:37,723 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:19:37,845 INFO front_door: DELIVERY LR-44 finished after 3.1 s
+2026-12-20 00:19:38,016 INFO relay: REPLIED message_id=msg_a59a0324f471d6c6c120a31c -> accepted age=4125 ms (deadline_ms=1797715233891) (reply call 171 ms)
+2026-12-20 00:19:46,425 INFO relay: PICKED message_id=msg_3c2e506b4c830c6f2ebf6988 kind=call age=851 ms (deadline_ms=1797715245574)
+2026-12-20 00:19:46,426 INFO relay: LETTER message_id=msg_3c2e506b4c830c6f2ebf6988 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:19:46,426 INFO relay: CALL tool=deliver ids={'request_id': 'LR-45', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:19:47,918 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:19:48,132 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:19:48,133 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:19:48,219 INFO front_door: DELIVERY LR-45 finished after 1.8 s
+2026-12-20 00:19:48,386 INFO relay: REPLIED message_id=msg_3c2e506b4c830c6f2ebf6988 -> accepted age=2812 ms (deadline_ms=1797715245574) (reply call 166 ms)
+2026-12-20 00:19:58,156 INFO relay: PICKED message_id=msg_b061b4ad937cfac858db78e2 kind=call age=923 ms (deadline_ms=1797715257233)
+2026-12-20 00:19:58,157 INFO relay: LETTER message_id=msg_b061b4ad937cfac858db78e2 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:19:58,157 INFO relay: CALL tool=deliver ids={'request_id': 'LR-46', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:19:59,698 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:19:59,949 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:19:59,949 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:19:59,987 INFO front_door: DELIVERY LR-46 finished after 1.8 s
+2026-12-20 00:20:00,484 INFO relay: REPLIED message_id=msg_b061b4ad937cfac858db78e2 -> accepted age=3251 ms (deadline_ms=1797715257233) (reply call 497 ms)
+2026-12-20 00:20:09,722 INFO relay: PICKED message_id=msg_9ccd2e55c9607b54d1f3d4b9 kind=call age=800 ms (deadline_ms=1797715268922)
+2026-12-20 00:20:09,723 INFO relay: LETTER message_id=msg_9ccd2e55c9607b54d1f3d4b9 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:20:09,723 INFO relay: CALL tool=deliver ids={'request_id': 'LR-47', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:20:17,186 WARNING relay: ack msg_9ccd2e55c9607b54d1f3d4b9 took 7463 ms
+2026-12-20 00:20:17,461 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:20:17,686 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:20:17,686 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:20:17,743 INFO front_door: DELIVERY LR-47 finished after 8.0 s
+2026-12-20 00:20:17,943 INFO relay: REPLIED message_id=msg_9ccd2e55c9607b54d1f3d4b9 -> accepted age=9021 ms (deadline_ms=1797715268922) (reply call 200 ms)
+2026-12-20 00:20:23,928 INFO relay: PICKED message_id=msg_f30cc9dd7cac1e20cf0f87b5 kind=call age=828 ms (deadline_ms=1797715283099)
+2026-12-20 00:20:23,928 INFO relay: LETTER message_id=msg_f30cc9dd7cac1e20cf0f87b5 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:20:23,928 INFO relay: CALL tool=deliver ids={'request_id': 'LR-48', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:20:25,529 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:20:26,287 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:20:26,287 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:20:26,345 INFO front_door: DELIVERY LR-48 finished after 2.4 s
+2026-12-20 00:20:26,526 INFO relay: REPLIED message_id=msg_f30cc9dd7cac1e20cf0f87b5 -> accepted age=3427 ms (deadline_ms=1797715283099) (reply call 181 ms)
+2026-12-20 00:20:35,460 INFO relay: PICKED message_id=msg_6a71cc2fda48ab9ed33b7142 kind=call age=836 ms (deadline_ms=1797715294624)
+2026-12-20 00:20:35,461 INFO relay: LETTER message_id=msg_6a71cc2fda48ab9ed33b7142 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:20:35,461 INFO relay: CALL tool=deliver ids={'request_id': 'LR-49', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:20:40,547 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:20:40,850 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:20:40,850 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:20:40,921 INFO front_door: DELIVERY LR-49 finished after 5.5 s
+2026-12-20 00:20:41,198 INFO relay: REPLIED message_id=msg_6a71cc2fda48ab9ed33b7142 -> accepted age=6574 ms (deadline_ms=1797715294624) (reply call 276 ms)
+2026-12-20 00:20:47,461 INFO relay: PICKED message_id=msg_5b66f205a24494f1d7d7b29e kind=call age=1005 ms (deadline_ms=1797715306456)
+2026-12-20 00:20:47,461 INFO relay: LETTER message_id=msg_5b66f205a24494f1d7d7b29e kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:20:47,461 INFO relay: CALL tool=deliver ids={'request_id': 'LR-50', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:20:49,798 WARNING relay: ack msg_5b66f205a24494f1d7d7b29e took 2336 ms
+2026-12-20 00:20:58,174 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:20:58,424 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:20:58,424 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:20:58,555 INFO front_door: DELIVERY LR-50 finished after 11.1 s
+2026-12-20 00:20:58,770 INFO relay: REPLIED message_id=msg_5b66f205a24494f1d7d7b29e -> accepted age=12314 ms (deadline_ms=1797715306456) (reply call 214 ms)
+2026-12-20 00:20:59,370 INFO relay: PICKED message_id=msg_d5329327393c109a555f0529 kind=call age=809 ms (deadline_ms=1797715318561)
+2026-12-20 00:20:59,370 INFO relay: LETTER message_id=msg_d5329327393c109a555f0529 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:20:59,371 INFO relay: CALL tool=deliver ids={'request_id': 'LR-51', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:21:05,075 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:21:05,382 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:21:05,382 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:21:05,456 INFO front_door: DELIVERY LR-51 finished after 6.1 s
+2026-12-20 00:21:05,686 INFO relay: REPLIED message_id=msg_d5329327393c109a555f0529 -> accepted age=7125 ms (deadline_ms=1797715318561) (reply call 230 ms)
+2026-12-20 00:21:09,478 INFO relay: PICKED message_id=msg_cb906550abb63bf5707a0f34 kind=call age=796 ms (deadline_ms=1797715328682)
+2026-12-20 00:21:09,479 INFO relay: LETTER message_id=msg_cb906550abb63bf5707a0f34 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:21:09,479 INFO relay: CALL tool=deliver ids={'request_id': 'LK-27', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:21:10,408 INFO relay: PICKED message_id=msg_32e42c8ab42e16257de1ee11 kind=call age=891 ms (deadline_ms=1797715329517)
+2026-12-20 00:21:10,408 INFO relay: LETTER message_id=msg_32e42c8ab42e16257de1ee11 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:21:10,408 INFO relay: CALL tool=deliver ids={'request_id': 'LR-52', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:21:13,111 WARNING relay: ack msg_cb906550abb63bf5707a0f34 took 3632 ms
+2026-12-20 00:21:15,498 INFO relay: ALIVE 752 polls in the last 5 min, last answer 0.3 s ago
+2026-12-20 00:21:17,171 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:21:17,228 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:21:17,357 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:21:17,358 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:21:17,466 INFO front_door: DELIVERY LR-52 finished after 7.1 s
+2026-12-20 00:21:17,472 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:21:17,472 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:21:17,579 INFO front_door: DELIVERY LK-27 finished after 8.1 s
+2026-12-20 00:21:17,641 INFO relay: REPLIED message_id=msg_32e42c8ab42e16257de1ee11 -> accepted age=8124 ms (deadline_ms=1797715329517) (reply call 174 ms)
+2026-12-20 00:21:17,773 INFO relay: REPLIED message_id=msg_cb906550abb63bf5707a0f34 -> accepted age=9091 ms (deadline_ms=1797715328682) (reply call 193 ms)
+2026-12-20 00:21:22,207 INFO relay: PICKED message_id=msg_85096fa4277bd7450466a73b kind=call age=821 ms (deadline_ms=1797715341386)
+2026-12-20 00:21:22,207 INFO relay: LETTER message_id=msg_85096fa4277bd7450466a73b kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:21:22,207 INFO relay: CALL tool=deliver ids={'request_id': 'LR-53', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:21:26,056 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:21:26,293 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:21:26,294 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:21:26,377 INFO front_door: DELIVERY LR-53 finished after 4.2 s
+2026-12-20 00:21:26,558 INFO relay: REPLIED message_id=msg_85096fa4277bd7450466a73b -> accepted age=5172 ms (deadline_ms=1797715341386) (reply call 181 ms)
+2026-12-20 00:21:33,739 INFO relay: PICKED message_id=msg_f4e1abbc1036c518df6f8ea1 kind=call age=810 ms (deadline_ms=1797715352929)
+2026-12-20 00:21:33,740 INFO relay: LETTER message_id=msg_f4e1abbc1036c518df6f8ea1 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:21:33,741 INFO relay: CALL tool=deliver ids={'request_id': 'LR-54', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:21:35,456 WARNING relay: ack msg_f4e1abbc1036c518df6f8ea1 took 1714 ms
+2026-12-20 00:21:38,663 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:21:38,908 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:21:38,908 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:21:38,969 INFO front_door: DELIVERY LR-54 finished after 5.2 s
+2026-12-20 00:21:39,139 INFO relay: REPLIED message_id=msg_f4e1abbc1036c518df6f8ea1 -> accepted age=6210 ms (deadline_ms=1797715352929) (reply call 170 ms)
+2026-12-20 00:21:45,378 INFO relay: PICKED message_id=msg_a7536dc7d665438d93c22514 kind=call age=828 ms (deadline_ms=1797715364550)
+2026-12-20 00:21:45,378 INFO relay: LETTER message_id=msg_a7536dc7d665438d93c22514 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:21:45,379 INFO relay: CALL tool=deliver ids={'request_id': 'LR-55', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:21:47,099 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:21:47,359 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:21:47,360 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:21:47,444 INFO front_door: DELIVERY LR-55 finished after 2.1 s
+2026-12-20 00:21:47,643 INFO relay: REPLIED message_id=msg_a7536dc7d665438d93c22514 -> accepted age=3093 ms (deadline_ms=1797715364550) (reply call 198 ms)
+2026-12-20 00:21:59,142 INFO relay: PICKED message_id=msg_48926b17963b3273ad19051c kind=call age=1269 ms (deadline_ms=1797715377873)
+2026-12-20 00:21:59,143 INFO relay: LETTER message_id=msg_48926b17963b3273ad19051c kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:21:59,143 INFO relay: CALL tool=deliver ids={'request_id': 'LR-56', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:22:01,775 WARNING relay: ack msg_48926b17963b3273ad19051c took 2632 ms
+2026-12-20 00:22:06,424 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:22:06,659 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:22:06,659 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:22:06,703 INFO front_door: DELIVERY LR-56 finished after 7.6 s
+2026-12-20 00:22:06,878 INFO relay: REPLIED message_id=msg_48926b17963b3273ad19051c -> accepted age=9005 ms (deadline_ms=1797715377873) (reply call 175 ms)
+2026-12-20 00:22:10,219 INFO relay: PICKED message_id=msg_c63d5bd4119f58685bc6ffce kind=call age=819 ms (deadline_ms=1797715389400)
+2026-12-20 00:22:10,219 INFO relay: LETTER message_id=msg_c63d5bd4119f58685bc6ffce kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:22:10,219 INFO relay: CALL tool=deliver ids={'request_id': 'LR-57', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:22:14,241 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:22:14,419 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:22:14,420 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:22:14,753 INFO front_door: DELIVERY LR-57 finished after 4.5 s
+2026-12-20 00:22:14,934 INFO relay: REPLIED message_id=msg_c63d5bd4119f58685bc6ffce -> accepted age=5534 ms (deadline_ms=1797715389400) (reply call 181 ms)
+2026-12-20 00:22:21,773 INFO relay: PICKED message_id=msg_9c968d8204e977692118caf1 kind=call age=845 ms (deadline_ms=1797715400928)
+2026-12-20 00:22:21,773 INFO relay: LETTER message_id=msg_9c968d8204e977692118caf1 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:22:21,774 INFO relay: CALL tool=deliver ids={'request_id': 'LR-58', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:22:23,678 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:22:24,054 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:22:24,054 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:22:24,092 INFO front_door: DELIVERY LR-58 finished after 2.3 s
+2026-12-20 00:22:24,289 INFO relay: REPLIED message_id=msg_9c968d8204e977692118caf1 -> accepted age=3361 ms (deadline_ms=1797715400928) (reply call 196 ms)
+2026-12-20 00:22:33,442 INFO relay: PICKED message_id=msg_9d6637ebed11300ab31892bc kind=call age=817 ms (deadline_ms=1797715412625)
+2026-12-20 00:22:33,442 INFO relay: LETTER message_id=msg_9d6637ebed11300ab31892bc kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:22:33,442 INFO relay: CALL tool=deliver ids={'request_id': 'LR-59', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:22:35,588 WARNING relay: ack msg_9d6637ebed11300ab31892bc took 2145 ms
+2026-12-20 00:22:37,831 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:22:38,078 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:22:38,078 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:22:38,137 INFO front_door: DELIVERY LR-59 finished after 4.7 s
+2026-12-20 00:22:38,348 INFO relay: REPLIED message_id=msg_9d6637ebed11300ab31892bc -> accepted age=5723 ms (deadline_ms=1797715412625) (reply call 210 ms)
+2026-12-20 00:22:45,136 INFO relay: PICKED message_id=msg_3396f2e02b13033571b32f2f kind=call age=827 ms (deadline_ms=1797715424309)
+2026-12-20 00:22:45,136 INFO relay: LETTER message_id=msg_3396f2e02b13033571b32f2f kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:22:45,137 INFO relay: CALL tool=deliver ids={'request_id': 'LR-60', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:22:46,980 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:22:47,356 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:22:47,356 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:22:47,426 INFO front_door: DELIVERY LR-60 finished after 2.3 s
+2026-12-20 00:22:47,645 INFO relay: REPLIED message_id=msg_3396f2e02b13033571b32f2f -> accepted age=3336 ms (deadline_ms=1797715424309) (reply call 218 ms)
+2026-12-20 00:22:59,001 INFO relay: PICKED message_id=msg_6bc90b9989fd39b94b8ea85a kind=call age=2831 ms (deadline_ms=1797715436170)
+2026-12-20 00:22:59,001 INFO relay: LETTER message_id=msg_6bc90b9989fd39b94b8ea85a kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:22:59,001 INFO relay: CALL tool=deliver ids={'request_id': 'LR-61', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:23:04,560 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:23:04,859 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:23:04,862 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:23:04,917 INFO front_door: DELIVERY LR-61 finished after 5.9 s
+2026-12-20 00:23:08,660 INFO relay: REPLIED message_id=msg_6bc90b9989fd39b94b8ea85a -> accepted age=12490 ms (deadline_ms=1797715436170) (reply call 3741 ms)
+2026-12-20 00:23:08,957 INFO relay: PICKED message_id=msg_1715c9191d3a6b8d8af7b3d4 kind=call age=1265 ms (deadline_ms=1797715447692)
+2026-12-20 00:23:08,958 INFO relay: LETTER message_id=msg_1715c9191d3a6b8d8af7b3d4 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:23:08,958 INFO relay: CALL tool=deliver ids={'request_id': 'LR-62', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:23:17,625 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:23:19,268 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:23:19,268 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:23:19,317 INFO front_door: DELIVERY LR-62 finished after 10.4 s
+2026-12-20 00:23:20,263 INFO relay: PICKED message_id=msg_e2bec7c81ea4116265108f9a kind=call age=815 ms (deadline_ms=1797715459448)
+2026-12-20 00:23:20,264 INFO relay: LETTER message_id=msg_e2bec7c81ea4116265108f9a kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:23:20,264 INFO relay: CALL tool=deliver ids={'request_id': 'LR-63', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:23:21,127 INFO relay: REPLIED message_id=msg_1715c9191d3a6b8d8af7b3d4 -> accepted age=13435 ms (deadline_ms=1797715447692) (reply call 1810 ms)
+2026-12-20 00:23:24,318 INFO relay: PICKED message_id=msg_85dcce01269688d82f67ebbf kind=call age=823 ms (deadline_ms=1797715463495)
+2026-12-20 00:23:24,318 INFO relay: LETTER message_id=msg_85dcce01269688d82f67ebbf kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:23:24,318 INFO relay: CALL tool=deliver ids={'request_id': 'LK-28', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:23:29,188 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:23:29,556 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:23:29,556 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:23:29,626 INFO front_door: DELIVERY LR-63 finished after 9.4 s
+2026-12-20 00:23:29,811 INFO relay: REPLIED message_id=msg_e2bec7c81ea4116265108f9a -> accepted age=10363 ms (deadline_ms=1797715459448) (reply call 184 ms)
+2026-12-20 00:23:31,003 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:23:31,262 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:23:31,262 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:23:31,358 INFO front_door: DELIVERY LK-28 finished after 7.0 s
+2026-12-20 00:23:31,539 INFO relay: REPLIED message_id=msg_85dcce01269688d82f67ebbf -> accepted age=8044 ms (deadline_ms=1797715463495) (reply call 180 ms)
+2026-12-20 00:23:32,316 INFO relay: PICKED message_id=msg_c9ec0bab2abe62d62cc499f0 kind=call age=1521 ms (deadline_ms=1797715470795)
+2026-12-20 00:23:32,317 INFO relay: LETTER message_id=msg_c9ec0bab2abe62d62cc499f0 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:23:32,317 INFO relay: CALL tool=deliver ids={'request_id': 'LR-64', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:23:40,953 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:23:41,151 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:23:41,151 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:23:41,206 INFO front_door: DELIVERY LR-64 finished after 8.9 s
+2026-12-20 00:23:41,421 INFO relay: REPLIED message_id=msg_c9ec0bab2abe62d62cc499f0 -> accepted age=10626 ms (deadline_ms=1797715470795) (reply call 214 ms)
+2026-12-20 00:23:43,347 INFO relay: PICKED message_id=msg_73cb718e2e14e5a54dc17cd2 kind=call age=861 ms (deadline_ms=1797715482486)
+2026-12-20 00:23:43,347 INFO relay: LETTER message_id=msg_73cb718e2e14e5a54dc17cd2 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:23:43,347 INFO relay: CALL tool=deliver ids={'request_id': 'LR-65', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:23:47,860 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:23:48,442 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:23:48,442 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:23:48,518 INFO front_door: DELIVERY LR-65 finished after 5.2 s
+2026-12-20 00:23:48,691 INFO relay: REPLIED message_id=msg_73cb718e2e14e5a54dc17cd2 -> accepted age=6205 ms (deadline_ms=1797715482486) (reply call 173 ms)
+2026-12-20 00:23:55,081 INFO relay: PICKED message_id=msg_23e426fe68368785218ce1d3 kind=call age=824 ms (deadline_ms=1797715494257)
+2026-12-20 00:23:55,081 INFO relay: LETTER message_id=msg_23e426fe68368785218ce1d3 kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:23:55,081 INFO relay: CALL tool=deliver ids={'request_id': 'LR-66', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:24:04,816 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:24:05,528 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:24:05,529 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:24:05,616 INFO front_door: DELIVERY LR-66 finished after 10.5 s
+2026-12-20 00:24:05,783 INFO relay: REPLIED message_id=msg_23e426fe68368785218ce1d3 -> accepted age=11526 ms (deadline_ms=1797715494257) (reply call 167 ms)
+2026-12-20 00:24:06,933 INFO relay: PICKED message_id=msg_7aaf3494addcb3722aef0a9f kind=call age=807 ms (deadline_ms=1797715506126)
+2026-12-20 00:24:06,933 INFO relay: LETTER message_id=msg_7aaf3494addcb3722aef0a9f kind=call keys=['args', 'deadline', 'deadline_ms', 'delivery', 'kind', 'message_id', 'run_id', 'sent_at', 'tool']
+2026-12-20 00:24:06,933 INFO relay: CALL tool=deliver ids={'request_id': 'LR-67', 'product_id': 'prod-larkspur-order-1-01a2901a', 'kind': 'ticket.created'}
+2026-12-20 00:24:11,429 INFO world: world app helpdesk_reply -> ok
+2026-12-20 00:24:11,605 INFO world: world app helpdesk_set_status -> ERROR {"error": {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}}
+2026-12-20 00:24:11,606 WARNING desk: message step refused: helpdesk_set_status: {"ok": false, "data": null, "error": {"code": "invalid_args", "message": "helpdesk_set_status: check arguments"}, "grade": null}
+2026-12-20 00:24:11,653 INFO front_door: DELIVERY LR-67 finished after 4.7 s
+2026-12-20 00:24:11,863 INFO relay: REPLIED message_id=msg_7aaf3494addcb3722aef0a9f -> accepted age=5737 ms (deadline_ms=1797715506126) (reply call 210 ms)

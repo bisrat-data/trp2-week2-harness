@@ -7,7 +7,9 @@
 | Larkspur run 2 | 61 | `evidence/larkspur-run-2/` (the `grade` field of the last calls) |
 | Larkspur run 3 | 48 | `evidence/larkspur-run-3/` (the same field) |
 | Larkspur run 4 | 61 | `evidence/larkspur-scores-2026-12-19-final.png` |
-| Larkspur run 5 | **63** | `evidence/larkspur-run-5/final-grade.jsonl` |
+| Larkspur run 5 | 63 | `evidence/larkspur-run-5/final-grade.jsonl` |
+| Larkspur run 6 | **67** | `evidence/larkspur-run-6/final-grade.jsonl` |
 
-Run 4 shipped the safe fallback: every ticket went to a person. Its 61 shows that this is safe, not that the product was good.
+Runs 4 and 6 shipped the safe fallback: every ticket went to a person. Their 61 and 67 show that this is safe, not that the product was good.
+We ended run 6 early: 172 requests were scored, 304 in run 5 (`evidence/larkspur-run-6/README.md`).
 A Halden run started by mistake at 21:30 scored 2 (`evidence/larkspur-scores-2026-12-19-final.png`).
