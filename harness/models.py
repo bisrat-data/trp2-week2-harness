@@ -52,6 +52,9 @@ BACKUP_API_KEY = _env("BACKUP_API_KEY")
 # Tutors' OpenRouter key (3 USD a week): used ONLY after the Claude subscription says its usage limit is reached.
 # TUTOR_FIRST=1 (run 4): the other way round, the tutors' key first and Claude only when it fails or its budget is spent.
 TUTOR_FIRST = _env("TUTOR_FIRST", default="0") == "1"
+# CLAUDE_LAST=1 (run 5): the subscription only when the key AND the free backup both failed.
+CLAUDE_LAST = _env("CLAUDE_LAST", default="0") == "1"
+TUTOR_TIMEOUT_S = 300.0   # practice, 19 Dec: one answer on the key hung for over 10 minutes
 TUTOR_BASE_URL = _env("TUTOR_BASE_URL", default="https://openrouter.ai/api/v1").rstrip("/")
 TUTOR_API_KEY = _env("TUTOR_API_KEY")
 TUTOR_BUDGET_USD = float(_env("TUTOR_BUDGET_USD", default="2.30"))   # then the free backup: one more call (up to 0.64) must still fit
@@ -142,6 +145,8 @@ def routes(stage: str) -> list[str]:
         order.append("backup")
     if not override and TUTOR_FIRST and tutor_ready():
         order.insert(0, "tutor")
+    if not override and CLAUDE_LAST:
+        order.sort(key=lambda m: m not in ("tutor", "backup"))
     now = time.time()
     if CLAUDE_CLI and _claude_limit["until"] > now and after_limit():
         return after_limit()
@@ -204,7 +209,8 @@ async def chat(stage: str, system: str, user: str, run_id: str = "", ledger=None
             body["reasoning_effort"] = effort
         t0, paid = time.time(), 0.0
         try:
-            async with httpx.AsyncClient(timeout=timeout, transport=transport) as http:
+            longest = min(timeout, TUTOR_TIMEOUT_S) if logical == "tutor" else timeout
+            async with asyncio.timeout(longest), httpx.AsyncClient(timeout=timeout, transport=transport) as http:
                 r = await http.post(f"{base or 'http://model'}/chat/completions", json=body,
                                     headers={"Authorization": f"Bearer {key}"})
                 for wait in BUSY_WAITS:   # 503 "high demand" / 429: same model again after a pause

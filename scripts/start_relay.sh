@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Start the relay in the background with a log. It refuses to start a second one.
 #   bash scripts/start_relay.sh claude   # Sonnet on the subscription; tutors' key only at the usage limit (run 3)
-#   bash scripts/start_relay.sh tutor    # Sonnet on the tutors' OpenRouter key first; then the subscription; then free GLM (run 4)
+#   bash scripts/start_relay.sh tutor    # Sonnet on the tutors' OpenRouter key first; then free GLM; the subscription last (run 5)
 set -u
 cd "$(dirname "$0")/.."
 if pgrep -f '^python -m harness.relay' > /dev/null; then echo "A relay is already running. Nothing started."; exit 1; fi
@@ -11,8 +11,8 @@ export MODEL_PROVIDER=claude-cli MODEL_SMALL=sonnet MODEL_LARGE=sonnet
 export CLAUDE_BIN=$(ls -d ~/.vscode-server/extensions/anthropic.claude-code-*-linux-x64/resources/native-binary/claude | sort -V | tail -n 1)
 case "${1:-}" in
   claude) export TUTOR_FIRST=0 MODEL_TUTOR=anthropic/claude-sonnet-5.5 ;;
-  tutor)  export TUTOR_FIRST=1 MODEL_TUTOR=anthropic/claude-sonnet-5.5
-          ;;
+  tutor)  export TUTOR_FIRST=1 CLAUDE_LAST=1 MODEL_TUTOR=anthropic/claude-sonnet-5.5
+          export MODEL_REASONING_IMPLEMENT=medium MODEL_REASONING_EXAMINE=medium ;;
   *) echo "Say which: claude or tutor"; exit 1 ;;
 esac
 export BUILD_MAX_ROUNDS=4

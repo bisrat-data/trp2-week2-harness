@@ -110,3 +110,15 @@ def test_the_key_never_passes_its_budget_and_a_cut_off_answer_is_paid_but_not_us
         **json, "choices": [{**json["choices"][0], "finish_reason": "length"}]}))
     assert ask(lambda run, stage, **k: rows.append((stage, k))) == "claude"
     assert models._tutor["usd"] == 0.3 and rows[0][0] == "model-fallback" and rows[0][1]["usd"] == 0.3
+
+
+def test_run_5_order_key_then_free_backup_then_the_subscription(setup, monkeypatch):
+    state, sent, claude = setup
+    monkeypatch.setattr(models, "TUTOR_FIRST", True)
+    monkeypatch.setattr(models, "CLAUDE_LAST", True)
+    state["claude_error"] = ""
+    assert models.routes("implement") == ["tutor", "backup", "large", "small"]
+    state["tutor_status"] = 402
+    assert ask() == "glm" and claude == []
+    monkeypatch.setattr(models, "BACKUP_API_KEY", "")
+    assert ask() == "claude"
