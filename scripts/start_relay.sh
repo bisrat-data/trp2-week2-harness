@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Start the relay in the background with a log. It refuses to start a second one.
+#   bash scripts/start_relay.sh claude   # Sonnet on the subscription; tutors' key only at the usage limit (run 3)
+#   bash scripts/start_relay.sh tutor    # tutors' OpenRouter key first (cheap model); Claude as backup (run 4)
+set -u
+cd "$(dirname "$0")/.."
+if pgrep -f '^python -m harness.relay' > /dev/null; then echo "A relay is already running. Nothing started."; exit 1; fi
+source .venv/bin/activate
+set -a; source ~/.trp2-secrets.env > /dev/null 2>&1; set +a
+export MODEL_PROVIDER=claude-cli MODEL_SMALL=sonnet MODEL_LARGE=sonnet
+export CLAUDE_BIN=$(ls -d ~/.vscode-server/extensions/anthropic.claude-code-*-linux-x64/resources/native-binary/claude | sort -V | tail -n 1)
+case "${1:-}" in
+  claude) export TUTOR_FIRST=0 MODEL_TUTOR=anthropic/claude-sonnet-5.5 ;;
+  tutor)  export TUTOR_FIRST=1 MODEL_TUTOR=deepseek/deepseek-v4.1-flash-1214 ;;
+  *) echo "Say which: claude or tutor"; exit 1 ;;
+esac
+OUT=runs/relay-nohup-$(date +%Y-%m-%d-%H%M).out
+setsid nohup python -m harness.relay > "$OUT" 2>&1 < /dev/null &
+echo "Started ($1 first). Log: $OUT"

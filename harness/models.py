@@ -50,6 +50,8 @@ API_KEY = _env("SIMHOURS_MODEL_API_KEY", "MODEL_API_KEY")
 BACKUP_BASE_URL = _env("BACKUP_BASE_URL").rstrip("/")
 BACKUP_API_KEY = _env("BACKUP_API_KEY")
 # Tutors' OpenRouter key (3 USD a week): used ONLY after the Claude subscription says its usage limit is reached.
+# TUTOR_FIRST=1 (run 4): the other way round, the tutors' key first and Claude only when it fails or its budget is spent.
+TUTOR_FIRST = _env("TUTOR_FIRST", default="0") == "1"
 TUTOR_BASE_URL = _env("TUTOR_BASE_URL", default="https://openrouter.ai/api/v1").rstrip("/")
 TUTOR_API_KEY = _env("TUTOR_API_KEY")
 TUTOR_BUDGET_USD = float(_env("TUTOR_BUDGET_USD", default="2.30"))   # then the free backup: one more call (up to 0.64) must still fit
@@ -130,6 +132,8 @@ def routes(stage: str) -> list[str]:
     order = override.split(",") if override else list(DEFAULT_ROUTES.get(stage, ["small", "large"]))
     if not override and backup_ready():
         order.append("backup")
+    if not override and TUTOR_FIRST and tutor_ready():
+        order.insert(0, "tutor")
     now = time.time()
     if CLAUDE_CLI and _claude_limit["until"] > now and after_limit():
         return after_limit()
@@ -164,7 +168,7 @@ async def chat(stage: str, system: str, user: str, run_id: str = "", ledger=None
                 if is_usage_limit(str(exc)):   # one limit for every Claude model of the subscription
                     _claude_limit["until"] = time.time() + LIMIT_PENALTY_S
                     if after_limit():
-                        order[attempt + 1:] = after_limit()
+                        order[attempt + 1:] = [m for m in after_limit() if m not in order[:attempt]]
                     else:   # nobody else to ask: the other Claude model may have its own limit
                         _slow_until[logical] = _quota_out[logical] = time.time() + QUOTA_PENALTY_S
                 last_problem = f"{model}: {type(exc).__name__}: {str(exc)[:200]}"
