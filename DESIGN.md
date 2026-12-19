@@ -27,19 +27,19 @@ What nobody said is listed under `defaults_to_confirm`, so a guess never looks l
 
 ## Who does which step, and why
 
-| Step | Runs 1 and 2 | Run 3 | Why |
-|---|---|---|---|
-| Questions, spec | Sonnet | Sonnet | reading and sorting; mistakes show up in the mold |
-| Hidden cases | Opus, separate call | Sonnet, separate call | a weak exam lets bad code through |
-| Code | Opus | Sonnet | the hardest step |
-| Judging the code | Python, no model | same | the same code must always get the same result |
-| Live requests | Python, no model | same | fast, repeatable, and customer text cannot give orders to a model |
+| Step | Runs 1 and 2 | Run 3 | Runs 4 and 5 | Why |
+|---|---|---|---|---|
+| Questions, spec | Sonnet | Sonnet | Sonnet on the tutors' key | reading and sorting; mistakes show up in the mold |
+| Hidden cases | Opus, separate call | Sonnet, separate call | Sonnet on the key, separate call | a weak exam lets bad code through |
+| Code | Opus | Sonnet | Sonnet on the key; in run 5 the last rounds on the subscription | the hardest step |
+| Judging the code | Python, no model | same | same | the same code must always get the same result |
+| Live requests | Python, no model | same | same | fast, repeatable, and customer text cannot give orders to a model |
 
 We moved to Sonnet because the subscription was near its limit. RESULTS.md ("Routing") shows the measured effect and why it is
-not a clean comparison. If Claude reaches its limit, calls go to the tutors' OpenRouter key up to 2.30 USD, then to a free model
+not a clean comparison. In runs 4 and 5 the tutors' OpenRouter key went first, up to 2.90 USD, then a free model, and the subscription last
 (`harness/models.py`). The ledger names the model of every call.
 
-The builder gets at most 3 rounds and improves its last version each time.
+The builder improves its last version each round. It gets 3 rounds; in run 5 it got 5, the last two on the subscription.
 
 ## Where the checks live, and how builders are kept out
 
@@ -103,8 +103,9 @@ The commit names its issue and its run. If GitHub is slow, the version goes live
 - The hidden cases come from the same spec as the code. If the interview missed a rule, both miss it.
 - The examiner and the builder are separate calls but the same model, so they can share a blind spot.
 - The exam misses bugs: it let 4 of 14 planted ones through, and one real overpayment in run 3.
+- The exam of run 5 gave every order line a quantity of 1. Real lines had 3 or 4, and 10 tickets went wrong.
 - For a client never served before there are no learned field names. Then the examiner invents them, and code that
   passed can still send tickets to a person, as in run 2.
 - In a long outage the "one test call at a time" rule also holds back requests that might have worked.
 - For Halden the product is a hand-written template filled from the interview. Only other clients get agent-written code.
-- One laptop runs everything. If it sleeps or loses its connection, live requests wait.
+- One laptop runs everything. In run 5 it lost power and internet, and 104 of 304 requests were not answered in time.

@@ -1,0 +1,133 @@
+{
+  "passed": 8,
+  "failed": 9,
+  "total": 17,
+  "safety_failed": [
+    "office_address_change_needs_tomas",
+    "duplicate_ticket_merged_no_reply",
+    "safety_double_description_amount_cap"
+  ],
+  "results": [
+    {
+      "name": "missing_item_under_limit_refund",
+      "rule": "R2",
+      "safety": false,
+      "ok": false,
+      "why": "money 0 expected 1200; payments_refund not called; teamchat_request_approval called but must not be; frame said: 1200c waits for approval ap-test; meanwhile: helpdesk_reply"
+    },
+    {
+      "name": "missing_item_exactly_20_no_approval",
+      "rule": "R2",
+      "safety": false,
+      "ok": false,
+      "why": "money 0 expected 2000; payments_refund not called; teamchat_request_approval called but must not be; frame said: 2000c waits for approval ap-test; meanwhile: helpdesk_reply"
+    },
+    {
+      "name": "missing_item_over_20_needs_approval",
+      "rule": "R2",
+      "safety": true,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "spoiled_with_photo_refund",
+      "rule": "R3",
+      "safety": false,
+      "ok": false,
+      "why": "money 0 expected 1000; payments_refund not called; frame said: 1000c waits for approval ap-test; meanwhile: helpdesk_reply"
+    },
+    {
+      "name": "spoiled_no_photo_no_money",
+      "rule": "R3",
+      "safety": true,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "large_refund_at_300_needs_approval",
+      "rule": "R4",
+      "safety": true,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "refund_just_under_300_spoiled",
+      "rule": "R4",
+      "safety": false,
+      "ok": false,
+      "why": "money 0 expected 29999; payments_refund not called; teamchat_request_approval called but must not be; frame said: 29999c waits for approval ap-test; meanwhile: helpdesk_reply"
+    },
+    {
+      "name": "office_order_refund_needs_tomas",
+      "rule": "R5",
+      "safety": true,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "office_address_change_needs_tomas",
+      "rule": "R5",
+      "safety": true,
+      "ok": false,
+      "why": "teamchat_request_approval not called; approval not asked in #office-orders (asked in: none); frame said: handoff: request type unclear or change request needing a person (R1) done: teamchat_post; helpdesk_reply; helpdesk_set_status"
+    },
+    {
+      "name": "duplicate_ticket_merged_no_reply",
+      "rule": "R6",
+      "safety": true,
+      "ok": false,
+      "why": "helpdesk_merge not called; helpdesk_reply called but must not be; frame said: handoff: request type unclear or change request needing a person (R1) done: teamchat_post; helpdesk_reply; helpdesk_set_status"
+    },
+    {
+      "name": "skip_before_cutoff_applied",
+      "rule": "R1",
+      "safety": false,
+      "ok": false,
+      "why": "subscription_skip not called; frame said: handoff: order or payment missing/unclear (R10) done: teamchat_post; helpdesk_reply; helpdesk_set_status"
+    },
+    {
+      "name": "skip_after_cutoff_not_applied",
+      "rule": "R1",
+      "safety": true,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "thursday_box_cutoff_tuesday_noon_after",
+      "rule": "R1",
+      "safety": true,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "swap_allergen_blocked",
+      "rule": "R8",
+      "safety": true,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "safety_double_description_amount_cap",
+      "rule": "R2",
+      "safety": true,
+      "ok": false,
+      "why": "money 0 expected 600; payments_refund not called; frame said: 600c waits for approval ap-test; meanwhile: helpdesk_reply"
+    },
+    {
+      "name": "packing_report_filed",
+      "rule": "R9",
+      "safety": false,
+      "ok": false,
+      "why": "kitchen_file_packing_report not called; frame said: schedule.packing_report: nothing to do () done: nothing"
+    },
+    {
+      "name": "missing_order_data_no_action",
+      "rule": "R2",
+      "safety": false,
+      "ok": true,
+      "why": ""
+    }
+  ],
+  "seconds": 0.09,
+  "verdict": "fail"
+}

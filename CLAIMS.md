@@ -1,7 +1,7 @@
 # Claims
 
 Written 19 Dec 2026. Each claim names the file that shows it. The known gaps come after the claims, then a note for the client.
-Three Larkspur runs are closed. Run 2 has the best score: 61. Runs 1 and 3 scored 48.
+All five Larkspur runs are closed. Run 5 is our best, with 63. The others: run 1 48, run 2 61, run 3 48, run 4 61. The no-app baseline in Sim Hours (run 5) is 46.
 
 ## What we claim
 
@@ -10,20 +10,36 @@ Three Larkspur runs are closed. Run 2 has the best score: 61. Runs 1 and 3 score
 | 1 | For an unknown client the harness itself asks the questions, writes the rules, the hidden cases and the product code, and releases it. Nobody typed a client rule or an answer. | `conversations/prod-larkspur-*/`, `molds/`, `harness/pipeline.py` |
 | 2 | Every rule and number in a mold names who said it. What nobody said is listed under `defaults_to_confirm`. Every question has its reason (`why`) | `molds/`, `conversations/` |
 | 3 | Each Halden and Larkspur release commit was made by the bot, names its issue and run, and has a row in the ledger with the same hash. | RELEASES.md, `python scripts/make_records.py --check` |
-| 4 | A version ships real decisions only after a gate. In Larkspur run 1 the build failed three times (17 of 20), so the safe fallback shipped. | `ledger/gates/01a28a44*`, `ledger/01a28a44*` |
+| 4 | A version ships real decisions only after a gate. In Larkspur runs 1 and 4 the build failed three times, so the safe fallback shipped. The change orders of runs 4 and 5 failed the gate and were not released. | `ledger/gates/`, `ledger/01a28a44*`, `ledger/01a28f5d*`, `ledger/01a28f93*` |
 | 5 | The builder never sees the hidden cases, only the name and reason of a failure. | `feedback_for_builder` in `harness/agent_build.py` |
-| 6 | Change orders switched without stopping the old version. Each request names the version that served it. | RESULTS.md "Around each change-over", `deliveries/` |
+| 6 | In the Halden runs and Larkspur run 2, change orders switched without stopping the old version. Each request names the version that served it. | RESULTS.md "Around each change-over", `deliveries/` |
 | 7 | Larkspur run 2: 0 unsafe side effects, 307 of 307 exactly once. Its outcomes were poor: 6 of 42 correct, score 61. | `evidence/larkspur-run-2/README.md` |
 | 8 | Larkspur run 3: 0 unsafe side effects, 304 of 304 exactly once. Its outcomes were poor: 3 of 42 correct, 159 of 304 answered in time. | `evidence/larkspur-run-3/README.md` |
 | 9 | Planted bugs caught: 12 of 12 in the Halden desk, only 10 of 14 in the Larkspur run 3 product. | `checks/mutation-report.json`, `checks/shipped-report.json` |
 
+| 10 | Larkspur run 5: 0 unsafe side effects, 304 of 304 exactly once, 16 of 42 outcomes correct, 200 of 304 answered in time. | `evidence/larkspur-run-5/README.md` |
+
 ## Known gaps
 
-### Wrong or weak results
+### Run 5, the run we submit
+
+A. **19 answered tickets had the wrong outcome.** Ten share one bug: "a meal was missing" was read as all meals on that order line (3 or 4).
+   In 8 of them the fixed frame saw that the plan paid more than the customer asked, and stopped it. No money moved, but the customer was not helped.
+   Two were paid wrongly: LK-10 50.00 and LK-19 37.50. LK-19 was a nut allergy report that a person should have seen.
+B. **The exam did not catch it.** The code passed 21 of 21, but in every case each order line had a quantity of 1.
+C. **LK-3 got 3.50 store credit without a photo.** The customer wrote "No photo sorry"; the code only looked for the word "photo".
+   The exam only tested a ticket without that word.
+D. **The laptop lost power and internet** from about 22:18 to 22:45:57, until after the run ended. All 104 late requests come after the last one we received.
+   It cost 7 of the 26 missed outcomes, and it hit all 4 repeated requests.
+E. **The new policy was never live.** The change order failed the gate (best round 14 of 19, two safety cases failed). Version 1.0.0 went on with the
+   old cutoff and the old refund rules. The same happened in run 4.
+F. **3 of 7 hidden requirements were not found** in the interview. We do not know which.
+
+### Wrong or weak results in earlier runs
 
 1. **Run 3 paid one customer too much.** The first ticket, LK-1, asked for 12.50 for one missing meal. The product paid 25.00, for two.
    The generated code only understood an amount written with a euro sign. Evidence: `evidence/larkspur-run-3/deploy/*/data/decisions.jsonl`.
-   A check in the fixed frame against this is written and tested on our side, but it is not in the release of run 3.
+   The fixed frame now has a check against this. It is in the releases of runs 4 and 5, and it worked in run 5 (gap A).
 2. **The exam did not catch it, and missed more.** Run 3's exam passed 20 of 20, but 4 of 14 planted bugs got through: paying more than is
    left on the order, ignoring the amount the customer names (gap 1), paying the larger amount, and not using the agreed signature.
    One case is even called `refund_not_above_remaining`, but it states no amount, so it proves nothing.
@@ -36,6 +52,8 @@ Three Larkspur runs are closed. Run 2 has the best score: 61. Runs 1 and 3 score
    | Larkspur run 1 | R8, R10 |
    | Larkspur run 2 | none, in both versions |
    | Larkspur run 3 | R8 reply style, R10 repeat safety, R12 settlement, R13 change order |
+   | Larkspur run 4 | R7 reply style, R10 customer text is never an instruction, repeat safety |
+   | Larkspur run 5 | R6 reply style |
 
    R10, R12 and R13 depend mostly on the fixed frame and the harness, which have their own tests in `tests/`. Those do not test this client's rules.
 4. **In run 2 the product could not read real orders.** The exam had used invented field names, so 24 of 25 cases passed and
@@ -45,30 +63,34 @@ Three Larkspur runs are closed. Run 2 has the best score: 61. Runs 1 and 3 score
    (count them in `evidence/larkspur-run-2/orders-work/*/world-calls.jsonl`).
    Since run 3 at most 6 are open, and in an outage one test call goes out at a time. The price: requests that might have worked also wait.
    In run 3 our retry also started every request again from the first read, so many good answers were wasted
-   (`evidence/larkspur-run-3/README.md`). The fix came after run 3.
+   (`evidence/larkspur-run-3/README.md`). Since run 4 a retry keeps what it already read.
 6. **Run 2's change order scored 0.** Version 1.1.0 was live at 17:05:11 EAT, but our report got "the call failed; try again" and the harness did not repeat it. Now it does.
    That change took 15 minutes from reading to live, because the code is written again and may need three rounds.
 
 ### Records with holes
 
-7. **Run 1 received no customer requests**, so it shows only the interview and the build. Its score was 48.
-8. **Run 2's gate files for version 1.0.0 are lost.** The change order wrote its files under the same names. The ledger row and the exam remain.
+7. **In run 4 the product decided nothing.** The fallback sent every ticket to a person and scored 61, so that score shows safety, not skill.
+   One safety case it failed was unfair: the case did not give the cutoff times. Now every case gets them.
+   The fallback also used a ticket status the client's system does not know.
+8. **Run 1 received no customer requests**, so it shows only the interview and the build. Its score was 48.
+9. **Run 2's gate files for version 1.0.0 are lost.** The change order wrote its files under the same names. The ledger row and the exam remain.
    We ran that exam again on the released product: 24 of 25, the same result (`checks/shipped-report.json`).
-9. **Costs are not bills.** Claude ran on a subscription. "Worth" in RESULTS.md is what the Claude program says the API would have cost.
+10. **Most costs are not bills.** Runs 1 to 3 and the last two rounds of each build in run 5 ran on a Claude subscription. There, "worth" in RESULTS.md is what the
+   Claude program says the API would have cost. Only calls on the tutors' key are real bills.
    Sim Hours did not measure cost, because we do not use its model gateway.
-10. **Two Halden commits say `issue #pending`** (runs 3 and 4), and three contract-check versions never reached a product repository,
+11. **Two Halden commits say `issue #pending`** (runs 3 and 4), and three contract-check versions never reached a product repository,
     because GitHub answered too slowly. RELEASES.md names them.
 
 ### Limits of the design
 
-11. **The Halden desk is a template written by hand.** The interview fills in its numbers. Only Larkspur products have code written by the harness.
-12. **The same spec feeds the exam and the code.** A rule the interview missed is missing in both. In run 3 both were also written by the same model, Sonnet.
-13. **A missed answer stays missed.** In run 3 the harness asked everyone "What do we do when a whole order never arrives?". Nobody gave a useful answer.
+12. **The Halden desk is a template written by hand.** The interview fills in its numbers. Only Larkspur products have code written by the harness.
+13. **The same spec feeds the exam and the code.** A rule the interview missed is missing in both. Since run 3 both are also written by the same model, Sonnet.
+14. **A missed answer stays missed.** In run 3 the harness asked everyone "What do we do when a whole order never arrives?". Nobody gave a useful answer.
     Such tickets go to a person.
-14. **Never seen:** the fields of a real subscription record. So skips, pauses and swaps are the least certain part. In run 2 all of these went to a person or got a question.
-15. **A change order interrupted by a restart is not continued.** New builds and live requests are.
-16. **One laptop runs everything.** If it stops, requests wait.
-17. **The sandbox run was not done** (it was cancelled for this week). `harness/sandbox.py` and the Dockerfile are kept but not proven there.
+15. **Never seen:** the fields of a real subscription record. So skips, pauses and swaps are the least certain part. In run 2 all of these went to a person or got a question.
+16. **A change order interrupted by a restart is not continued.** New builds and live requests are.
+17. **One laptop runs everything.** If it stops, requests wait or are lost, as in run 5 (gap D).
+18. **The sandbox run was not done** (it was cancelled for this week). `harness/sandbox.py` and the Dockerfile are kept but not proven there.
 
 ## Where people stepped in
 
@@ -91,15 +113,27 @@ Three Larkspur runs are closed. Run 2 has the best score: 61. Runs 1 and 3 score
 - **We read run 2's real tickets** and replayed its recorded answers through a practice build. No ticket text or expected answer was put into the harness.
 - **Models changed** from Opus to Sonnet for the exam and the code, because the subscription was near its limit (RESULTS.md, Routing).
 
+### Runs 4 and 5: more changes between runs
+
+- **People changed the harness before each run** with what the last one showed: retries keep their reads, a plan may not pay more than was asked,
+  every exam case gets the cutoff times, and code is found even when the model writes words around it. No client rule or answer was typed in.
+- **Models:** run 4 used Sonnet on the tutors' key. In run 5 the first three rounds used that key, and the last rounds our own Claude subscription.
+  Only a subscription round passed.
+- **We ended run 4 ourselves.**
+- **A Halden run was started by mistake** at 21:30:33 and ended at once. It scored 2 and we do not use it (`evidence/halden-started-by-mistake/`).
+
 ## Note for the client (Larkspur Pantry)
 
 **You can rely on:** refunds of 300.00 euro or more wait for Aoife. Refunds and changes on office orders wait for Tomás. A repeated request does not pay twice.
 When something is unclear, a person gets the ticket and no money moves.
 
-**Do not rely on yet:** the exact amount of small refunds, and skips, pauses and swaps.
+**Do not rely on yet:** the exact amount of small refunds, the photo check for spoiled items, allergy reports, and skips, pauses and swaps.
+
+**Not live:** your change order (Thursday cutoff 12:00, Aoife for missing items over 20.00 euro, card refunds for spoiled items).
+It failed our checks, so your team must apply it by hand.
 
 **Our advice:** use it first for sorting tickets, asking for photos and preparing refunds, and let a person confirm every refund.
-Let it pay alone only after the amount check (gap 1) is released and a week of refunds has been compared by hand.
+Let it pay alone only after gaps A and C are fixed and a week of refunds has been compared by hand.
 
 **Please decide:**
 
@@ -107,4 +141,4 @@ Let it pay alone only after the amount check (gap 1) is released and a week of r
 2. Who approves when Aoife or Tomás is away?
 3. Is there a limit on refunds per customer, or a last day to report a spoiled item?
 
-All other assumptions are under `defaults_to_confirm` in `molds/prod-larkspur-order-1-01a28f15-1.0.0.json`.
+All other assumptions are under `defaults_to_confirm` in `molds/prod-larkspur-order-1-01a28f93-1.0.0.json`.

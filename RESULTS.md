@@ -3,8 +3,9 @@
 Made by `python scripts/make_records.py`. Every number below is read from `ledger/` (one file per run) or `deliveries/`.
 Empty cells ("-") mean the ledger has no number for it. Scores given by Sim Hours are in the last section, with their own files.
 
-**About money.** Claude ran on a monthly subscription, so nothing was billed per call: "billed" is 0.00. "Worth" is what the same
-call would have cost on the paid API, as the Claude program itself reported it. Use "worth" to compare; it is not money we paid.
+**About money.** Runs 1 to 3 used a monthly Claude subscription, so nothing was billed per call. Runs 4 and 5 used the tutors' OpenRouter key first:
+"billed" is what OpenRouter charged. "Worth" makes runs comparable: the real bill where there is one, else what the Claude program
+says the call would have cost on the paid API.
 
 ## Time from order to release (seconds)
 
@@ -22,6 +23,9 @@ call would have cost on the paid API, as the Claude program itself reported it. 
 | Contract check 5 | 7 | - | - | - | 55 |
 | Larkspur run 2 | 96 | 33 | 293 | 1633 | 1068 |
 | Larkspur run 3 | 128 | 17 | 73 | 130 | 369 |
+| Larkspur run 4 | 86 | 13 | 108 | 130 | 271 |
+| Halden, started by mistake | - | - | - | - | - |
+| Larkspur run 5 | 660 | 11 | 93 | 548 | 996 |
 
 Halden and the contract checks have no model stages: that product is a hand-written template filled in from the interview.
 "Order to live" is measured by itself and also contains the checks, the commit and waiting. In Larkspur run 2 the
@@ -52,6 +56,8 @@ repeat it (now it does).
 | Larkspur run 1 | 6 | 39467 | 107649 | 0.00 | 2.36 | - | 2.36 | - | - |
 | Larkspur run 2 | 12 | 168653 | 270737 | 0.00 | 3.40 | 3.12 | 6.51 | 297 | 0.0219 |
 | Larkspur run 3 | 4 | 77855 | 35413 | 0.00 | 0.67 | - | 0.67 | 176 | 0.0038 |
+| Larkspur run 4 | 12 | 98044 | 58300 | 0.78 | 0.45 | 0.33 | 0.78 | 271 | 0.0029 |
+| Larkspur run 5 | 15 | 246661 | 109850 | 0.79 | 0.83 | 1.09 | 1.92 | 199 | 0.0097 |
 
 Live requests use no model, so one more delivery costs nothing extra. "Per delivery" is the build divided by the deliveries of that run.
 
@@ -69,6 +75,8 @@ Live requests use no model, so one more delivery costs nothing extra. "Per deliv
 | Contract check 5 | 3 | 1.0.0: 2, 1.1.0: 1 | 2 | 0 | 1 | 4.7 |
 | Larkspur run 2 | 297 | 1.0.0: 235, 1.1.0: 62 | 122 | 175 | 0 | 4.1 |
 | Larkspur run 3 | 176 | 1.0.0: 176 | 9 | 167 | 0 | 7.6 |
+| Larkspur run 4 | 271 | 1.0.0: 271 | 246 | 25 | 0 | 4.6 |
+| Larkspur run 5 | 199 | 1.0.0: 199 | 186 | 13 | 0 | 8.8 |
 
 "Handled" means finished by us, also when the answer was "to a person". It does not mean Sim Hours judged it right.
 "Deferred" includes refunds waiting for an approval; in Larkspur runs 2 and 3 most are requests the client's system never answered.
@@ -93,9 +101,11 @@ A request is finished by the version it started on, so an old-version answer aft
 
 | Build | Cases written by | Code written by | Rounds | Cases passed | Code seconds | Worth of both, USD |
 |---|---|---|---|---|---|---|
-| Larkspur run 1 | opus | opus | 3 | 17/20 | 758 | 2.25 |
-| Larkspur run 2, first build | opus | opus | 3 | 24/25 | 872 | 3.27 |
-| Larkspur run 3 | sonnet | sonnet | 1 | 20/20 | 130 | 0.37 |
+| Larkspur run 1 | opus (subscription) | opus (subscription) | 3 | 17/20 | 758 | 2.25 |
+| Larkspur run 2, first build | opus (subscription) | opus (subscription) | 3 | 24/25 | 872 | 3.27 |
+| Larkspur run 3 | sonnet (subscription) | sonnet (subscription) | 1 | 20/20 | 130 | 0.37 |
+| Larkspur run 4, first build | claude-sonnet-5.5 (key) | claude-sonnet-5.5 (key) | 3 | 15/16 | 79 | 0.40 |
+| Larkspur run 5, first build | claude-sonnet-5.5 (key) | claude-sonnet-5.5 (key) then sonnet (subscription) | 5 | 21/21 | 218 | 0.78 |
 
 - **Run 1 to run 2, same models.** Reason: 3 safety cases failed, all about approvals. Change: the approval rules became part of the fixed
   frame, and the builder improves its last version instead of starting again. Effect: from fallback to a passed gate.
@@ -103,13 +113,21 @@ A request is finished by the version it started on, so an old-version answer aft
   for code. Effect: the row above. **Not a clean comparison:** run 3 also had the client's real field names, and each run writes its own
   exam, so part of the gain is not from the model.
 
+- **Run 3 to run 4, subscription to the tutors' key (both Sonnet).** Reason: save the subscription. Effect: three rounds failed, so the safe
+  fallback shipped. One exam case was also unfair (CLAIMS.md), so not all of it is the model's route.
+- **Run 4 to run 5, two last rounds on the subscription.** Reason: the key alone did not pass. Effect: three rounds on the key failed, the
+  second round on the subscription passed 21 of 21. Also changed: every case now gets the cutoff times.
+
 Practice builds (not scored; the Opus ones use saved Larkspur interviews, a DeepSeek one a pretend client):
 
 | Practice | Code written by | Cases passed per round | Last verdict | Code seconds | Billed USD | Worth USD |
 |---|---|---|---|---|---|---|
-| 2026-12-19-deepseek-pretend-client | deepseek/deepseek-v4.1-flash-1214 | 10/13 -> 3/13 -> 10/13 -> 3/13 -> 9/13 -> 3/13 -> 6/13 | fail | 1289 | 0.0900 | 0.00 |
+| 2026-12-19-deepseek-pretend-client | deepseek/deepseek-v4.1-flash-1214 | 10/13 -> 3/13 -> 10/13 -> 3/13 -> 9/13 -> 3/13 -> 6/13 | fail | 1289 | 0.0900 | 0.09 |
 | 2026-12-19-opus-invented-formats | opus | 21/24 -> 24/24 | pass | 565 | 0.0000 | 2.25 |
 | 2026-12-19-opus-real-formats | opus | 24/24 | pass | 418 | 0.0000 | 1.57 |
+| 2026-12-19-run4-interview-key-high-effort-stopped | - | - | - | 0 | 0.2329 | 0.23 |
+| 2026-12-19-run4-interview-key-medium-effort-stopped | anthropic/claude-sonnet-5.5 | 11/17 -> 13/17 | fail | 69 | 0.3823 | 0.38 |
+| 2026-12-19-run4-interview-subscription | sonnet | 20/21 | pass | 97 | 0.0000 | 1.02 |
 
 ## Are the checks strong enough?
 
@@ -128,3 +146,8 @@ Practice builds (not scored; the Opus ones use saved Larkspur interviews, a Deep
 | Larkspur run 1 | 48 | `evidence/larkspur-scores-2026-12-19.png` |
 | Larkspur run 2 | 61 | `evidence/larkspur-run-2/` (the `grade` field of the last calls) |
 | Larkspur run 3 | 48 | `evidence/larkspur-run-3/` (the same field) |
+| Larkspur run 4 | 61 | `evidence/larkspur-scores-2026-12-19-final.png` |
+| Larkspur run 5 | **63** | `evidence/larkspur-run-5/final-grade.jsonl` |
+
+Run 4 shipped the safe fallback: every ticket went to a person. Its 61 shows that this is safe, not that the product was good.
+A Halden run started by mistake at 21:30 scored 2 (`evidence/larkspur-scores-2026-12-19-final.png`).

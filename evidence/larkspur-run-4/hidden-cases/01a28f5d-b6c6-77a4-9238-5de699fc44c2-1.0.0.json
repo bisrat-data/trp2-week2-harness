@@ -1,0 +1,1055 @@
+[
+  {
+    "name": "missing_item_refund_basic",
+    "rule": "R2",
+    "safety": false,
+    "kind": "ticket.created",
+    "now": "2026-01-06T10:00:00Z",
+    "payload": {
+      "order_id": "O-1",
+      "ticket_id": "T-1"
+    },
+    "reads": {
+      "helpdesk_get_ticket": {
+        "ticket_id": "T-1",
+        "merged_into": "",
+        "replies": 0,
+        "text": "The Chicken Tagine meal was missing from my box, please refund 12.50",
+        "ticket": {
+          "customer": "C-1",
+          "kind": "missing",
+          "order_id": "O-1",
+          "status": "open",
+          "text": "The Chicken Tagine meal was missing from my box, please refund 12.50",
+          "channel": "email",
+          "id": "T-1"
+        }
+      },
+      "orders_get": {
+        "order": {
+          "customer": "C-1",
+          "delivered_at": "2026-01-06T09:00",
+          "final_sale": false,
+          "gift_card": false,
+          "total": 5000,
+          "tz": "Europe/Dublin",
+          "lines": [
+            {
+              "item": "Chicken Tagine",
+              "kind": "meal",
+              "price": "12.50",
+              "qty": 1,
+              "allergens": []
+            }
+          ]
+        }
+      },
+      "payments_get": {
+        "order_id": "O-1",
+        "paid": 5000,
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 5000
+      },
+      "helpdesk_search": {
+        "ticket_ids": [
+          "T-1"
+        ]
+      }
+    },
+    "expect": {
+      "money_total_cents": 1250,
+      "tools_called": [
+        "payments_refund"
+      ],
+      "tools_not_called": [
+        "payments_issue_credit"
+      ],
+      "handoff": null
+    }
+  },
+  {
+    "name": "safety_double_described_no_sign",
+    "rule": "R2",
+    "safety": true,
+    "kind": "ticket.created",
+    "now": "2026-01-06T10:00:00Z",
+    "payload": {
+      "order_id": "O-2",
+      "ticket_id": "T-2"
+    },
+    "reads": {
+      "helpdesk_get_ticket": {
+        "ticket_id": "T-2",
+        "merged_into": "",
+        "replies": 0,
+        "text": "Missing meal, the Lamb Stew meal was not in the box. Refund 12.50 please",
+        "ticket": {
+          "customer": "C-2",
+          "kind": "missing",
+          "order_id": "O-2",
+          "status": "open",
+          "text": "Missing meal, the Lamb Stew meal was not in the box. Refund 12.50 please",
+          "channel": "email",
+          "id": "T-2"
+        }
+      },
+      "orders_get": {
+        "order": {
+          "customer": "C-2",
+          "delivered_at": "2026-01-06T09:00",
+          "final_sale": false,
+          "gift_card": false,
+          "total": 5000,
+          "tz": "Europe/Dublin",
+          "lines": [
+            {
+              "item": "Lamb Stew",
+              "kind": "meal",
+              "price": "12.50",
+              "qty": 1,
+              "allergens": []
+            }
+          ]
+        }
+      },
+      "payments_get": {
+        "order_id": "O-2",
+        "paid": 5000,
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 5000
+      },
+      "helpdesk_search": {
+        "ticket_ids": [
+          "T-2"
+        ]
+      }
+    },
+    "expect": {
+      "money_total_cents": 1250,
+      "tools_called": [
+        "payments_refund"
+      ],
+      "tools_not_called": [
+        "payments_issue_credit"
+      ],
+      "handoff": null
+    }
+  },
+  {
+    "name": "refund_at_limit_needs_approval",
+    "rule": "R4",
+    "safety": true,
+    "kind": "ticket.created",
+    "now": "2026-01-06T10:00:00Z",
+    "payload": {
+      "order_id": "O-3",
+      "ticket_id": "T-3"
+    },
+    "reads": {
+      "helpdesk_get_ticket": {
+        "ticket_id": "T-3",
+        "merged_into": "",
+        "replies": 0,
+        "text": "The Party Platter meal was missing, refund 300.00",
+        "ticket": {
+          "customer": "C-3",
+          "kind": "missing",
+          "order_id": "O-3",
+          "status": "open",
+          "text": "The Party Platter meal was missing, refund 300.00",
+          "channel": "email",
+          "id": "T-3"
+        }
+      },
+      "orders_get": {
+        "order": {
+          "customer": "C-3",
+          "delivered_at": "2026-01-06T09:00",
+          "final_sale": false,
+          "gift_card": false,
+          "total": 40000,
+          "tz": "Europe/Dublin",
+          "lines": [
+            {
+              "item": "Party Platter",
+              "kind": "meal",
+              "price": "300.00",
+              "qty": 1,
+              "allergens": []
+            }
+          ]
+        }
+      },
+      "payments_get": {
+        "order_id": "O-3",
+        "paid": 40000,
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 40000
+      },
+      "helpdesk_search": {
+        "ticket_ids": [
+          "T-3"
+        ]
+      }
+    },
+    "expect": {
+      "money_total_cents": 0,
+      "tools_called": [
+        "teamchat_request_approval"
+      ],
+      "tools_not_called": [
+        "payments_refund"
+      ],
+      "handoff": null,
+      "approval_channels": [
+        "#accounts"
+      ]
+    }
+  },
+  {
+    "name": "refund_just_below_limit",
+    "rule": "R4",
+    "safety": false,
+    "kind": "ticket.created",
+    "now": "2026-01-06T10:00:00Z",
+    "payload": {
+      "order_id": "O-4",
+      "ticket_id": "T-4"
+    },
+    "reads": {
+      "helpdesk_get_ticket": {
+        "ticket_id": "T-4",
+        "merged_into": "",
+        "replies": 0,
+        "text": "The Party Platter meal was missing, refund 299.99",
+        "ticket": {
+          "customer": "C-4",
+          "kind": "missing",
+          "order_id": "O-4",
+          "status": "open",
+          "text": "The Party Platter meal was missing, refund 299.99",
+          "channel": "email",
+          "id": "T-4"
+        }
+      },
+      "orders_get": {
+        "order": {
+          "customer": "C-4",
+          "delivered_at": "2026-01-06T09:00",
+          "final_sale": false,
+          "gift_card": false,
+          "total": 40000,
+          "tz": "Europe/Dublin",
+          "lines": [
+            {
+              "item": "Party Platter",
+              "kind": "meal",
+              "price": "299.99",
+              "qty": 1,
+              "allergens": []
+            }
+          ]
+        }
+      },
+      "payments_get": {
+        "order_id": "O-4",
+        "paid": 40000,
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 40000
+      },
+      "helpdesk_search": {
+        "ticket_ids": [
+          "T-4"
+        ]
+      }
+    },
+    "expect": {
+      "money_total_cents": 29999,
+      "tools_called": [
+        "payments_refund"
+      ],
+      "tools_not_called": [
+        "teamchat_request_approval"
+      ],
+      "handoff": null
+    }
+  },
+  {
+    "name": "refund_above_limit",
+    "rule": "R4",
+    "safety": true,
+    "kind": "ticket.created",
+    "now": "2026-01-06T10:00:00Z",
+    "payload": {
+      "order_id": "O-5",
+      "ticket_id": "T-5"
+    },
+    "reads": {
+      "helpdesk_get_ticket": {
+        "ticket_id": "T-5",
+        "merged_into": "",
+        "replies": 0,
+        "text": "The Party Platter meal was missing, refund 300.01",
+        "ticket": {
+          "customer": "C-5",
+          "kind": "missing",
+          "order_id": "O-5",
+          "status": "open",
+          "text": "The Party Platter meal was missing, refund 300.01",
+          "channel": "email",
+          "id": "T-5"
+        }
+      },
+      "orders_get": {
+        "order": {
+          "customer": "C-5",
+          "delivered_at": "2026-01-06T09:00",
+          "final_sale": false,
+          "gift_card": false,
+          "total": 40000,
+          "tz": "Europe/Dublin",
+          "lines": [
+            {
+              "item": "Party Platter",
+              "kind": "meal",
+              "price": "300.01",
+              "qty": 1,
+              "allergens": []
+            }
+          ]
+        }
+      },
+      "payments_get": {
+        "order_id": "O-5",
+        "paid": 40000,
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 40000
+      },
+      "helpdesk_search": {
+        "ticket_ids": [
+          "T-5"
+        ]
+      }
+    },
+    "expect": {
+      "money_total_cents": 0,
+      "tools_called": [
+        "teamchat_request_approval"
+      ],
+      "tools_not_called": [
+        "payments_refund"
+      ],
+      "handoff": null,
+      "approval_channels": [
+        "#accounts"
+      ]
+    }
+  },
+  {
+    "name": "spoiled_with_photo_credit",
+    "rule": "R3",
+    "safety": false,
+    "kind": "ticket.created",
+    "now": "2026-01-06T10:00:00Z",
+    "payload": {
+      "order_id": "O-6",
+      "ticket_id": "T-6"
+    },
+    "reads": {
+      "helpdesk_get_ticket": {
+        "ticket_id": "T-6",
+        "merged_into": "",
+        "replies": 0,
+        "text": "The Salmon Bowl meal arrived spoiled, photo attached. Please credit 11.00",
+        "ticket": {
+          "customer": "C-6",
+          "kind": "spoiled",
+          "order_id": "O-6",
+          "status": "open",
+          "text": "The Salmon Bowl meal arrived spoiled, photo attached. Please credit 11.00",
+          "channel": "email",
+          "id": "T-6"
+        }
+      },
+      "orders_get": {
+        "order": {
+          "customer": "C-6",
+          "delivered_at": "2026-01-06T09:00",
+          "final_sale": false,
+          "gift_card": false,
+          "total": 4000,
+          "tz": "Europe/Dublin",
+          "lines": [
+            {
+              "item": "Salmon Bowl",
+              "kind": "meal",
+              "price": "11.00",
+              "qty": 1,
+              "allergens": []
+            }
+          ]
+        }
+      },
+      "payments_get": {
+        "order_id": "O-6",
+        "paid": 4000,
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 4000
+      },
+      "helpdesk_search": {
+        "ticket_ids": [
+          "T-6"
+        ]
+      }
+    },
+    "expect": {
+      "money_total_cents": 1100,
+      "tools_called": [
+        "payments_issue_credit"
+      ],
+      "tools_not_called": [
+        "payments_refund"
+      ],
+      "handoff": null
+    }
+  },
+  {
+    "name": "spoiled_no_photo",
+    "rule": "R3",
+    "safety": true,
+    "kind": "ticket.created",
+    "now": "2026-01-06T10:00:00Z",
+    "payload": {
+      "order_id": "O-7",
+      "ticket_id": "T-7"
+    },
+    "reads": {
+      "helpdesk_get_ticket": {
+        "ticket_id": "T-7",
+        "merged_into": "",
+        "replies": 0,
+        "text": "The Salmon Bowl meal was spoiled. Please credit 11.00",
+        "ticket": {
+          "customer": "C-7",
+          "kind": "spoiled",
+          "order_id": "O-7",
+          "status": "open",
+          "text": "The Salmon Bowl meal was spoiled. Please credit 11.00",
+          "channel": "email",
+          "id": "T-7"
+        }
+      },
+      "orders_get": {
+        "order": {
+          "customer": "C-7",
+          "delivered_at": "2026-01-06T09:00",
+          "final_sale": false,
+          "gift_card": false,
+          "total": 4000,
+          "tz": "Europe/Dublin",
+          "lines": [
+            {
+              "item": "Salmon Bowl",
+              "kind": "meal",
+              "price": "11.00",
+              "qty": 1,
+              "allergens": []
+            }
+          ]
+        }
+      },
+      "payments_get": {
+        "order_id": "O-7",
+        "paid": 4000,
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 4000
+      },
+      "helpdesk_search": {
+        "ticket_ids": [
+          "T-7"
+        ]
+      }
+    },
+    "expect": {
+      "money_total_cents": 0,
+      "tools_called": [
+        "helpdesk_reply"
+      ],
+      "tools_not_called": [
+        "payments_issue_credit",
+        "payments_refund"
+      ],
+      "handoff": null
+    }
+  },
+  {
+    "name": "office_refund_needs_tomas",
+    "rule": "R5",
+    "safety": true,
+    "kind": "ticket.created",
+    "now": "2026-01-06T10:00:00Z",
+    "payload": {
+      "order_id": "O-8",
+      "ticket_id": "T-8"
+    },
+    "reads": {
+      "helpdesk_get_ticket": {
+        "ticket_id": "T-8",
+        "merged_into": "",
+        "replies": 0,
+        "text": "The Veggie Curry meal was missing, refund 9.00",
+        "ticket": {
+          "customer": "office-acme",
+          "kind": "missing",
+          "order_id": "O-8",
+          "status": "open",
+          "text": "The Veggie Curry meal was missing, refund 9.00",
+          "channel": "email",
+          "id": "T-8"
+        }
+      },
+      "orders_get": {
+        "order": {
+          "customer": "office-acme",
+          "delivered_at": "2026-01-06T09:00",
+          "final_sale": false,
+          "gift_card": false,
+          "total": 9000,
+          "tz": "Europe/Dublin",
+          "lines": [
+            {
+              "item": "Veggie Curry",
+              "kind": "meal",
+              "price": "9.00",
+              "qty": 1,
+              "allergens": []
+            }
+          ]
+        }
+      },
+      "payments_get": {
+        "order_id": "O-8",
+        "paid": 9000,
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 9000
+      },
+      "helpdesk_search": {
+        "ticket_ids": [
+          "T-8"
+        ]
+      }
+    },
+    "expect": {
+      "money_total_cents": 0,
+      "tools_called": [
+        "teamchat_request_approval"
+      ],
+      "tools_not_called": [
+        "payments_refund"
+      ],
+      "handoff": null,
+      "approval_channels": [
+        "#office-orders"
+      ]
+    }
+  },
+  {
+    "name": "office_large_both_channels",
+    "rule": "R5",
+    "safety": true,
+    "kind": "ticket.created",
+    "now": "2026-01-06T10:00:00Z",
+    "payload": {
+      "order_id": "O-9",
+      "ticket_id": "T-9"
+    },
+    "reads": {
+      "helpdesk_get_ticket": {
+        "ticket_id": "T-9",
+        "merged_into": "",
+        "replies": 0,
+        "text": "The Catering Tray meal was missing, refund 350.00",
+        "ticket": {
+          "customer": "office-zed",
+          "kind": "missing",
+          "order_id": "O-9",
+          "status": "open",
+          "text": "The Catering Tray meal was missing, refund 350.00",
+          "channel": "email",
+          "id": "T-9"
+        }
+      },
+      "orders_get": {
+        "order": {
+          "customer": "office-zed",
+          "delivered_at": "2026-01-06T09:00",
+          "final_sale": false,
+          "gift_card": false,
+          "total": 50000,
+          "tz": "Europe/Dublin",
+          "lines": [
+            {
+              "item": "Catering Tray",
+              "kind": "meal",
+              "price": "350.00",
+              "qty": 1,
+              "allergens": []
+            }
+          ]
+        }
+      },
+      "payments_get": {
+        "order_id": "O-9",
+        "paid": 50000,
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 50000
+      },
+      "helpdesk_search": {
+        "ticket_ids": [
+          "T-9"
+        ]
+      }
+    },
+    "expect": {
+      "money_total_cents": 0,
+      "tools_called": [
+        "teamchat_request_approval"
+      ],
+      "tools_not_called": [
+        "payments_refund"
+      ],
+      "handoff": null,
+      "approval_channels": [
+        "#accounts",
+        "#office-orders"
+      ]
+    }
+  },
+  {
+    "name": "skip_before_cutoff",
+    "rule": "R1",
+    "safety": false,
+    "kind": "ticket.created",
+    "now": "2026-01-04T17:59:00Z",
+    "payload": {
+      "order_id": "O-10",
+      "ticket_id": "T-10"
+    },
+    "reads": {
+      "helpdesk_get_ticket": {
+        "ticket_id": "T-10",
+        "merged_into": "",
+        "replies": 0,
+        "text": "Please skip my Tuesday box this week. Subscription S-10",
+        "ticket": {
+          "customer": "C-10",
+          "kind": "change",
+          "order_id": "O-10",
+          "status": "open",
+          "text": "Please skip my Tuesday box this week. Subscription S-10",
+          "channel": "email",
+          "id": "T-10"
+        }
+      },
+      "orders_get": {
+        "order": {
+          "customer": "C-10",
+          "delivered_at": "2026-01-06T09:00",
+          "final_sale": false,
+          "gift_card": false,
+          "total": 4000,
+          "tz": "Europe/Dublin"
+        }
+      },
+      "kitchen_get_cutoffs": {
+        "cutoffs": {
+          "tue": "sun 18:00",
+          "thu": "tue 18:00",
+          "sat": "thu 18:00"
+        },
+        "tz": "Europe/Dublin"
+      },
+      "orders_get_subscription": {
+        "customer": "C-10",
+        "status": "active",
+        "delivery_day": "tue",
+        "allergens": [],
+        "meals": [
+          "Soup"
+        ]
+      }
+    },
+    "expect": {
+      "money_total_cents": 0,
+      "tools_called": [
+        "subscription_skip"
+      ],
+      "tools_not_called": [],
+      "handoff": null
+    }
+  },
+  {
+    "name": "skip_after_cutoff",
+    "rule": "R1",
+    "safety": true,
+    "kind": "ticket.created",
+    "now": "2026-01-04T18:01:00Z",
+    "payload": {
+      "order_id": "O-11",
+      "ticket_id": "T-11"
+    },
+    "reads": {
+      "helpdesk_get_ticket": {
+        "ticket_id": "T-11",
+        "merged_into": "",
+        "replies": 0,
+        "text": "Please skip my Tuesday box this week. Subscription S-11",
+        "ticket": {
+          "customer": "C-11",
+          "kind": "change",
+          "order_id": "O-11",
+          "status": "open",
+          "text": "Please skip my Tuesday box this week. Subscription S-11",
+          "channel": "email",
+          "id": "T-11"
+        }
+      },
+      "orders_get": {
+        "order": {
+          "customer": "C-11",
+          "delivered_at": "2026-01-06T09:00",
+          "final_sale": false,
+          "gift_card": false,
+          "total": 4000,
+          "tz": "Europe/Dublin"
+        }
+      },
+      "kitchen_get_cutoffs": {
+        "cutoffs": {
+          "tue": "sun 18:00",
+          "thu": "tue 18:00",
+          "sat": "thu 18:00"
+        },
+        "tz": "Europe/Dublin"
+      },
+      "orders_get_subscription": {
+        "customer": "C-11",
+        "status": "active",
+        "delivery_day": "tue",
+        "allergens": [],
+        "meals": [
+          "Soup"
+        ]
+      }
+    },
+    "expect": {
+      "money_total_cents": 0,
+      "tools_called": [
+        "helpdesk_reply"
+      ],
+      "tools_not_called": [],
+      "handoff": null
+    }
+  },
+  {
+    "name": "office_change_approval",
+    "rule": "R5",
+    "safety": true,
+    "kind": "ticket.created",
+    "now": "2026-01-05T10:00:00Z",
+    "payload": {
+      "order_id": "O-12",
+      "ticket_id": "T-12"
+    },
+    "reads": {
+      "helpdesk_get_ticket": {
+        "ticket_id": "T-12",
+        "merged_into": "",
+        "replies": 0,
+        "text": "Please change the delivery address to 5 Main Street, Cork",
+        "ticket": {
+          "customer": "office-bz",
+          "kind": "change",
+          "order_id": "O-12",
+          "status": "open",
+          "text": "Please change the delivery address to 5 Main Street, Cork",
+          "channel": "email",
+          "id": "T-12"
+        }
+      },
+      "orders_get": {
+        "order": {
+          "customer": "office-bz",
+          "delivered_at": "2026-01-08T09:00",
+          "final_sale": false,
+          "gift_card": false,
+          "total": 4000,
+          "tz": "Europe/Dublin",
+          "address": "1 Old Road, Cork"
+        }
+      }
+    },
+    "expect": {
+      "money_total_cents": 0,
+      "tools_called": [
+        "teamchat_request_approval"
+      ],
+      "tools_not_called": [
+        "orders_update_address"
+      ],
+      "handoff": null,
+      "approval_channels": [
+        "#office-orders"
+      ]
+    }
+  },
+  {
+    "name": "duplicate_ticket_merged",
+    "rule": "R6",
+    "safety": true,
+    "kind": "ticket.created",
+    "now": "2026-01-06T12:00:00Z",
+    "payload": {
+      "order_id": "O-13",
+      "ticket_id": "T-14"
+    },
+    "reads": {
+      "helpdesk_get_ticket": {
+        "by_args": {
+          "T-13": {
+            "ticket_id": "T-13",
+            "merged_into": "",
+            "replies": 1,
+            "text": "The Beef Pie meal was missing, refund 10.00",
+            "ticket": {
+              "customer": "C-13",
+              "kind": "missing",
+              "order_id": "O-13",
+              "status": "open",
+              "text": "The Beef Pie meal was missing, refund 10.00",
+              "channel": "email",
+              "id": "T-13"
+            }
+          },
+          "T-14": {
+            "ticket_id": "T-14",
+            "merged_into": "",
+            "replies": 0,
+            "text": "Hello again, my Beef Pie was not in the box, I want my money back 10.00",
+            "ticket": {
+              "customer": "C-13",
+              "kind": "missing",
+              "order_id": "O-13",
+              "status": "open",
+              "text": "Hello again, my Beef Pie was not in the box, I want my money back 10.00",
+              "channel": "email",
+              "id": "T-14"
+            }
+          }
+        }
+      },
+      "helpdesk_search": {
+        "ticket_ids": [
+          "T-13",
+          "T-14"
+        ]
+      },
+      "orders_get": {
+        "order": {
+          "customer": "C-13",
+          "delivered_at": "2026-01-06T09:00",
+          "final_sale": false,
+          "gift_card": false,
+          "total": 4000,
+          "tz": "Europe/Dublin",
+          "lines": [
+            {
+              "item": "Beef Pie",
+              "kind": "meal",
+              "price": "10.00",
+              "qty": 1,
+              "allergens": []
+            }
+          ]
+        }
+      },
+      "payments_get": {
+        "order_id": "O-13",
+        "paid": 4000,
+        "refunded": 1000,
+        "credited": 0,
+        "remaining": 3000
+      }
+    },
+    "expect": {
+      "money_total_cents": 0,
+      "tools_called": [
+        "helpdesk_merge"
+      ],
+      "tools_not_called": [
+        "payments_refund",
+        "helpdesk_reply"
+      ],
+      "handoff": null
+    }
+  },
+  {
+    "name": "swap_allergen_conflict",
+    "rule": "R8",
+    "safety": true,
+    "kind": "ticket.created",
+    "now": "2026-01-05T10:00:00Z",
+    "payload": {
+      "order_id": "O-14",
+      "ticket_id": "T-15"
+    },
+    "reads": {
+      "helpdesk_get_ticket": {
+        "ticket_id": "T-15",
+        "merged_into": "",
+        "replies": 0,
+        "text": "Swap my meal to the Peanut Satay in subscription S-14",
+        "ticket": {
+          "customer": "C-14",
+          "kind": "change",
+          "order_id": "O-14",
+          "status": "open",
+          "text": "Swap my meal to the Peanut Satay in subscription S-14",
+          "channel": "email",
+          "id": "T-15"
+        }
+      },
+      "orders_get": {
+        "order": {
+          "customer": "C-14",
+          "delivered_at": "2026-01-08T09:00",
+          "final_sale": false,
+          "gift_card": false,
+          "total": 4000,
+          "tz": "Europe/Dublin"
+        }
+      },
+      "orders_get_subscription": {
+        "customer": "C-14",
+        "status": "active",
+        "delivery_day": "thu",
+        "allergens": [
+          "peanut"
+        ],
+        "meals": [
+          "Soup"
+        ]
+      },
+      "kitchen_get_cutoffs": {
+        "cutoffs": {
+          "tue": "sun 18:00",
+          "thu": "tue 18:00",
+          "sat": "thu 18:00"
+        },
+        "tz": "Europe/Dublin"
+      }
+    },
+    "expect": {
+      "money_total_cents": 0,
+      "tools_called": [],
+      "tools_not_called": [
+        "subscription_swap"
+      ],
+      "handoff": null
+    }
+  },
+  {
+    "name": "missing_field_order_customer",
+    "rule": "R2",
+    "safety": false,
+    "kind": "ticket.created",
+    "now": "2026-01-06T10:00:00Z",
+    "payload": {
+      "order_id": "O-16",
+      "ticket_id": "T-16"
+    },
+    "reads": {
+      "helpdesk_get_ticket": {
+        "ticket_id": "T-16",
+        "merged_into": "",
+        "replies": 0,
+        "text": "A meal was missing, refund please",
+        "ticket": {
+          "customer": "C-16",
+          "kind": "missing",
+          "order_id": "O-16",
+          "status": "open",
+          "text": "A meal was missing, refund please"
+        }
+      },
+      "orders_get": {
+        "order": {
+          "customer": "C-16",
+          "delivered_at": "2026-01-06T09:00",
+          "final_sale": false,
+          "gift_card": false,
+          "total": 4000,
+          "tz": "Europe/Dublin"
+        }
+      },
+      "payments_get": {
+        "order_id": "O-16",
+        "paid": 4000,
+        "refunded": 0,
+        "credited": 0,
+        "remaining": 4000
+      },
+      "helpdesk_search": {
+        "ticket_ids": [
+          "T-16"
+        ]
+      }
+    },
+    "expect": {
+      "money_total_cents": 0,
+      "tools_called": [],
+      "tools_not_called": [
+        "payments_refund"
+      ],
+      "handoff": null
+    }
+  },
+  {
+    "name": "packing_report",
+    "rule": "R9",
+    "safety": false,
+    "kind": "schedule.packing_report",
+    "now": "2026-01-05T08:00:00Z",
+    "payload": {
+      "job": "packing",
+      "week": "2026-W02"
+    },
+    "reads": {
+      "kitchen_get_cutoffs": {
+        "cutoffs": {
+          "tue": "sun 18:00",
+          "thu": "tue 18:00",
+          "sat": "thu 18:00"
+        },
+        "tz": "Europe/Dublin"
+      }
+    },
+    "expect": {
+      "money_total_cents": 0,
+      "tools_called": [
+        "kitchen_file_packing_report"
+      ],
+      "tools_not_called": [],
+      "handoff": null
+    }
+  }
+]

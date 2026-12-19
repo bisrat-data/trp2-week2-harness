@@ -183,6 +183,15 @@ def stage_seconds(L):
     return out
 
 
+def worth_of(x):
+    """What a model call is worth: the real bill when there was one, else the Claude program's API price."""
+    return x["usd"] or x.get("api_equivalent_usd") or 0
+
+
+def short(x):
+    return f"{x['model'].split('/')[-1]} ({'key' if x.get('route') == 'tutor' else 'subscription'})"
+
+
 def pick(L, stage, **want):
     return next((x for x in L if x["stage"] == stage and all(x.get(k) == v for k, v in want.items())), None)
 
@@ -223,11 +232,11 @@ def results_md():
             stage_rows.append([name, x["for_stage"], x["model"], f"{x['seconds']:.0f}", x["tokens_in"], x["tokens_out"],
                                f"{x['usd']:.4f}", f"{x.get('api_equivalent_usd') or 0:.4f}"])
         if calls:
-            worth = sum(x.get("api_equivalent_usd") or 0 for x in calls)
+            worth = sum(worth_of(x) for x in calls)
             billed = sum(x["usd"] for x in calls)
             split = [i for i, x in enumerate(L) if x["stage"] == "agent-change-read"]
             change_calls = [x for i, x in enumerate(L) if x["stage"] == "model-call" and split and (i > split[0] or i == split[0] - 1)]
-            change_worth = sum(x.get("api_equivalent_usd") or 0 for x in change_calls)
+            change_worth = sum(worth_of(x) for x in change_calls)
             cost_rows.append([name, len(calls), sum(x["tokens_in"] for x in calls), sum(x["tokens_out"] for x in calls), f"{billed:.2f}",
                               f"{worth - change_worth:.2f}", f"{change_worth:.2f}" if change_calls else "-", f"{worth:.2f}",
                               len(D) or "-", f"{worth / len(D):.4f}" if D else "-"])
@@ -239,16 +248,18 @@ def results_md():
                                   sum(d["status"] == "deferred" for d in D), sum(d["status"] == "rejected" for d in D),
                                   f"{t[len(t) // 2]:.1f}" if t else "-"])
     routing = []
-    for run, name in (("01a28a44", "Larkspur run 1"), ("01a28e6b", "Larkspur run 2, first build"), ("01a28f15", "Larkspur run 3")):
+    for run, name in (("01a28a44", "Larkspur run 1"), ("01a28e6b", "Larkspur run 2, first build"), ("01a28f15", "Larkspur run 3"),
+                      ("01a28f5d", "Larkspur run 4, first build"), ("01a28f93", "Larkspur run 5, first build")):
         L = ledger(run)
         cut = next((i for i, x in enumerate(L) if x["stage"] == "agent-build"), len(L))
         first = L[:cut + 1]
         calls = [x for x in first if x["stage"] == "model-call"]
         build = pick(first, "agent-build")
-        models = {s: next((x["model"] for x in calls if x["for_stage"] == s), "-") for s in ("examine", "implement")}
+        models = {s: " then ".join(dict.fromkeys(short(x) for x in calls if x["for_stage"] in (s, s + "_last"))) or "-"
+                  for s in ("examine", "implement")}
         routing.append([name, models["examine"], models["implement"], build["rounds"], f"{build['passed']}/{build['total']}",
-                        f"{sum(x['seconds'] for x in calls if x['for_stage'] == 'implement'):.0f}",
-                        f"{sum(x['api_equivalent_usd'] for x in calls if x['for_stage'] in ('examine', 'implement')):.2f}"])
+                        f"{sum(x['seconds'] for x in calls if x['for_stage'].startswith('implement')):.0f}",
+                        f"{sum(worth_of(x) for x in calls if x['for_stage'].startswith(('examine', 'implement'))):.2f}"])
     practice = []
     for path in sorted(glob.glob("ledger/practice/*.jsonl")):
         L = rows(path)
@@ -257,15 +268,16 @@ def results_md():
         practice.append([os.path.basename(path)[:-6], next((x["model"] for x in calls if x["for_stage"] == "implement"), "-"),
                          " -> ".join(f"{e['passed']}/{e['total']}" for e in ev) or "-", ev[-1]["verdict"] if ev else "-",
                          f"{sum(x['seconds'] for x in calls if x['for_stage'] == 'implement'):.0f}",
-                         f"{sum(x['usd'] for x in calls):.4f}", f"{sum(x.get('api_equivalent_usd') or 0 for x in calls):.2f}"])
+                         f"{sum(x['usd'] for x in calls):.4f}", f"{sum(worth_of(x) for x in calls):.2f}"])
     shipped = json.load(open("checks/shipped-report.json"))
     return f"""# Results
 
 Made by `python scripts/make_records.py`. Every number below is read from `ledger/` (one file per run) or `deliveries/`.
 Empty cells ("-") mean the ledger has no number for it. Scores given by Sim Hours are in the last section, with their own files.
 
-**About money.** Claude ran on a monthly subscription, so nothing was billed per call: "billed" is 0.00. "Worth" is what the same
-call would have cost on the paid API, as the Claude program itself reported it. Use "worth" to compare; it is not money we paid.
+**About money.** Runs 1 to 3 used a monthly Claude subscription, so nothing was billed per call. Runs 4 and 5 used the tutors' OpenRouter key first:
+"billed" is what OpenRouter charged. "Worth" makes runs comparable: the real bill where there is one, else what the Claude program
+says the call would have cost on the paid API.
 
 ## Time from order to release (seconds)
 
@@ -305,6 +317,11 @@ A request is finished by the version it started on, so an old-version answer aft
 - **Run 2 to run 3, Opus to Sonnet for cases and code.** Reason: the subscription was close to its limit, and Opus needed 872 seconds
   for code. Effect: the row above. **Not a clean comparison:** run 3 also had the client's real field names, and each run writes its own
   exam, so part of the gain is not from the model.
+
+- **Run 3 to run 4, subscription to the tutors' key (both Sonnet).** Reason: save the subscription. Effect: three rounds failed, so the safe
+  fallback shipped. One exam case was also unfair (CLAIMS.md), so not all of it is the model's route.
+- **Run 4 to run 5, two last rounds on the subscription.** Reason: the key alone did not pass. Effect: three rounds on the key failed, the
+  second round on the subscription passed 21 of 21. Also changed: every case now gets the cutoff times.
 
 Practice builds (not scored; the Opus ones use saved Larkspur interviews, a DeepSeek one a pretend client):
 

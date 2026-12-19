@@ -1,0 +1,598 @@
+{
+  "LR-1": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LK-1": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LK-2": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LM-1": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LM-3": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LM-4": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LM-6": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-5": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LM-10": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-6": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LM-13": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-7": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LM-17": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-8": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LM-21": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LM-22": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LM-24": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LM-26": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LK-8": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-11": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-12": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-13": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LK-10": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-14": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-15": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-16": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LK-12": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-17": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-18": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LK-14": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-20": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LK-15": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LK-16": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-22": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-23": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LK-17": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LK-18": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-27": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-28": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LK-19": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-30": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-31": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-32": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-33": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-34": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-35": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-36": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-37": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-38": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-39": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-40": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LK-26": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-41": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-42": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LK-36": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-45": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-46": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-47": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-48": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-49": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-50": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-51": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LK-27": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-53": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-54": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-55": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-56": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-57": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-58": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-59": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-60": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-61": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LK-28": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-65": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-67": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-76": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-78": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-101": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-75": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-117": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-71": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-119": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-124": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-125": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-131": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LK-38": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-145": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-144": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-147": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-148": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LK-37": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-150": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-151": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-152": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-153": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-154": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-155": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-156": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-157": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-158": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-159": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-161": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-162": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LW-8": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-163": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LW-13": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-164": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LW-16": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LW-18": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-166": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LW-26": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LW-28": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-168": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-169": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-170": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-171": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-172": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-173": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-174": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-175": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-176": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-177": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LK-35": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-178": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-179": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-180": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-181": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-182": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-183": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LK-40": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-184": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-185": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-186": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-187": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-188": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-189": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-190": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-191": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-192": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-193": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-194": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-195": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-196": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-198": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-199": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LR-200": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LK-4": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply (already done); helpdesk_set_status refused"
+  },
+  "LK-21": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply; helpdesk_set_status refused"
+  },
+  "LW-5": {
+    "status": "handled",
+    "summary": "ticket.created: passed to a person (safe fallback build) () done: helpdesk_reply (already done); helpdesk_set_status refused"
+  }
+}

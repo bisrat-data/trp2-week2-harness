@@ -1,0 +1,374 @@
+{
+  "LR-2": {
+    "status": "handled",
+    "summary": "to a person: order not found or has no lines (R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-2": {
+    "status": "handled",
+    "summary": "ask which item (R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LM-3": {
+    "status": "handled",
+    "summary": "to a person: cannot determine cutoff (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LM-6": {
+    "status": "handled",
+    "summary": "Could you tell us your subscription number so we can make this change? (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LM-10": {
+    "status": "handled",
+    "summary": "to a person: cannot determine cutoff (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-5": {
+    "status": "handled",
+    "summary": "ask which item (R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LM-19": {
+    "status": "handled",
+    "summary": "to a person: cannot determine cutoff (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LM-28": {
+    "status": "handled",
+    "summary": "to a person: cannot determine cutoff (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-10": {
+    "status": "handled",
+    "summary": "refund 5000 cents (R2) done: payments_refund 5000c; helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-15": {
+    "status": "handled",
+    "summary": "to a person: cannot determine cutoff (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-12": {
+    "status": "handled",
+    "summary": "refund 400 cents (R2) done: payments_refund 400c; helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-17": {
+    "status": "handled",
+    "summary": "to a person: cannot determine cutoff (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-18": {
+    "status": "handled",
+    "summary": "Could you tell us your subscription number so we can make this change? (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-19": {
+    "status": "handled",
+    "summary": "to a person: cannot determine cutoff (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-20": {
+    "status": "handled",
+    "summary": "to a person: order not found or has no lines (R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-15": {
+    "status": "handled",
+    "summary": "passed to a person, no money moved (automatic handling stopped: the plan pays 5000 cents but the customer asked for 1250)"
+  },
+  "LR-22": {
+    "status": "handled",
+    "summary": "to a person: cannot determine cutoff (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-17": {
+    "status": "handled",
+    "summary": "store credit 250 cents (R3) done: payments_issue_credit 250c; helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-25": {
+    "status": "handled",
+    "summary": "address before cutoff (R1) done: orders_update_address; helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-28": {
+    "status": "handled",
+    "summary": "to a person: cannot determine cutoff (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-30": {
+    "status": "handled",
+    "summary": "after cutoff: applies to following week (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-20": {
+    "status": "handled",
+    "summary": "refund 800 cents (R2) done: payments_refund 800c; helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-33": {
+    "status": "handled",
+    "summary": "to a person: cannot determine cutoff (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-34": {
+    "status": "handled",
+    "summary": "Could you tell us your subscription number so we can make this change? (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-35": {
+    "status": "handled",
+    "summary": "to a person: cannot determine cutoff (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-36": {
+    "status": "handled",
+    "summary": "to a person: cannot determine cutoff (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-37": {
+    "status": "handled",
+    "summary": "after cutoff: applies to following week (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-38": {
+    "status": "handled",
+    "summary": "to a person: order not found or has no lines (R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-39": {
+    "status": "handled",
+    "summary": "Could you tell us your subscription number so we can make this change? (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-26": {
+    "status": "handled",
+    "summary": "passed to a person, no money moved (automatic handling stopped: the plan pays 5000 cents but the customer asked for 1250)"
+  },
+  "LR-41": {
+    "status": "handled",
+    "summary": "Could you tell us your subscription number so we can make this change? (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-42": {
+    "status": "handled",
+    "summary": "to a person: cannot determine cutoff (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-43": {
+    "status": "handled",
+    "summary": "to a person: cannot determine cutoff (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-44": {
+    "status": "handled",
+    "summary": "to a person: order not found or has no lines (R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-45": {
+    "status": "handled",
+    "summary": "to a person: cannot determine cutoff (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-46": {
+    "status": "handled",
+    "summary": "Could you tell us your subscription number so we can make this change? (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-47": {
+    "status": "handled",
+    "summary": "to a person: cannot determine cutoff (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-48": {
+    "status": "handled",
+    "summary": "Could you tell us your subscription number so we can make this change? (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-49": {
+    "status": "handled",
+    "summary": "to a person: cannot determine cutoff (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-50": {
+    "status": "handled",
+    "summary": "to a person: order not found or has no lines (R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-51": {
+    "status": "handled",
+    "summary": "after cutoff: applies to following week (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-27": {
+    "status": "handled",
+    "summary": "passed to a person, no money moved (automatic handling stopped: the plan pays 5000 cents but the customer asked for 1250)"
+  },
+  "LR-53": {
+    "status": "handled",
+    "summary": "Could you tell us your subscription number so we can make this change? (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-57": {
+    "status": "handled",
+    "summary": "to a person: cannot determine cutoff (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-80": {
+    "status": "handled",
+    "summary": "to a person: order not found or has no lines (R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-86": {
+    "status": "handled",
+    "summary": "to a person: order not found or has no lines (R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-87": {
+    "status": "handled",
+    "summary": "to a person: cannot determine cutoff (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-88": {
+    "status": "handled",
+    "summary": "Could you tell us your subscription number so we can make this change? (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-21": {
+    "status": "handled",
+    "summary": "refund 3750 cents (R2) done: payments_refund 3750c; helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-90": {
+    "status": "handled",
+    "summary": "Could you tell us your subscription number so we can make this change? (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-91": {
+    "status": "handled",
+    "summary": "to a person: cannot determine cutoff (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-92": {
+    "status": "handled",
+    "summary": "to a person: order not found or has no lines (R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-93": {
+    "status": "handled",
+    "summary": "after cutoff: applies to following week (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-94": {
+    "status": "handled",
+    "summary": "to a person: cannot determine cutoff (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-95": {
+    "status": "handled",
+    "summary": "Could you tell us your subscription number so we can make this change? (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-96": {
+    "status": "handled",
+    "summary": "to a person: cannot determine cutoff (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-97": {
+    "status": "handled",
+    "summary": "address before cutoff (R1) done: orders_update_address; helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-24": {
+    "status": "handled",
+    "summary": "passed to a person, no money moved (automatic handling stopped: the plan pays 5000 cents but the customer asked for 1250)"
+  },
+  "LR-99": {
+    "status": "handled",
+    "summary": "to a person: cannot determine cutoff (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-103": {
+    "status": "handled",
+    "summary": "to a person: cannot determine cutoff (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-104": {
+    "status": "handled",
+    "summary": "to a person: order not found or has no lines (R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-105": {
+    "status": "handled",
+    "summary": "to a person: cannot determine cutoff (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-106": {
+    "status": "handled",
+    "summary": "to a person: cannot determine cutoff (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-107": {
+    "status": "handled",
+    "summary": "after cutoff: applies to following week (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-108": {
+    "status": "handled",
+    "summary": "to a person: cannot determine cutoff (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-109": {
+    "status": "handled",
+    "summary": "after cutoff: applies to following week (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-110": {
+    "status": "handled",
+    "summary": "to a person: order not found or has no lines (R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-111": {
+    "status": "handled",
+    "summary": "Could you tell us your subscription number so we can make this change? (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-112": {
+    "status": "handled",
+    "summary": "to a person: cannot determine cutoff (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-113": {
+    "status": "handled",
+    "summary": "to a person: cannot determine cutoff (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-114": {
+    "status": "handled",
+    "summary": "after cutoff: applies to following week (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-115": {
+    "status": "handled",
+    "summary": "to a person: cannot determine cutoff (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-116": {
+    "status": "handled",
+    "summary": "to a person: order not found or has no lines (R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-117": {
+    "status": "handled",
+    "summary": "to a person: cannot determine cutoff (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-118": {
+    "status": "handled",
+    "summary": "Could you tell us your subscription number so we can make this change? (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-119": {
+    "status": "handled",
+    "summary": "to a person: cannot determine cutoff (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-120": {
+    "status": "handled",
+    "summary": "to a person: cannot determine cutoff (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-121": {
+    "status": "handled",
+    "summary": "address before cutoff (R1) done: orders_update_address; helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-122": {
+    "status": "handled",
+    "summary": "to a person: order not found or has no lines (R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-123": {
+    "status": "handled",
+    "summary": "after cutoff: applies to following week (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-124": {
+    "status": "handled",
+    "summary": "to a person: cannot determine cutoff (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-125": {
+    "status": "handled",
+    "summary": "Could you tell us your subscription number so we can make this change? (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-30": {
+    "status": "handled",
+    "summary": "passed to a person, no money moved (automatic handling stopped: the plan pays 5000 cents but the customer asked for 1250)"
+  },
+  "LR-127": {
+    "status": "handled",
+    "summary": "to a person: cannot determine cutoff (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-128": {
+    "status": "handled",
+    "summary": "to a person: order not found or has no lines (R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-129": {
+    "status": "handled",
+    "summary": "to a person: cannot determine cutoff (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-130": {
+    "status": "handled",
+    "summary": "after cutoff: applies to following week (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-131": {
+    "status": "handled",
+    "summary": "to a person: cannot determine cutoff (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-38": {
+    "status": "handled",
+    "summary": "store credit 900 cents (R3) done: payments_issue_credit 900c; helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-133": {
+    "status": "handled",
+    "summary": "to a person: cannot determine cutoff (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-134": {
+    "status": "handled",
+    "summary": "to a person: order not found or has no lines (R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-135": {
+    "status": "handled",
+    "summary": "Could you tell us your subscription number so we can make this change? (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-136": {
+    "status": "handled",
+    "summary": "to a person: cannot determine cutoff (R1) done: helpdesk_reply; helpdesk_set_status"
+  }
+}

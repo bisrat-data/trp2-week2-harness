@@ -6,3 +6,8 @@
 | Larkspur run 1 | 48 | `evidence/larkspur-scores-2026-12-19.png` |
 | Larkspur run 2 | 61 | `evidence/larkspur-run-2/` (the `grade` field of the last calls) |
 | Larkspur run 3 | 48 | `evidence/larkspur-run-3/` (the same field) |
+| Larkspur run 4 | 61 | `evidence/larkspur-scores-2026-12-19-final.png` |
+| Larkspur run 5 | **63** | `evidence/larkspur-run-5/final-grade.jsonl` |
+
+Run 4 shipped the safe fallback: every ticket went to a person. Its 61 shows that this is safe, not that the product was good.
+A Halden run started by mistake at 21:30 scored 2 (`evidence/larkspur-scores-2026-12-19-final.png`).

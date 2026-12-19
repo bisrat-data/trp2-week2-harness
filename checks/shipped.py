@@ -16,7 +16,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REPEATS = 5
-PRODUCTS = [("larkspur-run-2", "1.0.0"), ("larkspur-run-2", "1.1.0"), ("larkspur-run-3", "1.0.0")]
+PRODUCTS = [("larkspur-run-2", "1.0.0"), ("larkspur-run-2", "1.1.0"), ("larkspur-run-3", "1.0.0"), ("larkspur-run-5", "1.0.0")]
+PLANTED = ("larkspur-run-3", "1.0.0")
 BUGS = [  # planted in run 3's product: (file, original text, planted bug, what it means)
     ("frame.py", 'hit = money > limit or (money == limit and money > 0 and r.get("at_limit") != "allowed")',
      "hit = money > limit", "a refund of exactly 300.00 is paid without asking"),
@@ -66,7 +67,7 @@ def repeat(item) -> dict:
 
 def plant(bug) -> dict:
     file, original, planted, meaning = bug
-    run, version = PRODUCTS[-1]
+    run, version = PLANTED
     with tempfile.TemporaryDirectory() as tmp:
         copy = Path(tmp) / "product"
         shutil.copytree(product(run, version), copy)
@@ -84,7 +85,7 @@ def plant(bug) -> dict:
 def main() -> None:
     with ThreadPoolExecutor(2) as pool:
         repeats, bugs = list(pool.map(repeat, PRODUCTS)), list(pool.map(plant, BUGS))
-    report = {"repeats": repeats, "planted_in": " ".join(PRODUCTS[-1]), "planted": len(bugs),
+    report = {"repeats": repeats, "planted_in": " ".join(PLANTED), "planted": len(bugs),
               "applied": sum(b["applied"] for b in bugs), "caught": sum(b["caught"] for b in bugs),
               "stopped_by_the_gate": sum(b.get("gate_would_stop_it", False) for b in bugs), "bugs": bugs}
     (ROOT / "checks/shipped-report.json").write_text(json.dumps(report, indent=2) + "\n")
