@@ -40,6 +40,17 @@
       "times_each": 5,
       "same_answer_every_time": true,
       "failed_cases": []
+    },
+    {
+      "product": "larkspur-run-8 1.0.0",
+      "passed": 24,
+      "total": 25,
+      "money_cases": 24,
+      "times_each": 5,
+      "same_answer_every_time": true,
+      "failed_cases": [
+        "refund_settled_failure_escalated"
+      ]
     }
   ],
   "planted_in": "larkspur-run-3 1.0.0",

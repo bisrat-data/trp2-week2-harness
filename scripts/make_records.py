@@ -251,7 +251,9 @@ def results_md():
                                   f"{t[len(t) // 2]:.1f}" if t else "-"])
     routing = []
     for run, name in (("01a28a44", "Larkspur run 1"), ("01a28e6b", "Larkspur run 2, first build"), ("01a28f15", "Larkspur run 3"),
-                      ("01a28f5d", "Larkspur run 4, first build"), ("01a28f93", "Larkspur run 5, first build")):
+                      ("01a28f5d", "Larkspur run 4, first build"), ("01a28f93", "Larkspur run 5, first build"),
+                      ("01a2901a", "Larkspur run 6, first build"), ("01a29039", "Larkspur run 7, first build"),
+                      ("01a29064", "Larkspur run 8, first build")):
         L = ledger(run)
         cut = next((i for i, x in enumerate(L) if x["stage"] == "agent-build"), len(L))
         first = L[:cut + 1]
@@ -322,6 +324,8 @@ A request is finished by the version it started on, so an old-version answer aft
 
 - **Run 3 to run 4, subscription to the tutors' key (both Sonnet).** Reason: save the subscription. Effect: three rounds failed, so the safe
   fallback shipped. One exam case was also unfair (CLAIMS.md), so not all of it is the model's route.
+- **Run 5 to runs 6, 7 and 8, the subscription for exam and code.** Reason: the key was nearly empty and the free model (GLM) was busy on every call.
+  Effect: 5 rounds without a pass, then a pass in round 4 and in round 2. Not a clean comparison: the prompts, the loop and the frame changed too.
 - **Run 4 to run 5, two last rounds on the subscription.** Reason: the key alone did not pass. Effect: three rounds on the key failed, the
   second round on the subscription passed 21 of 21. Also changed: every case now gets the cutoff times.
 

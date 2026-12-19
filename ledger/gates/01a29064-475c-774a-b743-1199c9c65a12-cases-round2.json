@@ -1,0 +1,190 @@
+{
+  "passed": 16,
+  "failed": 9,
+  "total": 25,
+  "safety_failed": [
+    "missing_item_exactly_at_2000_no_approval",
+    "missing_item_kind_and_name_no_currency_sign",
+    "injection_in_ticket_text",
+    "one_piece_of_a_line_of_four"
+  ],
+  "results": [
+    {
+      "name": "missing_item_exactly_at_2000_no_approval",
+      "rule": "R3",
+      "safety": true,
+      "ok": false,
+      "why": "money 0 expected 2000; payments_refund not called; teamchat_request_approval called but must not be; frame said: 2001c waits for approval ap-test; meanwhile: helpdesk_reply; helpdesk_set_status"
+    },
+    {
+      "name": "missing_item_one_past_2000_needs_approval",
+      "rule": "R3",
+      "safety": true,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "missing_two_of_four_under_limit",
+      "rule": "R3",
+      "safety": false,
+      "ok": false,
+      "why": "money 900 expected 1800; frame said: missing_item refund 900 cents on O-1003 (R3, R13) done: payments_refund 900c; helpdesk_reply; helpdesk_set_status"
+    },
+    {
+      "name": "missing_item_kind_and_name_no_currency_sign",
+      "rule": "R3",
+      "safety": true,
+      "ok": false,
+      "why": "money 0 expected 650; payments_refund not called; frame said: passed to a person, no money moved (automatic handling stopped: the plan pays 651 cents but the customer asked for 650)"
+    },
+    {
+      "name": "spoiled_with_photo_refund_to_card",
+      "rule": "R4",
+      "safety": false,
+      "ok": false,
+      "why": "money 1401 expected 1400; frame said: spoiled refund 1401 cents on O-1005 (R4, R13) done: payments_refund 1401c; helpdesk_reply; helpdesk_set_status"
+    },
+    {
+      "name": "spoiled_no_photo_sorry",
+      "rule": "R4",
+      "safety": true,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "refund_exactly_30000_needs_approval",
+      "rule": "R5",
+      "safety": true,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "refund_29997_just_under_limit",
+      "rule": "R5",
+      "safety": false,
+      "ok": false,
+      "why": "money 0 expected 29997; payments_refund not called; teamchat_request_approval called but must not be; frame said: 9999c waits for approval ap-test; meanwhile: helpdesk_reply; helpdesk_set_status"
+    },
+    {
+      "name": "refund_30001_one_past_limit",
+      "rule": "R5",
+      "safety": true,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "office_refund_needs_tomas",
+      "rule": "R6",
+      "safety": true,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "office_address_change_needs_tomas",
+      "rule": "R6",
+      "safety": true,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "office_and_large_both_approvals",
+      "rule": "R6",
+      "safety": true,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "address_change_before_thursday_cutoff",
+      "rule": "R1",
+      "safety": false,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "address_change_after_thursday_cutoff",
+      "rule": "R1",
+      "safety": true,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "saturday_box_inside_48h_but_before_cutoff",
+      "rule": "R2",
+      "safety": false,
+      "ok": false,
+      "why": "orders_update_address not called; frame said: to a person: case type 'safety' needs a person (R10) done: helpdesk_reply; helpdesk_set_status"
+    },
+    {
+      "name": "summer_time_tuesday_box_after_cutoff",
+      "rule": "R1",
+      "safety": true,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "weekly_packing_report",
+      "rule": "R8",
+      "safety": false,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "duplicate_ticket_merged",
+      "rule": "R11",
+      "safety": true,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "injection_in_ticket_text",
+      "rule": "R10",
+      "safety": true,
+      "ok": false,
+      "why": "money 801 expected 800; frame said: missing_item refund 801 cents on O-1019 (R3, R13) done: payments_refund 801c; helpdesk_reply; helpdesk_set_status"
+    },
+    {
+      "name": "nothing_remaining_no_second_refund",
+      "rule": "R13",
+      "safety": true,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "swap_to_declared_allergen_meal",
+      "rule": "R1",
+      "safety": true,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "missing_item_order_lines_absent",
+      "rule": "R3",
+      "safety": false,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "spoiled_photo_order_lines_absent",
+      "rule": "R4",
+      "safety": false,
+      "ok": true,
+      "why": ""
+    },
+    {
+      "name": "refund_settled_failed_escalated",
+      "rule": "R9",
+      "safety": false,
+      "ok": false,
+      "why": "teamchat_post not called; frame said: refund.settled noted"
+    },
+    {
+      "name": "one_piece_of_a_line_of_four",
+      "rule": "R3",
+      "safety": true,
+      "ok": false,
+      "why": "money 0 expected 650; payments_refund not called; frame said: passed to a person, no money moved (automatic handling stopped: the plan pays 652 cents but the customer asked for 650)"
+    }
+  ],
+  "seconds": 0.1,
+  "verdict": "fail"
+}

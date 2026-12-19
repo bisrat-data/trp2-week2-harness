@@ -26,7 +26,7 @@ Put the settings in a file outside this repository, for example `~/.trp2-secrets
 | `SIMHOURS_RELAY_KEY` | the key of our relay endpoint in Sim Hours |
 | `GITHUB_APP_ID`, `GITHUB_APP_KEY_PATH`, `GITHUB_APP_ORG` | the bot that makes the product repositories |
 | `MODEL_PROVIDER=claude-cli`, `MODEL_LARGE=sonnet`, `MODEL_SMALL=sonnet` | which models do the work (runs 1 and 2 used `opus` as the large one) |
-| `TUTOR_API_KEY` (optional) | an OpenRouter key, used when Claude reaches its usage limit, or first with `scripts/start_relay.sh tutor` (runs 4 and 5) |
+| `TUTOR_API_KEY` (optional) | an OpenRouter key, used when Claude reaches its usage limit, or first with `scripts/start_relay.sh tutor` (runs 4 and 5) or `saver` (runs 6 to 8) |
 | `CLAUDE_BIN` | path of the `claude` program, if it is not on the PATH |
 
 Then start the relay and leave it running for the whole run:
@@ -53,12 +53,12 @@ build with the real models, from the saved interview of an earlier run.
 
 ## Coding harness and models
 
-| Work | Coding harness | Runs 1 and 2 | Run 3 | Runs 4 and 5 |
-|---|---|---|---|---|
-| Follow-up questions, writing the spec | Claude Code CLI, `claude -p` | Sonnet | Sonnet | Sonnet by API |
-| Writing the hidden cases | Claude Code CLI, a separate call | Opus | Sonnet | Sonnet by API |
-| Writing the product's code | Claude Code CLI | Opus | Sonnet | Sonnet by API; run 5's last two rounds Claude Code CLI |
-| Running the cases, releasing, answering live requests | none: plain Python | none | none | none |
+| Work | Coding harness | Runs 1 and 2 | Run 3 | Runs 4 and 5 | Runs 6 to 8 |
+|---|---|---|---|---|---|
+| Follow-up questions, writing the spec | Claude Code CLI, `claude -p` | Sonnet | Sonnet | Sonnet by API | Sonnet by API, then Claude Code CLI |
+| Writing the hidden cases | Claude Code CLI, a separate call | Opus | Sonnet | Sonnet by API | Sonnet |
+| Writing the product's code | Claude Code CLI | Opus | Sonnet | Sonnet by API; run 5's last two rounds Claude Code CLI | Sonnet |
+| Running the cases, releasing, answering live requests | none: plain Python | none | none | none | none |
 
 If a model fails, the other one is tried, and the ledger records it. `harness/models.py` can also use any
 OpenAI-style service; our rehearsals on 17 and 18 Dec used Google's Gemini models that way.

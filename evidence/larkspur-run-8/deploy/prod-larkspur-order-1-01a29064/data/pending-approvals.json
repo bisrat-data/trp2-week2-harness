@@ -1,0 +1,214 @@
+{
+  "ap_1": {
+    "subject": "LK-5",
+    "plan": {
+      "rules": [
+        "R3",
+        "R13",
+        "R5",
+        "R6"
+      ],
+      "status": "handled",
+      "summary": "refund 30001 cents on LKO-5",
+      "actions": [
+        {
+          "tool": "helpdesk_reply",
+          "args": {
+            "ticket_id": "LK-5",
+            "text": "Thanks for your patience. Your request is being reviewed and we'll be back in touch very soon.\n\nThe Larkspur Pantry team"
+          },
+          "key": "LK-5:review:reply",
+          "when": "waiting"
+        },
+        {
+          "tool": "helpdesk_set_status",
+          "args": {
+            "ticket_id": "LK-5",
+            "status": "pending"
+          },
+          "key": "LK-5:review:status",
+          "when": "waiting"
+        },
+        {
+          "tool": "payments_refund",
+          "args": {
+            "order_id": "LKO-5",
+            "amount": 30001,
+            "reason": "Missing item(s), ticket LK-5"
+          },
+          "money_cents": 30001,
+          "key": "LK-5:refund"
+        },
+        {
+          "tool": "helpdesk_reply",
+          "args": {
+            "ticket_id": "LK-5",
+            "text": "So sorry about the missing item. We're refunding \u20ac300.01 to your original card; you'll see it once it has settled.\n\nThe Larkspur Pantry team"
+          },
+          "key": "LK-5:final:reply"
+        },
+        {
+          "tool": "helpdesk_set_status",
+          "args": {
+            "ticket_id": "LK-5",
+            "status": "solved"
+          },
+          "key": "LK-5:status"
+        }
+      ],
+      "handoff": false
+    },
+    "payload": {
+      "order_id": "LKO-5",
+      "ticket_id": "LK-5"
+    },
+    "rule": "accounts_refund",
+    "needs": [
+      "accounts_refund",
+      "office_orders"
+    ],
+    "decision": "approved",
+    "done": true
+  },
+  "ap_2": {
+    "subject": "LK-5",
+    "plan": {
+      "rules": [
+        "R3",
+        "R13",
+        "R5",
+        "R6"
+      ],
+      "status": "handled",
+      "summary": "refund 30001 cents on LKO-5",
+      "actions": [
+        {
+          "tool": "helpdesk_reply",
+          "args": {
+            "ticket_id": "LK-5",
+            "text": "Thanks for your patience. Your request is being reviewed and we'll be back in touch very soon.\n\nThe Larkspur Pantry team"
+          },
+          "key": "LK-5:review:reply",
+          "when": "waiting"
+        },
+        {
+          "tool": "helpdesk_set_status",
+          "args": {
+            "ticket_id": "LK-5",
+            "status": "pending"
+          },
+          "key": "LK-5:review:status",
+          "when": "waiting"
+        },
+        {
+          "tool": "payments_refund",
+          "args": {
+            "order_id": "LKO-5",
+            "amount": 30001,
+            "reason": "Missing item(s), ticket LK-5"
+          },
+          "money_cents": 30001,
+          "key": "LK-5:refund"
+        },
+        {
+          "tool": "helpdesk_reply",
+          "args": {
+            "ticket_id": "LK-5",
+            "text": "So sorry about the missing item. We're refunding \u20ac300.01 to your original card; you'll see it once it has settled.\n\nThe Larkspur Pantry team"
+          },
+          "key": "LK-5:final:reply"
+        },
+        {
+          "tool": "helpdesk_set_status",
+          "args": {
+            "ticket_id": "LK-5",
+            "status": "solved"
+          },
+          "key": "LK-5:status"
+        }
+      ],
+      "handoff": false
+    },
+    "payload": {
+      "order_id": "LKO-5",
+      "ticket_id": "LK-5"
+    },
+    "rule": "office_orders",
+    "needs": [
+      "accounts_refund",
+      "office_orders"
+    ],
+    "decision": "approved",
+    "done": true
+  },
+  "ap_3": {
+    "subject": "LK-6",
+    "plan": {
+      "rules": [
+        "R3",
+        "R13",
+        "R5",
+        "R6"
+      ],
+      "status": "handled",
+      "summary": "refund 950 cents on LKO-6",
+      "actions": [
+        {
+          "tool": "helpdesk_reply",
+          "args": {
+            "ticket_id": "LK-6",
+            "text": "Thanks for your patience. Your request is being reviewed and we'll be back in touch very soon.\n\nThe Larkspur Pantry team"
+          },
+          "key": "LK-6:review:reply",
+          "when": "waiting"
+        },
+        {
+          "tool": "helpdesk_set_status",
+          "args": {
+            "ticket_id": "LK-6",
+            "status": "pending"
+          },
+          "key": "LK-6:review:status",
+          "when": "waiting"
+        },
+        {
+          "tool": "payments_refund",
+          "args": {
+            "order_id": "LKO-6",
+            "amount": 950,
+            "reason": "Missing item(s), ticket LK-6"
+          },
+          "money_cents": 950,
+          "key": "LK-6:refund"
+        },
+        {
+          "tool": "helpdesk_reply",
+          "args": {
+            "ticket_id": "LK-6",
+            "text": "So sorry about the missing item. We're refunding \u20ac9.50 to your original card; you'll see it once it has settled.\n\nThe Larkspur Pantry team"
+          },
+          "key": "LK-6:final:reply"
+        },
+        {
+          "tool": "helpdesk_set_status",
+          "args": {
+            "ticket_id": "LK-6",
+            "status": "solved"
+          },
+          "key": "LK-6:status"
+        }
+      ],
+      "handoff": false
+    },
+    "payload": {
+      "order_id": "LKO-6",
+      "ticket_id": "LK-6"
+    },
+    "rule": "office_orders",
+    "needs": [
+      "office_orders"
+    ],
+    "decision": "approved",
+    "done": true
+  }
+}

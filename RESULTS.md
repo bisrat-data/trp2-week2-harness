@@ -28,6 +28,7 @@ says the call would have cost on the paid API.
 | Larkspur run 5 | 660 | 11 | 93 | 548 | 996 |
 | Larkspur run 6 | 218 | 11 | 245 | 1962 | 644 |
 | Larkspur run 7 | 82 | 17 | 268 | 741 | 530 |
+| Larkspur run 8 | 110 | 21 | 233 | 1422 | 511 |
 
 Halden and the contract checks have no model stages: that product is a hand-written template filled in from the interview.
 "Order to live" is measured by itself and also contains the checks, the commit and waiting. In Larkspur run 2 the
@@ -63,6 +64,7 @@ repeat it (now it does).
 | Larkspur run 5 | 15 | 246661 | 109850 | 0.79 | 0.83 | 1.09 | 1.92 | 199 | 0.0097 |
 | Larkspur run 6 | 15 | 255074 | 152435 | 0.05 | 1.11 | 1.39 | 2.49 | 171 | 0.0146 |
 | Larkspur run 7 | 15 | 207806 | 181245 | 0.00 | 1.19 | 1.41 | 2.60 | 180 | 0.0144 |
+| Larkspur run 8 | 15 | 232978 | 274300 | 0.00 | 0.93 | 2.51 | 3.43 | 311 | 0.0110 |
 
 Live requests use no model, so one more delivery costs nothing extra. "Per delivery" is the build divided by the deliveries of that run.
 
@@ -84,6 +86,7 @@ Live requests use no model, so one more delivery costs nothing extra. "Per deliv
 | Larkspur run 5 | 199 | 1.0.0: 199 | 186 | 13 | 0 | 8.8 |
 | Larkspur run 6 | 171 | 1.0.0: 171 | 171 | 0 | 0 | 2.3 |
 | Larkspur run 7 | 180 | 1.0.0: 180 | 180 | 0 | 0 | 4.2 |
+| Larkspur run 8 | 311 | 1.0.0: 311 | 309 | 2 | 0 | 3.3 |
 
 "Handled" means finished by us, also when the answer was "to a person". It does not mean Sim Hours judged it right.
 "Deferred" includes refunds waiting for an approval; in Larkspur runs 2 and 3 most are requests the client's system never answered.
@@ -114,6 +117,9 @@ A request is finished by the version it started on, so an old-version answer aft
 | Larkspur run 3 | sonnet (subscription) | sonnet (subscription) | 1 | 20/20 | 130 | 0.37 |
 | Larkspur run 4, first build | claude-sonnet-5.5 (key) | claude-sonnet-5.5 (key) | 3 | 15/16 | 79 | 0.40 |
 | Larkspur run 5, first build | claude-sonnet-5.5 (key) | claude-sonnet-5.5 (key) then sonnet (subscription) | 5 | 21/21 | 218 | 0.78 |
+| Larkspur run 6, first build | sonnet (subscription) | sonnet (subscription) | 5 | 18/20 | 233 | 1.06 |
+| Larkspur run 7, first build | sonnet (subscription) | sonnet (subscription) | 4 | 24/24 | 294 | 1.11 |
+| Larkspur run 8, first build | sonnet (subscription) | sonnet (subscription) | 2 | 24/25 | 226 | 0.85 |
 
 - **Run 1 to run 2, same models.** Reason: 3 safety cases failed, all about approvals. Change: the approval rules became part of the fixed
   frame, and the builder improves its last version instead of starting again. Effect: from fallback to a passed gate.
@@ -123,6 +129,8 @@ A request is finished by the version it started on, so an old-version answer aft
 
 - **Run 3 to run 4, subscription to the tutors' key (both Sonnet).** Reason: save the subscription. Effect: three rounds failed, so the safe
   fallback shipped. One exam case was also unfair (CLAIMS.md), so not all of it is the model's route.
+- **Run 5 to runs 6, 7 and 8, the subscription for exam and code.** Reason: the key was nearly empty and the free model (GLM) was busy on every call.
+  Effect: 5 rounds without a pass, then a pass in round 4 and in round 2. Not a clean comparison: the prompts, the loop and the frame changed too.
 - **Run 4 to run 5, two last rounds on the subscription.** Reason: the key alone did not pass. Effect: three rounds on the key failed, the
   second round on the subscription passed 21 of 21. Also changed: every case now gets the cutoff times.
 
@@ -158,7 +166,8 @@ Practice builds (not scored; the Opus ones use saved Larkspur interviews, a Deep
 | Larkspur run 4 | 61 | `evidence/larkspur-scores-2026-12-19-final.png` |
 | Larkspur run 5 | 63 | `evidence/larkspur-run-5/final-grade.jsonl` |
 | Larkspur run 6 | 67 | `evidence/larkspur-run-6/final-grade.jsonl` |
-| Larkspur run 7 | **68** | `evidence/larkspur-run-7/final-grade.jsonl` |
+| Larkspur run 7 | 68 | `evidence/larkspur-run-7/final-grade.jsonl` |
+| Larkspur run 8 (the run we submit) | **87** | `evidence/larkspur-run-8/final-grade.jsonl` |
 
 Runs 4 and 6 shipped the safe fallback: every ticket went to a person. Their 61 and 67 show that this is safe, not that the product was good.
 In run 7 a bug in our frame had the same effect. We ended runs 6 and 7 early: 172 and 182 requests were scored, 304 in run 5

@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REPEATS = 5
-PRODUCTS = [("larkspur-run-2", "1.0.0"), ("larkspur-run-2", "1.1.0"), ("larkspur-run-3", "1.0.0"), ("larkspur-run-5", "1.0.0")]
+PRODUCTS = [("larkspur-run-2", "1.0.0"), ("larkspur-run-2", "1.1.0"), ("larkspur-run-3", "1.0.0"), ("larkspur-run-5", "1.0.0"), ("larkspur-run-8", "1.0.0")]
 PLANTED = ("larkspur-run-3", "1.0.0")
 BUGS = [  # planted in run 3's product: (file, original text, planted bug, what it means)
     ("frame.py", 'hit = money > limit or (money == limit and money > 0 and r.get("at_limit") != "allowed")',

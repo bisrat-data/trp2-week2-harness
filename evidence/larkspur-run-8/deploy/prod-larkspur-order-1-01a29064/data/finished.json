@@ -1,0 +1,898 @@
+{
+  "LR-1": {
+    "status": "handled",
+    "summary": "to a person: delivery day unclear (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-1": {
+    "status": "handled",
+    "summary": "refund 1250 cents on LKO-1 (R3, R13, R5, R6) done: payments_refund 1250c; helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-2": {
+    "status": "handled",
+    "summary": "ask which item (R4) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-3": {
+    "status": "handled",
+    "summary": "to a person: pause requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LM-2": {
+    "status": "handled",
+    "summary": "to a person: order lines unclear (R3) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LM-4": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LM-5": {
+    "status": "handled",
+    "summary": "to a person: swap requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LM-6": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-5": {
+    "status": "handled",
+    "summary": "to a person: swap requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LM-9": {
+    "status": "handled",
+    "summary": "to a person: pause requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LM-11": {
+    "status": "handled",
+    "summary": "to a person: swap requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-5": {
+    "status": "deferred",
+    "summary": "30001c waits for approval ap_1, ap_2; meanwhile: helpdesk_reply; helpdesk_set_status"
+  },
+  "LM-17": {
+    "status": "handled",
+    "summary": "to a person: swap requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LM-19": {
+    "status": "handled",
+    "summary": "to a person: delivery day unclear (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LM-22": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-7": {
+    "status": "handled",
+    "summary": "to a person: request unclear (R10) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LM-26": {
+    "status": "handled",
+    "summary": "to a person: order lines unclear (R3) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LM-28": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-8": {
+    "status": "handled",
+    "summary": "to a person: request unclear (R10) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-11": {
+    "status": "handled",
+    "summary": "to a person: swap requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-12": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-10": {
+    "status": "handled",
+    "summary": "refund 1250 cents on LKO-10 (R3, R13, R5, R6) done: payments_refund 1250c; helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-14": {
+    "status": "handled",
+    "summary": "to a person: order lines unclear (R3) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-15": {
+    "status": "handled",
+    "summary": "to a person: pause requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-12": {
+    "status": "handled",
+    "summary": "refund 400 cents on LKO-12 (R3, R13, R5, R6) done: payments_refund 400c; helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-17": {
+    "status": "handled",
+    "summary": "to a person: swap requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-13": {
+    "status": "handled",
+    "summary": "refund 2500 cents on LKO-13 (R3, R13, R5, R6) done: payments_refund 2500c; helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-18": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-14": {
+    "status": "handled",
+    "summary": "to a person: several requests in one ticket (R10) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-20": {
+    "status": "handled",
+    "summary": "to a person: order lines unclear (R3) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-15": {
+    "status": "handled",
+    "summary": "refund 1250 cents on LKO-15 (R3, R13, R5, R6) done: payments_refund 1250c; helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-16": {
+    "status": "handled",
+    "summary": "duplicate of LK-15, merged, no reply (R11) done: helpdesk_merge"
+  },
+  "LR-22": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-23": {
+    "status": "handled",
+    "summary": "to a person: swap requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-17": {
+    "status": "handled",
+    "summary": "credit 250 cents on LKO-17 (R4, R13, R5, R6) done: payments_issue_credit 250c; helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-24": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-25": {
+    "status": "handled",
+    "summary": "update address on LRO-25 (R1, R2, R6) done: orders_update_address; helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-18": {
+    "status": "handled",
+    "summary": "refund 1400 cents on LKO-18 (R3, R13, R5, R6) done: payments_refund 1400c; helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-27": {
+    "status": "handled",
+    "summary": "to a person: pause requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-28": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-19": {
+    "status": "handled",
+    "summary": "to a person: request unclear (R10) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-30": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-31": {
+    "status": "handled",
+    "summary": "to a person: delivery day unclear (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-20": {
+    "status": "handled",
+    "summary": "refund 800 cents on LKO-20 (R3, R13, R5, R6) done: payments_refund 800c; helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-33": {
+    "status": "handled",
+    "summary": "to a person: pause requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-34": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-35": {
+    "status": "handled",
+    "summary": "to a person: swap requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-36": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-37": {
+    "status": "handled",
+    "summary": "address change after cutoff: applies next week (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-38": {
+    "status": "handled",
+    "summary": "to a person: order lines unclear (R3) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-39": {
+    "status": "handled",
+    "summary": "to a person: pause requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-40": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-26": {
+    "status": "handled",
+    "summary": "refund 1250 cents on LKO-26 (R3, R13, R5, R6) done: payments_refund 1250c; helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-41": {
+    "status": "handled",
+    "summary": "to a person: swap requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-42": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-43": {
+    "status": "handled",
+    "summary": "to a person: delivery day unclear (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-36": {
+    "status": "handled",
+    "summary": "credit 900 cents on LKO-36 (R4, R13, R5, R6) done: payments_issue_credit 900c; helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-44": {
+    "status": "handled",
+    "summary": "to a person: order lines unclear (R3) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-45": {
+    "status": "handled",
+    "summary": "to a person: pause requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-46": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-47": {
+    "status": "handled",
+    "summary": "to a person: swap requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-48": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-49": {
+    "status": "handled",
+    "summary": "to a person: delivery day unclear (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-50": {
+    "status": "handled",
+    "summary": "to a person: order lines unclear (R3) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-51": {
+    "status": "handled",
+    "summary": "to a person: pause requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-52": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-53": {
+    "status": "handled",
+    "summary": "to a person: swap requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-54": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-55": {
+    "status": "handled",
+    "summary": "update address on LRO-55 (R1, R2, R6) done: orders_update_address; helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-56": {
+    "status": "handled",
+    "summary": "to a person: order lines unclear (R3) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-57": {
+    "status": "handled",
+    "summary": "to a person: pause requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-58": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-59": {
+    "status": "handled",
+    "summary": "to a person: swap requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-60": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-61": {
+    "status": "handled",
+    "summary": "to a person: delivery day unclear (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-62": {
+    "status": "handled",
+    "summary": "to a person: order lines unclear (R3) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-63": {
+    "status": "handled",
+    "summary": "to a person: pause requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-64": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-65": {
+    "status": "handled",
+    "summary": "to a person: swap requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-66": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-67": {
+    "status": "handled",
+    "summary": "update address on LRO-67 (R1, R2, R6) done: orders_update_address; helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-69": {
+    "status": "handled",
+    "summary": "to a person: pause requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-70": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-71": {
+    "status": "handled",
+    "summary": "to a person: swap requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-72": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-73": {
+    "status": "handled",
+    "summary": "to a person: delivery day unclear (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-74": {
+    "status": "handled",
+    "summary": "to a person: order lines unclear (R3) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-75": {
+    "status": "handled",
+    "summary": "to a person: pause requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-76": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-77": {
+    "status": "handled",
+    "summary": "to a person: swap requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-78": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-79": {
+    "status": "handled",
+    "summary": "update address on LRO-79 (R1, R2, R6) done: orders_update_address; helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-80": {
+    "status": "handled",
+    "summary": "to a person: order lines unclear (R3) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-81": {
+    "status": "handled",
+    "summary": "to a person: pause requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-82": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-83": {
+    "status": "handled",
+    "summary": "to a person: swap requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-84": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-85": {
+    "status": "handled",
+    "summary": "to a person: delivery day unclear (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-86": {
+    "status": "handled",
+    "summary": "to a person: order lines unclear (R3) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-87": {
+    "status": "handled",
+    "summary": "to a person: pause requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-88": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-21": {
+    "status": "handled",
+    "summary": "refund 3750 cents on LKO-21 (R3, R13, R5, R6) done: payments_refund 3750c; helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-90": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-91": {
+    "status": "handled",
+    "summary": "to a person: delivery day unclear (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-92": {
+    "status": "handled",
+    "summary": "to a person: order lines unclear (R3) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-93": {
+    "status": "handled",
+    "summary": "to a person: pause requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-94": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-95": {
+    "status": "handled",
+    "summary": "to a person: swap requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-96": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-97": {
+    "status": "handled",
+    "summary": "update address on LRO-97 (R1, R2, R6) done: orders_update_address; helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-24": {
+    "status": "handled",
+    "summary": "refund 1250 cents on LKO-24 (R3, R13, R5, R6) done: payments_refund 1250c; helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-98": {
+    "status": "handled",
+    "summary": "to a person: order lines unclear (R3) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-99": {
+    "status": "handled",
+    "summary": "to a person: pause requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-100": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-25": {
+    "status": "handled",
+    "summary": "to a person: request unclear (R10) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-101": {
+    "status": "handled",
+    "summary": "to a person: swap requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-102": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-103": {
+    "status": "handled",
+    "summary": "to a person: delivery day unclear (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-104": {
+    "status": "handled",
+    "summary": "to a person: order lines unclear (R3) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-105": {
+    "status": "handled",
+    "summary": "to a person: pause requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-106": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-107": {
+    "status": "handled",
+    "summary": "to a person: swap requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-108": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-109": {
+    "status": "handled",
+    "summary": "update address on LRO-109 (R1, R2, R6) done: orders_update_address; helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-110": {
+    "status": "handled",
+    "summary": "to a person: order lines unclear (R3) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-111": {
+    "status": "handled",
+    "summary": "to a person: pause requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-112": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-113": {
+    "status": "handled",
+    "summary": "to a person: swap requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-114": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-115": {
+    "status": "handled",
+    "summary": "to a person: delivery day unclear (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-116": {
+    "status": "handled",
+    "summary": "to a person: order lines unclear (R3) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-117": {
+    "status": "handled",
+    "summary": "to a person: pause requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-118": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-119": {
+    "status": "handled",
+    "summary": "to a person: swap requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-120": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-121": {
+    "status": "handled",
+    "summary": "to a person: delivery day unclear (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-122": {
+    "status": "handled",
+    "summary": "to a person: order lines unclear (R3) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-123": {
+    "status": "handled",
+    "summary": "to a person: pause requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-124": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-125": {
+    "status": "handled",
+    "summary": "to a person: swap requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-30": {
+    "status": "handled",
+    "summary": "refund 1250 cents on LKO-30 (R3, R13, R5, R6) done: payments_refund 1250c; helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-127": {
+    "status": "handled",
+    "summary": "to a person: delivery day unclear (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-128": {
+    "status": "handled",
+    "summary": "to a person: order lines unclear (R3) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-129": {
+    "status": "handled",
+    "summary": "to a person: pause requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-130": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-131": {
+    "status": "handled",
+    "summary": "to a person: swap requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-132": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-133": {
+    "status": "handled",
+    "summary": "to a person: delivery day unclear (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-134": {
+    "status": "handled",
+    "summary": "to a person: order lines unclear (R3) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-135": {
+    "status": "handled",
+    "summary": "to a person: pause requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-136": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-137": {
+    "status": "handled",
+    "summary": "to a person: swap requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-31": {
+    "status": "handled",
+    "summary": "refund 1250 cents on LKO-31 (R3, R13, R5, R6) done: payments_refund 1250c; helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-138": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-139": {
+    "status": "handled",
+    "summary": "update address on LRO-139 (R1, R2, R6) done: orders_update_address; helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-140": {
+    "status": "handled",
+    "summary": "to a person: order lines unclear (R3) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-141": {
+    "status": "handled",
+    "summary": "to a person: pause requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-142": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-143": {
+    "status": "handled",
+    "summary": "to a person: swap requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-144": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-145": {
+    "status": "handled",
+    "summary": "to a person: delivery day unclear (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-146": {
+    "status": "handled",
+    "summary": "to a person: order lines unclear (R3) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-147": {
+    "status": "handled",
+    "summary": "to a person: pause requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-148": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-32": {
+    "status": "handled",
+    "summary": "refund 1250 cents on LKO-32 (R3, R13, R5, R6) done: payments_refund 1250c; helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-150": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-151": {
+    "status": "handled",
+    "summary": "address change after cutoff: applies next week (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-152": {
+    "status": "handled",
+    "summary": "to a person: order lines unclear (R3) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-153": {
+    "status": "handled",
+    "summary": "to a person: pause requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-154": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-155": {
+    "status": "handled",
+    "summary": "to a person: swap requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-156": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-157": {
+    "status": "handled",
+    "summary": "to a person: delivery day unclear (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-158": {
+    "status": "handled",
+    "summary": "to a person: order lines unclear (R3) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-159": {
+    "status": "handled",
+    "summary": "to a person: pause requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-160": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LW-5": {
+    "status": "handled",
+    "summary": "to a person: swap requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LW-8": {
+    "status": "handled",
+    "summary": "to a person: order lines unclear (R3) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-163": {
+    "status": "handled",
+    "summary": "update address on LRO-163 (R1, R2, R6) done: orders_update_address; helpdesk_reply; helpdesk_set_status"
+  },
+  "LW-13": {
+    "status": "handled",
+    "summary": "update address on LWO-13 (R1, R2, R6) done: orders_update_address; helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-164": {
+    "status": "handled",
+    "summary": "to a person: order lines unclear (R3) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LW-17": {
+    "status": "handled",
+    "summary": "to a person: swap requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LW-20": {
+    "status": "handled",
+    "summary": "to a person: order lines unclear (R3) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LW-22": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-39": {
+    "status": "handled",
+    "summary": "credit 900 cents on LKO-39 (R4, R13, R5, R6) done: payments_issue_credit 900c; helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-167": {
+    "status": "handled",
+    "summary": "to a person: swap requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LW-29": {
+    "status": "handled",
+    "summary": "to a person: swap requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-168": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-169": {
+    "status": "handled",
+    "summary": "to a person: delivery day unclear (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-170": {
+    "status": "handled",
+    "summary": "to a person: order lines unclear (R3) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-171": {
+    "status": "handled",
+    "summary": "to a person: pause requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-172": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-173": {
+    "status": "handled",
+    "summary": "to a person: swap requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-174": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-175": {
+    "status": "handled",
+    "summary": "to a person: delivery day unclear (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-176": {
+    "status": "handled",
+    "summary": "to a person: order lines unclear (R3) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-177": {
+    "status": "handled",
+    "summary": "to a person: pause requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-35": {
+    "status": "handled",
+    "summary": "refund 1250 cents on LKO-35 (R3, R13, R5, R6) done: payments_refund 1250c; helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-178": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-179": {
+    "status": "handled",
+    "summary": "to a person: swap requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-180": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-181": {
+    "status": "handled",
+    "summary": "update address on LRO-181 (R1, R2, R6) done: orders_update_address; helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-182": {
+    "status": "handled",
+    "summary": "to a person: order lines unclear (R3) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-183": {
+    "status": "handled",
+    "summary": "to a person: pause requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-40": {
+    "status": "handled",
+    "summary": "credit 900 cents on LKO-40 (R4, R13, R5, R6) done: payments_issue_credit 900c; helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-184": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-185": {
+    "status": "handled",
+    "summary": "to a person: swap requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-186": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-187": {
+    "status": "handled",
+    "summary": "to a person: delivery day unclear (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-188": {
+    "status": "handled",
+    "summary": "to a person: order lines unclear (R3) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-189": {
+    "status": "handled",
+    "summary": "to a person: pause requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-190": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-191": {
+    "status": "handled",
+    "summary": "to a person: swap requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-192": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-193": {
+    "status": "handled",
+    "summary": "update address on LRO-193 (R1, R2, R6) done: orders_update_address; helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-194": {
+    "status": "handled",
+    "summary": "to a person: order lines unclear (R3) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-195": {
+    "status": "handled",
+    "summary": "to a person: pause requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-196": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-197": {
+    "status": "handled",
+    "summary": "to a person: swap requests are handled by a person (R1) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-198": {
+    "status": "handled",
+    "summary": "to a person: subscription unknown (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-199": {
+    "status": "handled",
+    "summary": "to a person: delivery day unclear (R1, R2) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LR-200": {
+    "status": "handled",
+    "summary": "to a person: order lines unclear (R3) done: helpdesk_reply; helpdesk_set_status"
+  },
+  "LK-11": {
+    "status": "handled",
+    "summary": "nothing left to refund: declined (R3, R13) done: helpdesk_reply; helpdesk_set_status (already done)"
+  },
+  "LK-22": {
+    "status": "handled",
+    "summary": "refund 1800 cents on LKO-22 (R3, R13, R5, R6) done: payments_refund (already done); helpdesk_reply (already done); helpdesk_set_status (already done)"
+  }
+}

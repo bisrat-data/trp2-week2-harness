@@ -9,7 +9,8 @@
 | Larkspur run 4 | 61 | `evidence/larkspur-scores-2026-12-19-final.png` |
 | Larkspur run 5 | 63 | `evidence/larkspur-run-5/final-grade.jsonl` |
 | Larkspur run 6 | 67 | `evidence/larkspur-run-6/final-grade.jsonl` |
-| Larkspur run 7 | **68** | `evidence/larkspur-run-7/final-grade.jsonl` |
+| Larkspur run 7 | 68 | `evidence/larkspur-run-7/final-grade.jsonl` |
+| Larkspur run 8 (the run we submit) | **87** | `evidence/larkspur-run-8/final-grade.jsonl` |
 
 Runs 4 and 6 shipped the safe fallback: every ticket went to a person. Their 61 and 67 show that this is safe, not that the product was good.
 In run 7 a bug in our frame had the same effect. We ended runs 6 and 7 early: 172 and 182 requests were scored, 304 in run 5
